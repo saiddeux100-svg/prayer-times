@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b1320" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="مواقيت الصلاة" />
   <title>مواقيت الصلاة • برج بوعريريج</title>
   <style>
     :root {
@@ -230,28 +227,21 @@
       z-index: 90;
       padding: 16px;
       overflow-y: auto;
-      display: flex;
+      display: none;
       flex-direction: column;
       gap: 14px;
-      transition: transform 0.22s ease;
+    }
+
+    .side-drawer.open {
+      display: flex;
     }
 
     html[dir="rtl"] .side-drawer {
       right: 0;
-      transform: translateX(100%);
-    }
-
-    html[dir="rtl"] .side-drawer.open {
-      transform: translateX(0);
     }
 
     html[dir="ltr"] .side-drawer {
       left: 0;
-      transform: translateX(-100%);
-    }
-
-    html[dir="ltr"] .side-drawer.open {
-      transform: translateX(0);
     }
 
     .drawer-head {
@@ -1474,7 +1464,7 @@
 
     function loadState() {
       try {
-        return JSON.parse(localStorage.getItem("prayerAppStateV8") || "{}");
+        return JSON.parse(localStorage.getItem("prayerAppStateV9") || "{}");
       } catch (_) {
         return {};
       }
@@ -1515,7 +1505,7 @@
 
     function saveState() {
       try {
-        localStorage.setItem("prayerAppStateV8", JSON.stringify({
+        localStorage.setItem("prayerAppStateV9", JSON.stringify({
           lang: currentLang,
           countryIndex: currentCountryIndex,
           coords: currentCoords,
@@ -1960,7 +1950,7 @@
         const res = await fetch(`https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${currentCoords.lat}&longitude=${currentCoords.lon}&method=${methodSelect.value}`);
         if (!res.ok) return;
         const json = await res.json();
-        const hijri = json.data.date?.hijri ? `${json.data.date.hijri.day} ${json.data.date.hijri.month.ar} ${json.data.date.hijri.year} هـ` : "";
+        const hijri = json.data.date && json.data.date.hijri ? `${json.data.date.hijri.day} ${json.data.date.hijri.month.ar} ${json.data.date.hijri.year} هـ` : "";
         renderTimings(json.data.timings, hijri);
       } catch (_) {}
     }
@@ -2304,10 +2294,8 @@
 
     document.getElementById("copyTodayBtn").addEventListener("click", async () => {
       if (!adjustedTimings) return;
-      const txt = PRAYER_ORDER.map((p) => `${p.ar}: ${adjustedTimings[p.key]}`).join("
-");
-      try { await navigator.clipboard.writeText(`${currentCoords.name}
-${txt}`); } catch (_) {}
+      const txt = PRAYER_ORDER.map((p) => `${p.ar}: ${adjustedTimings[p.key]}`).join("\n");
+      try { await navigator.clipboard.writeText(`${currentCoords.name}\n${txt}`); } catch (_) {}
     });
 
     setInterval(() => {
