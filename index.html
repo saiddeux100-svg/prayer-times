@@ -8,7 +8,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="مواقيت الصلاة" />
   <title>مواقيت الصلاة • برج بوعريريج</title>
-  <link id="dynamicManifest" rel="manifest" href="" />
   <style>
     :root {
       --bg: #0b1320;
@@ -25,7 +24,7 @@
       --quran-bg: #132033;
       --quran-text: #f8fafc;
       --quran-font: "Amiri", "Scheherazade New", "Traditional Arabic", serif;
-      --quran-size: 1.55rem;
+      --quran-size: 1.5rem;
     }
 
     * {
@@ -51,7 +50,6 @@
       gap: 10px;
     }
 
-    /* شريط الإعلانات المدفوعة */
     .ad-banner {
       background: linear-gradient(90deg, rgba(245, 158, 11, 0.15), rgba(16, 185, 129, 0.12));
       border: 1px dashed rgba(245, 158, 11, 0.55);
@@ -81,7 +79,6 @@
       text-align: center;
     }
 
-    /* الهيدر العلوي المنظم: أيقونة المسجد الذهبي + قائمة منسدلة للموقع في الأعلى + اللغة + GPS */
     .app-header {
       background: var(--card);
       border: 1px solid var(--border);
@@ -175,7 +172,6 @@
       border-color: var(--accent);
     }
 
-    /* شريط اختيار الموقع المنسدل في الأعلى مباشرة */
     .top-location-bar {
       display: grid;
       grid-template-columns: 1fr 1.35fr;
@@ -211,7 +207,6 @@
       outline: none;
     }
 
-    /* القائمة الجانبية */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -290,7 +285,6 @@
       color: var(--gold);
     }
 
-    /* البطاقة الرئيسية */
     .hero {
       background: linear-gradient(145deg, #162842, #0f1c2e);
       border: 1px solid var(--border);
@@ -551,7 +545,6 @@
       color: #6ee7b7;
     }
 
-    /* القبلة */
     .compass-wrap {
       display: flex;
       flex-direction: column;
@@ -633,7 +626,6 @@
       z-index: 3;
     }
 
-    /* التقويم الهجري والميلادي */
     .cal-header {
       display: flex;
       justify-content: space-between;
@@ -726,7 +718,6 @@
       text-align: end;
     }
 
-    /* المصحف الشريف والترجمة */
     .quran-toolbar {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -816,7 +807,6 @@
       background: var(--gold-soft);
     }
 
-    /* زر التشغيل العائم الصغير للمصحف وقائمة القراء */
     .floating-play-btn {
       position: fixed;
       bottom: 70px;
@@ -888,7 +878,6 @@
       gap: 7px;
     }
 
-    /* شريط التنقل السفلي */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -939,14 +928,12 @@
 </head>
 <body>
   <div class="app">
-    <!-- شريط الإعلانات المدفوعة -->
     <div class="ad-banner" id="adBanner">
       <span class="ad-badge">إعلان</span>
       <span class="ad-text" id="adText">مساحة إعلانية مدفوعة — أعلن عن منتجك أو خدمتك هنا</span>
       <button type="button" class="mini-btn" id="nextAdBtn">↻</button>
     </div>
 
-    <!-- الهيدر العلوي: أيقونة مسجد ذهبية + قائمة الموقع المنسدلة في الأعلى + اللغة + GPS -->
     <header class="app-header">
       <div class="header-top-row">
         <div class="brand-group">
@@ -968,20 +955,17 @@
         </div>
       </div>
 
-      <!-- قائمة منسدلة في الأعلى لاختيار البلد ثم الولاية/المقاطعة/المدينة -->
       <div class="top-location-bar">
         <select id="topCountrySelect" aria-label="Country"></select>
         <select id="topRegionSelect" aria-label="Region"></select>
       </div>
 
-      <!-- كتابة اسم الموقع (البلد ثم الولاية أو المقاطعة) مباشرة -->
       <div class="custom-loc-row">
         <input type="text" id="customLocationInput" placeholder="اكتب الموقع: البلد ثم الولاية/المقاطعة (مثال: الجزائر، برج بوعريريج)" />
         <button type="button" class="mini-btn" id="applyCustomLocBtn">تطبيق</button>
       </div>
     </header>
 
-    <!-- البطاقة الرئيسية للمواقيت والعدّاد التنازلي -->
     <div class="hero">
       <div class="top-bar">
         <span class="dates-text" id="dateLabel">جاري التحميل...</span>
@@ -997,7 +981,6 @@
       <div class="daily-strip" id="dailyStrip"></div>
     </div>
 
-    <!-- التبويب 1: مواقيت الصلاة وتعديل الدقائق -->
     <section class="tab-section active" id="tab-prayers">
       <div class="card">
         <div class="offset-box">
@@ -1014,7 +997,6 @@
       </div>
     </section>
 
-    <!-- التبويب 2: اتجاه القبلة -->
     <section class="tab-section" id="tab-qibla">
       <div class="card">
         <h2 class="section-title">
@@ -1043,7 +1025,6 @@
       </div>
     </section>
 
-    <!-- التبويب 3: التقويم الهجري والميلادي -->
     <section class="tab-section" id="tab-calendar">
       <div class="card">
         <div class="cal-header">
@@ -1059,7 +1040,6 @@
       </div>
     </section>
 
-    <!-- التبويب 4: المصحف الشريف والترجمات -->
     <section class="tab-section" id="tab-quran">
       <div class="card">
         <h2 class="section-title">
@@ -1133,7 +1113,6 @@
       </div>
     </section>
 
-    <!-- التبويب 5: الأصوات والأذان لكل صلاة + بطاقة اليوم -->
     <section class="tab-section" id="tab-sounds">
       <div class="card">
         <h2 class="section-title" id="soundsTitle">تخصيص الأذان أو الرنة أو الصامت لكل صلاة</h2>
@@ -1163,10 +1142,8 @@
     </section>
   </div>
 
-  <!-- زر Play صغير في زاوية الصفحة -->
   <button type="button" class="floating-play-btn" id="floatingPlayBtn" title="القراء والتحميل">▶</button>
 
-  <!-- قائمة القراء المجانيين وخيارات تحميل السورة فقط أو المصحف كاملاً -->
   <div class="reciter-sheet" id="reciterSheet">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <strong style="color:var(--gold);font-size:0.88rem;" id="reciterSheetTitle">قائمة القراء المجانيين</strong>
@@ -1185,7 +1162,6 @@
     </div>
   </div>
 
-  <!-- القائمة الجانبية -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer">
     <div class="drawer-head">
@@ -1229,7 +1205,6 @@
     </div>
   </aside>
 
-  <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" data-tab="tab-prayers">
       <span class="ico">🕌</span>
@@ -1497,28 +1472,9 @@
       { key: "Isha", ar: "العشاء" }
     ];
 
-    // أيقونة مسجد ذهبية
-    (function setupGoldenMosqueManifest() {
-      try {
-        const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='#0b1320'/><path d='M96 28c4 10 4 18 0 26 20 8 32 22 32 40v54H64V94c0-18 12-32 32-40zM44 98c10 4 16 12 16 24v26H36v-22c0-10 3-18 8-28zm104 0c5 10 8 18 8 28v22h-24v-26c0-12 6-20 16-24zM24 156h144v10H24v-10z' fill='#f59e0b'/></svg>`;
-        const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-        const manifest = {
-          name: "مواقيت الصلاة",
-          short_name: "مواقيت الصلاة",
-          start_url: ".",
-          display: "standalone",
-          background_color: "#0b1320",
-          theme_color: "#0b1320",
-          icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml" }]
-        };
-        const link = document.getElementById("dynamicManifest");
-        if (link) link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
-      } catch (_) {}
-    })();
-
     function loadState() {
       try {
-        return JSON.parse(localStorage.getItem("prayerAppStateV7") || "{}");
+        return JSON.parse(localStorage.getItem("prayerAppStateV8") || "{}");
       } catch (_) {
         return {};
       }
@@ -1554,14 +1510,17 @@
     let dateLabelCache = "";
     let currentQiblaDeg = 107;
 
+    const methodSelect = document.getElementById("methodSelect");
+    if (saved.method) methodSelect.value = saved.method;
+
     function saveState() {
       try {
-        localStorage.setItem("prayerAppStateV7", JSON.stringify({
+        localStorage.setItem("prayerAppStateV8", JSON.stringify({
           lang: currentLang,
           countryIndex: currentCountryIndex,
           coords: currentCoords,
           minuteOffset,
-          method: document.getElementById("methodSelect").value,
+          method: methodSelect.value,
           prayerSounds,
           tasbihCount,
           favoriteAyahs,
@@ -1577,6 +1536,32 @@
       if (currentLang === "fr") return cObj.countryFr;
       if (currentLang === "en") return cObj.countryEn;
       return cObj.countryAr;
+    }
+
+    const topCountrySelect = document.getElementById("topCountrySelect");
+    const topRegionSelect = document.getElementById("topRegionSelect");
+    const customLocationInput = document.getElementById("customLocationInput");
+
+    function populateTopCountries() {
+      topCountrySelect.innerHTML = "";
+      GLOBAL_LOCATIONS.forEach((cObj, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = getCountryLabel(cObj);
+        if (idx === currentCountryIndex) opt.selected = true;
+        topCountrySelect.appendChild(opt);
+      });
+    }
+
+    function populateTopRegions() {
+      const cObj = GLOBAL_LOCATIONS[currentCountryIndex] || GLOBAL_LOCATIONS[0];
+      topRegionSelect.innerHTML = "";
+      cObj.regions.forEach((r) => {
+        const opt = document.createElement("option");
+        opt.value = `${r.lat}|${r.lon}|${r.name}، ${getCountryLabel(cObj)}`;
+        opt.textContent = r.name;
+        topRegionSelect.appendChild(opt);
+      });
     }
 
     function applyLanguage(lang) {
@@ -1615,7 +1600,6 @@
       applyLanguage(nextLang);
     });
 
-    // الإعلانات المدفوعة
     function renderAd() {
       document.getElementById("adText").textContent = ADS_LIST[adIndex % ADS_LIST.length];
     }
@@ -1625,7 +1609,6 @@
     });
     renderAd();
 
-    // القائمة الجانبية
     const sideDrawer = document.getElementById("sideDrawer");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
     document.getElementById("openDrawerBtn").addEventListener("click", () => {
@@ -1639,7 +1622,6 @@
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
     drawerBackdrop.addEventListener("click", closeDrawer);
 
-    // التسبيح
     const tasbihCountEl = document.getElementById("tasbihCount");
     tasbihCountEl.textContent = tasbihCount;
     document.getElementById("tasbihPlusBtn").addEventListener("click", () => {
@@ -1653,7 +1635,6 @@
       saveState();
     });
 
-    // التنقل بين التبويبات
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
@@ -1663,35 +1644,6 @@
         if (sec) sec.classList.add("active");
       });
     });
-
-    // اختيار البلد ثم الولاية/المقاطعة في الأعلى + كتابة اسم الموقع مباشرة
-    const topCountrySelect = document.getElementById("topCountrySelect");
-    const topRegionSelect = document.getElementById("topRegionSelect");
-    const customLocationInput = document.getElementById("customLocationInput");
-    const methodSelect = document.getElementById("methodSelect");
-    if (saved.method) methodSelect.value = saved.method;
-
-    function populateTopCountries() {
-      topCountrySelect.innerHTML = "";
-      GLOBAL_LOCATIONS.forEach((cObj, idx) => {
-        const opt = document.createElement("option");
-        opt.value = String(idx);
-        opt.textContent = getCountryLabel(cObj);
-        if (idx === currentCountryIndex) opt.selected = true;
-        topCountrySelect.appendChild(opt);
-      });
-    }
-
-    function populateTopRegions() {
-      const cObj = GLOBAL_LOCATIONS[currentCountryIndex] || GLOBAL_LOCATIONS[0];
-      topRegionSelect.innerHTML = "";
-      cObj.regions.forEach((r) => {
-        const opt = document.createElement("option");
-        opt.value = `${r.lat},${r.lon},${r.name}، ${getCountryLabel(cObj)}`;
-        opt.textContent = r.name;
-        topRegionSelect.appendChild(opt);
-      });
-    }
 
     topCountrySelect.addEventListener("change", () => {
       currentCountryIndex = Number(topCountrySelect.value) || 0;
@@ -1710,30 +1662,29 @@
     });
 
     topRegionSelect.addEventListener("change", () => {
-      const [lat, lon, ...rest] = topRegionSelect.value.split(",");
-      currentCoords = { lat: Number(lat), lon: Number(lon), name: rest.join(",") };
-      saveState();
-      loadPrayerTimes();
+      const parts = topRegionSelect.value.split("|");
+      if (parts.length >= 3) {
+        currentCoords = { lat: Number(parts[0]), lon: Number(parts[1]), name: parts.slice(2).join("|") };
+        saveState();
+        loadPrayerTimes();
+      }
     });
 
     async function applyTypedLocation() {
       const queryText = customLocationInput.value.trim();
       if (!queryText) return;
-      document.getElementById("statusNote").textContent = `جاري البحث عن الموقع: ${queryText}...`;
+      document.getElementById("statusNote").textContent = `جاري البحث عن: ${queryText}`;
       try {
         const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(queryText)}`);
-        if (!res.ok) throw new Error("geo err");
-        const arr = await res.json();
-        if (Array.isArray(arr) && arr.length > 0) {
-          currentCoords = {
-            lat: Number(arr[0].lat),
-            lon: Number(arr[0].lon),
-            name: queryText
-          };
-          saveState();
-          loadPrayerTimes();
-          document.getElementById("statusNote").textContent = `تم ضبط الموقع: ${queryText}`;
-          return;
+        if (res.ok) {
+          const arr = await res.json();
+          if (Array.isArray(arr) && arr.length > 0) {
+            currentCoords = { lat: Number(arr[0].lat), lon: Number(arr[0].lon), name: queryText };
+            saveState();
+            loadPrayerTimes();
+            document.getElementById("statusNote").textContent = `تم ضبط الموقع: ${queryText}`;
+            return;
+          }
         }
       } catch (_) {}
       currentCoords = { ...currentCoords, name: queryText };
@@ -1767,7 +1718,6 @@
       );
     });
 
-    // تعديل الدقائق
     function updateOffsetUI() {
       const sign = minuteOffset > 0 ? `+${minuteOffset}` : `${minuteOffset}`;
       document.getElementById("offsetDisplay").textContent = `${sign} د`;
@@ -1787,7 +1737,6 @@
       if (rawTimings) renderTimings(rawTimings, dateLabelCache);
     });
 
-    // الأصوات لكل صلاة
     const adhanAudioPlayer = document.getElementById("adhanAudioPlayer");
     document.getElementById("customAudioInput").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
@@ -1880,7 +1829,6 @@
     document.getElementById("testSoundBtn").addEventListener("click", () => playSoundByMode(prayerSounds.Maghrib || "adhan-makkah"));
     document.getElementById("stopSoundBtn").addEventListener("click", stopSound);
 
-    // مواقيت الصلاة
     function applyOffset(base) {
       const out = {};
       Object.keys(base).forEach((k) => {
@@ -2031,7 +1979,6 @@
       window.addEventListener("deviceorientation", onOrient, true);
     });
 
-    // التقويم الهجري والميلادي والمناسبات
     function findGregorianForHijri(targetHMonth, targetHDay) {
       const base = new Date();
       const mFmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { month: "numeric" });
@@ -2117,7 +2064,6 @@
     document.getElementById("prevMonthBtn").addEventListener("click", () => { calMonthOffset -= 1; renderHijriCalendar(); });
     document.getElementById("nextMonthBtn").addEventListener("click", () => { calMonthOffset += 1; renderHijriCalendar(); });
 
-    // المصحف الشريف والترجمات
     const surahSelect = document.getElementById("surahSelect");
     const defaultTrSelect = document.getElementById("defaultTrSelect");
     const extraTrLangSelect = document.getElementById("extraTrLangSelect");
@@ -2166,32 +2112,34 @@
 
       try {
         const res = await fetch(`https://api.alquran.cloud/v1/surah/${sNum}/${edition}`);
-        if (!res.ok) throw new Error("fetch failed");
-        const data = await res.json();
-        const ayahsArr = (data.data && data.data.ayahs) ? data.data.ayahs.map((a) => a.text) : [];
-        if (!downloadedTranslations[code]) downloadedTranslations[code] = {};
-        downloadedTranslations[code][sNum] = ayahsArr;
-        addExtraTranslationOptionIfNeeded(code, label);
-        defaultTranslation = code;
-        defaultTrSelect.value = code;
-        saveState();
-        renderQuranAyahs();
-        document.getElementById("quranAudioStatus").textContent = `تم تحميل وتفعيل ترجمة ${label}.`;
-      } catch (_) {
-        if (!downloadedTranslations[code]) downloadedTranslations[code] = {};
-        const sObj = SURAHS_DATA.find((x) => x.num === sNum) || SURAHS_DATA[0];
-        downloadedTranslations[code][sNum] = sObj.ayahs.map((_, i) => `[${label}] — الآية ${i + 1}`);
-        addExtraTranslationOptionIfNeeded(code, label);
-        defaultTranslation = code;
-        defaultTrSelect.value = code;
-        saveState();
-        renderQuranAyahs();
-        document.getElementById("quranAudioStatus").textContent = `تم حفظ حزمة ${label} محلياً.`;
-      }
+        if (res.ok) {
+          const data = await res.json();
+          const ayahsArr = (data.data && data.data.ayahs) ? data.data.ayahs.map((a) => a.text) : [];
+          if (!downloadedTranslations[code]) downloadedTranslations[code] = {};
+          downloadedTranslations[code][sNum] = ayahsArr;
+          addExtraTranslationOptionIfNeeded(code, label);
+          defaultTranslation = code;
+          defaultTrSelect.value = code;
+          saveState();
+          renderQuranAyahs();
+          document.getElementById("quranAudioStatus").textContent = `تم تحميل وتفعيل ترجمة ${label}.`;
+          return;
+        }
+      } catch (_) {}
+
+      if (!downloadedTranslations[code]) downloadedTranslations[code] = {};
+      const sObj = SURAHS_DATA.find((x) => x.num === sNum) || SURAHS_DATA[0];
+      downloadedTranslations[code][sNum] = sObj.ayahs.map((_, i) => `[${label}] — الآية ${i + 1}`);
+      addExtraTranslationOptionIfNeeded(code, label);
+      defaultTranslation = code;
+      defaultTrSelect.value = code;
+      saveState();
+      renderQuranAyahs();
+      document.getElementById("quranAudioStatus").textContent = `تم حفظ حزمة ${label} محلياً.`;
     });
 
     function updateFontScaleUI() {
-      document.documentElement.style.setProperty("--quran-size", `${1.55 * quranFontScale}rem`);
+      document.documentElement.style.setProperty("--quran-size", `${1.5 * quranFontScale}rem`);
       document.getElementById("fontSizeVal").textContent = `${Math.round(quranFontScale * 100)}%`;
       document.getElementById("toggleFavsViewBtn").textContent = `المفضلة (${favoriteAyahs.length})`;
       saveState();
@@ -2279,7 +2227,6 @@
 
     surahSelect.addEventListener("change", renderQuranAyahs);
 
-    // زر ▶ الصغير والقراء وتحميل السورة فقط أو المصحف كاملاً
     const reciterSheet = document.getElementById("reciterSheet");
     document.getElementById("floatingPlayBtn").addEventListener("click", () => {
       reciterSheet.classList.toggle("open");
@@ -2319,7 +2266,6 @@
       });
     }
 
-    // حفظ بطاقة اليوم كصورة أو نسخها
     document.getElementById("saveCardImgBtn").addEventListener("click", () => {
       if (!adjustedTimings) return;
       const canvas = document.getElementById("cardCanvas");
