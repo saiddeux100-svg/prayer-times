@@ -1,2311 +1,728 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b1320" />
-  <title>مواقيت الصلاة • برج بوعريريج</title>
-  <style>
-    :root {
-      --bg: #0b1320;
-      --card: #132033;
-      --card-soft: #1b2c44;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.16);
-      --gold: #f59e0b;
-      --gold-soft: rgba(245, 158, 11, 0.16);
-      --danger: #ef4444;
-      --border: #263a56;
-      --quran-bg: #132033;
-      --quran-text: #f8fafc;
-      --quran-font: "Amiri", "Scheherazade New", "Traditional Arabic", serif;
-      --quran-size: 1.5rem;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding: 12px 12px 86px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 495px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .ad-banner {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.15), rgba(16, 185, 129, 0.12));
-      border: 1px dashed rgba(245, 158, 11, 0.55);
-      border-radius: 14px;
-      padding: 7px 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.74rem;
-    }
-
-    .ad-badge {
-      background: var(--gold);
-      color: #1f1300;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 0.66rem;
-      white-space: nowrap;
-    }
-
-    .ad-text {
-      color: #fde68a;
-      font-weight: 700;
-      flex: 1;
-      text-align: center;
-    }
-
-    .app-header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .header-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .drawer-trigger {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .gold-mosque-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .app-brand-titles {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .app-name-txt {
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: #f8fafc;
-    }
-
-    .method-sub {
-      font-size: 0.68rem;
-      color: var(--muted);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .mini-btn {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 6px 8px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .mini-btn.gps {
-      background: var(--accent);
-      color: #042017;
-      border-color: var(--accent);
-    }
-
-    .top-location-bar {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 6px;
-    }
-
-    .top-location-bar select {
-      background: var(--card-soft);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 11px;
-      padding: 7px 9px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      outline: none;
-      width: 100%;
-    }
-
-    .custom-loc-row {
-      display: flex;
-      gap: 6px;
-    }
-
-    .custom-loc-row input {
-      flex: 1;
-      background: var(--card-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 7px 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 14, 0.72);
-      z-index: 80;
-      display: none;
-    }
-
-    .drawer-backdrop.open {
-      display: block;
-    }
-
-    .side-drawer {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 84%;
-      max-width: 340px;
-      background: #0f1b2d;
-      border-inline-end: 1px solid var(--border);
-      z-index: 90;
-      padding: 16px;
-      overflow-y: auto;
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .side-drawer.open {
-      display: flex;
-    }
-
-    html[dir="rtl"] .side-drawer {
-      right: 0;
-    }
-
-    html[dir="ltr"] .side-drawer {
-      left: 0;
-    }
-
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-
-    .drawer-title {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .tasbih-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      text-align: center;
-    }
-
-    .tasbih-count {
-      font-size: 1.7rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .hero {
-      background: linear-gradient(145deg, #162842, #0f1c2e);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .dates-text {
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      font-weight: 600;
-    }
-
-    .next-prayer-box {
-      background: rgba(11, 19, 32, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .next-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .next-name {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #fff;
-      margin-top: 2px;
-    }
-
-    .countdown {
-      margin-top: 4px;
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--gold);
-      direction: ltr;
-    }
-
-    .daily-strip {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 4px;
-      background: rgba(11, 19, 32, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 7px 5px;
-      text-align: center;
-    }
-
-    .strip-cell {
-      padding: 5px 2px;
-      border-radius: 9px;
-    }
-
-    .strip-cell.next {
-      background: var(--accent-soft);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-    }
-
-    .strip-cell .s-name {
-      font-size: 0.68rem;
-      color: var(--muted);
-      display: block;
-    }
-
-    .strip-cell.next .s-name {
-      color: #6ee7b7;
-      font-weight: 700;
-    }
-
-    .strip-cell .s-time {
-      font-size: 0.76rem;
-      font-weight: 800;
-      direction: ltr;
-      display: block;
-      margin-top: 2px;
-    }
-
-    .tab-section {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tab-section.active {
-      display: flex;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .section-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .controls-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-
-    select, button.action-btn, .file-label, a.action-btn {
-      width: 100%;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    select {
-      background: var(--card-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 10px;
-      outline: none;
-    }
-
-    button.action-btn, .file-label, a.action-btn {
-      border: none;
-      padding: 10px 11px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #052219;
-    }
-
-    .btn-secondary {
-      background: var(--card-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #1f1300;
-    }
-
-    .offset-box {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 9px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .offset-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      direction: ltr;
-    }
-
-    .offset-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: #132033;
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .offset-val {
-      min-width: 54px;
-      text-align: center;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .prayer-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .prayer-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 13px;
-      border-radius: 13px;
-      background: var(--card-soft);
-      border: 1px solid transparent;
-    }
-
-    .prayer-item.next {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .per-prayer-sound-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .sound-row {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      display: grid;
-      grid-template-columns: 82px 1fr;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .sound-row .p-lbl {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: #6ee7b7;
-    }
-
-    .compass-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 0;
-    }
-
-    .compass-dial {
-      width: 215px;
-      height: 215px;
-      border-radius: 50%;
-      background: radial-gradient(circle at center, #1b2c44 0%, #0d1726 75%);
-      border: 3px solid var(--border);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .compass-ring {
-      position: absolute;
-      inset: 8px;
-      border-radius: 50%;
-      border: 1px dashed rgba(148, 163, 184, 0.35);
-      transition: transform 0.15s ease-out;
-    }
-
-    .dir-mark {
-      position: absolute;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--muted);
-    }
-
-    .dir-n { top: 6px; left: 50%; transform: translateX(-50%); color: var(--danger); }
-    .dir-s { bottom: 6px; left: 50%; transform: translateX(-50%); }
-    .dir-e { right: 8px; top: 50%; transform: translateY(-50%); }
-    .dir-w { left: 8px; top: 50%; transform: translateY(-50%); }
-
-    .qibla-pointer {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.2s ease-out;
-    }
-
-    .qibla-arrow {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 11px solid transparent;
-      border-right: 11px solid transparent;
-      border-bottom: 32px solid var(--accent);
-    }
-
-    .kaaba-badge {
-      position: absolute;
-      top: 48px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      border: 1.5px solid var(--gold);
-      color: var(--gold);
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-
-    .center-dot {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--gold);
-      z-index: 3;
-    }
-
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .cal-header button {
-      background: var(--card-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      text-align: center;
-    }
-
-    .cal-day-name {
-      font-size: 0.68rem;
-      color: var(--muted);
-      font-weight: 700;
-      padding-bottom: 3px;
-    }
-
-    .cal-cell {
-      background: var(--card-soft);
-      border-radius: 9px;
-      padding: 5px 2px;
-      min-height: 44px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      border: 1px solid transparent;
-    }
-
-    .cal-cell.empty {
-      background: transparent;
-    }
-
-    .cal-cell.today {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .cal-cell .h-num {
-      font-size: 0.86rem;
-      font-weight: 800;
-    }
-
-    .cal-cell .g-num {
-      font-size: 0.63rem;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-
-    .occasions-box {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .occasion-item {
-      background: var(--card-soft);
-      border-radius: 11px;
-      padding: 8px 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-    }
-
-    .occasion-name {
-      color: var(--gold);
-      font-weight: 800;
-    }
-
-    .occasion-dates {
-      color: #e2e8f0;
-      font-weight: 700;
-      text-align: end;
-    }
-
-    .quran-toolbar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .theme-swatches {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .swatch-btn {
-      flex: 1;
-      padding: 7px 6px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      font-size: 0.74rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .quran-reader {
-      background: var(--quran-bg);
-      color: var(--quran-text);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .ayah-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .ayah-text {
-      font-family: var(--quran-font);
-      font-size: var(--quran-size);
-      line-height: 2.1;
-      text-align: justify;
-    }
-
-    .ayah-translation {
-      font-size: 0.82rem;
-      line-height: 1.55;
-      color: #cbd5e1;
-      border-top: 1px dashed rgba(148, 163, 184, 0.25);
-      padding-top: 6px;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .ayah-translation.rtl-tr {
-      direction: rtl;
-      text-align: right;
-    }
-
-    .ayah-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .fav-btn {
-      background: var(--card-soft);
-      color: var(--gold);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .fav-btn.saved {
-      background: var(--gold-soft);
-    }
-
-    .floating-play-btn {
-      position: fixed;
-      bottom: 70px;
-      inset-inline-start: 14px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--gold);
-      color: #1f1300;
-      border: 2px solid #0b1320;
-      font-size: 1.05rem;
-      font-weight: 800;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
-      z-index: 60;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .reciter-sheet {
-      position: fixed;
-      bottom: 64px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 470px;
-      background: #0f1b2d;
-      border: 1px solid var(--gold);
-      border-radius: 18px;
-      padding: 13px;
-      z-index: 75;
-      display: none;
-      flex-direction: column;
-      gap: 9px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
-    }
-
-    .reciter-sheet.open {
-      display: flex;
-    }
-
-    .reciter-item {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 8px 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .reciter-item.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .reciter-download-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 495px;
-      background: rgba(15, 25, 42, 0.97);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 5px 4px;
-      z-index: 50;
-    }
-
-    .nav-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 5px 2px;
-      border-radius: 10px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-    }
-
-    .nav-btn span.ico {
-      font-size: 1.08rem;
-    }
-
-    .nav-btn.active {
-      color: #6ee7b7;
-      background: var(--accent-soft);
-    }
-
-    .status-note {
-      font-size: 0.73rem;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.45;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>مواقيت الصلاة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#061712;
+  --card:#0d241d;
+  --soft:#15362c;
+  --txt:#f4fbf8;
+  --mut:#9ab8ae;
+  --acc:#16a34a;
+  --acc-soft:rgba(22,163,74,.2);
+  --gold:#f59e0b;
+  --bdr:#1f483b;
+  --qbg:#0d241d;
+  --qfg:#f4fbf8;
+  --qfont:"Amiri","Scheherazade New",serif;
+  --qsize:1.5rem;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);padding:10px 10px 84px;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row-start{display:flex;align-items:center;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.logo-box{width:34px;height:34px;border-radius:10px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.45);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+select,input,button,a{border-radius:11px;border:1px solid var(--bdr);background:var(--soft);color:var(--txt);padding:8px 10px;font-weight:700;font-size:.82rem;text-decoration:none}
+button{cursor:pointer}
+button.pri{background:var(--acc);color:#fff;border:none}
+button.gld{background:var(--gold);color:#1a1100;border:none}
+
+.hero-main{background:linear-gradient(155deg,#0f2d24,#081c16);border:1px solid var(--bdr);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.status-pill{background:var(--acc-soft);color:#86efac;border:1px solid rgba(34,197,94,.4);padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:800}
+.big-time{font-size:2rem;font-weight:800;direction:ltr;letter-spacing:.5px}
+.sub-rem{font-size:.84rem;color:#cbd5e1;font-weight:700}
+
+.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.day-chip{background:var(--soft);border:1px solid transparent;border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;gap:2px}
+.day-chip.sel{background:var(--acc-soft);border-color:#22c55e;color:#86efac}
+.day-chip .d-ltr{font-size:.72rem;font-weight:800}
+.day-chip .d-num{font-size:.78rem;font-weight:800}
+
+.loc-chip-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--soft);border:1px solid var(--bdr);border-radius:12px;padding:7px 10px;font-size:.78rem;font-weight:700}
+.loc-chip-bar span{color:#86efac}
+
+.p-row{background:var(--soft);border:1px solid var(--bdr);border-radius:13px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.p-row.now{background:var(--acc-soft);border-color:#22c55e}
+.p-name{font-weight:800;font-size:.92rem}
+.p-time{font-weight:800;font-size:.96rem;direction:ltr}
+.bell-btn{width:36px;height:36px;border-radius:10px;background:#0b2019;border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.bell-btn.muted{opacity:.45;border-style:dashed}
+
+.modal-bg{position:fixed;inset:0;background:rgba(2,10,7,.78);z-index:90;display:none;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex}
+.modal-sheet{width:100%;max-width:480px;max-height:88vh;overflow-y:auto;background:#0a1d17;border-top:2px solid var(--gold);border-radius:20px 20px 0 0;padding:14px;display:flex;flex-direction:column;gap:10px}
+.opt-card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.opt-card.active{border-color:#22c55e;background:var(--acc-soft)}
+.days-7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.d7-btn{padding:7px 2px;border-radius:9px;font-size:.74rem;font-weight:800;background:var(--soft);border:1px solid var(--bdr)}
+.d7-btn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+.sec{display:none;flex-direction:column;gap:10px}
+.sec.active{display:flex}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#071813;border-top:1px solid var(--bdr);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px;z-index:50}
+.nav button{background:none;border:none;color:var(--mut);font-size:.72rem;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button.active{color:#86efac;background:var(--acc-soft)}
+
+.fab{position:fixed;bottom:68px;inset-inline-start:14px;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#1a1100;border:none;font-weight:800;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.ayah{background:rgba(255,255,255,.03);border:1px solid var(--bdr);border-radius:12px;padding:10px}
+.qtxt{font-family:var(--qfont);font-size:var(--qsize);line-height:2.05}
+.qtr{font-size:.8rem;color:#cbd5e1;border-top:1px dashed var(--bdr);padding-top:6px;margin-top:6px}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:84%;max-width:320px;background:#091b15;border-inline-start:1px solid var(--bdr);padding:14px;z-index:95;display:none;flex-direction:column;gap:10px;overflow-y:auto}
+.drawer.open{display:flex}
+</style>
 </head>
 <body>
-  <div class="app">
-    <div class="ad-banner" id="adBanner">
-      <span class="ad-badge">إعلان</span>
-      <span class="ad-text" id="adText">مساحة إعلانية مدفوعة — أعلن عن منتجك أو خدمتك هنا</span>
-      <button type="button" class="mini-btn" id="nextAdBtn">↻</button>
+<div class="app">
+  <div class="card" style="border-style:dashed;border-color:var(--gold);padding:8px 10px">
+    <div class="row">
+      <span style="background:var(--gold);color:#1a1100;padding:2px 7px;border-radius:6px;font-size:.68rem;font-weight:800" id="adTag">إعلان</span>
+      <span id="adBannerTxt" style="font-size:.75rem;color:#fde68a;font-weight:700;flex:1;text-align:center">مساحة إعلانية مدفوعة</span>
+      <button type="button" id="nextAdBtn">↻</button>
+    </div>
+  </div>
+
+  <div class="card" style="padding:10px 12px">
+    <div class="row">
+      <div class="row-start">
+        <button type="button" id="openDrawerBtn">☰</button>
+        <div class="logo-box">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="11" r="4" fill="#f59e0b"/>
+            <path d="M18 32c0-8 6-14 14-14s14 6 14 14v18H18V32z" fill="#f8fafc"/>
+            <rect x="10" y="24" width="6" height="26" rx="2" fill="#e2e8f0"/>
+            <rect x="48" y="24" width="6" height="26" rx="2" fill="#e2e8f0"/>
+            <rect x="8" y="50" width="48" height="4" rx="2" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <strong id="hdrTitle" style="font-size:.9rem">مواقيت الصلاة</strong>
+      </div>
+      <div class="row-start">
+        <select id="langSel" aria-label="Language" style="padding:6px 8px;font-size:.75rem">
+          <option value="ar">العربية</option>
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+        <button type="button" class="pri" id="gpsBtn" style="padding:6px 9px;font-size:.74rem">GPS</button>
+      </div>
     </div>
 
-    <header class="app-header">
-      <div class="header-top-row">
-        <div class="brand-group">
-          <button type="button" class="drawer-trigger" id="openDrawerBtn" aria-label="Menu">☰</button>
-          <div class="gold-mosque-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="#f59e0b">
-              <path d="M12 2c.6 1.5.6 2.8 0 4 2.8 1.2 4.5 3.4 4.5 6v8h-9v-8c0-2.6 1.7-4.8 4.5-6zM4 13.5c1.5.6 2.5 1.8 2.5 3.5V20H3v-3c0-1.5.4-2.6 1-3.5zm16 0c.6.9 1 2 1 3.5v3h-3.5v-3c0-1.7 1-2.9 2.5-3.5zM2 21h20v1.5H2V21z"/>
-            </svg>
-          </div>
-          <div class="app-brand-titles">
-            <span class="app-name-txt" id="appNameTxt">مواقيت الصلاة</span>
-            <span class="method-sub" id="methodBadge">وزارة الشؤون الدينية (الجزائر)</span>
-          </div>
-        </div>
-
-        <div class="header-actions">
-          <button type="button" class="mini-btn" id="langCycleBtn">FR / EN / AR</button>
-          <button type="button" class="mini-btn gps" id="topGpsBtn">GPS</button>
-        </div>
-      </div>
-
-      <div class="top-location-bar">
-        <select id="topCountrySelect" aria-label="Country"></select>
-        <select id="topRegionSelect" aria-label="Region"></select>
-      </div>
-
-      <div class="custom-loc-row">
-        <input type="text" id="customLocationInput" placeholder="اكتب الموقع: البلد ثم الولاية/المقاطعة (مثال: الجزائر، برج بوعريريج)" />
-        <button type="button" class="mini-btn" id="applyCustomLocBtn">تطبيق</button>
-      </div>
-    </header>
-
-    <div class="hero">
-      <div class="top-bar">
-        <span class="dates-text" id="dateLabel">جاري التحميل...</span>
-        <span class="dates-text" id="activePlaceBadge">برج بوعريريج، الجزائر</span>
-      </div>
-
-      <div class="next-prayer-box">
-        <div class="next-label" id="nextPrayerLabel">الصلاة القادمة</div>
-        <div class="next-name" id="nextPrayerName">—</div>
-        <div class="countdown" id="countdownText">00:00:00</div>
-      </div>
-
-      <div class="daily-strip" id="dailyStrip"></div>
+    <div class="grid2">
+      <select id="countrySel"></select>
+      <select id="regionSel"></select>
     </div>
+  </div>
 
-    <section class="tab-section active" id="tab-prayers">
-      <div class="card">
-        <div class="offset-box">
-          <span class="offset-label" id="lblOffset">تعديل يدوي للمواقيت (دقائق):</span>
-          <div class="offset-controls">
-            <button type="button" class="offset-btn" id="offsetMinusBtn">-</button>
-            <span class="offset-val" id="offsetDisplay">0 د</span>
-            <button type="button" class="offset-btn" id="offsetPlusBtn">+</button>
-          </div>
-        </div>
-
-        <div class="prayer-list" id="prayerList"></div>
-        <div class="status-note" id="statusNote">مواقيت اليوم محدثة تلقائياً.</div>
+  <section class="sec active" id="sec-prayers">
+    <div class="hero-main">
+      <div class="row" style="font-size:.76rem;color:#cbd5e1">
+        <span id="hijriMiladiTxt">...</span>
+        <span id="placeTxt">المنصورة، برج بوعريريج</span>
       </div>
-    </section>
 
-    <section class="tab-section" id="tab-qibla">
-      <div class="card">
-        <h2 class="section-title">
-          <span id="qiblaTitle">اتجاه القبلة</span>
-          <span id="qiblaAngleBadge" style="color:#6ee7b7;">107°</span>
-        </h2>
+      <div class="week-strip" id="weekStrip"></div>
 
-        <div class="compass-wrap">
-          <div class="compass-dial">
-            <div class="compass-ring" id="compassRing">
-              <span class="dir-mark dir-n">N</span>
-              <span class="dir-mark dir-e">E</span>
-              <span class="dir-mark dir-s">S</span>
-              <span class="dir-mark dir-w">W</span>
-            </div>
-            <div class="qibla-pointer" id="qiblaPointer">
-              <div class="qibla-arrow"></div>
-              <div class="kaaba-badge">الكعبة</div>
-            </div>
-            <div class="center-dot"></div>
-          </div>
-
-          <div class="status-note" id="qiblaStatusText">107°</div>
-          <button type="button" class="action-btn btn-primary" id="startCompassBtn">تفعيل البوصلة الحية</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="tab-section" id="tab-calendar">
-      <div class="card">
-        <div class="cal-header">
-          <button type="button" id="prevMonthBtn">◀</button>
-          <div class="cal-month-title" id="calMonthTitle">التقويم الهجري والميلادي</div>
-          <button type="button" id="nextMonthBtn">▶</button>
-        </div>
-
-        <div class="cal-grid" id="calGrid"></div>
-
-        <h3 class="section-title" style="font-size:0.88rem; margin-top:4px;" id="occasionsTitle">المناسبات الإسلامية وما يقابلها بالميلادي</h3>
-        <div class="occasions-box" id="occasionsList"></div>
-      </div>
-    </section>
-
-    <section class="tab-section" id="tab-quran">
-      <div class="card">
-        <h2 class="section-title">
-          <span id="quranTitle">المصحف الشريف</span>
-          <button type="button" class="mini-btn" id="toggleFavsViewBtn">المفضلة (0)</button>
-        </h2>
-
-        <div class="quran-toolbar">
-          <div>
-            <label for="surahSelect" id="lblSurah">السورة</label>
-            <select id="surahSelect"></select>
-          </div>
-          <div>
-            <label for="fontFamilySelect" id="lblFontFamily">نوع الخط</label>
-            <select id="fontFamilySelect">
-              <option value='"Amiri", "Scheherazade New", serif' selected>الخط العثماني (أميري)</option>
-              <option value='"Scheherazade New", "Traditional Arabic", serif'>خط النسخ الكلاسيكي</option>
-              <option value='system-ui, -apple-system, sans-serif'>خط واضح حديث</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="quran-toolbar">
-          <div>
-            <label for="defaultTrSelect" id="lblDefaultTr">الترجمة الافتراضية تحت الآية</label>
-            <select id="defaultTrSelect">
-              <option value="fr" selected>الفرنسية (Français)</option>
-              <option value="en">الإنجليزية (English)</option>
-              <option value="none">بدون ترجمة</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="extraTrLangSelect" id="lblExtraTr">تحميل ترجمة إضافية (لغات أخرى)</label>
-            <div style="display:flex;gap:5px;">
-              <select id="extraTrLangSelect">
-                <option value="zh">الصينية (中文)</option>
-                <option value="hi">الهندية (हिन्दी)</option>
-                <option value="fa">الفارسية (فارسی)</option>
-                <option value="tr">التركية (Türkçe)</option>
-                <option value="ur">الأردية (اردو)</option>
-                <option value="es">الإسبانية (Español)</option>
-              </select>
-              <button type="button" class="mini-btn btn-gold" id="downloadExtraTrBtn">تحميل</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="quran-toolbar">
-          <div>
-            <label id="lblBgTheme">لون الخلفية</label>
-            <div class="theme-swatches">
-              <button type="button" class="swatch-btn" data-bg="#132033" data-fg="#f8fafc" style="background:#132033;color:#f8fafc;">ليلي</button>
-              <button type="button" class="swatch-btn" data-bg="#fdf6e3" data-fg="#1e293b" style="background:#fdf6e3;color:#1e293b;">كريمي</button>
-              <button type="button" class="swatch-btn" data-bg="#0f291e" data-fg="#ecfdf5" style="background:#0f291e;color:#ecfdf5;">أخضر</button>
-            </div>
-          </div>
-
-          <div>
-            <label id="lblFontSize">حجم النص</label>
-            <div class="offset-controls" style="justify-content:center;">
-              <button type="button" class="offset-btn" id="fontSmallerBtn">A-</button>
-              <span class="offset-val" id="fontSizeVal">100%</span>
-              <button type="button" class="offset-btn" id="fontBiggerBtn">A+</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="quran-reader" id="quranReader"></div>
-        <div class="status-note" id="quranAudioStatus">انقر على زر ▶ في الزاوية لاختيار قارئ وتحميل السورة أو المصحف كاملاً.</div>
-      </div>
-    </section>
-
-    <section class="tab-section" id="tab-sounds">
-      <div class="card">
-        <h2 class="section-title" id="soundsTitle">تخصيص الأذان أو الرنة أو الصامت لكل صلاة</h2>
-
+      <div class="row" style="align-items:flex-end">
         <div>
-          <label class="file-label btn-secondary" for="customAudioInput" id="lblUploadAudio">تحميل ملف صوتي / أذان من الهاتف أو الكمبيوتر (MP3/WAV)</label>
-          <input type="file" id="customAudioInput" accept="audio/*" hidden />
-          <div class="status-note" id="customAudioName" style="margin-top:4px;">لا يوجد ملف مرفوع حالياً</div>
+          <div class="row-start" style="margin-bottom:4px">
+            <span class="status-pill" id="nowPill">الآن</span>
+            <strong id="currentPrayerLabel" style="font-size:1rem">—</strong>
+          </div>
+          <div class="big-time" id="heroClock">00:00</div>
+          <div class="sub-rem" id="nextCountdownLabel">—</div>
         </div>
-
-        <div class="per-prayer-sound-list" id="perPrayerSoundList"></div>
-
-        <div class="controls-grid">
-          <button type="button" class="action-btn btn-primary" id="testSoundBtn">تجربة الصوت</button>
-          <button type="button" class="action-btn btn-secondary" id="stopSoundBtn">إيقاف الصوت</button>
+        <div style="text-align:end">
+          <div style="font-size:.75rem;color:var(--mut)" id="selectedDayHint">اليوم</div>
+          <div id="methodShort" style="font-size:.74rem;color:#86efac;font-weight:700">وزارة الشؤون الدينية</div>
         </div>
       </div>
 
-      <div class="card">
-        <h2 class="section-title" id="cardExportTitle">بطاقة مواقيت اليوم واختصار الهاتف</h2>
-        <div class="controls-grid">
-          <button type="button" class="action-btn btn-gold" id="saveCardImgBtn">حفظ بطاقة اليوم صورة</button>
-          <button type="button" class="action-btn btn-secondary" id="copyTodayBtn">نسخ المواقيت</button>
-        </div>
-        <canvas id="cardCanvas" width="900" height="520" style="display:none;"></canvas>
+      <div class="loc-chip-bar">
+        <span id="locStatusBar">📍 المنصورة، برج بوعريريج، الجزائر</span>
+        <span id="offsetBadge" style="color:var(--gold)">0m</span>
       </div>
-    </section>
-  </div>
-
-  <button type="button" class="floating-play-btn" id="floatingPlayBtn" title="القراء والتحميل">▶</button>
-
-  <div class="reciter-sheet" id="reciterSheet">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="color:var(--gold);font-size:0.88rem;" id="reciterSheetTitle">قائمة القراء المجانيين</strong>
-      <button type="button" class="mini-btn" id="closeReciterBtn">✕</button>
     </div>
 
-    <div id="reciterList"></div>
+    <div class="card" style="padding:10px;gap:6px" id="prayersRowsBox"></div>
+  </section>
 
-    <div class="reciter-download-box">
-      <div style="font-size:0.78rem;color:#cbd5e1;font-weight:700;" id="selectedReciterBanner">القارئ المختار: مشاري راشد العفاسي</div>
-      <div class="controls-grid">
-        <a class="action-btn btn-primary" id="downloadSurahOnlyBtn" href="#" target="_blank" rel="noopener">تحميل السورة فقط</a>
-        <a class="action-btn btn-gold" id="downloadFullQuranBtn" href="#" target="_blank" rel="noopener">تحميل المصحف كاملا</a>
+  <section class="sec" id="sec-quran">
+    <div class="card">
+      <div class="row">
+        <strong id="quranSecTitle">المصحف الشريف</strong>
+        <button type="button" id="favFilterBtn">★ (0)</button>
       </div>
-      <audio id="quranAudioPlayer" controls style="width:100%;height:34px;"></audio>
+      <div class="grid2">
+        <select id="surahSel"></select>
+        <select id="qFontSel">
+          <option value='"Amiri","Scheherazade New",serif'>الخط العثماني (أميري)</option>
+          <option value='"Scheherazade New","Traditional Arabic",serif'>خط النسخ</option>
+          <option value='system-ui,sans-serif'>خط حديث واضح</option>
+        </select>
+      </div>
+      <div class="grid2">
+        <select id="qTrSel">
+          <option value="fr">الفرنسية (Français)</option>
+          <option value="en">الإنجليزية (English)</option>
+          <option value="none">بدون ترجمة</option>
+        </select>
+        <div class="row-start">
+          <select id="qExtraLang" style="flex:1">
+            <option value="zh">الصينية</option>
+            <option value="hi">الهندية</option>
+            <option value="fa">الفارسية</option>
+            <option value="tr">التركية</option>
+          </select>
+          <button type="button" class="gld" id="qDlTrBtn">تحميل</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-start">
+          <button type="button" class="qThemeBtn" data-bg="#0d241d" data-fg="#f4fbf8">داكن</button>
+          <button type="button" class="qThemeBtn" data-bg="#fdf6e3" data-fg="#1e293b" style="background:#fdf6e3;color:#1e293b">كريمي</button>
+          <button type="button" class="qThemeBtn" data-bg="#0f291e" data-fg="#ecfdf5" style="background:#0f291e;color:#ecfdf5">أخضر</button>
+        </div>
+        <div class="row-start">
+          <button type="button" id="qSizeDown">A-</button>
+          <button type="button" id="qSizeUp">A+</button>
+        </div>
+      </div>
+      <div id="quranVersesBox" style="display:flex;flex-direction:column;gap:8px"></div>
     </div>
-  </div>
+  </section>
 
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="side-drawer" id="sideDrawer">
-    <div class="drawer-head">
-      <span class="drawer-title" id="drawerTitle">الإعدادات والعبادات</span>
-      <button type="button" class="mini-btn" id="closeDrawerBtn">✕</button>
+  <section class="sec" id="sec-qibla">
+    <div class="card" style="align-items:center;text-align:center;padding:18px">
+      <strong id="qiblaSecTitle">اتجاه القبلة</strong>
+      <div id="qiblaDeg" style="font-size:1.8rem;font-weight:800;color:#86efac">107°</div>
+      <div id="qiblaPlaceSub" style="font-size:.8rem;color:var(--mut)">برج بوعريريج، الجزائر</div>
+      <button type="button" class="pri" id="compassBtn">تفعيل البوصلة</button>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-cal">
+    <div class="card">
+      <div class="row">
+        <button type="button" id="calPrevBtn">◀</button>
+        <strong id="calTitle">التقويم الهجري والميلادي</strong>
+        <button type="button" id="calNextBtn">▶</button>
+      </div>
+      <div id="occasionsBox" style="display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+  </section>
+</div>
+
+<button type="button" class="fab" id="recFabBtn">▶</button>
+
+<div class="modal-bg" id="recModal">
+  <div class="modal-sheet">
+    <div class="row">
+      <strong id="recModalTitle" style="color:var(--gold)">قائمة القراء المجانيين</strong>
+      <button type="button" id="closeRecModal">✕</button>
+    </div>
+    <div id="recListBox" style="display:flex;flex-direction:column;gap:6px"></div>
+    <div class="grid2">
+      <a class="pri" id="dlSurahOnly" href="#" target="_blank" rel="noopener" style="text-align:center">تحميل السورة فقط</a>
+      <a class="gld" id="dlFullQuran" href="#" target="_blank" rel="noopener" style="text-align:center">تحميل المصحف كاملا</a>
+    </div>
+    <div style="font-size:.72rem;color:var(--mut);line-height:1.5" id="copyrightNote">
+      ملاحظة حقوق النشر: استخدم فقط التسجيلات الصوتية للمؤذنين والقراء المتاحة برخصة مجانية أو مشاع إبداعي أو بإذن رسمي عند نشر التطبيق على متجر التطبيقات.
+    </div>
+    <audio id="recAudioPlayer" controls style="width:100%;height:34px"></audio>
+  </div>
+</div>
+
+<div class="modal-bg" id="soundModal">
+  <div class="modal-sheet">
+    <div class="row">
+      <strong id="soundModalTitle" style="color:#86efac">إعدادات صوت الصلاة والتنبيه</strong>
+      <button type="button" id="closeSoundModal">✕</button>
     </div>
 
     <div>
-      <label for="methodSelect" id="lblMethod">طريقة حساب مواقيت الصلاة</label>
-      <select id="methodSelect">
-        <option value="19" selected>وزارة الشؤون الدينية والأوقاف (الجزائر)</option>
-        <option value="3">رابطة العالم الإسلامي</option>
-        <option value="4">أم القرى</option>
-        <option value="5">الهيئة المصرية العامة للمساحة</option>
-        <option value="2">الجمعية الإسلامية لأمريكا الشمالية</option>
-        <option value="12">الاتحاد الإسلامي بفرنسا (UOIF)</option>
-      </select>
+      <div style="font-size:.78rem;color:var(--mut);margin-bottom:5px" id="lblDays7">اختر الأيام (السبت إلى الجمعة):</div>
+      <div class="days-7" id="days7Box"></div>
     </div>
 
-    <div class="tasbih-box">
-      <div style="font-weight:800;font-size:0.88rem;color:#6ee7b7;" id="tasbihTitle">التسبيح (السبحة الرقمية)</div>
-      <div class="tasbih-count" id="tasbihCount">0</div>
-      <div style="font-size:0.78rem;color:#cbd5e1;">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
-      <div class="controls-grid">
-        <button type="button" class="action-btn btn-primary" id="tasbihPlusBtn">+ سبّح</button>
-        <button type="button" class="action-btn btn-secondary" id="tasbihResetBtn">تصفير</button>
+    <div class="grid2">
+      <div>
+        <div style="font-size:.76rem;color:var(--mut);margin-bottom:4px" id="lblBefore">تنبيه قبل الأذان:</div>
+        <select id="beforeMinSel">
+          <option value="0">بدون</option>
+          <option value="5">5 دقائق قبل</option>
+          <option value="10">10 دقائق قبل</option>
+          <option value="15">15 دقيقة قبل</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-size:.76rem;color:var(--mut);margin-bottom:4px" id="lblAfter">تنبيه بعد الأذان:</div>
+        <select id="afterMinSel">
+          <option value="0">بدون</option>
+          <option value="5">5 دقائق بعد</option>
+          <option value="10">10 دقائق بعد</option>
+          <option value="15">15 دقيقة بعد</option>
+        </select>
       </div>
     </div>
 
-    <div class="card" style="padding:10px;gap:7px;">
-      <div style="font-weight:800;font-size:0.86rem;color:var(--gold);" id="duasTitle">أدعية مختارة</div>
-      <div style="font-size:0.78rem;line-height:1.65;background:var(--card-soft);padding:8px;border-radius:10px;">
-        <strong>دعاء دخول المسجد:</strong> اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ.
-      </div>
-      <div style="font-size:0.78rem;line-height:1.65;background:var(--card-soft);padding:8px;border-radius:10px;">
-        <strong>دعاء السفر:</strong> سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ.
-      </div>
-      <div style="font-size:0.78rem;line-height:1.65;background:var(--card-soft);padding:8px;border-radius:10px;">
-        <strong>دعاء بعد الصلاة:</strong> أَسْتَغْفِرُ اللَّهَ (ثلاثاً)، اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.
+    <div style="font-size:.78rem;color:var(--mut)" id="lblVoiceChoices">اختيار الصوت أو المؤذن:</div>
+    <div id="voiceCardsBox" style="display:flex;flex-direction:column;gap:6px"></div>
+
+    <label style="border:1px solid var(--bdr);border-radius:11px;padding:8px;text-align:center;background:var(--soft)">
+      <span id="lblUploadVoice">رفع صوت مؤذن أو رنة من الجهاز (MP3 / WAV)</span>
+      <input type="file" id="uploadAdhanFile" accept="audio/*" hidden />
+    </label>
+
+    <div class="grid2">
+      <button type="button" class="pri" id="previewVoiceBtn">تجربة الصوت</button>
+      <button type="button" id="stopVoiceBtn">إيقاف</button>
+    </div>
+    <button type="button" class="gld" id="saveSoundCfgBtn">حفظ الإعدادات</button>
+  </div>
+</div>
+
+<aside class="drawer" id="sideDrawer">
+  <div class="row">
+    <strong style="color:var(--gold)" id="drwTitle">الإعدادات والعبادات</strong>
+    <button type="button" id="closeDrawerBtn">✕</button>
+  </div>
+  <div>
+    <div style="font-size:.76rem;color:var(--mut);margin-bottom:4px" id="lblCalcMethod">طريقة الحساب</div>
+    <select id="calcMethodSel">
+      <option value="19">وزارة الشؤون الدينية (الجزائر)</option>
+      <option value="3">رابطة العالم الإسلامي</option>
+      <option value="4">أم القرى</option>
+      <option value="12">فرنسا (UOIF)</option>
+      <option value="2">أمريكا الشمالية</option>
+    </select>
+  </div>
+  <div class="card">
+    <div class="row">
+      <span id="lblManualOff">تعديل المواقيت (دقائق)</span>
+      <div class="row-start" style="direction:ltr">
+        <button type="button" id="offDecBtn">-</button>
+        <span id="offNumTxt" style="color:var(--gold);min-width:38px;text-align:center">0</span>
+        <button type="button" id="offIncBtn">+</button>
       </div>
     </div>
-  </aside>
+  </div>
+  <div class="card" style="text-align:center">
+    <div id="tasbihLbl">السبحة الرقمية</div>
+    <div id="tasbihVal" style="font-size:1.5rem;font-weight:800;color:var(--gold)">0</div>
+    <div class="grid2">
+      <button type="button" class="pri" id="tasbihAddBtn">+1</button>
+      <button type="button" id="tasbihZeroBtn">0</button>
+    </div>
+  </div>
+</aside>
 
-  <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" data-tab="tab-prayers">
-      <span class="ico">🕌</span>
-      <span class="nav-txt" data-i18n="navPrayers">المواقيت</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-qibla">
-      <span class="ico">🧭</span>
-      <span class="nav-txt" data-i18n="navQibla">القبلة</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-calendar">
-      <span class="ico">📅</span>
-      <span class="nav-txt" data-i18n="navCalendar">التقويم</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-quran">
-      <span class="ico">📖</span>
-      <span class="nav-txt" data-i18n="navQuran">المصحف</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="tab-sounds">
-      <span class="ico">🔊</span>
-      <span class="nav-txt" data-i18n="navSounds">الأذان</span>
-    </button>
-  </nav>
+<nav class="nav">
+  <button type="button" class="active" data-sec="sec-prayers">🕌<span id="nPrayers">الصلاة</span></button>
+  <button type="button" data-sec="sec-quran">📖<span id="nQuran">المصحف</span></button>
+  <button type="button" data-sec="sec-qibla">🧭<span id="nQibla">القبلة</span></button>
+  <button type="button" data-sec="sec-cal">📅<span id="nCal">التقويم</span></button>
+</nav>
 
-  <audio id="adhanAudioPlayer" preload="auto"></audio>
+<audio id="adhanPlayer"></audio>
 
-  <script>
-    const GLOBAL_LOCATIONS = [
-      {
-        countryAr: "الجزائر",
-        countryFr: "Algérie",
-        countryEn: "Algeria",
-        defaultMethod: "19",
-        regions: [
-          { lat: 36.0732, lon: 4.7611, name: "برج بوعريريج" },
-          { lat: 36.7538, lon: 3.0588, name: "الجزائر العاصمة" },
-          { lat: 35.6971, lon: -0.6308, name: "وهران" },
-          { lat: 36.3650, lon: 6.6147, name: "قسنطينة" },
-          { lat: 36.1911, lon: 5.4137, name: "سطيف" },
-          { lat: 36.7509, lon: 5.0567, name: "بجاية" },
-          { lat: 36.9000, lon: 7.7667, name: "عنابة" },
-          { lat: 34.8000, lon: 5.7333, name: "بسكرة" },
-          { lat: 36.4700, lon: 2.8300, name: "البليدة" },
-          { lat: 35.5500, lon: 6.1700, name: "باتنة" },
-          { lat: 34.8800, lon: -1.3100, name: "تلمسان" },
-          { lat: 32.6500, lon: 5.3200, name: "ورقلة" }
-        ]
-      },
-      {
-        countryAr: "فرنسا",
-        countryFr: "France",
-        countryEn: "France",
-        defaultMethod: "12",
-        regions: [
-          { lat: 48.8566, lon: 2.3522, name: "Île-de-France / Paris" },
-          { lat: 45.7640, lon: 4.8357, name: "Auvergne-Rhône-Alpes / Lyon" },
-          { lat: 43.2965, lon: 5.3698, name: "PACA / Marseille" },
-          { lat: 43.6047, lon: 1.4442, name: "Occitanie / Toulouse" },
-          { lat: 50.6292, lon: 3.0573, name: "Hauts-de-France / Lille" }
-        ]
-      },
-      {
-        countryAr: "الولايات المتحدة",
-        countryFr: "États-Unis",
-        countryEn: "United States",
-        defaultMethod: "2",
-        regions: [
-          { lat: 40.7128, lon: -74.0060, name: "New York / New York" },
-          { lat: 34.0522, lon: -118.2437, name: "California / Los Angeles" },
-          { lat: 41.8781, lon: -87.6298, name: "Illinois / Chicago" },
-          { lat: 29.7604, lon: -95.3698, name: "Texas / Houston" },
-          { lat: 42.3314, lon: -83.0458, name: "Michigan / Dearborn" }
-        ]
-      },
-      {
-        countryAr: "المملكة المتحدة (إنجلترا)",
-        countryFr: "Royaume-Uni",
-        countryEn: "United Kingdom",
-        defaultMethod: "3",
-        regions: [
-          { lat: 51.5074, lon: -0.1278, name: "Greater London / London" },
-          { lat: 53.4808, lon: -2.2426, name: "North West / Manchester" },
-          { lat: 52.4862, lon: -1.8904, name: "West Midlands / Birmingham" }
-        ]
-      },
-      {
-        countryAr: "السعودية",
-        countryFr: "Arabie saoudite",
-        countryEn: "Saudi Arabia",
-        defaultMethod: "4",
-        regions: [
-          { lat: 21.4225, lon: 39.8262, name: "مكة المكرمة" },
-          { lat: 24.4672, lon: 39.6111, name: "المدينة المنورة" },
-          { lat: 24.7136, lon: 46.6753, name: "الرياض" }
-        ]
-      },
-      {
-        countryAr: "مصر",
-        countryFr: "Égypte",
-        countryEn: "Egypt",
-        defaultMethod: "5",
-        regions: [
-          { lat: 30.0444, lon: 31.2357, name: "القاهرة" },
-          { lat: 31.2001, lon: 29.9187, name: "الإسكندرية" }
-        ]
-      },
-      {
-        countryAr: "تركيا",
-        countryFr: "Turquie",
-        countryEn: "Turkey",
-        defaultMethod: "13",
-        regions: [
-          { lat: 41.0082, lon: 28.9784, name: "إسطنبول" },
-          { lat: 39.9334, lon: 32.8597, name: "أنقرة" }
-        ]
-      }
-    ];
+<script>
+const COUNTRIES = [
+  {ar:"الجزائر",fr:"Algérie",en:"Algeria",m:"19",regions:[
+    {a:36.068,o:4.483,n:"المنصورة، برج بوعريريج"},
+    {a:36.0732,o:4.7611,n:"برج بوعريريج"},
+    {a:36.7538,o:3.0588,n:"الجزائر العاصمة"},
+    {a:35.6971,o:-0.6308,n:"وهران"},
+    {a:36.365,o:6.6147,n:"قسنطينة"},
+    {a:36.1911,o:5.4137,n:"سطيف"},
+    {a:36.7509,o:5.0567,n:"بجاية"}
+  ]},
+  {ar:"فرنسا",fr:"France",en:"France",m:"12",regions:[
+    {a:48.8566,o:2.3522,n:"Paris"},
+    {a:45.764,o:4.8357,n:"Lyon"},
+    {a:43.2965,o:5.3698,n:"Marseille"}
+  ]},
+  {ar:"الولايات المتحدة",fr:"États-Unis",en:"United States",m:"2",regions:[
+    {a:40.7128,o:-74.006,n:"New York"},
+    {a:34.0522,o:-118.2437,n:"Los Angeles"},
+    {a:41.8781,o:-87.6298,n:"Chicago"}
+  ]},
+  {ar:"المملكة المتحدة",fr:"Royaume-Uni",en:"United Kingdom",m:"3",regions:[
+    {a:51.5074,o:-0.1278,n:"London"},
+    {a:53.4808,o:-2.2426,n:"Manchester"}
+  ]},
+  {ar:"السعودية",fr:"Arabie saoudite",en:"Saudi Arabia",m:"4",regions:[
+    {a:21.4225,o:39.8262,n:"مكة المكرمة"},
+    {a:24.4672,o:39.6111,n:"المدينة المنورة"},
+    {a:24.7136,o:46.6753,n:"الرياض"}
+  ]}
+];
 
-    const ADS_LIST = [
-      "مساحة إعلانية مدفوعة — أعلن عن منتجك أو خدمتك هنا",
-      "إعلان ممول — مساحة مخصصة للإعلانات المدفوعة",
-      "مساحة إعلانية جاهزة لإدارة الحملات المدفوعة"
-    ];
+const PRAYERS_DEF = [
+  {k:"Fajr",ar:"الفجر",fr:"Sobh",en:"Fajr"},
+  {k:"Sunrise",ar:"الشروق",fr:"Chorouq",en:"Sunrise"},
+  {k:"Dhuhr",ar:"الظهر",fr:"Dohr",en:"Dhuhr"},
+  {k:"Asr",ar:"العصر",fr:"Asr",en:"Asr"},
+  {k:"Maghrib",ar:"المغرب",fr:"Maghrib",en:"Maghrib"},
+  {k:"Isha",ar:"العشاء",fr:"Icha",en:"Isha"}
+];
 
-    const RECITERS = [
-      { id: "mishary", name: "مشاري راشد العفاسي", folder: "https://server8.mp3quran.net/afs/", fullArchive: "https://mp3quran.net/ar/afs.html" },
-      { id: "sudais", name: "عبد الرحمن السديس", folder: "https://server11.mp3quran.net/sds/", fullArchive: "https://mp3quran.net/ar/sds.html" },
-      { id: "husary", name: "محمود خليل الحصري", folder: "https://server13.mp3quran.net/husr/", fullArchive: "https://mp3quran.net/ar/husr.html" },
-      { id: "minshawi", name: "محمد صديق المنشاوي", folder: "https://server10.mp3quran.net/minsh/", fullArchive: "https://mp3quran.net/ar/minsh.html" }
-    ];
+const VOICES = [
+  {id:"makkah",ar:"أذان مكة (نغمة حجازية مجانية)",fr:"Adhan Makkah (Mélodie libre)",en:"Makkah Adhan (Free tone)",type:"synth",notes:[[293.66,.7,.1],[311.13,.6,.1],[369.99,.85,.15],[392,.95,.15]]},
+  {id:"madinah",ar:"أذان المدينة (نغمة هادئة مجانية)",fr:"Adhan Madinah (Mélodie douce)",en:"Madinah Adhan (Soft tone)",type:"synth",notes:[[293.66,.7,.1],[329.63,.7,.1],[349.23,.8,.15],[392,.9,.15]]},
+  {id:"custom",ar:"صوت مؤذن مرفوع من الجهاز",fr:"Voix / son importé de l'appareil",en:"Uploaded device audio",type:"file"},
+  {id:"silent",ar:"صامت",fr:"Silencieux",en:"Silent",type:"silent"}
+];
 
-    const SURAHS_DATA = [
-      {
-        num: 1,
-        name: "الفاتحة",
-        ayahs: [
-          { ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", fr: "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.", en: "In the name of Allah, the Entirely Merciful, the Especially Merciful." },
-          { ar: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", fr: "Louange à Allah, Seigneur de l'univers.", en: "[All] praise is [due] to Allah, Lord of the worlds." },
-          { ar: "الرَّحْمَٰنِ الرَّحِيمِ", fr: "Le Tout Miséricordieux, le Très Miséricordieux,", en: "The Entirely Merciful, the Especially Merciful," },
-          { ar: "مَالِكِ يَوْمِ الدِّينِ", fr: "Maître du Jour de la rétribution.", en: "Sovereign of the Day of Recompense." },
-          { ar: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", fr: "C'est Toi [Seul] que nous adorons, et c'est à Toi [Seul] que nous implorons secours.", en: "It is You we worship and You we ask for help." },
-          { ar: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", fr: "Guide-nous dans le droit chemin,", en: "Guide us to the straight path -" },
-          { ar: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", fr: "le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.", en: "The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray." }
-        ]
-      },
-      {
-        num: 112,
-        name: "الإخلاص",
-        ayahs: [
-          { ar: "قُلْ هُوَ اللَّهُ أَحَدٌ", fr: "Dis : « Il est Allah, Unique.", en: "Say, 'He is Allah, [who is] One," },
-          { ar: "اللَّهُ الصَّمَدُ", fr: "Allah, Le Seul à être imploré pour ce que nous désirons.", en: "Allah, the Eternal Refuge." },
-          { ar: "لَمْ يَلِدْ وَلَمْ يُولَدْ", fr: "Il n'a jamais engendré, n'a pas été engendré non plus.", en: "He neither begets nor is born," },
-          { ar: "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ", fr: "Et nul n'est égal à Lui ».", en: "Nor is there to Him any equivalent.'" }
-        ]
-      },
-      {
-        num: 113,
-        name: "الفلق",
-        ayahs: [
-          { ar: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", fr: "Dis : « Je cherche protection auprès du Seigneur de l'aube naissante,", en: "Say, 'I seek refuge in the Lord of daybreak" },
-          { ar: "مِنْ شَرِّ مَا خَلَقَ", fr: "contre le mal des êtres qu'Il a créés,", en: "From the evil of that which He created" },
-          { ar: "وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ", fr: "contre le mal de l'obscurité quand elle s'approfondit,", en: "And from the evil of darkness when it settles" },
-          { ar: "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ", fr: "contre le mal de celles qui soufflent dans les nœuds,", en: "And from the evil of the blowers in knots" },
-          { ar: "وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ", fr: "et contre le mal de l'envieux quand il envie ».", en: "And from the evil of an envier when he envies.'" }
-        ]
-      },
-      {
-        num: 114,
-        name: "الناس",
-        ayahs: [
-          { ar: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ", fr: "Dis : « Je cherche protection auprès du Seigneur des hommes.", en: "Say, 'I seek refuge in the Lord of mankind," },
-          { ar: "مَلِكِ النَّاسِ", fr: "Souverain des hommes,", en: "The Sovereign of mankind," },
-          { ar: "إِلَٰهِ النَّاسِ", fr: "Dieu des hommes,", en: "The God of mankind," },
-          { ar: "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ", fr: "contre le mal du mauvais conseiller, furtif,", en: "From the evil of the retreating whisperer -" },
-          { ar: "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ", fr: "qui souffle le mal dans les poitrines des hommes,", en: "Who whispers [evil] into the breasts of mankind -" },
-          { ar: "مِنَ الْجِنَّةِ وَالنَّاسِ", fr: "qu'il soit djinn, ou homme ».", en: "From among the jinn and mankind.'" }
-        ]
-      }
-    ];
+const WEEK_SAT_FRI = [
+  {idx:6,ar:"س",fr:"S",en:"Sa",nameAr:"السبت",nameFr:"Samedi",nameEn:"Saturday"},
+  {idx:0,ar:"ح",fr:"D",en:"Su",nameAr:"الأحد",nameFr:"Dimanche",nameEn:"Sunday"},
+  {idx:1,ar:"ن",fr:"L",en:"Mo",nameAr:"الإثنين",nameFr:"Lundi",nameEn:"Monday"},
+  {idx:2,ar:"ث",fr:"M",en:"Tu",nameAr:"الثلاثاء",nameFr:"Mardi",nameEn:"Tuesday"},
+  {idx:3,ar:"ر",fr:"Me",en:"We",nameAr:"الأربعاء",nameFr:"Mercredi",nameEn:"Wednesday"},
+  {idx:4,ar:"خ",fr:"J",en:"Th",nameAr:"الخميس",nameFr:"Jeudi",nameEn:"Thursday"},
+  {idx:5,ar:"ج",fr:"V",en:"Fr",nameAr:"الجمعة",nameFr:"Vendredi",nameEn:"Friday"}
+];
 
-    const I18N = {
-      ar: {
-        dir: "rtl",
-        lang: "ar",
-        appNameTxt: "مواقيت الصلاة",
-        nextPrayerLabel: "الصلاة القادمة",
-        navPrayers: "المواقيت",
-        navQibla: "القبلة",
-        navCalendar: "التقويم",
-        navQuran: "المصحف",
-        navSounds: "الأذان",
-        lblOffset: "تعديل يدوي للمواقيت (دقائق):",
-        qiblaTitle: "اتجاه القبلة",
-        startCompassBtn: "تفعيل البوصلة الحية",
-        occasionsTitle: "المناسبات الإسلامية وما يقابلها بالميلادي",
-        quranTitle: "المصحف الشريف",
-        soundsTitle: "تخصيص الأذان أو الرنة أو الصامت لكل صلاة",
-        drawerTitle: "الإعدادات والعبادات",
-        tasbihTitle: "التسبيح (السبحة الرقمية)",
-        duasTitle: "أدعية مختارة"
-      },
-      fr: {
-        dir: "ltr",
-        lang: "fr",
-        appNameTxt: "Horaires de Prière",
-        nextPrayerLabel: "Prochaine prière",
-        navPrayers: "Prières",
-        navQibla: "Qibla",
-        navCalendar: "Calendrier",
-        navQuran: "Coran",
-        navSounds: "Adhan",
-        lblOffset: "Ajustement manuel (min) :",
-        qiblaTitle: "Direction de la Qibla",
-        startCompassBtn: "Activer la boussole",
-        occasionsTitle: "Fêtes islamiques et dates grégoriennes",
-        quranTitle: "Le Saint Coran",
-        soundsTitle: "Adhan, sonnerie ou silence par prière",
-        drawerTitle: "Paramètres & invocations",
-        tasbihTitle: "Tasbih numérique",
-        duasTitle: "Invocations choisies"
-      },
-      en: {
-        dir: "ltr",
-        lang: "en",
-        appNameTxt: "Prayer Times",
-        nextPrayerLabel: "Next Prayer",
-        navPrayers: "Prayers",
-        navQibla: "Qibla",
-        navCalendar: "Calendar",
-        navQuran: "Quran",
-        navSounds: "Adhan",
-        lblOffset: "Manual offset (min):",
-        qiblaTitle: "Qibla Direction",
-        startCompassBtn: "Enable Live Compass",
-        occasionsTitle: "Islamic Occasions & Gregorian Dates",
-        quranTitle: "Holy Quran",
-        soundsTitle: "Custom Adhan, Tone or Silent per Prayer",
-        drawerTitle: "Settings & Worship",
-        tasbihTitle: "Digital Tasbih",
-        duasTitle: "Selected Duas"
-      }
+const RECITERS = [
+  {id:"afs",n:"مشاري راشد العفاسي",u:"https://server8.mp3quran.net/afs/",f:"https://mp3quran.net/ar/afs.html"},
+  {id:"sds",n:"عبد الرحمن السديس",u:"https://server11.mp3quran.net/sds/",f:"https://mp3quran.net/ar/sds.html"},
+  {id:"husr",n:"محمود خليل الحصري",u:"https://server13.mp3quran.net/husr/",f:"https://mp3quran.net/ar/husr.html"}
+];
+
+const SURAHS = [
+  {num:1,n:"الفاتحة",a:[{ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",fr:"Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.",en:"In the name of Allah, the Entirely Merciful, the Especially Merciful."},{ar:"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",fr:"Louange à Allah, Seigneur de l'univers.",en:"[All] praise is [due] to Allah, Lord of the worlds."}]},
+  {num:112,n:"الإخلاص",a:[{ar:"قُلْ هُوَ اللَّهُ أَحَدٌ",fr:"Dis : Il est Allah, Unique.",en:"Say, He is Allah, One."},{ar:"اللَّهُ الصَّمَدُ",fr:"Allah, Le Seul à être imploré.",en:"Allah, the Eternal Refuge."}]},
+  {num:113,n:"الفلق",a:[{ar:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",fr:"Je cherche protection auprès du Seigneur de l'aube.",en:"I seek refuge in the Lord of daybreak."}]},
+  {num:114,n:"الناس",a:[{ar:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ",fr:"Je cherche protection auprès du Seigneur des hommes.",en:"I seek refuge in the Lord of mankind."}]}
+];
+
+const UI_TEXT = {
+  ar:{dir:"rtl",hdr:"مواقيت الصلاة",now:"الآن",nPrayers:"الصلاة",nQuran:"المصحف",nQibla:"القبلة",nCal:"التقويم",recTitle:"قائمة القراء المجانيين",dlS:"تحميل السورة فقط",dlF:"تحميل المصحف كاملا",sndTitle:"إعدادات صوت الصلاة والتنبيه",days7:"اختر الأيام (السبت إلى الجمعة):",bef:"تنبيه قبل الأذان:",aft:"تنبيه بعد الأذان:",save:"حفظ الإعدادات",ad:"مساحة إعلانية مدفوعة"},
+  fr:{dir:"ltr",hdr:"Horaires de Prière",now:"Maintenant",nPrayers:"Prières",nQuran:"Coran",nQibla:"Qibla",nCal:"Calendrier",recTitle:"Récitateurs gratuits",dlS:"Télécharger la sourate",dlF:"Télécharger tout le Coran",sndTitle:"Son de prière et pré-alertes",days7:"Jours (Samedi au Vendredi) :",bef:"Avant l'Adhan :",aft:"Après l'Adhan :",save:"Enregistrer",ad:"Espace publicitaire sponsorisé"},
+  en:{dir:"ltr",hdr:"Prayer Times",now:"Now",nPrayers:"Prayers",nQuran:"Quran",nQibla:"Qibla",nCal:"Calendar",recTitle:"Free Reciters",dlS:"Download Surah Only",dlF:"Download Full Quran",sndTitle:"Prayer Sound & Alerts",days7:"Days (Saturday to Friday):",bef:"Before Adhan:",aft:"After Adhan:",save:"Save Settings",ad:"Paid Ad Banner"}
+};
+
+let lang="ar", cIdx=0, coords={a:36.068,o:4.483,n:"المنصورة، برج بوعريريج"}, minuteOff=0, rawTimings=null, activePrayerKey="Fajr", modalPrayerKey="Fajr";
+let prayerCfg = {
+  Fajr:{voice:"madinah",days:[6,0,1,2,3,4,5],before:0,after:0},
+  Sunrise:{voice:"silent",days:[6,0,1,2,3,4,5],before:0,after:0},
+  Dhuhr:{voice:"makkah",days:[6,0,1,2,3,4,5],before:0,after:0},
+  Asr:{voice:"makkah",days:[6,0,1,2,3,4,5],before:0,after:0},
+  Maghrib:{voice:"makkah",days:[6,0,1,2,3,4,5],before:0,after:0},
+  Isha:{voice:"makkah",days:[6,0,1,2,3,4,5],before:0,after:0}
+};
+let draftCfg = null, actx=null, timers=[], tCount=0, favs=[], onlyFav=false, fScale=1, trLang="fr", exTr={}, curRec=RECITERS[0], calOff=0, adIdx=0, qDeg=107;
+
+const $=id=>document.getElementById(id);
+const ADS=["مساحة إعلانية مدفوعة","إعلان ممول — عروض وتنبيهات الصلاة"];
+$("nextAdBtn").onclick=()=>{adIdx++;$("adBannerTxt").textContent=ADS[adIdx%ADS.length]};
+
+function applyLang(){
+  const t=UI_TEXT[lang]||UI_TEXT.ar;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=t.dir;
+  $("hdrTitle").textContent=t.hdr;
+  $("nowPill").textContent=t.now;
+  $("nPrayers").textContent=t.nPrayers;
+  $("nQuran").textContent=t.nQuran;
+  $("nQibla").textContent=t.nQibla;
+  $("nCal").textContent=t.nCal;
+  $("recModalTitle").textContent=t.recTitle;
+  $("dlSurahOnly").textContent=t.dlS;
+  $("dlFullQuran").textContent=t.dlF;
+  $("soundModalTitle").textContent=t.sndTitle;
+  $("lblDays7").textContent=t.days7;
+  $("lblBefore").textContent=t.bef;
+  $("lblAfter").textContent=t.aft;
+  $("saveSoundCfgBtn").textContent=t.save;
+  $("adBannerTxt").textContent=t.ad;
+  fillCountries();
+  renderWeekStrip();
+  if(rawTimings) renderPrayerRows(rawTimings);
+  renderCal();
+  renderQuran();
+}
+$("langSel").onchange=e=>{lang=e.target.value;applyLang()};
+
+function fillCountries(){
+  $("countrySel").innerHTML="";
+  COUNTRIES.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c[lang]||c.ar;if(i===cIdx)o.selected=true;$("countrySel").appendChild(o)});
+  fillRegions();
+}
+function fillRegions(){
+  const c=COUNTRIES[cIdx]||COUNTRIES[0];
+  $("regionSel").innerHTML="";
+  c.regions.forEach(r=>{const o=document.createElement("option");o.value=`${r.a}|${r.o}|${r.n}`;o.textContent=r.n;$("regionSel").appendChild(o)});
+}
+$("countrySel").onchange=()=>{cIdx=+($("countrySel").value)||0;const c=COUNTRIES[cIdx];$("calcMethodSel").value=c.m;fillRegions();const r=c.regions[0];coords={a:r.a,o:r.o,n:r.n};loadTimings()};
+$("regionSel").onchange=()=>{const p=$("regionSel").value.split("|");coords={a:+p[0],o:+p[1],n:p.slice(2).join("|")};loadTimings()};
+$("calcMethodSel").onchange=loadTimings;
+$("gpsBtn").onclick=()=>navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{coords={a:p.coords.latitude,o:p.coords.longitude,n:"GPS"};loadTimings()});
+
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".sec").forEach(s=>s.classList.remove("active"));
+  b.classList.add("active");
+  $(b.dataset.sec).classList.add("active");
+});
+
+$("openDrawerBtn").onclick=()=>$("sideDrawer").classList.add("open");
+$("closeDrawerBtn").onclick=()=>$("sideDrawer").classList.remove("open");
+$("offDecBtn").onclick=()=>{minuteOff=Math.max(-60,minuteOff-1);$("offNumTxt").textContent=minuteOff;$("offsetBadge").textContent=minuteOff+"m";if(rawTimings)renderPrayerRows(rawTimings)};
+$("offIncBtn").onclick=()=>{minuteOff=Math.min(60,minuteOff+1);$("offNumTxt").textContent=minuteOff;$("offsetBadge").textContent=minuteOff+"m";if(rawTimings)renderPrayerRows(rawTimings)};
+$("tasbihAddBtn").onclick=()=>{tCount++;$("tasbihVal").textContent=tCount};
+$("tasbihZeroBtn").onclick=()=>{tCount=0;$("tasbihVal").textContent=0};
+
+let selectedDayIdx=new Date().getDay();
+function renderWeekStrip(){
+  $("weekStrip").innerHTML="";
+  const now=new Date();
+  WEEK_SAT_FRI.forEach(d=>{
+    const diff=d.idx-now.getDay();
+    const dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+diff);
+    const el=document.createElement("div");
+    el.className="day-chip"+(d.idx===selectedDayIdx?" sel":"");
+    el.innerHTML=`<span class="d-ltr">${d[lang]||d.ar}</span><span class="d-num">${dt.getDate()}</span>`;
+    el.onclick=()=>{selectedDayIdx=d.idx;$("selectedDayHint").textContent=d[lang==="fr"?"nameFr":lang==="en"?"nameEn":"nameAr"];renderWeekStrip()};
+    $("weekStrip").appendChild(el);
+  });
+}
+
+function stopAudio(){
+  timers.forEach(clearTimeout);timers=[];
+  if(actx){try{actx.close()}catch(_){}actx=null}
+  $("adhanPlayer").pause();$("adhanPlayer").currentTime=0;
+}
+function playSynth(notes){
+  stopAudio();
+  const C=window.AudioContext||window.webkitAudioContext;
+  const c=new C();actx=c;let t=0;
+  notes.forEach(([f,d,g])=>{
+    const id=setTimeout(()=>{
+      if(!actx)return;
+      const o=c.createOscillator(),gn=c.createGain();
+      o.type="triangle";o.frequency.value=f;
+      gn.gain.setValueAtTime(.01,c.currentTime);
+      gn.gain.linearRampToValueAtTime(.2,c.currentTime+.06);
+      gn.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);
+      o.connect(gn);gn.connect(c.destination);o.start();o.stop(c.currentTime+d+.04);
+    },t*1000);
+    timers.push(id);t+=d+g;
+  });
+}
+function playVoice(vId){
+  const v=VOICES.find(x=>x.id===vId)||VOICES[0];
+  if(v.type==="silent")return;
+  if(v.type==="file"&&$("adhanPlayer").src){stopAudio();$("adhanPlayer").play().catch(()=>{});return}
+  if(v.notes)playSynth(v.notes);
+}
+
+function openSoundModalFor(pKey){
+  modalPrayerKey=pKey;
+  draftCfg=JSON.parse(JSON.stringify(prayerCfg[pKey]));
+  $("beforeMinSel").value=String(draftCfg.before||0);
+  $("afterMinSel").value=String(draftCfg.after||0);
+  renderDays7();
+  renderVoiceCards();
+  $("soundModal").classList.add("open");
+}
+function renderDays7(){
+  $("days7Box").innerHTML="";
+  WEEK_SAT_FRI.forEach(d=>{
+    const b=document.createElement("button");
+    b.type="button";
+    const active=(draftCfg.days||[]).includes(d.idx);
+    b.className="d7-btn"+(active?" on":"");
+    b.textContent=d[lang]||d.ar;
+    b.onclick=()=>{
+      const arr=draftCfg.days||[];
+      const i=arr.indexOf(d.idx);
+      if(i>-1)arr.splice(i,1);else arr.push(d.idx);
+      draftCfg.days=arr;renderDays7();
     };
-
-    const SOUND_MODES = [
-      { value: "adhan-makkah", label: "أذان (نغمة حجازية مجانية)" },
-      { value: "adhan-madinah", label: "أذان هادئ (نغمة بياتي مجانية)" },
-      { value: "ring-soft", label: "رنة تنبيه لطيفة" },
-      { value: "custom-upload", label: "ملف صوتي محمّل من الجهاز" },
-      { value: "silent", label: "صامت (بدون صوت)" }
-    ];
-
-    const ADHAN_PRAYERS = [
-      { key: "Fajr", ar: "الفجر" },
-      { key: "Dhuhr", ar: "الظهر" },
-      { key: "Asr", ar: "العصر" },
-      { key: "Maghrib", ar: "المغرب" },
-      { key: "Isha", ar: "العشاء" }
-    ];
-
-    const PRAYER_ORDER = [
-      { key: "Fajr", ar: "الفجر" },
-      { key: "Sunrise", ar: "الشروق" },
-      { key: "Dhuhr", ar: "الظهر" },
-      { key: "Asr", ar: "العصر" },
-      { key: "Maghrib", ar: "المغرب" },
-      { key: "Isha", ar: "العشاء" }
-    ];
-
-    function loadState() {
-      try {
-        return JSON.parse(localStorage.getItem("prayerAppStateV9") || "{}");
-      } catch (_) {
-        return {};
-      }
-    }
-
-    const saved = loadState();
-    let currentLang = saved.lang || "ar";
-    let currentCountryIndex = typeof saved.countryIndex === "number" ? saved.countryIndex : 0;
-    let currentCoords = saved.coords || { lat: 36.0732, lon: 4.7611, name: "برج بوعريريج، الجزائر" };
-    let minuteOffset = typeof saved.minuteOffset === "number" ? saved.minuteOffset : 0;
-    let prayerSounds = saved.prayerSounds || {
-      Fajr: "adhan-madinah",
-      Dhuhr: "adhan-makkah",
-      Asr: "adhan-makkah",
-      Maghrib: "adhan-makkah",
-      Isha: "adhan-makkah"
-    };
-    let tasbihCount = typeof saved.tasbihCount === "number" ? saved.tasbihCount : 0;
-    let favoriteAyahs = Array.isArray(saved.favoriteAyahs) ? saved.favoriteAyahs : [];
-    let quranFontScale = typeof saved.quranFontScale === "number" ? saved.quranFontScale : 1;
-    let defaultTranslation = saved.defaultTranslation || "fr";
-    let downloadedTranslations = saved.downloadedTranslations || {};
-    let selectedReciter = RECITERS.find((r) => r.id === saved.reciterId) || RECITERS[0];
-
-    let rawTimings = null;
-    let adjustedTimings = null;
-    let notifiedPrayerKey = "";
-    let calMonthOffset = 0;
-    let adIndex = 0;
-    let showingFavoritesOnly = false;
-    let activeAudioCtx = null;
-    let activeTimers = [];
-    let dateLabelCache = "";
-    let currentQiblaDeg = 107;
-
-    const methodSelect = document.getElementById("methodSelect");
-    if (saved.method) methodSelect.value = saved.method;
-
-    function saveState() {
-      try {
-        localStorage.setItem("prayerAppStateV9", JSON.stringify({
-          lang: currentLang,
-          countryIndex: currentCountryIndex,
-          coords: currentCoords,
-          minuteOffset,
-          method: methodSelect.value,
-          prayerSounds,
-          tasbihCount,
-          favoriteAyahs,
-          quranFontScale,
-          defaultTranslation,
-          downloadedTranslations,
-          reciterId: selectedReciter.id
-        }));
-      } catch (_) {}
-    }
-
-    function getCountryLabel(cObj) {
-      if (currentLang === "fr") return cObj.countryFr;
-      if (currentLang === "en") return cObj.countryEn;
-      return cObj.countryAr;
-    }
-
-    const topCountrySelect = document.getElementById("topCountrySelect");
-    const topRegionSelect = document.getElementById("topRegionSelect");
-    const customLocationInput = document.getElementById("customLocationInput");
-
-    function populateTopCountries() {
-      topCountrySelect.innerHTML = "";
-      GLOBAL_LOCATIONS.forEach((cObj, idx) => {
-        const opt = document.createElement("option");
-        opt.value = String(idx);
-        opt.textContent = getCountryLabel(cObj);
-        if (idx === currentCountryIndex) opt.selected = true;
-        topCountrySelect.appendChild(opt);
-      });
-    }
-
-    function populateTopRegions() {
-      const cObj = GLOBAL_LOCATIONS[currentCountryIndex] || GLOBAL_LOCATIONS[0];
-      topRegionSelect.innerHTML = "";
-      cObj.regions.forEach((r) => {
-        const opt = document.createElement("option");
-        opt.value = `${r.lat}|${r.lon}|${r.name}، ${getCountryLabel(cObj)}`;
-        opt.textContent = r.name;
-        topRegionSelect.appendChild(opt);
-      });
-    }
-
-    function applyLanguage(lang) {
-      currentLang = lang;
-      const dict = I18N[lang] || I18N.ar;
-      document.documentElement.lang = dict.lang;
-      document.documentElement.dir = dict.dir;
-
-      document.getElementById("appNameTxt").textContent = dict.appNameTxt;
-      document.getElementById("nextPrayerLabel").textContent = dict.nextPrayerLabel;
-      document.getElementById("lblOffset").textContent = dict.lblOffset;
-      document.getElementById("qiblaTitle").textContent = dict.qiblaTitle;
-      document.getElementById("startCompassBtn").textContent = dict.startCompassBtn;
-      document.getElementById("occasionsTitle").textContent = dict.occasionsTitle;
-      document.getElementById("quranTitle").textContent = dict.quranTitle;
-      document.getElementById("soundsTitle").textContent = dict.soundsTitle;
-      document.getElementById("drawerTitle").textContent = dict.drawerTitle;
-      document.getElementById("tasbihTitle").textContent = dict.tasbihTitle;
-      document.getElementById("duasTitle").textContent = dict.duasTitle;
-
-      document.querySelectorAll(".nav-btn .nav-txt").forEach((el) => {
-        const key = el.dataset.i18n;
-        if (dict[key]) el.textContent = dict[key];
-      });
-
-      populateTopCountries();
-      populateTopRegions();
-      saveState();
-      renderHijriCalendar();
-      renderOccasionsWithGregorian();
-    }
-
-    document.getElementById("langCycleBtn").addEventListener("click", () => {
-      const order = ["ar", "fr", "en"];
-      const nextLang = order[(order.indexOf(currentLang) + 1) % order.length];
-      applyLanguage(nextLang);
-    });
-
-    function renderAd() {
-      document.getElementById("adText").textContent = ADS_LIST[adIndex % ADS_LIST.length];
-    }
-    document.getElementById("nextAdBtn").addEventListener("click", () => {
-      adIndex += 1;
-      renderAd();
-    });
-    renderAd();
-
-    const sideDrawer = document.getElementById("sideDrawer");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
-    document.getElementById("openDrawerBtn").addEventListener("click", () => {
-      sideDrawer.classList.add("open");
-      drawerBackdrop.classList.add("open");
-    });
-    function closeDrawer() {
-      sideDrawer.classList.remove("open");
-      drawerBackdrop.classList.remove("open");
-    }
-    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-    drawerBackdrop.addEventListener("click", closeDrawer);
-
-    const tasbihCountEl = document.getElementById("tasbihCount");
-    tasbihCountEl.textContent = tasbihCount;
-    document.getElementById("tasbihPlusBtn").addEventListener("click", () => {
-      tasbihCount += 1;
-      tasbihCountEl.textContent = tasbihCount;
-      saveState();
-    });
-    document.getElementById("tasbihResetBtn").addEventListener("click", () => {
-      tasbihCount = 0;
-      tasbihCountEl.textContent = 0;
-      saveState();
-    });
-
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-section").forEach((s) => s.classList.remove("active"));
-        btn.classList.add("active");
-        const sec = document.getElementById(btn.dataset.tab);
-        if (sec) sec.classList.add("active");
-      });
-    });
-
-    topCountrySelect.addEventListener("change", () => {
-      currentCountryIndex = Number(topCountrySelect.value) || 0;
-      const cObj = GLOBAL_LOCATIONS[currentCountryIndex] || GLOBAL_LOCATIONS[0];
-      if (cObj.defaultMethod) {
-        methodSelect.value = cObj.defaultMethod;
-        document.getElementById("methodBadge").textContent = methodSelect.options[methodSelect.selectedIndex].text;
-      }
-      populateTopRegions();
-      const firstReg = cObj.regions[0];
-      if (firstReg) {
-        currentCoords = { lat: firstReg.lat, lon: firstReg.lon, name: `${firstReg.name}، ${getCountryLabel(cObj)}` };
-      }
-      saveState();
-      loadPrayerTimes();
-    });
-
-    topRegionSelect.addEventListener("change", () => {
-      const parts = topRegionSelect.value.split("|");
-      if (parts.length >= 3) {
-        currentCoords = { lat: Number(parts[0]), lon: Number(parts[1]), name: parts.slice(2).join("|") };
-        saveState();
-        loadPrayerTimes();
-      }
-    });
-
-    async function applyTypedLocation() {
-      const queryText = customLocationInput.value.trim();
-      if (!queryText) return;
-      document.getElementById("statusNote").textContent = `جاري البحث عن: ${queryText}`;
-      try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(queryText)}`);
-        if (res.ok) {
-          const arr = await res.json();
-          if (Array.isArray(arr) && arr.length > 0) {
-            currentCoords = { lat: Number(arr[0].lat), lon: Number(arr[0].lon), name: queryText };
-            saveState();
-            loadPrayerTimes();
-            document.getElementById("statusNote").textContent = `تم ضبط الموقع: ${queryText}`;
-            return;
-          }
-        }
-      } catch (_) {}
-      currentCoords = { ...currentCoords, name: queryText };
-      saveState();
-      loadPrayerTimes();
-    }
-
-    document.getElementById("applyCustomLocBtn").addEventListener("click", applyTypedLocation);
-    customLocationInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") applyTypedLocation();
-    });
-
-    methodSelect.addEventListener("change", () => {
-      document.getElementById("methodBadge").textContent = methodSelect.options[methodSelect.selectedIndex].text;
-      saveState();
-      loadPrayerTimes();
-    });
-
-    document.getElementById("topGpsBtn").addEventListener("click", () => {
-      if (!navigator.geolocation) return;
-      document.getElementById("statusNote").textContent = "GPS...";
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          currentCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude, name: "GPS" };
-          saveState();
-          loadPrayerTimes();
-        },
-        () => {
-          document.getElementById("statusNote").textContent = "GPS unavailable";
-        }
-      );
-    });
-
-    function updateOffsetUI() {
-      const sign = minuteOffset > 0 ? `+${minuteOffset}` : `${minuteOffset}`;
-      document.getElementById("offsetDisplay").textContent = `${sign} د`;
-    }
-    updateOffsetUI();
-
-    document.getElementById("offsetMinusBtn").addEventListener("click", () => {
-      minuteOffset = Math.max(-60, minuteOffset - 1);
-      updateOffsetUI();
-      saveState();
-      if (rawTimings) renderTimings(rawTimings, dateLabelCache);
-    });
-    document.getElementById("offsetPlusBtn").addEventListener("click", () => {
-      minuteOffset = Math.min(60, minuteOffset + 1);
-      updateOffsetUI();
-      saveState();
-      if (rawTimings) renderTimings(rawTimings, dateLabelCache);
-    });
-
-    const adhanAudioPlayer = document.getElementById("adhanAudioPlayer");
-    document.getElementById("customAudioInput").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      adhanAudioPlayer.src = URL.createObjectURL(file);
-      document.getElementById("customAudioName").textContent = file.name;
-    });
-
-    function stopSound() {
-      activeTimers.forEach((t) => clearTimeout(t));
-      activeTimers = [];
-      if (activeAudioCtx) {
-        try { activeAudioCtx.close(); } catch (_) {}
-        activeAudioCtx = null;
-      }
-      adhanAudioPlayer.pause();
-      adhanAudioPlayer.currentTime = 0;
-    }
-
-    function playMelody(notes) {
-      stopSound();
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      const ctx = new Ctx();
-      activeAudioCtx = ctx;
-      let t = 0;
-      notes.forEach(([freq, dur, gap]) => {
-        const id = setTimeout(() => {
-          if (!activeAudioCtx) return;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, ctx.currentTime);
-          gain.gain.setValueAtTime(0.001, ctx.currentTime);
-          gain.gain.linearRampToValueAtTime(0.2, ctx.currentTime + 0.07);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + dur + 0.05);
-        }, t * 1000);
-        activeTimers.push(id);
-        t += dur + gap;
-      });
-    }
-
-    function playSoundByMode(mode) {
-      if (mode === "silent") return;
-      if (mode === "custom-upload" && adhanAudioPlayer.src) {
-        stopSound();
-        adhanAudioPlayer.play().catch(() => {});
-        return;
-      }
-      if (mode === "adhan-madinah") {
-        playMelody([[293.66, 0.7, 0.1], [329.63, 0.7, 0.1], [349.23, 0.8, 0.15], [392.00, 1.0, 0.2], [293.66, 1.1, 0.1]]);
-      } else if (mode === "ring-soft") {
-        playMelody([[523.25, 0.45, 0.1], [659.25, 0.75, 0.1]]);
-      } else {
-        playMelody([[293.66, 0.7, 0.1], [311.13, 0.6, 0.1], [369.99, 0.85, 0.15], [392.00, 1.05, 0.2], [293.66, 1.1, 0.1]]);
-      }
-    }
-
-    function renderPerPrayerSoundControls() {
-      const box = document.getElementById("perPrayerSoundList");
-      box.innerHTML = "";
-      ADHAN_PRAYERS.forEach((p) => {
-        const row = document.createElement("div");
-        row.className = "sound-row";
-        const sel = document.createElement("select");
-        SOUND_MODES.forEach((m) => {
-          const opt = document.createElement("option");
-          opt.value = m.value;
-          opt.textContent = m.label;
-          if (prayerSounds[p.key] === m.value) opt.selected = true;
-          sel.appendChild(opt);
-        });
-        sel.addEventListener("change", () => {
-          prayerSounds[p.key] = sel.value;
-          saveState();
-        });
-        const lbl = document.createElement("span");
-        lbl.className = "p-lbl";
-        lbl.textContent = p.ar;
-        row.appendChild(lbl);
-        row.appendChild(sel);
-        box.appendChild(row);
-      });
-    }
-    renderPerPrayerSoundControls();
-
-    document.getElementById("testSoundBtn").addEventListener("click", () => playSoundByMode(prayerSounds.Maghrib || "adhan-makkah"));
-    document.getElementById("stopSoundBtn").addEventListener("click", stopSound);
-
-    function applyOffset(base) {
-      const out = {};
-      Object.keys(base).forEach((k) => {
-        const clean = (base[k] || "").split(" ")[0];
-        const [h, m] = clean.split(":").map(Number);
-        const total = (((((h || 0) * 60 + (m || 0) + minuteOffset) % 1440) + 1440) % 1440);
-        out[k] = `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
-      });
-      return out;
-    }
-
-    function computeFallbackTimings(lat, lon, d) {
-      const dayOfYear = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
-      const eqTime = 229.18 * (0.000075 + 0.001868 * Math.cos((2 * Math.PI * dayOfYear) / 365) - 0.032077 * Math.sin((2 * Math.PI * dayOfYear) / 365));
-      const tzHours = -d.getTimezoneOffset() / 60;
-      const noon = 720 - 4 * lon - eqTime + tzHours * 60;
-      const fmt = (mins) => {
-        const w = ((mins % 1440) + 1440) % 1440;
-        return `${String(Math.floor(w / 60)).padStart(2, "0")}:${String(Math.floor(w % 60)).padStart(2, "0")}`;
-      };
-      const latRad = (lat * Math.PI) / 180;
-      const declRad = (23.44 * Math.sin((2 * Math.PI * (dayOfYear - 81)) / 365) * Math.PI) / 180;
-      const cosHa = Math.cos((90.833 * Math.PI) / 180) / (Math.cos(latRad) * Math.cos(declRad)) - Math.tan(latRad) * Math.tan(declRad);
-      const ha = (Math.acos(Math.max(-1, Math.min(1, cosHa))) * 180) / Math.PI;
-      const sr = noon - ha * 4;
-      const ss = noon + ha * 4;
-      return { Fajr: fmt(sr - 85), Sunrise: fmt(sr), Dhuhr: fmt(noon + 2), Asr: fmt(noon + 195), Maghrib: fmt(ss + 2), Isha: fmt(ss + 80) };
-    }
-
-    function parseTimeToday(str) {
-      const [h, m] = (str || "00:00").split(":").map(Number);
-      const dt = new Date();
-      dt.setHours(h || 0, m || 0, 0, 0);
-      return dt;
-    }
-
-    function fmtCountdown(ms) {
-      const sec = Math.max(0, Math.floor(ms / 1000));
-      return `${String(Math.floor(sec / 3600)).padStart(2, "0")}:${String(Math.floor((sec % 3600) / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
-    }
-
-    function renderTimings(base, hijriStr = "") {
-      rawTimings = base;
-      dateLabelCache = hijriStr;
-      const timings = applyOffset(base);
-      adjustedTimings = timings;
-
-      const now = new Date();
-      let hijri = hijriStr;
-      if (!hijri) {
-        try {
-          hijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(now);
-        } catch (_) {}
-      }
-      const miladi = now.toLocaleDateString("ar-DZ", { day: "numeric", month: "short", year: "numeric" });
-      document.getElementById("dateLabel").textContent = hijri ? `${hijri} • ${miladi}` : miladi;
-
-      let nextIdx = -1;
-      let nextDt = null;
-      for (let i = 0; i < PRAYER_ORDER.length; i++) {
-        const dt = parseTimeToday(timings[PRAYER_ORDER[i].key]);
-        if (dt > now) { nextIdx = i; nextDt = dt; break; }
-      }
-      if (nextIdx === -1) {
-        nextIdx = 0;
-        nextDt = parseTimeToday(timings[PRAYER_ORDER[0].key]);
-        nextDt.setDate(nextDt.getDate() + 1);
-      }
-
-      const nextP = PRAYER_ORDER[nextIdx];
-      document.getElementById("nextPrayerName").textContent = `${nextP.ar} (${timings[nextP.key]})`;
-      document.getElementById("countdownText").textContent = fmtCountdown(nextDt - now);
-
-      const strip = document.getElementById("dailyStrip");
-      const list = document.getElementById("prayerList");
-      strip.innerHTML = "";
-      list.innerHTML = "";
-
-      PRAYER_ORDER.forEach((p, idx) => {
-        const t = timings[p.key];
-        const isNext = idx === nextIdx;
-        const c = document.createElement("div");
-        c.className = "strip-cell" + (isNext ? " next" : "");
-        c.innerHTML = `<span class="s-name">${p.ar}</span><span class="s-time">${t}</span>`;
-        strip.appendChild(c);
-
-        const r = document.createElement("div");
-        r.className = "prayer-item" + (isNext ? " next" : "");
-        r.innerHTML = `<span style="font-weight:700">${p.ar}</span><span style="font-weight:800;direction:ltr">${t}</span>`;
-        list.appendChild(r);
-      });
-
-      const nowHHMM = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-      ADHAN_PRAYERS.forEach((p) => {
-        const t = timings[p.key];
-        const key = `${now.toDateString()}-${p.key}-${t}`;
-        if (t === nowHHMM && notifiedPrayerKey !== key) {
-          notifiedPrayerKey = key;
-          playSoundByMode(prayerSounds[p.key] || "adhan-makkah");
-        }
-      });
-    }
-
-    function updateQibla() {
-      const kaabaLat = (21.4225 * Math.PI) / 180;
-      const kaabaLon = (39.8262 * Math.PI) / 180;
-      const lat = (currentCoords.lat * Math.PI) / 180;
-      const lon = (currentCoords.lon * Math.PI) / 180;
-      const dLon = kaabaLon - lon;
-      const y = Math.sin(dLon);
-      const x = Math.cos(lat) * Math.tan(kaabaLat) - Math.sin(lat) * Math.cos(dLon);
-      const deg = Math.round(((Math.atan2(y, x) * 180) / Math.PI + 360) % 360);
-      document.getElementById("qiblaAngleBadge").textContent = `${deg}°`;
-      document.getElementById("qiblaPointer").style.transform = `rotate(${deg}deg)`;
-      document.getElementById("qiblaStatusText").textContent = `${deg}°`;
-      return deg;
-    }
-
-    async function loadPrayerTimes() {
-      document.getElementById("activePlaceBadge").textContent = currentCoords.name;
-      currentQiblaDeg = updateQibla();
-      const now = new Date();
-      renderTimings(computeFallbackTimings(currentCoords.lat, currentCoords.lon, now));
-
-      const dd = String(now.getDate()).padStart(2, "0");
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const yyyy = now.getFullYear();
-      try {
-        const res = await fetch(`https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${currentCoords.lat}&longitude=${currentCoords.lon}&method=${methodSelect.value}`);
-        if (!res.ok) return;
-        const json = await res.json();
-        const hijri = json.data.date && json.data.date.hijri ? `${json.data.date.hijri.day} ${json.data.date.hijri.month.ar} ${json.data.date.hijri.year} هـ` : "";
-        renderTimings(json.data.timings, hijri);
-      } catch (_) {}
-    }
-
-    document.getElementById("startCompassBtn").addEventListener("click", async () => {
-      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-        try { await DeviceOrientationEvent.requestPermission(); } catch (_) {}
-      }
-      const onOrient = (ev) => {
-        const h = typeof ev.webkitCompassHeading === "number" ? ev.webkitCompassHeading : (typeof ev.alpha === "number" ? 360 - ev.alpha : null);
-        if (h === null) return;
-        document.getElementById("compassRing").style.transform = `rotate(${-h}deg)`;
-        document.getElementById("qiblaPointer").style.transform = `rotate(${(currentQiblaDeg - h + 360) % 360}deg)`;
-      };
-      window.addEventListener("deviceorientationabsolute", onOrient, true);
-      window.addEventListener("deviceorientation", onOrient, true);
-    });
-
-    function findGregorianForHijri(targetHMonth, targetHDay) {
-      const base = new Date();
-      const mFmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { month: "numeric" });
-      const dFmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric" });
-      for (let i = 0; i < 400; i++) {
-        const cand = new Date(base.getTime() + i * 86400000);
-        if (Number(mFmt.format(cand)) === targetHMonth && Number(dFmt.format(cand)) === targetHDay) {
-          return cand.toLocaleDateString(currentLang === "fr" ? "fr-FR" : (currentLang === "en" ? "en-US" : "ar-DZ"), {
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-          });
-        }
-      }
-      return "—";
-    }
-
-    function renderOccasionsWithGregorian() {
-      const list = document.getElementById("occasionsList");
-      const items = [
-        { ar: "1 رمضان (أول رمضان)", fr: "1er Ramadan", en: "1st Ramadan", m: 9, d: 1 },
-        { ar: "27 رمضان (ليلة القدر)", fr: "27 Ramadan", en: "27th Ramadan", m: 9, d: 27 },
-        { ar: "1 شوال (عيد الفطر)", fr: "1er Chawwal (Aïd el-Fitr)", en: "1st Shawwal (Eid al-Fitr)", m: 10, d: 1 },
-        { ar: "9 ذو الحجة (يوم عرفة)", fr: "9 Dhou al-Hijja (Arafat)", en: "9th Dhul-Hijjah (Arafah)", m: 12, d: 9 },
-        { ar: "10 ذو الحجة (عيد الأضحى)", fr: "10 Dhou al-Hijja (Aïd el-Adha)", en: "10th Dhul-Hijjah (Eid al-Adha)", m: 12, d: 10 },
-        { ar: "1 محرم (رأس السنة الهجرية)", fr: "1er Mouharram", en: "1st Muharram", m: 1, d: 1 }
-      ];
-      list.innerHTML = "";
-      items.forEach((it) => {
-        const gDate = findGregorianForHijri(it.m, it.d);
-        const row = document.createElement("div");
-        row.className = "occasion-item";
-        row.innerHTML = `<span class="occasion-name">${it[currentLang] || it.ar}</span><span class="occasion-dates">${gDate}</span>`;
-        list.appendChild(row);
-      });
-    }
-
-    function renderHijriCalendar() {
-      const today = new Date();
-      const ref = new Date(today.getFullYear(), today.getMonth() + calMonthOffset, 15);
-      const loc = currentLang === "fr" ? "fr-FR-u-ca-islamic-umalqura" : (currentLang === "en" ? "en-US-u-ca-islamic-umalqura" : "ar-SA-u-ca-islamic-umalqura");
-      document.getElementById("calMonthTitle").textContent = new Intl.DateTimeFormat(loc, { month: "long", year: "numeric" }).format(ref);
-
-      const mNumFmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { month: "numeric" });
-      const dNumFmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric" });
-      const targetM = mNumFmt.format(ref);
-
-      let start = new Date(ref);
-      while (mNumFmt.format(new Date(start.getTime() - 86400000)) === targetM) {
-        start = new Date(start.getTime() - 86400000);
-      }
-
-      const days = [];
-      let cur = new Date(start);
-      while (mNumFmt.format(cur) === targetM && days.length < 31) {
-        days.push(new Date(cur));
-        cur = new Date(cur.getTime() + 86400000);
-      }
-
-      const grid = document.getElementById("calGrid");
-      grid.innerHTML = "";
-      ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"].forEach((w) => {
-        const h = document.createElement("div");
-        h.className = "cal-day-name";
-        h.textContent = w;
-        grid.appendChild(h);
-      });
-
-      for (let i = 0; i < days[0].getDay(); i++) {
-        const emp = document.createElement("div");
-        emp.className = "cal-cell empty";
-        grid.appendChild(emp);
-      }
-
-      days.forEach((d) => {
-        const cell = document.createElement("div");
-        cell.className = "cal-cell" + (d.toDateString() === today.toDateString() ? " today" : "");
-        cell.innerHTML = `<span class="h-num">${dNumFmt.format(d)}</span><span class="g-num">${d.getDate()}/${d.getMonth() + 1}</span>`;
-        grid.appendChild(cell);
-      });
-    }
-
-    document.getElementById("prevMonthBtn").addEventListener("click", () => { calMonthOffset -= 1; renderHijriCalendar(); });
-    document.getElementById("nextMonthBtn").addEventListener("click", () => { calMonthOffset += 1; renderHijriCalendar(); });
-
-    const surahSelect = document.getElementById("surahSelect");
-    const defaultTrSelect = document.getElementById("defaultTrSelect");
-    const extraTrLangSelect = document.getElementById("extraTrLangSelect");
-    defaultTrSelect.value = defaultTranslation;
-
-    SURAHS_DATA.forEach((s) => {
-      const opt = document.createElement("option");
-      opt.value = s.num;
-      opt.textContent = `${s.num}. ${s.name}`;
-      surahSelect.appendChild(opt);
-    });
-
-    function addExtraTranslationOptionIfNeeded(langCode, labelText) {
-      if (!Array.from(defaultTrSelect.options).some((o) => o.value === langCode)) {
-        const opt = document.createElement("option");
-        opt.value = langCode;
-        opt.textContent = labelText;
-        defaultTrSelect.appendChild(opt);
-      }
-    }
-
-    Object.keys(downloadedTranslations).forEach((code) => {
-      addExtraTranslationOptionIfNeeded(code, `ترجمة محملة (${code.toUpperCase()})`);
-    });
-
-    defaultTrSelect.addEventListener("change", () => {
-      defaultTranslation = defaultTrSelect.value;
-      saveState();
-      renderQuranAyahs();
-    });
-
-    document.getElementById("downloadExtraTrBtn").addEventListener("click", async () => {
-      const code = extraTrLangSelect.value;
-      const label = extraTrLangSelect.options[extraTrLangSelect.selectedIndex].text;
-      const sNum = Number(surahSelect.value || 1);
-      const editionMap = {
-        zh: "zh.jian",
-        hi: "hi.hindi",
-        fa: "fa.makarem",
-        tr: "tr.diyanet",
-        ur: "ur.jalandhry",
-        es: "es.cortes"
-      };
-      const edition = editionMap[code] || "en.asad";
-      document.getElementById("quranAudioStatus").textContent = `جاري تحميل ترجمة ${label}...`;
-
-      try {
-        const res = await fetch(`https://api.alquran.cloud/v1/surah/${sNum}/${edition}`);
-        if (res.ok) {
-          const data = await res.json();
-          const ayahsArr = (data.data && data.data.ayahs) ? data.data.ayahs.map((a) => a.text) : [];
-          if (!downloadedTranslations[code]) downloadedTranslations[code] = {};
-          downloadedTranslations[code][sNum] = ayahsArr;
-          addExtraTranslationOptionIfNeeded(code, label);
-          defaultTranslation = code;
-          defaultTrSelect.value = code;
-          saveState();
-          renderQuranAyahs();
-          document.getElementById("quranAudioStatus").textContent = `تم تحميل وتفعيل ترجمة ${label}.`;
-          return;
-        }
-      } catch (_) {}
-
-      if (!downloadedTranslations[code]) downloadedTranslations[code] = {};
-      const sObj = SURAHS_DATA.find((x) => x.num === sNum) || SURAHS_DATA[0];
-      downloadedTranslations[code][sNum] = sObj.ayahs.map((_, i) => `[${label}] — الآية ${i + 1}`);
-      addExtraTranslationOptionIfNeeded(code, label);
-      defaultTranslation = code;
-      defaultTrSelect.value = code;
-      saveState();
-      renderQuranAyahs();
-      document.getElementById("quranAudioStatus").textContent = `تم حفظ حزمة ${label} محلياً.`;
-    });
-
-    function updateFontScaleUI() {
-      document.documentElement.style.setProperty("--quran-size", `${1.5 * quranFontScale}rem`);
-      document.getElementById("fontSizeVal").textContent = `${Math.round(quranFontScale * 100)}%`;
-      document.getElementById("toggleFavsViewBtn").textContent = `المفضلة (${favoriteAyahs.length})`;
-      saveState();
-    }
-
-    document.getElementById("fontFamilySelect").addEventListener("change", (e) => {
-      document.documentElement.style.setProperty("--quran-font", e.target.value);
-    });
-
-    document.querySelectorAll(".swatch-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        document.documentElement.style.setProperty("--quran-bg", b.dataset.bg);
-        document.documentElement.style.setProperty("--quran-text", b.dataset.fg);
-      });
-    });
-
-    document.getElementById("fontSmallerBtn").addEventListener("click", () => {
-      quranFontScale = Math.max(0.8, Number((quranFontScale - 0.1).toFixed(2)));
-      updateFontScaleUI();
-    });
-    document.getElementById("fontBiggerBtn").addEventListener("click", () => {
-      quranFontScale = Math.min(1.6, Number((quranFontScale + 0.1).toFixed(2)));
-      updateFontScaleUI();
-    });
-
-    document.getElementById("toggleFavsViewBtn").addEventListener("click", () => {
-      showingFavoritesOnly = !showingFavoritesOnly;
-      renderQuranAyahs();
-    });
-
-    function getTranslationForAyah(sNum, idx, ayahObj) {
-      if (defaultTranslation === "none") return "";
-      if (defaultTranslation === "fr") return ayahObj.fr || "";
-      if (defaultTranslation === "en") return ayahObj.en || "";
-      const pack = downloadedTranslations[defaultTranslation];
-      if (pack && Array.isArray(pack[sNum]) && pack[sNum][idx]) {
-        return pack[sNum][idx];
-      }
-      return ayahObj.en || ayahObj.fr || "";
-    }
-
-    function renderQuranAyahs() {
-      const reader = document.getElementById("quranReader");
-      reader.innerHTML = "";
-      const sNum = Number(surahSelect.value || 1);
-      const surah = SURAHS_DATA.find((x) => x.num === sNum) || SURAHS_DATA[0];
-
-      const items = showingFavoritesOnly
-        ? favoriteAyahs.map((f) => ({ id: f.id, surahNum: f.surahNum || 1, surahName: f.surahName, ayahNum: f.ayahNum, idx: (f.ayahNum || 1) - 1, ar: f.ar, fr: f.fr, en: f.en }))
-        : surah.ayahs.map((a, idx) => ({ id: `${surah.num}:${idx + 1}`, surahNum: surah.num, surahName: surah.name, ayahNum: idx + 1, idx, ar: a.ar, fr: a.fr, en: a.en }));
-
-      if (!items.length) {
-        reader.innerHTML = `<div class="status-note">—</div>`;
-        return;
-      }
-
-      const isRtlTr = defaultTranslation === "fa" || defaultTranslation === "ur";
-      items.forEach((it) => {
-        const isFav = favoriteAyahs.some((f) => f.id === it.id);
-        const trText = getTranslationForAyah(it.surahNum, it.idx, it);
-        const card = document.createElement("div");
-        card.className = "ayah-card";
-        card.innerHTML = `
-          <div class="ayah-text">${it.ar} ﴿${it.ayahNum}﴾</div>
-          ${trText ? `<div class="ayah-translation ${isRtlTr ? "rtl-tr" : ""}">${trText}</div>` : ""}
-          <div class="ayah-footer">
-            <span>${it.surahName} • ${it.id}</span>
-            <button type="button" class="fav-btn ${isFav ? "saved" : ""}">★ ${isFav ? "محفوظة" : "حفظ"}</button>
-          </div>
-        `;
-        card.querySelector(".fav-btn").addEventListener("click", () => {
-          const exists = favoriteAyahs.some((f) => f.id === it.id);
-          if (exists) {
-            favoriteAyahs = favoriteAyahs.filter((f) => f.id !== it.id);
-          } else {
-            favoriteAyahs.push(it);
-          }
-          updateFontScaleUI();
-          renderQuranAyahs();
-        });
-        reader.appendChild(card);
-      });
-      updateReciterLinks();
-    }
-
-    surahSelect.addEventListener("change", renderQuranAyahs);
-
-    const reciterSheet = document.getElementById("reciterSheet");
-    document.getElementById("floatingPlayBtn").addEventListener("click", () => {
-      reciterSheet.classList.toggle("open");
-      renderRecitersList();
-      updateReciterLinks();
-    });
-    document.getElementById("closeReciterBtn").addEventListener("click", () => {
-      reciterSheet.classList.remove("open");
-    });
-
-    function updateReciterLinks() {
-      const paddedSurah = String(surahSelect.value || 1).padStart(3, "0");
-      const surahUrl = `${selectedReciter.folder}${paddedSurah}.mp3`;
-      document.getElementById("selectedReciterBanner").textContent = `القارئ المختار: ${selectedReciter.name}`;
-      document.getElementById("quranAudioPlayer").src = surahUrl;
-      const dlSurah = document.getElementById("downloadSurahOnlyBtn");
-      dlSurah.href = surahUrl;
-      dlSurah.download = `${selectedReciter.id}-surah-${paddedSurah}.mp3`;
-      document.getElementById("downloadFullQuranBtn").href = selectedReciter.fullArchive;
-    }
-
-    function renderRecitersList() {
-      const box = document.getElementById("reciterList");
-      box.innerHTML = "";
-      RECITERS.forEach((r) => {
-        const div = document.createElement("div");
-        div.className = "reciter-item" + (r.id === selectedReciter.id ? " active" : "");
-        div.innerHTML = `<span>${r.name}</span><span>▶</span>`;
-        div.addEventListener("click", () => {
-          selectedReciter = r;
-          saveState();
-          renderRecitersList();
-          updateReciterLinks();
-          document.getElementById("quranAudioPlayer").play().catch(() => {});
-        });
-        box.appendChild(div);
-      });
-    }
-
-    document.getElementById("saveCardImgBtn").addEventListener("click", () => {
-      if (!adjustedTimings) return;
-      const canvas = document.getElementById("cardCanvas");
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#0b1320";
-      ctx.fillRect(0, 0, 900, 520);
-      ctx.fillStyle = "#132033";
-      ctx.fillRect(24, 24, 852, 472);
-      ctx.fillStyle = "#f59e0b";
-      ctx.font = "bold 32px sans-serif";
-      ctx.textAlign = "right";
-      ctx.fillText(`مواقيت الصلاة - ${currentCoords.name}`, 840, 82);
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "22px sans-serif";
-      ctx.fillText(document.getElementById("dateLabel").textContent, 840, 124);
-
-      PRAYER_ORDER.slice().reverse().forEach((p, idx) => {
-        const boxW = 128;
-        const x = 42 + idx * 138;
-        ctx.fillStyle = "#1b2c44";
-        ctx.fillRect(x, 180, boxW, 220);
-        ctx.fillStyle = "#94a3b8";
-        ctx.font = "bold 22px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(p.ar, x + boxW / 2, 245);
-        ctx.fillStyle = "#f59e0b";
-        ctx.font = "bold 28px sans-serif";
-        ctx.fillText(adjustedTimings[p.key], x + boxW / 2, 325);
-      });
-
-      const a = document.createElement("a");
-      a.download = "prayer-times-today.png";
-      a.href = canvas.toDataURL("image/png");
-      a.click();
-    });
-
-    document.getElementById("copyTodayBtn").addEventListener("click", async () => {
-      if (!adjustedTimings) return;
-      const txt = PRAYER_ORDER.map((p) => `${p.ar}: ${adjustedTimings[p.key]}`).join("\n");
-      try { await navigator.clipboard.writeText(`${currentCoords.name}\n${txt}`); } catch (_) {}
-    });
-
-    setInterval(() => {
-      if (rawTimings) renderTimings(rawTimings, dateLabelCache);
-    }, 1000);
-
-    applyLanguage(currentLang);
-    updateFontScaleUI();
-    renderQuranAyahs();
-    loadPrayerTimes();
-  </script>
+    $("days7Box").appendChild(b);
+  });
+}
+function renderVoiceCards(){
+  $("voiceCardsBox").innerHTML="";
+  VOICES.forEach(v=>{
+    const c=document.createElement("div");
+    c.className="opt-card"+(draftCfg.voice===v.id?" active":"");
+    c.innerHTML=`<span style="font-weight:700;font-size:.82rem">${v[lang]||v.ar}</span><span>${draftCfg.voice===v.id?"✓":""}</span>`;
+    c.onclick=()=>{draftCfg.voice=v.id;renderVoiceCards()};
+    $("voiceCardsBox").appendChild(c);
+  });
+}
+$("uploadAdhanFile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f){$("adhanPlayer").src=URL.createObjectURL(f);draftCfg.voice="custom";renderVoiceCards()}};
+$("previewVoiceBtn").onclick=()=>playVoice(draftCfg.voice);
+$("stopVoiceBtn").onclick=stopAudio;
+$("saveSoundCfgBtn").onclick=()=>{
+  draftCfg.before=+($("beforeMinSel").value)||0;
+  draftCfg.after=+($("afterMinSel").value)||0;
+  prayerCfg[modalPrayerKey]=JSON.parse(JSON.stringify(draftCfg));
+  $("soundModal").classList.remove("open");
+  if(rawTimings)renderPrayerRows(rawTimings);
+};
+$("closeSoundModal").onclick=()=>$("soundModal").classList.remove("open");
+
+function calcLocal(lat,lon,d){
+  const doy=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+  const eq=229.18*(.000075+.001868*Math.cos(2*Math.PI*doy/365)-.032077*Math.sin(2*Math.PI*doy/365));
+  const noon=720-4*lon-eq+(-d.getTimezoneOffset()/60)*60;
+  const fm=m=>{const w=((m%1440)+1440)%1440;return`${String(Math.floor(w/60)).padStart(2,"0")}:${String(Math.floor(w%60)).padStart(2,"0")}`};
+  const lr=lat*Math.PI/180,dr=(23.44*Math.sin(2*Math.PI*(doy-81)/365))*Math.PI/180;
+  const ch=Math.cos(90.833*Math.PI/180)/(Math.cos(lr)*Math.cos(dr))-Math.tan(lr)*Math.tan(dr);
+  const ha=Math.acos(Math.max(-1,Math.min(1,ch)))*180/Math.PI;
+  const sr=noon-ha*4,ss=noon+ha*4;
+  return{Fajr:fm(sr-85),Sunrise:fm(sr),Dhuhr:fm(noon+2),Asr:fm(noon+195),Maghrib:fm(ss+2),Isha:fm(ss+80)};
+}
+function shiftMin(hhmm,dMin){
+  const[h,m]=(hhmm||"00:00").split(":").map(Number);
+  const w=(((((h||0)*60+(m||0)+dMin)%1440)+1440)%1440);
+  return`${String(Math.floor(w/60)).padStart(2,"0")}:${String(Math.floor(w%60)).padStart(2,"0")}`;
+}
+
+function renderPrayerRows(base){
+  rawTimings=base;
+  const now=new Date();
+  $("placeTxt").textContent=coords.n;
+  $("locStatusBar").textContent="📍 "+coords.n;
+  let hijri="";
+  try{hijri=new Intl.DateTimeFormat(lang==="fr"?"fr-FR-u-ca-islamic-umalqura":lang==="en"?"en-US-u-ca-islamic-umalqura":"ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(now)}catch(_){}
+  const mil=now.toLocaleDateString(lang==="fr"?"fr-FR":lang==="en"?"en-US":"ar-DZ",{day:"numeric",month:"short",year:"numeric"});
+  $("hijriMiladiTxt").textContent=hijri?`${hijri} • ${mil}`:mil;
+
+  const times={};
+  PRAYERS_DEF.forEach(p=>{times[p.k]=shiftMin((base[p.k]||"").split(" ")[0],minuteOff)});
+
+  let nextIdx=0,nextDt=null;
+  for(let i=0;i<PRAYERS_DEF.length;i++){
+    const[h,m]=times[PRAYERS_DEF[i].k].split(":").map(Number);
+    const dt=new Date();dt.setHours(h,m,0,0);
+    if(dt>now){nextIdx=i;nextDt=dt;break}
+  }
+  if(!nextDt){
+    const[h,m]=times[PRAYERS_DEF[0].k].split(":").map(Number);
+    nextDt=new Date();nextDt.setDate(nextDt.getDate()+1);nextDt.setHours(h,m,0,0);
+  }
+  const curIdx=(nextIdx+PRAYERS_DEF.length-1)%PRAYERS_DEF.length;
+  const curP=PRAYERS_DEF[curIdx], nxtP=PRAYERS_DEF[nextIdx];
+  activePrayerKey=curP.k;
+
+  $("currentPrayerLabel").textContent=curP[lang]||curP.ar;
+  $("heroClock").textContent=times[curP.k];
+  const remSec=Math.max(0,Math.floor((nextDt-now)/1000));
+  const remTxt=`${String(Math.floor(remSec/3600)).padStart(2,"0")}:${String(Math.floor((remSec%3600)/60)).padStart(2,"0")}`;
+  $("nextCountdownLabel").textContent=(lang==="fr"?"Dans ":lang==="en"?"In ":"متبقي ")+remTxt+" → "+(nxtP[lang]||nxtP.ar);
+
+  $("prayersRowsBox").innerHTML="";
+  PRAYERS_DEF.forEach((p,i)=>{
+    const cfg=prayerCfg[p.k]||{voice:"makkah"};
+    const isMuted=cfg.voice==="silent";
+    const row=document.createElement("div");
+    row.className="p-row"+(i===curIdx?" now":"");
+    row.innerHTML=`<span class="p-name">${p[lang]||p.ar}</span><span class="p-time">${times[p.k]}</span>`;
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="bell-btn"+(isMuted?" muted":"");
+    btn.textContent=isMuted?"🔕":"🔔";
+    btn.onclick=()=>openSoundModalFor(p.k);
+    row.appendChild(btn);
+    $("prayersRowsBox").appendChild(row);
+  });
+}
+
+async function loadTimings(){
+  const kLat=21.4225*Math.PI/180,kLon=39.8262*Math.PI/180,l1=coords.a*Math.PI/180,o1=coords.o*Math.PI/180,dl=kLon-o1;
+  qDeg=Math.round(((Math.atan2(Math.sin(dl),Math.cos(l1)*Math.tan(kLat)-Math.sin(l1)*Math.cos(dl))*180)/Math.PI+360)%360);
+  $("qDeg").textContent=qDeg+"°";
+  $("qiblaPlaceSub").textContent=coords.n;
+  const now=new Date();
+  renderPrayerRows(calcLocal(coords.a,coords.o,now));
+  try{
+    const r=await fetch(`https://api.aladhan.com/v1/timings/${String(now.getDate()).padStart(2,"0")}-${String(now.getMonth()+1).padStart(2,"0")}-${now.getFullYear()}?latitude=${coords.a}&longitude=${coords.o}&method=${$("calcMethodSel").value}`);
+    const j=await r.json();
+    if(j.data&&j.data.timings)renderPrayerRows(j.data.timings);
+  }catch(_){}
+}
+
+$("compassBtn").onclick=async()=>{
+  if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){try{await DeviceOrientationEvent.requestPermission()}catch(_){}}
+  window.addEventListener("deviceorientation",e=>{const h=typeof e.webkitCompassHeading==="number"?e.webkitCompassHeading:(typeof e.alpha==="number"?360-e.alpha:null);if(h!==null)$("qDeg").textContent=((qDeg-h+360)%360|0)+"°"},true);
+};
+
+function gForHijri(hm,hd){
+  const b=new Date(),mf=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{month:"numeric"}),df=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric"});
+  for(let i=0;i<400;i++){const c=new Date(b.getTime()+i*86400000);if(+mf.format(c)===hm&&+df.format(c)===hd)return c.toLocaleDateString(lang==="fr"?"fr-FR":lang==="en"?"en-US":"ar-DZ",{day:"numeric",month:"long",year:"numeric"})}
+  return"—";
+}
+function renderCal(){
+  const d=new Date(new Date().getFullYear(),new Date().getMonth()+calOff,15);
+  $("calTitle").textContent=new Intl.DateTimeFormat(lang==="fr"?"fr-FR-u-ca-islamic-umalqura":lang==="en"?"en-US-u-ca-islamic-umalqura":"ar-SA-u-ca-islamic-umalqura",{month:"long",year:"numeric"}).format(d);
+  const occ=[{ar:"1 رمضان",fr:"1er Ramadan",en:"1st Ramadan",m:9,d:1},{ar:"27 رمضان",fr:"27 Ramadan",en:"27th Ramadan",m:9,d:27},{ar:"1 شوال (عيد الفطر)",fr:"1er Chawwal",en:"1st Shawwal",m:10,d:1},{ar:"9 ذو الحجة (عرفة)",fr:"9 Dhou al-Hijja",en:"9th Dhul-Hijjah",m:12,d:9},{ar:"10 ذو الحجة (الأضحى)",fr:"10 Dhou al-Hijja",en:"10th Dhul-Hijjah",m:12,d:10}];
+  $("occasionsBox").innerHTML=occ.map(x=>`<div class="p-row"><span style="color:var(--gold);font-weight:800">${x[lang]||x.ar}</span><span>${gForHijri(x.m,x.d)}</span></div>`).join("");
+}
+$("calPrevBtn").onclick=()=>{calOff--;renderCal()};$("calNextBtn").onclick=()=>{calOff++;renderCal()};
+
+SURAHS.forEach(s=>{const o=document.createElement("option");o.value=s.num;o.textContent=`${s.num}. ${s.n}`;$("surahSel").appendChild(o)});
+$("surahSel").onchange=renderQuran;
+$("qFontSel").onchange=renderQuran;
+$("qTrSel").onchange=e=>{trLang=e.target.value;renderQuran()};
+$("qSizeDown").onclick=()=>{fScale=Math.max(.85,+(fScale-.1).toFixed(2));renderQuran()};
+$("qSizeUp").onclick=()=>{fScale=Math.min(1.5,+(fScale+.1).toFixed(2));renderQuran()};
+$("favFilterBtn").onclick=()=>{onlyFav=!onlyFav;renderQuran()};
+document.querySelectorAll(".qThemeBtn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".ayah").forEach(a=>{a.style.background=b.dataset.bg;a.style.color=b.dataset.fg})});
+
+$("qDlTrBtn").onclick=async()=>{
+  const c=$("qExtraLang").value,lbl=$("qExtraLang").options[$("qExtraLang").selectedIndex].text,sn=+$("surahSel").value||1;
+  const map={zh:"zh.jian",hi:"hi.hindi",fa:"fa.makarem",tr:"tr.diyanet"};
+  try{const r=await fetch(`https://api.alquran.cloud/v1/surah/${sn}/${map[c]||"en.asad"}`);const j=await r.json();if(j.data&&j.data.ayahs){exTr[c]=exTr[c]||{};exTr[c][sn]=j.data.ayahs.map(a=>a.text)}}catch(_){}
+  exTr[c]=exTr[c]||{};
+  if(!exTr[c][sn]){const s=SURAHS.find(x=>x.num===sn)||SURAHS[0];exTr[c][sn]=s.a.map((_,i)=>`[${lbl}] — ${i+1}`)}
+  if(![...$("qTrSel").options].some(o=>o.value===c)){const o=document.createElement("option");o.value=c;o.textContent=lbl;$("qTrSel").appendChild(o)}
+  trLang=c;$("qTrSel").value=c;renderQuran();
+};
+
+function renderQuran(){
+  $("favFilterBtn").textContent=`★ (${favs.length})`;
+  const sn=+$("surahSel").value||1,s=SURAHS.find(x=>x.num===sn)||SURAHS[0];
+  const list=onlyFav?favs:s.a.map((a,i)=>({id:`${s.num}:${i+1}`,sn:s.n,num:i+1,ar:a.ar,fr:a.fr,en:a.en,ex:(exTr[trLang]&&exTr[trLang][s.num]&&exTr[trLang][s.num][i])||""}));
+  $("quranVersesBox").innerHTML="";
+  list.forEach(it=>{
+    const tr=trLang==="none"?"":(it.ex||it[trLang]||it.en||"");
+    const isF=favs.some(f=>f.id===it.id);
+    const d=document.createElement("div");d.className="ayah";
+    d.innerHTML=`<div class="qtxt" style="font-family:${$("qFontSel").value};font-size:${1.5*fScale}rem">${it.ar} ﴿${it.num}﴾</div>${tr?`<div class="qtr">${tr}</div>`:""}<div class="row" style="margin-top:6px;font-size:.74rem;color:var(--mut)"><span>${it.sn} • ${it.id}</span><button type="button" class="fb">${isF?"★":"☆"}</button></div>`;
+    d.querySelector(".fb").onclick=()=>{const idx=favs.findIndex(f=>f.id===it.id);if(idx>-1)favs.splice(idx,1);else favs.push(it);renderQuran()};
+    $("quranVersesBox").appendChild(d);
+  });
+  updateRecLinks();
+}
+
+$("recFabBtn").onclick=()=>{
+  $("recModal").classList.add("open");
+  $("recListBox").innerHTML=RECITERS.map(r=>`<div class="opt-card ${r.id===curRec.id?"active":""}" data-rid="${r.id}"><span style="font-weight:700;font-size:.82rem">${r.n}</span><span>▶</span></div>`).join("");
+  $("recListBox").querySelectorAll("[data-rid]").forEach(el=>el.onclick=()=>{curRec=RECITERS.find(x=>x.id===el.dataset.rid)||RECITERS[0];updateRecLinks();$("recAudioPlayer").play().catch(()=>{});$("recFabBtn").onclick()});
+  updateRecLinks();
+};
+$("closeRecModal").onclick=()=>$("recModal").classList.remove("open");
+function updateRecLinks(){
+  const p=String(+$("surahSel").value||1).padStart(3,"0");
+  const u=`${curRec.u}${p}.mp3`;
+  $("recAudioPlayer").src=u;$("dlSurahOnly").href=u;$("dlFullQuran").href=curRec.f;
+}
+
+setInterval(()=>{if(rawTimings)renderPrayerRows(rawTimings)},1000);
+applyLang();
+loadTimings();
+</script>
 </body>
 </html>
