@@ -35,7 +35,7 @@ body.theme-light {
 
 body.theme-mosque {
   --bg: #081915;
-  --card: rgba(10, 34, 27, 0.76);
+  --card: rgba(10, 34, 27, 0.78);
   --soft: rgba(18, 56, 44, 0.78);
   --txt: #ffffff;
   --mut: #fde68a;
@@ -43,7 +43,7 @@ body.theme-mosque {
   --acc-soft: rgba(22, 163, 74, 0.28);
   --gold: #f59e0b;
   --bdr: rgba(245, 158, 11, 0.45);
-  --bg-layer: linear-gradient(180deg, #67b8d6 0%, #f4a460 58%, #104e3d 100%);
+  --bg-layer: linear-gradient(180deg, #5eb2d4 0%, #f3a159 56%, #0f4b3b 100%);
   --scrim: rgba(6, 22, 17, 0.34);
 }
 
@@ -101,7 +101,6 @@ body::after {
   gap: 10px;
 }
 
-/* شريط الإشهار الثابت مع شهاب ضوئي يدور على الحواف */
 .meteor-ad-wrap {
   position: relative;
   border-radius: 15px;
@@ -772,7 +771,7 @@ const UI_STRINGS = {
 
 function readSavedState() {
   try {
-    return JSON.parse(localStorage.getItem("prayerPage1StateV3") || "{}");
+    return JSON.parse(localStorage.getItem("prayerPage1StateV4") || "{}");
   } catch (_) {
     return {};
   }
@@ -811,7 +810,7 @@ const $ = (id) => document.getElementById(id);
 
 function persistState() {
   try {
-    localStorage.setItem("prayerPage1StateV3", JSON.stringify({
+    localStorage.setItem("prayerPage1StateV4", JSON.stringify({
       lang,
       themeMode,
       hijriCalendarType,
@@ -831,6 +830,157 @@ function applyThemeMode() {
   if (themeMode === "mosque") document.body.classList.add("theme-mosque");
   document.querySelectorAll(".theme-choice").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.theme === themeMode);
+  });
+}
+
+function populateCountryAndStateSelectors() {
+  const cSel = $("countrySelect");
+  const sSel = $("stateSelect");
+  cSel.innerHTML = "";
+
+  LOCATIONS_DATA.forEach((c) => {
+    const opt = document.createElement("option");
+    opt.value = c.code;
+    opt.textContent = c[lang] || c.ar;
+    if (c.code === selectedCountryCode) opt.selected = true;
+    cSel.appendChild(opt);
+  });
+
+  const cObj = LOCATIONS_DATA.find((c) => c.code === selectedCountryCode) || LOCATIONS_DATA[0];
+  sSel.innerHTML = "";
+  cObj.states.forEach((st, idx) => {
+    const opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = st[lang] || st.ar;
+    if (Math.abs(st.lat - selectedLocation.lat) < 0.02 && Math.abs(st.lon - selectedLocation.lon) < 0.02) {
+      opt.selected = true;
+    }
+    sSel.appendChild(opt);
+  });
+}
+
+function computeFallbackTimings(lat, lon, dateObj) {
+  const doy = Math.floor((dateObj - new Date(dateObj.getFullYear(), 0, 0)) / 86400000);
+  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos((2 * Math.PI * doy) / 365) - 0.032077 * Math.sin((2 * Math.PI * doy) / 365));
+  const noon = 720 - 4 * lon - eq + (-dateObj.getTimezoneOffset() / 60) * 60;
+  const fmt = (m) => {
+    const w = ((m % 1440) + 1440) % 1440;
+    return `${String(Math.floor(w / 60)).padStart(2, "0")}:${String(Math.floor(w % 60)).padStart(2, "0")}`;
+  };
+  const lr = (lat * Math.PI) / 180;
+  const dr = ((23.44 * Math.sin((2 * Math.PI * (doy - 81)) / 365)) * Math.PI) / 180;
+  const ch = Math.cos((90.833 * Math.PI) / 180) / (Math.cos(lr) * Math.cos(dr)) - Math.tan(lr) * Math.tan(dr);
+  const ha = (Math.acos(Math.max(-1, Math.min(1, ch))) * 180) / Math.PI;
+  const sr = noon - ha * 4;
+  const ss = noon + ha * 4;
+  return {
+    Fajr: fmt(sr - 85),
+    Sunrise: fmt(sr),
+    Dhuhr: fmt(noon + 2),
+    Asr: fmt(noon + 195),
+    Maghrib: fmt(ss + 2),
+    Isha: fmt(ss + 80)
+  };
+}
+
+function formatHeaderDates(now) {
+  const gregLocale = lang === "fr" ? "fr-FR" : (lang === "en" ? "en-US" : "ar-DZ");
+  const greg = now.toLocaleDateString(gregLocale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  let hijri = "";
+  try {
+    const hijriBase = lang === "fr" ? "fr-FR" : (lang === "en" ? "en-US" : "ar-SA");
+    hijri = new Intl.DateTimeFormat(`${hijriBase}-u-ca-${hijriCalendarType}`, { day: "numeric", month: "long", year: "numeric" }).format(now);
+  } catch (_) {
+    hijri = "";
+  }
+  $("gregorianDateTxt").textContent = greg;
+  $("hijriDateTxt").textContent = hijri;
+}
+
+function renderPrayersList(timings) {
+  baseTimings = timings;
+  const now = new Date();
+  formatHeaderDates(now);
+
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  let nextIdx = 0;
+  let nextDt = null;
+  for (let i = 0; i < PRAYERS.length; i++) {
+    const raw = (timings[PRAYERS[i].key] || "00:00").split(" ")[0];
+    const [h, m] = raw.split(":").map(Number);
+    const dt = new Date();
+    dt.setHours(h || 0, m || 0, 0, 0);
+    if (dt > now) {
+      nextIdx = i;
+      nextDt = dt;
+      break;
+    }
+  }
+  if (!nextDt) {
+    const raw0 = (timings[PRAYERS[0].key] || "00:00").split(" ")[0];
+    const [h0, m0] = raw0.split(":").map(Number);
+    nextDt = new Date();
+    nextDt.setDate(nextDt.getDate() + 1);
+    nextDt.setHours(h0 || 0, m0 || 0, 0, 0);
+  }
+
+  const stack = $("prayersStack");
+  stack.innerHTML = "";
+
+  PRAYERS.forEach((p, idx) => {
+    const clock = (timings[p.key] || "00:00").split(" ")[0];
+    const isNext = idx === nextIdx && !p.isSunrise;
+    const assignedSound = prayerSoundMap[p.key] || defaultSoundId;
+    const isSilent = assignedSound === "silent_mode";
+
+    const card = document.createElement("div");
+    card.className = "prayer-card" + (isNext ? " active-now" : "") + (p.isSunrise ? " sunrise-row" : "");
+
+    const left = document.createElement("div");
+    left.className = "p-left";
+
+    if (!p.isSunrise) {
+      const circle = document.createElement("span");
+      circle.className = "p-circle";
+      left.appendChild(circle);
+    }
+
+    const title = document.createElement("span");
+    title.className = "p-title";
+    title.textContent = p[lang] || p.ar;
+    left.appendChild(title);
+
+    if (isNext) {
+      const remSec = Math.max(0, Math.floor((nextDt - now) / 1000));
+      const hh = String(Math.floor(remSec / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((remSec % 3600) / 60)).padStart(2, "0");
+      const tag = document.createElement("span");
+      tag.className = "p-tag";
+      tag.textContent = `${s.nextTag} • ${s.remPrefix}${hh}:${mm}`;
+      left.appendChild(tag);
+    }
+
+    const right = document.createElement("div");
+    right.className = "p-right";
+
+    const timeEl = document.createElement("span");
+    timeEl.className = "p-clock";
+    timeEl.textContent = clock;
+    right.appendChild(timeEl);
+
+    const bafBtn = document.createElement("button");
+    bafBtn.type = "button";
+    bafBtn.className = "baf-btn" + (isSilent ? " silent" : "");
+    bafBtn.title = "BAF / Sound";
+    bafBtn.innerHTML = isSilent
+      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+    bafBtn.addEventListener("click", () => openSoundModal(p));
+    right.appendChild(bafBtn);
+
+    card.appendChild(left);
+    card.appendChild(right);
+    stack.appendChild(card);
   });
 }
 
@@ -875,30 +1025,98 @@ function applyLanguageUI() {
   if (baseTimings) renderPrayersList(baseTimings);
 }
 
-function populateCountryAndStateSelectors() {
-  const cSel = $("countrySelect");
-  const sSel = $("stateSelect");
-  cSel.innerHTML = "";
+function stopSoundPlayback() {
+  audioTimers.forEach((id) => clearTimeout(id));
+  audioTimers = [];
+  if (audioCtx) {
+    try { audioCtx.close(); } catch (_) {}
+    audioCtx = null;
+  }
+  $("adhanAudioEl").pause();
+  $("adhanAudioEl").currentTime = 0;
+}
 
-  LOCATIONS_DATA.forEach((c) => {
-    const opt = document.createElement("option");
-    opt.value = c.code;
-    opt.textContent = c[lang] || c.ar;
-    if (c.code === selectedCountryCode) opt.selected = true;
-    cSel.appendChild(opt);
+function playNotesSequence(notes) {
+  stopSoundPlayback();
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  const ctx = new Ctx();
+  audioCtx = ctx;
+  let offsetSec = 0;
+  notes.forEach(([freq, dur, gap]) => {
+    const id = setTimeout(() => {
+      if (!audioCtx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.22, ctx.currentTime + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur + 0.04);
+    }, offsetSec * 1000);
+    audioTimers.push(id);
+    offsetSec += dur + gap;
   });
+}
 
-  const cObj = LOCATIONS_DATA.find((c) => c.code === selectedCountryCode) || LOCATIONS_DATA[0];
-  sSel.innerHTML = "";
-  cObj.states.forEach((st, idx) => {
-    const opt = document.createElement("option");
-    opt.value = String(idx);
-    opt.textContent = st[lang] || st.ar;
-    if (Math.abs(st.lat - selectedLocation.lat) < 0.02 && Math.abs(st.lon - selectedLocation.lon) < 0.02) {
-      opt.selected = true;
+function playSoundById(soundId) {
+  const item = SOUND_CATALOG.find((x) => x.id === soundId) || SOUND_CATALOG[0];
+  if (item.type === "silent") return;
+  if (item.type === "file" && $("adhanAudioEl").src) {
+    stopSoundPlayback();
+    $("adhanAudioEl").play().catch(() => {});
+    return;
+  }
+  if (item.notes) playNotesSequence(item.notes);
+}
+
+function renderSoundOptionsList() {
+  const currentSel = prayerSoundMap[activeModalPrayerKey] || defaultSoundId;
+  const box = $("soundOptionsList");
+  box.innerHTML = "";
+
+  SOUND_CATALOG.forEach((opt) => {
+    const row = document.createElement("div");
+    row.className = "sound-option" + (opt.id === currentSel ? " selected" : "");
+    row.innerHTML = `<span>${opt[lang] || opt.ar}</span><span>${opt.id === currentSel ? "✓" : ""}</span>`;
+    row.addEventListener("click", () => {
+      prayerSoundMap[activeModalPrayerKey] = opt.id;
+      defaultSoundId = opt.id;
+      persistState();
+      renderSoundOptionsList();
+      if (baseTimings) renderPrayersList(baseTimings);
+      playSoundById(opt.id);
+    });
+    box.appendChild(row);
+  });
+}
+
+function openSoundModal(prayerObj) {
+  activeModalPrayerKey = prayerObj.key;
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  $("modalTitleTxt").textContent = s.modalPrefix + (prayerObj[lang] || prayerObj.ar);
+  renderSoundOptionsList();
+  $("soundModal").classList.add("open");
+}
+
+async function fetchAndRenderTimings() {
+  const now = new Date();
+  renderPrayersList(computeFallbackTimings(selectedLocation.lat, selectedLocation.lon, now));
+  const dd = String(now.getDate()).padStart(2, "0");
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const yyyy = now.getFullYear();
+  try {
+    const res = await fetch(`https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${selectedLocation.lat}&longitude=${selectedLocation.lon}&method=${authorityMethod}`);
+    if (!res.ok) return;
+    const json = await res.json();
+    if (json.data && json.data.timings) {
+      renderPrayersList(json.data.timings);
     }
-    sSel.appendChild(opt);
-  });
+  } catch (_) {}
 }
 
 $("nextAdBtn").addEventListener("click", () => {
@@ -999,83 +1217,6 @@ $("gpsBtn").addEventListener("click", () => {
   );
 });
 
-function stopSoundPlayback() {
-  audioTimers.forEach((id) => clearTimeout(id));
-  audioTimers = [];
-  if (audioCtx) {
-    try { audioCtx.close(); } catch (_) {}
-    audioCtx = null;
-  }
-  $("adhanAudioEl").pause();
-  $("adhanAudioEl").currentTime = 0;
-}
-
-function playNotesSequence(notes) {
-  stopSoundPlayback();
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  const ctx = new Ctx();
-  audioCtx = ctx;
-  let offsetSec = 0;
-  notes.forEach(([freq, dur, gap]) => {
-    const id = setTimeout(() => {
-      if (!audioCtx) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, ctx.currentTime);
-      gain.gain.setValueAtTime(0.001, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.22, ctx.currentTime + 0.06);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + dur + 0.04);
-    }, offsetSec * 1000);
-    audioTimers.push(id);
-    offsetSec += dur + gap;
-  });
-}
-
-function playSoundById(soundId) {
-  const item = SOUND_CATALOG.find((x) => x.id === soundId) || SOUND_CATALOG[0];
-  if (item.type === "silent") return;
-  if (item.type === "file" && $("adhanAudioEl").src) {
-    stopSoundPlayback();
-    $("adhanAudioEl").play().catch(() => {});
-    return;
-  }
-  if (item.notes) playNotesSequence(item.notes);
-}
-
-function openSoundModal(prayerObj) {
-  activeModalPrayerKey = prayerObj.key;
-  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
-  $("modalTitleTxt").textContent = s.modalPrefix + (prayerObj[lang] || prayerObj.ar);
-  renderSoundOptionsList();
-  $("soundModal").classList.add("open");
-}
-
-function renderSoundOptionsList() {
-  const currentSel = prayerSoundMap[activeModalPrayerKey] || defaultSoundId;
-  const box = $("soundOptionsList");
-  box.innerHTML = "";
-
-  SOUND_CATALOG.forEach((opt) => {
-    const row = document.createElement("div");
-    row.className = "sound-option" + (opt.id === currentSel ? " selected" : "");
-    row.innerHTML = `<span>${opt[lang] || opt.ar}</span><span>${opt.id === currentSel ? "✓" : ""}</span>`;
-    row.addEventListener("click", () => {
-      prayerSoundMap[activeModalPrayerKey] = opt.id;
-      defaultSoundId = opt.id;
-      persistState();
-      renderSoundOptionsList();
-      renderPrayersList(baseTimings);
-      playSoundById(opt.id);
-    });
-    box.appendChild(row);
-  });
-}
-
 $("closeModalBtn").addEventListener("click", () => $("soundModal").classList.remove("open"));
 $("testPlayBtn").addEventListener("click", () => {
   const cur = prayerSoundMap[activeModalPrayerKey] || defaultSoundId;
@@ -1093,148 +1234,8 @@ $("audioFileInput").addEventListener("change", (e) => {
   $("uploadedFileNameTxt").textContent = uploadedFileName;
   persistState();
   renderSoundOptionsList();
-  renderPrayersList(baseTimings);
+  if (baseTimings) renderPrayersList(baseTimings);
 });
-
-function computeFallbackTimings(lat, lon, dateObj) {
-  const doy = Math.floor((dateObj - new Date(dateObj.getFullYear(), 0, 0)) / 86400000);
-  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos((2 * Math.PI * doy) / 365) - 0.032077 * Math.sin((2 * Math.PI * doy) / 365));
-  const noon = 720 - 4 * lon - eq + (-dateObj.getTimezoneOffset() / 60) * 60;
-  const fmt = (m) => {
-    const w = ((m % 1440) + 1440) % 1440;
-    return `${String(Math.floor(w / 60)).padStart(2, "0")}:${String(Math.floor(w % 60)).padStart(2, "0")}`;
-  };
-  const lr = (lat * Math.PI) / 180;
-  const dr = ((23.44 * Math.sin((2 * Math.PI * (doy - 81)) / 365)) * Math.PI) / 180;
-  const ch = Math.cos((90.833 * Math.PI) / 180) / (Math.cos(lr) * Math.cos(dr)) - Math.tan(lr) * Math.tan(dr);
-  const ha = (Math.acos(Math.max(-1, Math.min(1, ch))) * 180) / Math.PI;
-  const sr = noon - ha * 4;
-  const ss = noon + ha * 4;
-  return {
-    Fajr: fmt(sr - 85),
-    Sunrise: fmt(sr),
-    Dhuhr: fmt(noon + 2),
-    Asr: fmt(noon + 195),
-    Maghrib: fmt(ss + 2),
-    Isha: fmt(ss + 80)
-  };
-}
-
-function formatHeaderDates(now) {
-  const gregLocale = lang === "fr" ? "fr-FR" : (lang === "en" ? "en-US" : "ar-DZ");
-  const hijriBase = lang === "fr" ? "fr-FR" : (lang === "en" ? "en-US" : "ar-SA");
-  const hijriLocale = `${hijriBase}-u-ca-${hijriCalendarType}`;
-  const greg = now.toLocaleDateString(gregLocale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  let hijri = "";
-  try {
-    hijri = new Intl.DateTimeFormat(hijriLocale, { day: "numeric", month: "long", year: "numeric" }).format(now);
-  } catch (_) {}
-  $("gregorianDateTxt").textContent = greg;
-  $("hijriDateTxt").textContent = hijri;
-}
-
-function renderPrayersList(timings) {
-  baseTimings = timings;
-  const now = new Date();
-  formatHeaderDates(now);
-
-  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
-  let nextIdx = 0;
-  let nextDt = null;
-  for (let i = 0; i < PRAYERS.length; i++) {
-    const raw = (timings[PRAYERS[i].key] || "00:00").split(" ")[0];
-    const [h, m] = raw.split(":").map(Number);
-    const dt = new Date();
-    dt.setHours(h || 0, m || 0, 0, 0);
-    if (dt > now) {
-      nextIdx = i;
-      nextDt = dt;
-      break;
-    }
-  }
-  if (!nextDt) {
-    const raw0 = (timings[PRAYERS[0].key] || "00:00").split(" ")[0];
-    const [h0, m0] = raw0.split(":").map(Number);
-    nextDt = new Date();
-    nextDt.setDate(nextDt.getDate() + 1);
-    nextDt.setHours(h0 || 0, m0 || 0, 0, 0);
-  }
-
-  const stack = $("prayersStack");
-  stack.innerHTML = "";
-
-  PRAYERS.forEach((p, idx) => {
-    const clock = (timings[p.key] || "00:00").split(" ")[0];
-    const isNext = idx === nextIdx && !p.isSunrise;
-    const assignedSound = prayerSoundMap[p.key] || defaultSoundId;
-    const isSilent = assignedSound === "silent_mode";
-
-    const card = document.createElement("div");
-    card.className = "prayer-card" + (isNext ? " active-now" : "") + (p.isSunrise ? " sunrise-row" : "");
-
-    const left = document.createElement("div");
-    left.className = "p-left";
-
-    if (!p.isSunrise) {
-      const circle = document.createElement("span");
-      circle.className = "p-circle";
-      left.appendChild(circle);
-    }
-
-    const title = document.createElement("span");
-    title.className = "p-title";
-    title.textContent = p[lang] || p.ar;
-    left.appendChild(title);
-
-    if (isNext) {
-      const remSec = Math.max(0, Math.floor((nextDt - now) / 1000));
-      const hh = String(Math.floor(remSec / 3600)).padStart(2, "0");
-      const mm = String(Math.floor((remSec % 3600) / 60)).padStart(2, "0");
-      const tag = document.createElement("span");
-      tag.className = "p-tag";
-      tag.textContent = `${s.nextTag} • ${s.remPrefix}${hh}:${mm}`;
-      left.appendChild(tag);
-    }
-
-    const right = document.createElement("div");
-    right.className = "p-right";
-
-    const timeEl = document.createElement("span");
-    timeEl.className = "p-clock";
-    timeEl.textContent = clock;
-    right.appendChild(timeEl);
-
-    const bafBtn = document.createElement("button");
-    bafBtn.type = "button";
-    bafBtn.className = "baf-btn" + (isSilent ? " silent" : "");
-    bafBtn.title = "BAF / Sound";
-    bafBtn.innerHTML = isSilent
-      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
-      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
-    bafBtn.addEventListener("click", () => openSoundModal(p));
-    right.appendChild(bafBtn);
-
-    card.appendChild(left);
-    card.appendChild(right);
-    stack.appendChild(card);
-  });
-}
-
-async function fetchAndRenderTimings() {
-  const now = new Date();
-  renderPrayersList(computeFallbackTimings(selectedLocation.lat, selectedLocation.lon, now));
-  const dd = String(now.getDate()).padStart(2, "0");
-  const mm = String(now.getMonth() + 1).padStart(2, "0");
-  const yyyy = now.getFullYear();
-  try {
-    const res = await fetch(`https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${selectedLocation.lat}&longitude=${selectedLocation.lon}&method=${authorityMethod}`);
-    if (!res.ok) return;
-    const json = await res.json();
-    if (json.data && json.data.timings) {
-      renderPrayersList(json.data.timings);
-    }
-  } catch (_) {}
-}
 
 setInterval(() => {
   if (baseTimings) renderPrayersList(baseTimings);
