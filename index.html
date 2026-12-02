@@ -114,15 +114,18 @@ body.theme-blue .bg-canvas {
   gap: 10px;
 }
 
-/* شريط الإشهار مع شعاع ضوئي يدور بدقة على الإطار الخارجي */
+/* شريط الإشهار بارتفاع أكبر وهالة ضوئية ملونة تدور على الإطار مثل الفيديو */
 .meteor-ad-wrap {
   position: relative;
-  border-radius: 15px;
+  border-radius: 18px;
   background: var(--card);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
   flex-shrink: 0;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
 }
 
 .meteor-svg {
@@ -143,23 +146,24 @@ body.theme-blue .bg-canvas {
 
 .meteor-glow {
   fill: none;
-  stroke: rgba(203, 213, 225, 0.65);
-  stroke-width: 3.8;
+  stroke: url(#geminiAuraGrad);
+  stroke-width: 5.5;
   stroke-linecap: round;
-  stroke-dasharray: 16 84;
+  stroke-dasharray: 28 72;
   stroke-dashoffset: 100;
-  filter: blur(2.2px);
-  animation: borderRun 3.6s linear infinite;
+  opacity: 0.78;
+  filter: blur(4px);
+  animation: borderRun 3.8s linear infinite;
 }
 
 .meteor-beam {
   fill: none;
-  stroke: #e2e8f0;
-  stroke-width: 2;
+  stroke: url(#geminiAuraGrad);
+  stroke-width: 2.3;
   stroke-linecap: round;
-  stroke-dasharray: 14 86;
+  stroke-dasharray: 24 76;
   stroke-dashoffset: 100;
-  animation: borderRun 3.6s linear infinite;
+  animation: borderRun 3.8s linear infinite;
 }
 
 @keyframes borderRun {
@@ -170,33 +174,34 @@ body.theme-blue .bg-canvas {
 .meteor-ad-inner {
   position: relative;
   z-index: 1;
-  border-radius: 15px;
-  padding: 8px 10px;
+  width: 100%;
+  border-radius: 18px;
+  padding: 16px 13px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
 }
 
 .ad-badge {
   background: var(--silver);
   color: #0b241c;
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-size: 0.7rem;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 0.72rem;
   font-weight: 800;
   flex-shrink: 0;
 }
 
 .ad-text {
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--txt);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffffff;
   flex: 1;
   min-width: 0;
   text-align: center;
-  white-space: nowrap;
+  line-height: 1.35;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -245,17 +250,18 @@ body.theme-blue .bg-canvas {
 }
 
 .gear-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: var(--soft);
-  border: 1px solid var(--silver);
-  color: var(--silver);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.6px solid rgba(255, 255, 255, 0.88);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
 }
 
 select, button {
@@ -355,14 +361,30 @@ button.gps-btn {
 }
 
 .p-tag {
-  font-size: 0.68rem;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--acc);
-  color: #ffffff;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  padding: 0;
   white-space: nowrap;
   flex-shrink: 0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.p-tag-lbl {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.p-tag-num {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: #ffffff;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.4px;
 }
 
 .p-right {
@@ -534,9 +556,18 @@ body.theme-blue .modal-panel {
 <div class="app">
   <div class="meteor-ad-wrap">
     <svg class="meteor-svg" aria-hidden="true">
-      <rect class="meteor-track" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="14" ry="14" pathLength="100"></rect>
-      <rect class="meteor-glow" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="14" ry="14" pathLength="100"></rect>
-      <rect class="meteor-beam" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="14" ry="14" pathLength="100"></rect>
+      <defs>
+        <linearGradient id="geminiAuraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#4285f4" />
+          <stop offset="28%" stop-color="#a855f7" />
+          <stop offset="52%" stop-color="#ea4335" />
+          <stop offset="76%" stop-color="#fbbc05" />
+          <stop offset="100%" stop-color="#34a853" />
+        </linearGradient>
+      </defs>
+      <rect class="meteor-track" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="17" ry="17" pathLength="100"></rect>
+      <rect class="meteor-glow" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="17" ry="17" pathLength="100"></rect>
+      <rect class="meteor-beam" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="17" ry="17" pathLength="100"></rect>
     </svg>
     <div class="meteor-ad-inner">
       <span class="ad-badge" id="adTag">إشهار</span>
@@ -552,7 +583,7 @@ body.theme-blue .modal-panel {
         <div class="hijri-sub" id="hijriDateTxt">...</div>
       </div>
       <button type="button" class="gear-btn" id="openSettingsBtn" aria-label="Settings">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="12" cy="12" r="3"/>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
         </svg>
@@ -825,7 +856,7 @@ const UI_STRINGS = {
 
 function readSavedState() {
   try {
-    return JSON.parse(localStorage.getItem("prayerPage1StateV9") || localStorage.getItem("prayerPage1StateV8") || "{}");
+    return JSON.parse(localStorage.getItem("prayerPage1StateV11") || localStorage.getItem("prayerPage1StateV10") || localStorage.getItem("prayerPage1StateV9") || localStorage.getItem("prayerPage1StateV8") || "{}");
   } catch (_) {
     return {};
   }
@@ -869,7 +900,7 @@ function setText(id, val) {
 
 function persistState() {
   try {
-    localStorage.setItem("prayerPage1StateV9", JSON.stringify({
+    localStorage.setItem("prayerPage1StateV11", JSON.stringify({
       lang,
       themeMode,
       hijriDayOffset,
@@ -1040,9 +1071,10 @@ function renderPrayersList(timings) {
       const remSec = Math.max(0, Math.floor((nextDt - now) / 1000));
       const hh = String(Math.floor(remSec / 3600)).padStart(2, "0");
       const mm = String(Math.floor((remSec % 3600) / 60)).padStart(2, "0");
+      const ss = String(remSec % 60).padStart(2, "0");
       const tag = document.createElement("span");
       tag.className = "p-tag";
-      tag.textContent = `${s.nextTag} • ${s.remPrefix}${hh}:${mm}`;
+      tag.innerHTML = `<span class="p-tag-lbl">${s.remPrefix.trim()}</span><span class="p-tag-num">${hh}:${mm}:${ss}</span>`;
       left.appendChild(tag);
     }
 
