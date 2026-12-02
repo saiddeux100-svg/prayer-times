@@ -1140,37 +1140,6 @@ html[dir="ltr"] .back-arrow-glyph {
   line-height: 1.6;
 }
 
-/* الشريط الثابت أسفل السورة لزر "إعدادات المصحف" وتشغيل التلاوة */
-.reader-bottom-bar {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 440px;
-  z-index: 82;
-  background: var(--card);
-  border-top: 1px solid var(--bdr);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.35);
-}
-
-@keyframes slideUpBar {
-  from { transform: translate(-50%, 100%); opacity: 0; }
-  to { transform: translate(-50%, 0); opacity: 1; }
-}
-
-.reader-bottom-bar.open {
-  display: flex;
-  animation: slideUpBar 0.2s ease-out;
-}
-
 /* أيقونة الإعدادات العائمة أسفل اليسار (-15%: 37px) */
 .reader-fab-btn {
   position: fixed;
@@ -1266,35 +1235,7 @@ html[dir="ltr"] .back-arrow-glyph {
   display: inline-flex;
 }
 
-.mushaf-settings-trigger {
-  flex: 1;
-  background: #0f8a5f;
-  color: #ffffff;
-  border: none;
-  border-radius: 13px;
-  padding: 11px 14px;
-  font-size: 0.88rem;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  box-shadow: 0 4px 14px rgba(15, 138, 95, 0.35);
-}
 
-.reader-bar-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: var(--soft);
-  border: 1px solid var(--bdr);
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.92rem;
-  flex-shrink: 0;
-}
 
 /* ================= نافذة إعدادات المصحف السفلية (3 تبويبات مثل الصور) ================= */
 .q-sheet-overlay {
@@ -1622,6 +1563,21 @@ html[dir="ltr"] .back-arrow-glyph {
   font-weight: 800;
 }
 
+.qs-stop-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 13px;
+  padding: 10px;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
 /* شريط التنقل السفلي الرئيسي (الصلاة / المصحف) */
 .bottom-nav {
   position: fixed;
@@ -1636,9 +1592,9 @@ html[dir="ltr"] .back-arrow-glyph {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
-  gap: 6px;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px));
+  gap: 4px;
   box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.32);
 }
 
@@ -2086,16 +2042,349 @@ html[dir="ltr"] .back-arrow-glyph {
 .nav-item {
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 13px;
-  padding: 7px 6px;
+  border-radius: 12px;
+  padding: 6px 3px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
   color: var(--mut);
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ================= الصفحة الرابعة: التقويم والأدوات (المزيد) ================= */
+.p4-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.p4-tab-btn {
+  padding: 8px 3px;
+  border-radius: 11px;
+  background: var(--soft);
+  border: 1px solid var(--bdr);
+  color: var(--mut);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.16s ease;
+}
+
+.p4-tab-btn.active {
+  background: var(--acc);
+  color: #ffffff;
+  border-color: var(--next-bdr);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+.p4-pane {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.p4-pane.active {
+  display: flex;
+}
+
+.p4-card {
+  background: var(--card);
+  border: 1px solid var(--bdr);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.event-hero {
+  border-color: var(--next-bdr);
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.22), var(--card));
+}
+
+.event-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.event-days-pill {
+  background: var(--acc);
+  color: #ffffff;
+  border: 1px solid var(--next-bdr);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.white-days-strip {
+  background: var(--soft);
+  border: 1px dashed var(--silver);
+  border-radius: 11px;
+  padding: 7px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--silver);
+  line-height: 1.45;
+}
+
+.cal-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cal-month-title {
+  text-align: center;
+  flex: 1;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-dow {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--mut);
+  padding: 3px 0;
+}
+
+.cal-day-cell {
+  border-radius: 10px;
+  background: var(--soft);
+  border: 1px solid transparent;
+  padding: 5px 2px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  position: relative;
+}
+
+.cal-day-cell.empty {
+  background: transparent;
+  cursor: default;
+}
+
+.cal-day-cell.today {
+  background: rgba(22, 163, 74, 0.28);
+  border-color: var(--next-bdr);
+}
+
+.cal-day-cell.selected {
+  box-shadow: inset 0 0 0 1.5px #ffffff;
+}
+
+.cal-day-cell.white-day::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #facc15;
+  position: absolute;
+  top: 3px;
+  right: 3px;
+}
+
+.cal-g-num {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.cal-h-num {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--mut);
+  line-height: 1.1;
+}
+
+.imsak-table-wrap {
+  width: 100%;
+  max-height: 280px;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid var(--bdr);
+}
+
+.imsak-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.imsak-table th {
+  position: sticky;
+  top: 0;
+  background: var(--soft);
+  color: var(--silver);
+  padding: 7px 3px;
+  font-weight: 800;
+  border-bottom: 1px solid var(--bdr);
+}
+
+.imsak-table td {
+  padding: 6px 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--txt);
+  font-weight: 700;
+}
+
+.imsak-table tr.imsak-today td {
+  background: rgba(22, 163, 74, 0.28);
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.khatmah-bar-track {
+  width: 100%;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.khatmah-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+  transition: width 0.25s ease;
+}
+
+.khatmah-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.khatmah-preset-btn.active {
+  background: var(--acc);
+  color: #ffffff;
+  border-color: var(--next-bdr);
+}
+
+.names-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.name-card {
+  background: var(--card);
+  border: 1px solid var(--bdr);
+  border-radius: 14px;
+  padding: 11px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  backdrop-filter: blur(8px);
+}
+
+.name-num {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--mut);
+  background: var(--soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.name-ar {
+  font-family: "Amiri", "Scheherazade New", serif;
+  font-size: 1.42rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.name-tr {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--next-bdr);
+}
+
+.name-meaning {
+  font-size: 0.72rem;
+  color: var(--silver);
+  line-height: 1.38;
+}
+
+.zakat-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.zakat-field label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--silver);
+}
+
+.zakat-field input,
+.zakat-field select {
+  width: 100%;
+  padding: 9px 10px;
+  font-size: 0.84rem;
+}
+
+.zakat-result-box {
+  background: var(--soft);
+  border: 1.5px solid var(--bdr);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zakat-result-box.due {
+  border-color: var(--next-bdr);
+  background: rgba(22, 163, 74, 0.18);
+}
+
+.zakat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.zakat-amount-big {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #4ade80;
+  direction: ltr;
 }
 
 .nav-item.active {
@@ -2233,6 +2522,119 @@ body.theme-blue .modal-panel {
   color: var(--silver);
   display: block;
   cursor: pointer;
+}
+
+/* نافذة تنبيه تفعيل GPS / Localisation */
+.gps-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 12, 8, 0.80);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 130;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.gps-modal-overlay.open {
+  display: flex;
+}
+
+.gps-modal-card {
+  width: 100%;
+  max-width: 380px;
+  background: #0b261e;
+  color: var(--txt);
+  border: 1.6px solid var(--next-bdr);
+  border-radius: 20px;
+  padding: 18px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 11px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+body.theme-blue .gps-modal-card {
+  background: #062169;
+}
+
+.gps-modal-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(22, 163, 74, 0.22);
+  border: 1.6px solid var(--next-bdr);
+  color: var(--next-bdr);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gps-modal-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.gps-modal-desc {
+  font-size: 0.82rem;
+  color: var(--silver);
+  line-height: 1.6;
+}
+
+.gps-modal-status {
+  width: 100%;
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 11px;
+  line-height: 1.5;
+}
+
+.gps-modal-status.info {
+  display: block;
+  background: var(--soft);
+  border: 1px solid var(--bdr);
+  color: #ffffff;
+}
+
+.gps-modal-status.err {
+  display: block;
+  background: rgba(220, 38, 38, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.65);
+  color: #fecaca;
+}
+
+.gps-modal-status.ok {
+  display: block;
+  background: rgba(22, 163, 74, 0.24);
+  border: 1px solid var(--next-bdr);
+  color: #dcfce7;
+}
+
+.gps-modal-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.gps-modal-fallback {
+  width: 100%;
+  display: none;
+  padding: 9px 10px;
+  font-size: 0.78rem;
+}
+
+.gps-modal-fallback.show {
+  display: block;
 }
 </style>
 </head>
@@ -2492,10 +2894,210 @@ body.theme-blue .modal-panel {
       </div>
     </div>
   </section>
+
+  <!-- ================= الصفحة الرابعة: التقويم وأدوات المسلم (المزيد) ================= -->
+  <section class="page-section" id="pageMore">
+    <header class="top-header">
+      <div class="q-header-bar">
+        <div class="date-col">
+          <div class="gregorian-title" id="p4PageTitle">التقويم والأدوات</div>
+          <div class="hijri-sub" id="p4PageSub">المناسبات • الختمة • الأسماء • الزكاة</div>
+        </div>
+        <button type="button" class="gear-btn" id="openSettingsBtnMore" aria-label="Settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p4-tabs">
+        <button type="button" class="p4-tab-btn active" data-p4tab="cal" id="p4TabCal">التقويم</button>
+        <button type="button" class="p4-tab-btn" data-p4tab="khatmah" id="p4TabKhatmah">الختمة</button>
+        <button type="button" class="p4-tab-btn" data-p4tab="names" id="p4TabNames">الأسماء</button>
+        <button type="button" class="p4-tab-btn" data-p4tab="zakat" id="p4TabZakat">الزكاة</button>
+      </div>
+    </header>
+
+    <!-- التبويب 1: التقويم والمناسبات والإمساكية -->
+    <div class="p4-pane active" id="paneCal">
+      <div class="p4-card event-hero">
+        <div class="event-hero-top">
+          <div style="min-width:0;flex:1">
+            <div style="font-size:.72rem;color:var(--mut);font-weight:700" id="nextEventLbl">أقرب مناسبة إسلامية</div>
+            <div style="font-size:1.02rem;font-weight:800;color:#fff;margin-top:2px" id="nextEventName">...</div>
+            <div style="font-size:.74rem;color:var(--silver);margin-top:2px" id="nextEventDates">...</div>
+          </div>
+          <span class="event-days-pill" id="nextEventDays">--</span>
+        </div>
+        <div class="white-days-strip" id="whiteDaysBanner">...</div>
+      </div>
+
+      <div class="p4-card">
+        <div class="cal-nav-row">
+          <button type="button" id="calPrevMonthBtn" style="width:36px;height:36px;padding:0">‹</button>
+          <div class="cal-month-title">
+            <div style="font-size:.92rem;font-weight:800;color:#fff" id="calMonthGregLbl">...</div>
+            <div style="font-size:.74rem;color:var(--silver);font-weight:700" id="calMonthHijriLbl">...</div>
+          </div>
+          <button type="button" id="calNextMonthBtn" style="width:36px;height:36px;padding:0">›</button>
+        </div>
+        <div class="cal-grid" id="calGridBox"></div>
+        <div id="calSelectedDayInfo" style="font-size:.76rem;color:var(--silver);background:var(--soft);border-radius:11px;padding:8px 10px;line-height:1.5;text-align:center">...</div>
+      </div>
+
+      <div class="p4-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <strong style="font-size:.88rem;color:#fff" id="imsakTitleLbl">إمساكية الشهر</strong>
+          <span style="font-size:.72rem;color:var(--mut);font-weight:700" id="imsakLocLbl">...</span>
+        </div>
+        <div class="imsak-table-wrap">
+          <table class="imsak-table">
+            <thead>
+              <tr>
+                <th id="thDay">اليوم</th>
+                <th id="thFajr">الفجر</th>
+                <th id="thDhuhr">الظهر</th>
+                <th id="thAsr">العصر</th>
+                <th id="thMaghrib">المغرب</th>
+                <th id="thIsha">العشاء</th>
+              </tr>
+            </thead>
+            <tbody id="imsakTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- التبويب 2: متابع الختمة والورد اليومي -->
+    <div class="p4-pane" id="paneKhatmah">
+      <div class="p4-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <strong style="font-size:.94rem;color:#fff" id="khatmahTitleLbl">متابع ختم القرآن الكريم</strong>
+          <span class="event-days-pill" id="khatmahPctBadge">0%</span>
+        </div>
+
+        <div class="khatmah-bar-track">
+          <div class="khatmah-bar-fill" id="khatmahBarFill" style="width:0%"></div>
+        </div>
+
+        <div class="tasbih-stats-grid">
+          <div class="tasbih-stat-card">
+            <div class="tasbih-stat-lbl" id="khatmahReadLbl">الصفحات المقروءة</div>
+            <div class="tasbih-stat-val" id="khatmahReadVal">0 / 604</div>
+          </div>
+          <div class="tasbih-stat-card">
+            <div class="tasbih-stat-lbl" id="khatmahWirdLbl">الورد اليومي</div>
+            <div class="tasbih-stat-val" id="khatmahWirdVal">20</div>
+          </div>
+        </div>
+
+        <div class="white-days-strip" id="khatmahStatusTxt">...</div>
+
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:.76rem;color:var(--silver);font-weight:800" id="khatmahTargetDaysLbl">اختر مدة الختمة (بالأيام):</span>
+          <div class="khatmah-presets">
+            <button type="button" class="khatmah-preset-btn" data-kdays="15">15</button>
+            <button type="button" class="khatmah-preset-btn" data-kdays="30">30</button>
+            <button type="button" class="khatmah-preset-btn" data-kdays="60">60</button>
+            <button type="button" class="khatmah-preset-btn" data-kdays="90">90</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center">
+          <button type="button" class="gps-btn" id="khatmahDoneTodayBtn" style="padding:10px 8px;font-size:.82rem">✓ أتممت ورد اليوم</button>
+          <button type="button" id="khatmahMinusBtn" style="width:40px;height:38px;padding:0">-1</button>
+          <button type="button" id="khatmahPlusBtn" style="width:40px;height:38px;padding:0">+1</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:7px">
+          <button type="button" id="khatmahOpenQuranBtn">📖 فتح المصحف</button>
+          <button type="button" id="khatmahResetBtn">↺ ختمة جديدة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- التبويب 3: أسماء الله الحسنى (99) -->
+    <div class="p4-pane" id="paneNames">
+      <div class="p4-card" style="padding:10px">
+        <input type="search" id="namesSearchInput" class="q-search" placeholder="ابحث في أسماء الله الحسنى..." />
+      </div>
+      <div class="names-grid" id="namesGridBox"></div>
+    </div>
+
+    <!-- التبويب 4: حاسبة الزكاة وأقرب المساجد -->
+    <div class="p4-pane" id="paneZakat">
+      <div class="p4-card">
+        <strong style="font-size:.94rem;color:#fff" id="zakatTitleLbl">حاسبة الزكاة (2.5%)</strong>
+
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:8px">
+          <div class="zakat-field">
+            <label for="zakatCurrencySel" id="zakatCurrLbl">العملة</label>
+            <select id="zakatCurrencySel">
+              <option value="DZD">دج (DZD)</option>
+              <option value="EUR">€ (EUR)</option>
+              <option value="USD">$ (USD)</option>
+              <option value="SAR">ر.س (SAR)</option>
+            </select>
+          </div>
+          <div class="zakat-field">
+            <label for="zakatGoldPriceInp" id="zakatGoldPriceLbl">سعر غرام الذهب (عيار 24)</label>
+            <input type="number" id="zakatGoldPriceInp" min="0" step="any" value="15000" />
+          </div>
+        </div>
+
+        <div class="zakat-field">
+          <label for="zakatCashInp" id="zakatCashLbl">النقود والأرصدة البنكية</label>
+          <input type="number" id="zakatCashInp" min="0" step="any" placeholder="0" />
+        </div>
+
+        <div class="zakat-field">
+          <label for="zakatGoldValInp" id="zakatGoldValLbl">قيمة الذهب والفضة المدّخر</label>
+          <input type="number" id="zakatGoldValInp" min="0" step="any" placeholder="0" />
+        </div>
+
+        <div class="zakat-field">
+          <label for="zakatTradeInp" id="zakatTradeLbl">عروض التجارة والاستثمارات</label>
+          <input type="number" id="zakatTradeInp" min="0" step="any" placeholder="0" />
+        </div>
+
+        <div class="zakat-field">
+          <label for="zakatDebtsInp" id="zakatDebtsLbl">الديون المستحقة عليك (تُخصم)</label>
+          <input type="number" id="zakatDebtsInp" min="0" step="any" placeholder="0" />
+        </div>
+
+        <div class="zakat-result-box" id="zakatResultBox">
+          <div class="zakat-row">
+            <span id="zakatNisabLbl">النصاب (85 غ ذهب):</span>
+            <span id="zakatNisabVal" style="direction:ltr">0</span>
+          </div>
+          <div class="zakat-row">
+            <span id="zakatNetLbl">صافي المال الخاضع للزكاة:</span>
+            <span id="zakatNetVal" style="direction:ltr">0</span>
+          </div>
+          <div class="zakat-row" style="border-top:1px solid rgba(255,255,255,0.14);padding-top:7px;margin-top:2px">
+            <span id="zakatDueLbl">الزكاة الواجبة (2.5%):</span>
+            <span class="zakat-amount-big" id="zakatDueVal">0</span>
+          </div>
+          <div id="zakatStatusNote" style="font-size:.74rem;color:var(--silver);text-align:center;margin-top:2px">...</div>
+        </div>
+      </div>
+
+      <div class="p4-card">
+        <strong style="font-size:.94rem;color:#fff" id="mosquesTitleLbl">أقرب المساجد إليك</strong>
+        <div style="font-size:.78rem;color:var(--silver);line-height:1.5" id="mosquesDescLbl">ابحث عن أقرب المساجد على خرائط جوجل انطلاقاً من موقعك الحالي أو المدينة المختارة.</div>
+        <div class="qibla-loc-pill" id="mosquesLocPill">...</div>
+        <div class="qibla-actions">
+          <button type="button" class="gps-btn" id="openMosquesMapBtn">🕌 فتح أقرب المساجد</button>
+          <button type="button" id="mosquesGpsBtn">تحديث GPS</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- أيقونة الإعدادات العائمة أسفل اليسار -->
-<button type="button" class="reader-fab-btn" id="readerFabBtn" aria-label="إظهار الشريط السفلي">
+<button type="button" class="reader-fab-btn" id="readerFabBtn" aria-label="إعدادات المصحف">
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
     <circle cx="12" cy="12" r="3"/>
     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -2510,21 +3112,6 @@ body.theme-blue .modal-panel {
   <span id="readerPlayFabIcon">▶</span>
   <span id="readerPlayFabLbl">كامل السورة</span>
 </button>
-
-<!-- الشريط الثابت أسفل السورة المفتوحة: زر "إعدادات المصحف" + التحكم السريع -->
-<div class="reader-bottom-bar" id="readerBottomBar">
-  <button type="button" class="reader-bar-btn" id="readerPrevBtn" aria-label="Previous">‹</button>
-  <button type="button" class="reader-bar-btn" id="qPlayPauseBtn" aria-label="Play">▶</button>
-  <button type="button" class="mushaf-settings-trigger" id="openMushafSettingsBtn">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-      <circle cx="12" cy="12" r="3"/>
-      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-    </svg>
-    <span id="mushafSettingsBtnLbl">إعدادات المصحف</span>
-  </button>
-  <button type="button" class="reader-bar-btn" id="qStopAudioBtn" aria-label="Stop">⏹</button>
-  <button type="button" class="reader-bar-btn" id="readerNextBtn" aria-label="Next">›</button>
-</div>
 
 <!-- شريط التنقل السفلي الرئيسي بين الصفحة الأولى والثانية -->
 <nav class="bottom-nav" id="mainBottomNav" aria-label="Main Navigation">
@@ -2549,6 +3136,15 @@ body.theme-blue .modal-panel {
       <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
     </svg>
     <span id="navAdhkarLbl">الأذكار والقبلة</span>
+  </button>
+  <button type="button" class="nav-item" data-page="more" id="navMoreBtn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+    </svg>
+    <span id="navMoreLbl">المزيد</span>
   </button>
 </nav>
 
@@ -2753,6 +3349,7 @@ body.theme-blue .modal-panel {
               <span class="switch-slider"></span>
             </label>
           </div>
+          <button type="button" id="qsStopAudioBtn" class="qs-stop-btn">⏹ إيقاف التلاوة</button>
           <a id="qDownloadMp3Link" class="qs-dl-link" href="#" target="_blank" rel="noopener noreferrer">⬇ تحميل السورة كاملة (MP3)</a>
         </div>
       </div>
@@ -2827,6 +3424,27 @@ body.theme-blue .modal-panel {
       <button type="button" class="gps-btn" id="testPlayBtn">...</button>
       <button type="button" id="stopPlayBtn">...</button>
     </div>
+  </div>
+</div>
+
+
+<!-- نافذة تنبيه تفعيل GPS / Localisation قبل تحديد الموقع أو البحث عن أقرب مسجد -->
+<div class="gps-modal-overlay" id="gpsPromptModal" role="dialog" aria-modal="true" aria-labelledby="gpsModalTitle">
+  <div class="gps-modal-card">
+    <div class="gps-modal-icon" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/>
+        <circle cx="12" cy="11" r="2.5"/>
+      </svg>
+    </div>
+    <div class="gps-modal-title" id="gpsModalTitle">تفعيل الموقع الجغرافي (GPS / Localisation)</div>
+    <div class="gps-modal-desc" id="gpsModalDesc">...</div>
+    <div class="gps-modal-status" id="gpsModalStatus"></div>
+    <div class="gps-modal-actions">
+      <button type="button" class="gps-btn" id="gpsModalConfirmBtn">متابعة وتحديد الموقع</button>
+      <button type="button" id="gpsModalCancelBtn">إلغاء</button>
+    </div>
+    <button type="button" class="gps-modal-fallback" id="gpsModalFallbackBtn">فتح حسب المدينة المختارة</button>
   </div>
 </div>
 
@@ -3307,6 +3925,9 @@ const TASBIH_PHRASES = [
   { id: "salawat", ar: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ", fr: "Allahoumma salli 'ala Mouhammad", en: "Allahumma salli 'ala Muhammad" }
 ];
 
+const ALLAH_NAMES_99 = [[1, "الرَّحْمَنُ", "Ar-Rahman", "ذو الرحمة الواسعة لجميع خلقه", "Le Tout Miséricordieux", "The Entirely Merciful"], [2, "الرَّحِيمُ", "Ar-Rahim", "الرحيم بعباده المؤمنين", "Le Très Miséricordieux", "The Especially Merciful"], [3, "الْمَلِكُ", "Al-Malik", "المالك لكل شيء والمتصرف فيه", "Le Souverain", "The Sovereign"], [4, "الْقُدُّوسُ", "Al-Quddus", "المنزّه عن كل نقص وعيب", "Le Très Saint", "The Pure One"], [5, "السَّلَامُ", "As-Salam", "السالم من النقائص ومانح السلام", "La Source de Paix", "The Source of Peace"], [6, "الْمُؤْمِنُ", "Al-Mu'min", "الذي يؤمّن عباده ويصدق وعده", "Le Rassurant", "The Giver of Security"], [7, "الْمُهَيْمِنُ", "Al-Muhaymin", "الرقيب الحافظ لكل شيء", "Le Protecteur", "The Guardian"], [8, "الْعَزِيزُ", "Al-Aziz", "القوي الغالب الذي لا يُقهر", "Le Tout Puissant", "The Almighty"], [9, "الْجَبَّارُ", "Al-Jabbar", "الذي يجبر القلوب ويقهر الجبابرة", "Le Contraignant", "The Compeller"], [10, "الْمُتَكَبِّرُ", "Al-Mutakabbir", "المتعالي عن صفات الخلق", "L'Orgueilleux", "The Supreme"], [11, "الْخَالِقُ", "Al-Khaliq", "المبدع للمخلوقات من العدم", "Le Créateur", "The Creator"], [12, "الْبَارِئُ", "Al-Bari'", "الذي خلق الخلق بقدرته بلا مثال", "Le Producteur", "The Evolver"], [13, "الْمُصَوِّرُ", "Al-Musawwir", "الذي صوّر المخلوقات بأحسن صورة", "Le Façonneur", "The Fashioner"], [14, "الْغَفَّارُ", "Al-Ghaffar", "كثير المغفرة والستر لذنوب عباده", "Le Grand Pardonneur", "The Repeatedly Forgiving"], [15, "الْقَهَّارُ", "Al-Qahhar", "الذي خضعت له جميع المخلوقات", "Le Dominateur", "The Subduer"], [16, "الْوَهَّابُ", "Al-Wahhab", "كثير العطاء بلا عوض", "Le Donateur", "The Bestower"], [17, "الرَّزَّاقُ", "Ar-Razzaq", "المتكفل بأرزاق جميع المخلوقات", "Le Pourvoyeur", "The Provider"], [18, "الْفَتَّاحُ", "Al-Fattah", "الذي يفتح أبواب الرحمة والرزق", "Celui qui ouvre", "The Opener"], [19, "الْعَلِيمُ", "Al-Alim", "المحيط علمه بكل ظاهر وباطن", "L'Omniscient", "The All-Knowing"], [20, "الْقَابِضُ", "Al-Qabid", "الذي يقبض الرزق والأرواح بحكمته", "Celui qui restreint", "The Withholder"], [21, "الْبَاسِطُ", "Al-Basit", "الذي يوسع الرزق والرحمة لمن يشاء", "Celui qui étend", "The Extender"], [22, "الْخَافِضُ", "Al-Khafid", "الذي يخفض الظالمين والمتكبرين", "Celui qui abaisse", "The Abaser"], [23, "الرَّافِعُ", "Ar-Rafi'", "الذي يرفع درجات المؤمنين", "Celui qui élève", "The Exalter"], [24, "الْمُعِزُّ", "Al-Mu'izz", "الذي يهب العزة لمن يشاء من عباده", "Celui qui donne honneur", "The Honorer"], [25, "الْمُذِلُّ", "Al-Mudhill", "الذي يذل من استكبر عن طاعته", "Celui qui humilie", "The Humiliator"], [26, "السَّمِيعُ", "As-Sami'", "الذي يسمع كل الأصوات والهمسات", "L'Audient", "The All-Hearing"], [27, "الْبَصِيرُ", "Al-Basir", "الذي يرى كل شيء مهما دقّ", "Le Clairvoyant", "The All-Seeing"], [28, "الْحَكَمُ", "Al-Hakam", "الذي يحكم بالعدل ولا رادّ لحكمه", "Le Juge", "The Judge"], [29, "الْعَدْلُ", "Al-Adl", "المنزّه عن الظلم في قضائه وقدره", "Le Juste", "The Utterly Just"], [30, "اللَّطِيفُ", "Al-Latif", "البرّ بعباده العالم بدقائق الأمور", "Le Subtil", "The Subtle One"], [31, "الْخَبِيرُ", "Al-Khabir", "العالم ببواطن الأشياء وحقائقها", "Le Bien-Informé", "The All-Aware"], [32, "الْحَلِيمُ", "Al-Halim", "الذي لا يعاجل العصاة بالعقوبة", "L'Indulgent", "The Forbearing"], [33, "الْعَظِيمُ", "Al-Azim", "ذو العظمة المطلقة في ذاته وصفاته", "L'Immense", "The Magnificent"], [34, "الْغَفُورُ", "Al-Ghafur", "الواسع في مغفرته ورحمته", "Le Pardonneur", "The All-Forgiving"], [35, "الشَّكُورُ", "Ash-Shakur", "الذي يجزي على القليل بالثواب الجزيل", "Le Reconnaissant", "The Appreciative"], [36, "الْعَلِيُّ", "Al-Ali", "المرتفع فوق خلقه ذاتاً وقدراً", "Le Très-Haut", "The Most High"], [37, "الْكَبِيرُ", "Al-Kabir", "الأكبر من كل شيء في ذاته وعظمته", "Le Grand", "The Greatest"], [38, "الْحَفِيظُ", "Al-Hafiz", "الذي يحفظ الكون وعباده وأعمالهم", "Le Préservateur", "The Preserver"], [39, "الْمُقِيتُ", "Al-Muqit", "المتكفل بالأقوات والحافظ لها", "Le Nourricier", "The Sustainer"], [40, "الْحَسِيبُ", "Al-Hasib", "الكافي عباده والمحاسب لهم", "Celui qui demande compte", "The Reckoner"], [41, "الْجَلِيلُ", "Al-Jalil", "المتصف بصفات الجلال والكمال", "Le Majestueux", "The Majestic"], [42, "الْكَرِيمُ", "Al-Karim", "كثير الخير والعطاء بلا منّة", "Le Généreux", "The Generous"], [43, "الرَّقِيبُ", "Ar-Raqib", "المطلع على كل حركة وسكون", "L'Observateur", "The Watchful"], [44, "الْمُجِيبُ", "Al-Mujib", "الذي يجيب دعاء الداعين", "Celui qui exauce", "The Responsive"], [45, "الْوَاسِعُ", "Al-Wasi'", "الواسع في علمه ورحمته وغناه", "Le Vaste", "The All-Encompassing"], [46, "الْحَكِيمُ", "Al-Hakim", "الذي يضع كل شيء في موضعه بحكمة", "Le Sage", "The All-Wise"], [47, "الْوَدُودُ", "Al-Wadud", "المحب لعباده الصالحين والمحبوب لديهم", "Le Bien-Aimant", "The Loving"], [48, "الْمَجِيدُ", "Al-Majid", "ذو المجد والشرف والكرم الواسع", "Le Glorieux", "The Glorious"], [49, "الْبَاعِثُ", "Al-Ba'ith", "الذي يبعث الخلق للحساب يوم القيامة", "Celui qui ressuscite", "The Resurrector"], [50, "الشَّهِيدُ", "Ash-Shahid", "المطلع الحاضر الذي لا يغيب عنه شيء", "Le Témoin", "The Witness"], [51, "الْحَقُّ", "Al-Haqq", "الثابت وجوده وصدقه ووعده", "La Vérité", "The Truth"], [52, "الْوَكِيلُ", "Al-Wakil", "المتكفل بشؤون من توكل عليه", "Le Garant", "The Trustee"], [53, "الْقَوِيُّ", "Al-Qawiyy", "ذو القوة التامة التي لا يعتريها ضعف", "Le Fort", "The Strong"], [54, "الْمَتِينُ", "Al-Matin", "شديد القوة والقدرة والثبات", "Le Robuste", "The Firm"], [55, "الْوَلِيُّ", "Al-Waliyy", "الناصر والمعين لعباده المؤمنين", "Le Protecteur Allié", "The Protecting Friend"], [56, "الْحَمِيدُ", "Al-Hamid", "المستحق للحمد والثناء في كل حال", "Le Digne de Louange", "The Praiseworthy"], [57, "الْمُحْصِي", "Al-Muhsi", "الذي أحصى كل شيء عدداً وعلماً", "Celui qui dénombre", "The Accounter"], [58, "الْمُبْدِئُ", "Al-Mubdi'", "الذي بدأ خلق المخلوقات ابتداءً", "L'Initiateur", "The Originator"], [59, "الْمُعِيدُ", "Al-Mu'id", "الذي يعيد الخلق بعد فنائهم", "Celui qui recommence", "The Restorer"], [60, "الْمُحْيِي", "Al-Muhyi", "الذي يهب الحياة لمن يشاء", "Celui qui donne la vie", "The Giver of Life"], [61, "الْمُمِيتُ", "Al-Mumit", "الذي يقدّر الموت على كل حي", "Celui qui donne la mort", "The Creator of Death"], [62, "الْحَيُّ", "Al-Hayy", "الباقي بحياة أزلية أبدية كاملة", "Le Vivant", "The Ever-Living"], [63, "الْقَيُّومُ", "Al-Qayyum", "القائم بنفسه والمقيم لغيره", "Le Subsistant", "The Sustainer of All"], [64, "الْوَاجِدُ", "Al-Wajid", "الغني الذي لا يعوزه شيء", "Celui qui trouve", "The Finder"], [65, "الْمَاجِدُ", "Al-Majid", "ذو الكرم والمجد الرفيع", "Le Noble", "The Illustrious"], [66, "الْوَاحِدُ", "Al-Wahid", "المتفرد في ذاته وصفاته وألوهيته", "L'Unique", "The One"], [67, "الْأَحَدُ", "Al-Ahad", "المنفرد بالكمال الذي لا شريك له", "L'Un", "The Unique"], [68, "الصَّمَدُ", "As-Samad", "المقصود في الحوائج والغني عن كل أحد", "L'Absolu", "The Eternal Refuge"], [69, "الْقَادِرُ", "Al-Qadir", "المتمكن من فعل كل ما يشاء", "Le Capable", "The Able"], [70, "الْمُقْتَدِرُ", "Al-Muqtadir", "التام القدرة الذي لا يعجزه شيء", "Le Déterminant", "The Powerful"], [71, "الْمُقَدِّمُ", "Al-Muqaddim", "الذي يقدّم ما يشاء بحكمته", "Celui qui avance", "The Expediter"], [72, "الْمُؤَخِّرُ", "Al-Mu'akhkhir", "الذي يؤخّر ما يشاء بحكمته", "Celui qui retarde", "The Delayer"], [73, "الْأَوَّلُ", "Al-Awwal", "الذي ليس قبله شيء", "Le Premier", "The First"], [74, "الْآخِرُ", "Al-Akhir", "الباقي الذي ليس بعده شيء", "Le Dernier", "The Last"], [75, "الظَّاهِرُ", "Az-Zahir", "العالي فوق كل شيء والظاهر بآياته", "L'Apparent", "The Manifest"], [76, "الْبَاطِنُ", "Al-Batin", "القريب العالم بالسرائر ولا تدركه الأبصار", "Le Caché", "The Hidden"], [77, "الْوَالِي", "Al-Wali", "المالك المتصرف في أمور خلقه", "Le Gouverneur", "The Governor"], [78, "الْمُتَعَالِي", "Al-Muta'ali", "المنزّه عن صفات المخلوقين بعلوّه", "Le Sublime", "The Most Exalted"], [79, "الْبَرُّ", "Al-Barr", "المحسن العطوف على عباده", "Le Bienfaisant", "The Source of Goodness"], [80, "التَّوَّابُ", "At-Tawwab", "الذي يقبل توبة التائبين ويعفو عنهم", "L'Accueillant au repentir", "The Accepter of Repentance"], [81, "الْمُنْتَقِمُ", "Al-Muntaqim", "الذي يعاقب الظالمين بعدله", "Le Vengeur", "The Avenger"], [82, "الْعَفُوُّ", "Al-Afuww", "الذي يمحو السيئات ويتجاوز عنها", "L'Indulgent", "The Pardoner"], [83, "الرَّؤُوفُ", "Ar-Ra'uf", "شديد الرحمة واللطف بعباده", "Le Bienveillant", "The Compassionate"], [84, "مَالِكُ الْمُلْكِ", "Malik-ul-Mulk", "المالك للكون المتصرف فيه كيف يشاء", "Le Souverain du Royaume", "Owner of Sovereignty"], [85, "ذُو الْجَلَالِ وَالْإِكْرَامِ", "Dhul-Jalali wal-Ikram", "ذو العظمة والإحسان والفضل", "Détenteur de Majesté et Générosité", "Lord of Majesty and Bounty"], [86, "الْمُقْسِطُ", "Al-Muqsit", "العادل في حكمه والمنصف للمظلومين", "L'Équitable", "The Equitable"], [87, "الْجَامِعُ", "Al-Jami'", "الذي يجمع الناس ليوم لا ريب فيه", "Le Rassembleur", "The Gatherer"], [88, "الْغَنِيُّ", "Al-Ghaniyy", "المستغني عن جميع خلقه", "Le Riche", "The Self-Sufficient"], [89, "الْمُغْنِي", "Al-Mughni", "الذي يغني من يشاء من عباده", "Celui qui enrichit", "The Enricher"], [90, "الْمَانِعُ", "Al-Mani'", "الذي يمنع الضرّ ويمنع العطاء بحكمة", "Le Défenseur", "The Preventer"], [91, "الضَّارُّ", "Ad-Darr", "الذي يقدّر الضر والابتلاء بحكمته", "Celui qui éprouve", "The Distresser"], [92, "النَّافِعُ", "An-Nafi'", "الذي يقدّر النفع والخير لعباده", "Le Propice", "The Propitious"], [93, "النُّورُ", "An-Nur", "الهادي بنوره السماوات والأرض", "La Lumière", "The Light"], [94, "الْهَادِي", "Al-Hadi", "الذي يهدي عباده إلى الحق والصواب", "Le Guide", "The Guide"], [95, "الْبَدِيعُ", "Al-Badi'", "الذي أبدع الخلق على غير مثال سابق", "L'Inventeur", "The Incomparable"], [96, "الْبَاقِي", "Al-Baqi", "الدائم الذي لا يزول ولا يفنى", "Le Permanent", "The Everlasting"], [97, "الْوَارِثُ", "Al-Warith", "الباقي بعد فناء الخلق جميعاً", "L'Héritier", "The Inheritor"], [98, "الرَّشِيدُ", "Ar-Rashid", "المرشد لعباده إلى مصالحهم بحكمة", "Le Droit", "The Guide to the Right Path"], [99, "الصَّبُورُ", "As-Sabur", "الذي لا يعجّل العقوبة ويمهل عباده", "Le Patient", "The Patient"]];
+const ISLAMIC_EVENTS = [{"m": 1, "d": 1, "ar": "رأس السنة الهجرية", "fr": "Nouvel An Hégirien", "en": "Islamic New Year"}, {"m": 1, "d": 10, "ar": "يوم عاشوراء", "fr": "Jour d'Achoura", "en": "Day of Ashura"}, {"m": 3, "d": 12, "ar": "المولد النبوي الشريف", "fr": "Mawlid Ennabaoui", "en": "Prophet's Birthday"}, {"m": 7, "d": 27, "ar": "ذكرى الإسراء والمعراج", "fr": "Al-Isra wal-Mi'raj", "en": "Isra and Mi'raj"}, {"m": 8, "d": 15, "ar": "ليلة النصف من شعبان", "fr": "Mi-Chaabane", "en": "Mid-Sha'ban"}, {"m": 9, "d": 1, "ar": "غرة شهر رمضان المبارك", "fr": "1er jour de Ramadan", "en": "Start of Ramadan"}, {"m": 9, "d": 27, "ar": "ليلة القدر المباركة", "fr": "Nuit du Destin (Laylat al-Qadr)", "en": "Laylat al-Qadr"}, {"m": 10, "d": 1, "ar": "عيد الفطر المبارك", "fr": "Aïd el-Fitr", "en": "Eid al-Fitr"}, {"m": 12, "d": 9, "ar": "يوم عرفة", "fr": "Jour d'Arafat", "en": "Day of Arafah"}, {"m": 12, "d": 10, "ar": "عيد الأضحى المبارك", "fr": "Aïd el-Adha", "en": "Eid al-Adha"}];
+
 const UI_STRINGS = {
   ar: {
     dir: "rtl",
@@ -3437,7 +4058,66 @@ const UI_STRINGS = {
     qiblaSensorDenied: "لم يتم السماح بمستشعر البوصلة في هذا المتصفح",
     kmUnit: "كم",
     dirN: "ش", dirE: "ق", dirS: "ج", dirW: "غ",
-    dpFajr: "الصبح", dpDhuhr: "الظهر", dpAsr: "العصر", dpMaghrib: "المغرب", dpIsha: "العشاء"
+    dpFajr: "الصبح", dpDhuhr: "الظهر", dpAsr: "العصر", dpMaghrib: "المغرب", dpIsha: "العشاء",
+    navMore: "المزيد",
+    qsStopAudio: "⏹ إيقاف التلاوة",
+    p4Title: "التقويم والأدوات",
+    p4Sub: "المناسبات • الختمة • الأسماء • الزكاة",
+    p4TabCal: "التقويم",
+    p4TabKhatmah: "الختمة",
+    p4TabNames: "الأسماء",
+    p4TabZakat: "الزكاة",
+    nextEventLbl: "أقرب مناسبة إسلامية",
+    eventToday: "اليوم!",
+    daysLeftFmt: "متبقي {n} يوم",
+    whiteDayToday: "🌕 اليوم من الأيام البيض المباركة (يُستحب صيامها)",
+    whiteDayNext: "🌕 الأيام البيض القادمة (13-14-15 هجري) بعد {n} يوم",
+    imsakTitle: "إمساكية الشهر",
+    thDay: "اليوم",
+    thFajr: "الفجر",
+    thDhuhr: "الظهر",
+    thAsr: "العصر",
+    thMaghrib: "المغرب",
+    thIsha: "العشاء",
+    dowShort: ["أح","إث","ثل","أر","خم","جم","سب"],
+    khatmahTitle: "متابع ختم القرآن الكريم",
+    khatmahReadLbl: "الصفحات المقروءة",
+    khatmahWirdLbl: "الورد اليومي",
+    khatmahTargetDaysLbl: "اختر مدة الختمة (بالأيام):",
+    khatmahDoneBtn: "✓ أتممت ورد اليوم",
+    khatmahOpenBtn: "📖 فتح المصحف",
+    khatmahResetBtn: "↺ ختمة جديدة",
+    khatmahPageUnit: "صفحة/يوم",
+    khatmahDoneMsg: "🎉 ما شاء الله! أتممت الختمة كاملة (604 صفحة). تقبّل الله منك.",
+    khatmahRangeMsg: "وردك الحالي: من الصفحة {a} إلى {b} • متبقي {r} صفحة",
+    namesSearchPh: "ابحث في أسماء الله الحسنى (الاسم أو الرقم أو المعنى)...",
+    zakatTitle: "حاسبة الزكاة (2.5%)",
+    zakatCurrLbl: "العملة",
+    zakatGoldPriceLbl: "سعر غرام الذهب (عيار 24)",
+    zakatCashLbl: "النقود والأرصدة البنكية",
+    zakatGoldValLbl: "قيمة الذهب والفضة المدّخر",
+    zakatTradeLbl: "عروض التجارة والاستثمارات",
+    zakatDebtsLbl: "الديون المستحقة عليك (تُخصم)",
+    zakatNisabLbl: "النصاب (85 غ ذهب):",
+    zakatNetLbl: "صافي المال الخاضع للزكاة:",
+    zakatDueLbl: "الزكاة الواجبة (2.5%):",
+    zakatStatusDue: "✓ بلغ المال النصاب وتجب فيه الزكاة عند حولان الحول",
+    zakatStatusBelow: "المبلغ أقل من النصاب حالياً — لا تجب الزكاة",
+    mosquesTitle: "أقرب المساجد إليك",
+    mosquesDesc: "اعرض أقرب المساجد على خرائط جوجل انطلاقاً من موقعك الحالي أو المدينة المختارة.",
+    openMosquesBtn: "🕌 فتح أقرب المساجد",
+    gpsModalTitle: "تفعيل الموقع الجغرافي (GPS / Localisation)",
+    gpsModalDescLoc: "يرجى التأكد من تفعيل خدمة الموقع (GPS / Localisation) في إعدادات هاتفك أولاً، ثم اضغط على «متابعة» لتحديد موقعك بدقة.",
+    gpsModalDescMosques: "للبحث عن أقرب المساجد إليك بدقة، يرجى التأكد من تفعيل خدمة الموقع (GPS / Localisation) في هاتفك أولاً، ثم اضغط على «متابعة».",
+    gpsModalConfirm: "متابعة وتحديد الموقع",
+    gpsModalRetry: "إعادة المحاولة",
+    gpsModalCancel: "إلغاء",
+    gpsModalLocating: "جاري تحديد موقعك عبر GPS...",
+    gpsModalSuccess: "✓ تم تحديد موقعك بنجاح",
+    gpsModalFallbackMosques: "فتح الخريطة حسب المدينة المختارة",
+    gpsModalErrDenied: "تم رفض إذن الموقع. يرجى تفعيل (GPS / Localisation) والسماح للمتصفح بالوصول إلى الموقع ثم أعد المحاولة.",
+    gpsModalErrUnavailable: "تعذر تحديد الموقع حالياً. تأكد من تشغيل (GPS / Localisation) في شريط الإشعارات بالهاتف ثم أعد المحاولة.",
+    gpsModalErrUnsupported: "متصفحك لا يدعم تحديد الموقع عبر GPS."
   },
   fr: {
     dir: "ltr",
@@ -3568,7 +4248,66 @@ const UI_STRINGS = {
     qiblaSensorDenied: "Capteur de boussole non disponible sur ce navigateur",
     kmUnit: "km",
     dirN: "N", dirE: "E", dirS: "S", dirW: "O",
-    dpFajr: "Sobh", dpDhuhr: "Dohr", dpAsr: "Asr", dpMaghrib: "Maghrib", dpIsha: "Icha"
+    dpFajr: "Sobh", dpDhuhr: "Dohr", dpAsr: "Asr", dpMaghrib: "Maghrib", dpIsha: "Icha",
+    navMore: "Plus",
+    qsStopAudio: "⏹ Arrêter la récitation",
+    p4Title: "Calendrier & Outils",
+    p4Sub: "Événements • Khatma • 99 Noms • Zakat",
+    p4TabCal: "Calendrier",
+    p4TabKhatmah: "Khatma",
+    p4TabNames: "99 Noms",
+    p4TabZakat: "Zakat",
+    nextEventLbl: "Prochain événement islamique",
+    eventToday: "Aujourd'hui !",
+    daysLeftFmt: "Dans {n} j",
+    whiteDayToday: "🌕 Aujourd'hui fait partie des Jours Blancs (jeûne recommandé)",
+    whiteDayNext: "🌕 Prochains Jours Blancs (13-14-15 Hégire) dans {n} jours",
+    imsakTitle: "Horaires du mois",
+    thDay: "Jour",
+    thFajr: "Sobh",
+    thDhuhr: "Dohr",
+    thAsr: "Asr",
+    thMaghrib: "Maghrib",
+    thIsha: "Icha",
+    dowShort: ["Di","Lu","Ma","Me","Je","Ve","Sa"],
+    khatmahTitle: "Suivi de lecture (Khatma)",
+    khatmahReadLbl: "Pages lues",
+    khatmahWirdLbl: "Wird quotidien",
+    khatmahTargetDaysLbl: "Durée souhaitée (en jours) :",
+    khatmahDoneBtn: "✓ Wird du jour terminé",
+    khatmahOpenBtn: "📖 Ouvrir le Coran",
+    khatmahResetBtn: "↺ Nouvelle Khatma",
+    khatmahPageUnit: "p./jour",
+    khatmahDoneMsg: "🎉 Félicitations ! Vous avez complété la Khatma (604 pages).",
+    khatmahRangeMsg: "Objectif du jour : pages {a} à {b} • Reste {r} pages",
+    namesSearchPh: "Rechercher parmi les 99 Noms d'Allah...",
+    zakatTitle: "Calculateur de Zakat (2,5%)",
+    zakatCurrLbl: "Devise",
+    zakatGoldPriceLbl: "Prix du gramme d'or (24K)",
+    zakatCashLbl: "Épargne et liquidités",
+    zakatGoldValLbl: "Valeur de l'or et l'argent",
+    zakatTradeLbl: "Biens commerciaux / investissements",
+    zakatDebtsLbl: "Dettes à déduire",
+    zakatNisabLbl: "Nissab (85 g d'or) :",
+    zakatNetLbl: "Patrimoine net :",
+    zakatDueLbl: "Zakat à verser (2,5%) :",
+    zakatStatusDue: "✓ Le Nissab est atteint — la Zakat est obligatoire après 1 an lunaire",
+    zakatStatusBelow: "Montant inférieur au Nissab — pas de Zakat due",
+    mosquesTitle: "Mosquées à proximité",
+    mosquesDesc: "Affichez les mosquées les plus proches sur Google Maps selon votre position actuelle.",
+    openMosquesBtn: "🕌 Voir les mosquées",
+    gpsModalTitle: "Activer la localisation (GPS)",
+    gpsModalDescLoc: "Veuillez activer la localisation (GPS) dans les paramètres de votre téléphone, puis appuyez sur « Continuer » pour détecter votre position.",
+    gpsModalDescMosques: "Pour trouver les mosquées les plus proches, veuillez activer la localisation (GPS) sur votre téléphone, puis appuyez sur « Continuer ».",
+    gpsModalConfirm: "Continuer (GPS)",
+    gpsModalRetry: "Réessayer",
+    gpsModalCancel: "Annuler",
+    gpsModalLocating: "Localisation GPS en cours...",
+    gpsModalSuccess: "✓ Position détectée avec succès",
+    gpsModalFallbackMosques: "Ouvrir avec la ville sélectionnée",
+    gpsModalErrDenied: "Autorisation refusée. Activez le GPS (Localisation) et autorisez l'accès à la position puis réessayez.",
+    gpsModalErrUnavailable: "Position indisponible. Vérifiez que le GPS (Localisation) est activé sur votre téléphone puis réessayez.",
+    gpsModalErrUnsupported: "La géolocalisation GPS n'est pas prise en charge par ce navigateur."
   },
   en: {
     dir: "ltr",
@@ -3699,13 +4438,74 @@ const UI_STRINGS = {
     qiblaSensorDenied: "Compass sensor unavailable or permission denied",
     kmUnit: "km",
     dirN: "N", dirE: "E", dirS: "S", dirW: "W",
-    dpFajr: "Fajr", dpDhuhr: "Dhuhr", dpAsr: "Asr", dpMaghrib: "Maghrib", dpIsha: "Isha"
+    dpFajr: "Fajr", dpDhuhr: "Dhuhr", dpAsr: "Asr", dpMaghrib: "Maghrib", dpIsha: "Isha",
+    navMore: "More",
+    qsStopAudio: "⏹ Stop Recitation",
+    p4Title: "Calendar & Tools",
+    p4Sub: "Events • Khatmah • 99 Names • Zakat",
+    p4TabCal: "Calendar",
+    p4TabKhatmah: "Khatmah",
+    p4TabNames: "99 Names",
+    p4TabZakat: "Zakat",
+    nextEventLbl: "Next Islamic Event",
+    eventToday: "Today!",
+    daysLeftFmt: "In {n} d",
+    whiteDayToday: "🌕 Today is one of the White Days (Sunnah fasting)",
+    whiteDayNext: "🌕 Next White Days (13-14-15 Hijri) in {n} days",
+    imsakTitle: "Monthly Prayer Timetable",
+    thDay: "Day",
+    thFajr: "Fajr",
+    thDhuhr: "Dhuhr",
+    thAsr: "Asr",
+    thMaghrib: "Maghrib",
+    thIsha: "Isha",
+    dowShort: ["Su","Mo","Tu","We","Th","Fr","Sa"],
+    khatmahTitle: "Quran Khatmah Tracker",
+    khatmahReadLbl: "Pages Read",
+    khatmahWirdLbl: "Daily Wird",
+    khatmahTargetDaysLbl: "Choose Khatmah duration (days):",
+    khatmahDoneBtn: "✓ Mark Today's Wird Done",
+    khatmahOpenBtn: "📖 Open Quran",
+    khatmahResetBtn: "↺ New Khatmah",
+    khatmahPageUnit: "p./day",
+    khatmahDoneMsg: "🎉 MashaAllah! You completed the full Khatmah (604 pages).",
+    khatmahRangeMsg: "Today's target: pages {a} to {b} • {r} pages left",
+    namesSearchPh: "Search the 99 Names of Allah...",
+    zakatTitle: "Zakat Calculator (2.5%)",
+    zakatCurrLbl: "Currency",
+    zakatGoldPriceLbl: "24K Gold Price per Gram",
+    zakatCashLbl: "Cash & Bank Savings",
+    zakatGoldValLbl: "Gold & Silver Value",
+    zakatTradeLbl: "Business Goods / Investments",
+    zakatDebtsLbl: "Debts Owed (Deducted)",
+    zakatNisabLbl: "Nisab (85g Gold):",
+    zakatNetLbl: "Net Zakatable Wealth:",
+    zakatDueLbl: "Zakat Due (2.5%):",
+    zakatStatusDue: "✓ Nisab reached — Zakat is due after one lunar year",
+    zakatStatusBelow: "Below Nisab threshold — Zakat is not due",
+    mosquesTitle: "Nearby Mosques",
+    mosquesDesc: "Find the closest mosques on Google Maps using your current GPS or selected city.",
+    openMosquesBtn: "🕌 Find Nearby Mosques",
+    gpsModalTitle: "Enable Location Services (GPS)",
+    gpsModalDescLoc: "Please make sure Location (GPS) is turned on in your phone settings first, then tap « Continue » to detect your location.",
+    gpsModalDescMosques: "To find the nearest mosques accurately, please make sure Location (GPS) is enabled on your phone first, then tap « Continue ».",
+    gpsModalConfirm: "Continue (GPS)",
+    gpsModalRetry: "Try Again",
+    gpsModalCancel: "Cancel",
+    gpsModalLocating: "Detecting your location via GPS...",
+    gpsModalSuccess: "✓ Location detected successfully",
+    gpsModalFallbackMosques: "Open using selected city",
+    gpsModalErrDenied: "Location permission denied. Please enable GPS (Location) on your phone and allow browser access, then try again.",
+    gpsModalErrUnavailable: "Unable to get GPS fix. Please make sure Location (GPS) is switched on in your phone settings, then try again.",
+    gpsModalErrUnsupported: "GPS geolocation is not supported in this browser."
   }
 };
 
 function readSavedState() {
   try {
     return JSON.parse(
+      localStorage.getItem("prayerQuranAppV25") ||
+      localStorage.getItem("prayerQuranAppV24") ||
       localStorage.getItem("prayerQuranAppV23") ||
       localStorage.getItem("prayerQuranAppV22") ||
       localStorage.getItem("prayerQuranAppV21") ||
@@ -3727,7 +4527,7 @@ function readSavedState() {
 }
 
 const saved = readSavedState();
-let activePage = ["prayers", "quran", "adhkar"].includes(saved.activePage) ? saved.activePage : "prayers";
+let activePage = ["prayers", "quran", "adhkar", "more"].includes(saved.activePage) ? saved.activePage : "prayers";
 let lang = saved.lang || "ar";
 let themeMode = ["dark", "mosque", "blue"].includes(saved.themeMode) ? saved.themeMode : "dark";
 let hijriDayOffset = Number(saved.hijriDayOffset) || 0;
@@ -3781,6 +4581,17 @@ let tasbihVibrate = saved.tasbihVibrate !== undefined ? Boolean(saved.tasbihVibr
 let qiblaSensorActive = false;
 let currentDeviceHeading = null;
 
+// إعدادات وحالة الصفحة الرابعة (التقويم والختمة والأسماء والزكاة)
+let p4SubTab = ["cal", "khatmah", "names", "zakat"].includes(saved.p4SubTab) ? saved.p4SubTab : "cal";
+let khatmahDays = Math.max(1, Number(saved.khatmahDays) || 30);
+let khatmahPage = Math.max(0, Math.min(604, Number(saved.khatmahPage) || 0));
+let zakatCurrency = ["DZD", "EUR", "USD", "SAR"].includes(saved.zakatCurrency) ? saved.zakatCurrency : "DZD";
+let zakatGoldPrice = Number(saved.zakatGoldPrice) || 15000;
+let calViewYear = new Date().getFullYear();
+let calViewMonth = new Date().getMonth(); // 0-11
+let calSelectedDay = new Date().getDate();
+const monthlyCalendarCache = {};
+
 let activeModalPrayerKey = "Fajr";
 let adIndex = 0;
 let activeAdsList = ADS_TEXTS.slice();
@@ -3807,8 +4618,6 @@ let readerState = {
 const SURAH_MEMORY_TTL_MS = 50000;
 const surahSwipeMemory = {};
 
-let readerBarVisible = false;
-let readerBarHistoryPushed = false;
 let mushafModalHistoryPushed = false;
 let skipNextPopstate = false;
 
@@ -3816,11 +4625,10 @@ function syncReaderFloatingControls() {
   const inReader = readerState.open && activePage === "quran";
   document.body.classList.toggle("reader-active", inReader);
 
-  const showFabs = inReader && !readerBarVisible;
-  if ($("readerFabBtn")) $("readerFabBtn").classList.toggle("show", showFabs);
-  if ($("readerPlayFabBtn")) $("readerPlayFabBtn").classList.toggle("show", showFabs);
+  if ($("readerFabBtn")) $("readerFabBtn").classList.toggle("show", inReader);
+  if ($("readerPlayFabBtn")) $("readerPlayFabBtn").classList.toggle("show", inReader);
 
-  const showPageCircle = showFabs && quranReadMode === "pages" && readerState.pages.length > 0;
+  const showPageCircle = inReader && quranReadMode === "pages" && readerState.pages.length > 0;
   const circle = $("readerPageCircle");
   if (circle) {
     circle.classList.toggle("show", showPageCircle);
@@ -3834,39 +4642,11 @@ function syncReaderFloatingControls() {
 
 function syncPlayButtonsUI() {
   const s = UI_STRINGS[lang] || UI_STRINGS.ar;
-  setText("qPlayPauseBtn", readerState.isPlaying ? "⏸" : "▶");
   const playFab = $("readerPlayFabBtn");
   if (playFab) {
     playFab.classList.toggle("playing", readerState.isPlaying);
     setText("readerPlayFabIcon", readerState.isPlaying ? "⏸" : "▶");
     setText("readerPlayFabLbl", readerState.isPlaying ? s.pauseFullSurah : s.playFullSurah);
-  }
-}
-
-function showReaderBottomBar() {
-  if (!readerState.open || readerBarVisible) return;
-  readerBarVisible = true;
-  $("readerBottomBar").classList.add("open");
-  syncReaderFloatingControls();
-  if (!readerBarHistoryPushed) {
-    try {
-      history.pushState({ uiLayer: "readerBar" }, "");
-      readerBarHistoryPushed = true;
-    } catch (_) {}
-  }
-}
-
-function hideReaderBottomBar(fromPopstate) {
-  const isPop = fromPopstate === true;
-  readerBarVisible = false;
-  $("readerBottomBar").classList.remove("open");
-  syncReaderFloatingControls();
-  if (!isPop && readerBarHistoryPushed) {
-    readerBarHistoryPushed = false;
-    skipNextPopstate = true;
-    try { history.back(); } catch (_) {}
-  } else if (isPop) {
-    readerBarHistoryPushed = false;
   }
 }
 
@@ -3878,7 +4658,7 @@ function setText(id, val) {
 
 function persistState() {
   try {
-    localStorage.setItem("prayerQuranAppV23", JSON.stringify({
+    localStorage.setItem("prayerQuranAppV25", JSON.stringify({
       activePage, lang, themeMode, hijriDayOffset, authorityMethod,
       countryCode: selectedCountryCode, location: selectedLocation,
       defaultSoundId, prayerSoundMap, uploadedFileName,
@@ -3887,7 +4667,8 @@ function persistState() {
       quranAudioEnabled, quranReciter, quranTransAudio, quranAutoScroll, quranRepeatAyah,
       quranFavs, lastRead,
       p3SubTab, adhkarCat, adhkarPrayer, adhkarProgress, tasbihPhraseId, tasbihTarget,
-      tasbihCount, tasbihRounds, tasbihTotal, tasbihVibrate
+      tasbihCount, tasbihRounds, tasbihTotal, tasbihVibrate,
+      p4SubTab, khatmahDays, khatmahPage, zakatCurrency, zakatGoldPrice
     }));
   } catch (_) {}
 }
@@ -4921,14 +5702,7 @@ function renderAyahCollectionIntoBox(box, items, scrollToNumInSurah) {
       span.dataset.aidx = String(idx);
       if (a.numberInSurah === scrollToNumInSurah) span.dataset.target = "1";
       span.innerHTML = `${formatArabicAyahHTML(a.text, a.surahNum, a.numberInSurah)} <span class="ayah-num-mark">﴿${toArabicDigits(a.numberInSurah)}﴾</span> `;
-      span.addEventListener("click", (e) => {
-        if (readerBarVisible) {
-          e.stopPropagation();
-          hideReaderBottomBar(false);
-          return;
-        }
-        playQuranAyahAt(idx);
-      });
+      span.addEventListener("click", () => playQuranAyahAt(idx));
       currentFlow.appendChild(span);
     } else {
       currentFlow = null;
@@ -4941,14 +5715,7 @@ function renderAyahCollectionIntoBox(box, items, scrollToNumInSurah) {
       arEl.className = "ayah-ar";
       arEl.style.fontSize = quranFontSize + "px";
       arEl.innerHTML = `${formatArabicAyahHTML(a.text, a.surahNum, a.numberInSurah)} <span class="ayah-num-mark">﴿${toArabicDigits(a.numberInSurah)}﴾</span>`;
-      arEl.addEventListener("click", (e) => {
-        if (readerBarVisible) {
-          e.stopPropagation();
-          hideReaderBottomBar(false);
-          return;
-        }
-        playQuranAyahAt(idx);
-      });
+      arEl.addEventListener("click", () => playQuranAyahAt(idx));
       item.appendChild(arEl);
 
       if (quranShowTranslit && a.translit) {
@@ -5033,7 +5800,6 @@ async function openQuranSection(mode, id, scrollToNumInSurah, opts) {
   $("quranIndexView").style.display = "none";
   $("quranReaderView").classList.add("open");
   $("mainBottomNav").classList.add("hidden");
-  $("readerBottomBar").classList.toggle("open", readerBarVisible);
   syncReaderFloatingControls();
 
   populateReaderJumpSelect();
@@ -5041,10 +5807,6 @@ async function openQuranSection(mode, id, scrollToNumInSurah, opts) {
   updateWakeLock();
 
   const s = UI_STRINGS[lang] || UI_STRINGS.ar;
-  const maxId = mode === "surah" ? 114 : (mode === "juz" ? 30 : 60);
-
-  $("readerPrevBtn").disabled = id <= 1;
-  $("readerNextBtn").disabled = id >= maxId;
 
   const box = $("quranAyahsBox");
   box.innerHTML = `<div class="q-status-box">${s.loadingTxt}</div>`;
@@ -5072,7 +5834,6 @@ function closeQuranReader() {
   saveCurrentSwipePosition();
   stopQuranAudio();
   readerState.open = false;
-  hideReaderBottomBar(false);
   $("quranReaderView").classList.remove("open");
   $("quranIndexView").style.display = "flex";
   $("mainBottomNav").classList.remove("hidden");
@@ -5380,25 +6141,292 @@ async function enableQiblaCompass() {
   }
 }
 
+// ===================== الصفحة الرابعة: التقويم والختمة والأسماء والزكاة =====================
+function switchP4Tab(tabName) {
+  p4SubTab = ["cal", "khatmah", "names", "zakat"].includes(tabName) ? tabName : "cal";
+  persistState();
+  document.querySelectorAll(".p4-tab-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.p4tab === p4SubTab);
+  });
+  $("paneCal").classList.toggle("active", p4SubTab === "cal");
+  $("paneKhatmah").classList.toggle("active", p4SubTab === "khatmah");
+  $("paneNames").classList.toggle("active", p4SubTab === "names");
+  $("paneZakat").classList.toggle("active", p4SubTab === "zakat");
+  if (p4SubTab === "cal") renderIslamicCalendarSection();
+  if (p4SubTab === "khatmah") renderKhatmahUI();
+  if (p4SubTab === "names") renderAllahNames();
+  if (p4SubTab === "zakat") { calculateZakatUI(); updateMosquesCard(); }
+}
+
+function findNextIslamicEventAndWhiteDays() {
+  const now = new Date();
+  now.setHours(12, 0, 0, 0);
+  let nearestEvent = null;
+  let whiteDaysIn = null;
+  const todayH = gregorianToHijri(now, hijriDayOffset);
+  const isWhiteToday = todayH.day >= 13 && todayH.day <= 15;
+
+  for (let offset = 0; offset <= 365; offset++) {
+    const dt = new Date(now.getTime() + offset * 86400000);
+    const h = gregorianToHijri(dt, hijriDayOffset);
+    if (!nearestEvent) {
+      const ev = ISLAMIC_EVENTS.find((e) => e.m === h.month && e.d === h.day);
+      if (ev) nearestEvent = { ev, days: offset, date: dt, hijri: h };
+    }
+    if (whiteDaysIn === null && !isWhiteToday && h.day === 13 && offset > 0) {
+      whiteDaysIn = offset;
+    }
+    if (nearestEvent && (isWhiteToday || whiteDaysIn !== null)) break;
+  }
+  return { nearestEvent, isWhiteToday, whiteDaysIn };
+}
+
+function renderImsakiyahTable(year, monthIdx, apiDays) {
+  const tbody = $("imsakTableBody");
+  if (!tbody) return;
+  const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+  const today = new Date();
+  const isCurMonth = today.getFullYear() === year && today.getMonth() === monthIdx;
+  const monthsH = HIJRI_MONTHS[lang] || HIJRI_MONTHS.ar;
+  setText("imsakLocLbl", selectedLocation[lang] || selectedLocation.ar || "");
+
+  tbody.innerHTML = "";
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dt = new Date(year, monthIdx, d, 12, 0, 0);
+    const h = gregorianToHijri(dt, hijriDayOffset);
+    let t = null;
+    if (apiDays && apiDays[d - 1] && apiDays[d - 1].timings) {
+      const raw = apiDays[d - 1].timings;
+      t = {
+        Fajr: (raw.Fajr || "--").split(" ")[0],
+        Dhuhr: (raw.Dhuhr || "--").split(" ")[0],
+        Asr: (raw.Asr || "--").split(" ")[0],
+        Maghrib: (raw.Maghrib || "--").split(" ")[0],
+        Isha: (raw.Isha || "--").split(" ")[0]
+      };
+    } else {
+      t = computeFallbackTimings(selectedLocation.lat, selectedLocation.lon, dt);
+    }
+    const tr = document.createElement("tr");
+    if (isCurMonth && d === today.getDate()) tr.className = "imsak-today";
+    tr.innerHTML = `<td>${d} / <span style="color:var(--mut)">${h.day}</span></td><td>${t.Fajr}</td><td>${t.Dhuhr}</td><td>${t.Asr}</td><td>${t.Maghrib}</td><td>${t.Isha}</td>`;
+    tbody.appendChild(tr);
+  }
+}
+
+async function loadMonthlyImsakiyah(year, monthIdx) {
+  const key = `${year}_${monthIdx + 1}_${selectedLocation.lat.toFixed(2)}_${selectedLocation.lon.toFixed(2)}_${authorityMethod}`;
+  if (monthlyCalendarCache[key]) {
+    renderImsakiyahTable(year, monthIdx, monthlyCalendarCache[key]);
+    return;
+  }
+  renderImsakiyahTable(year, monthIdx, null);
+  try {
+    const res = await fetch(`https://api.aladhan.com/v1/calendar/${year}/${monthIdx + 1}?latitude=${selectedLocation.lat}&longitude=${selectedLocation.lon}&method=${authorityMethod}`);
+    if (!res.ok) return;
+    const json = await res.json();
+    if (json && Array.isArray(json.data) && json.data.length) {
+      monthlyCalendarCache[key] = json.data;
+      if (calViewYear === year && calViewMonth === monthIdx) {
+        renderImsakiyahTable(year, monthIdx, json.data);
+      }
+    }
+  } catch (_) {}
+}
+
+function updateSelectedCalendarDayInfo(year, monthIdx, dayNum) {
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  const dt = new Date(year, monthIdx, dayNum, 12, 0, 0);
+  const gregLocale = lang === "fr" ? "fr-FR" : (lang === "en" ? "en-US" : "ar-DZ");
+  const gregStr = dt.toLocaleDateString(gregLocale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const h = gregorianToHijri(dt, hijriDayOffset);
+  const monthsH = HIJRI_MONTHS[lang] || HIJRI_MONTHS.ar;
+  const hStr = `${h.day} ${monthsH[Math.max(0, Math.min(11, h.month - 1))]} ${h.year} ${s.hijriSuffix}`;
+  const ev = ISLAMIC_EVENTS.find((e) => e.m === h.month && e.d === h.day);
+  const evPart = ev ? ` • ⭐ ${ev[lang] || ev.ar}` : "";
+  setText("calSelectedDayInfo", `${gregStr} — ${hStr}${evPart}`);
+}
+
+function renderIslamicCalendarSection() {
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  const gregLocale = lang === "fr" ? "fr-FR" : (lang === "en" ? "en-US" : "ar-DZ");
+  const monthsH = HIJRI_MONTHS[lang] || HIJRI_MONTHS.ar;
+
+  // 1. Next Islamic Event + White Days
+  const { nearestEvent, isWhiteToday, whiteDaysIn } = findNextIslamicEventAndWhiteDays();
+  if (nearestEvent) {
+    setText("nextEventName", nearestEvent.ev[lang] || nearestEvent.ev.ar);
+    const hName = monthsH[Math.max(0, Math.min(11, nearestEvent.hijri.month - 1))];
+    const gDateStr = nearestEvent.date.toLocaleDateString(gregLocale, { day: "numeric", month: "short", year: "numeric" });
+    setText("nextEventDates", `${nearestEvent.hijri.day} ${hName} ${nearestEvent.hijri.year} • ${gDateStr}`);
+    setText("nextEventDays", nearestEvent.days === 0 ? s.eventToday : s.daysLeftFmt.replace("{n}", String(nearestEvent.days)));
+  }
+  setText("whiteDaysBanner", isWhiteToday ? s.whiteDayToday : s.whiteDayNext.replace("{n}", String(whiteDaysIn || 1)));
+
+  // 2. Monthly Calendar Grid
+  const firstDayDt = new Date(calViewYear, calViewMonth, 1, 12, 0, 0);
+  const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+  const lastDayDt = new Date(calViewYear, calViewMonth, daysInMonth, 12, 0, 0);
+  const hStart = gregorianToHijri(firstDayDt, hijriDayOffset);
+  const hEnd = gregorianToHijri(lastDayDt, hijriDayOffset);
+
+  setText("calMonthGregLbl", firstDayDt.toLocaleDateString(gregLocale, { month: "long", year: "numeric" }));
+  const hm1 = monthsH[Math.max(0, Math.min(11, hStart.month - 1))];
+  const hm2 = monthsH[Math.max(0, Math.min(11, hEnd.month - 1))];
+  setText("calMonthHijriLbl", hStart.month === hEnd.month ? `${hm1} ${hStart.year} ${s.hijriSuffix}` : `${hm1} / ${hm2} ${hEnd.year} ${s.hijriSuffix}`);
+
+  const grid = $("calGridBox");
+  if (grid) {
+    grid.innerHTML = "";
+    (s.dowShort || ["Su","Mo","Tu","We","Th","Fr","Sa"]).forEach((dow) => {
+      const el = document.createElement("div");
+      el.className = "cal-dow";
+      el.textContent = dow;
+      grid.appendChild(el);
+    });
+
+    const startDow = firstDayDt.getDay();
+    for (let b = 0; b < startDow; b++) {
+      const empty = document.createElement("div");
+      empty.className = "cal-day-cell empty";
+      grid.appendChild(empty);
+    }
+
+    const today = new Date();
+    const isCurMonth = today.getFullYear() === calViewYear && today.getMonth() === calViewMonth;
+    calSelectedDay = Math.max(1, Math.min(daysInMonth, calSelectedDay));
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dt = new Date(calViewYear, calViewMonth, d, 12, 0, 0);
+      const h = gregorianToHijri(dt, hijriDayOffset);
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "cal-day-cell"
+        + (isCurMonth && d === today.getDate() ? " today" : "")
+        + (d === calSelectedDay ? " selected" : "")
+        + (h.day >= 13 && h.day <= 15 ? " white-day" : "");
+      cell.innerHTML = `<span class="cal-g-num">${d}</span><span class="cal-h-num">${h.day}</span>`;
+      cell.addEventListener("click", () => {
+        calSelectedDay = d;
+        grid.querySelectorAll(".cal-day-cell.selected").forEach((c) => c.classList.remove("selected"));
+        cell.classList.add("selected");
+        updateSelectedCalendarDayInfo(calViewYear, calViewMonth, d);
+      });
+      grid.appendChild(cell);
+    }
+  }
+
+  updateSelectedCalendarDayInfo(calViewYear, calViewMonth, calSelectedDay);
+  loadMonthlyImsakiyah(calViewYear, calViewMonth);
+}
+
+function renderKhatmahUI() {
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  const totalPages = 604;
+  const dailyPages = Math.max(1, Math.ceil(totalPages / Math.max(1, khatmahDays)));
+  const pct = Math.min(100, Math.round((khatmahPage / totalPages) * 100));
+  const rem = Math.max(0, totalPages - khatmahPage);
+
+  setText("khatmahPctBadge", `${pct}%`);
+  if ($("khatmahBarFill")) $("khatmahBarFill").style.width = `${pct}%`;
+  setText("khatmahReadVal", `${khatmahPage} / ${totalPages}`);
+  setText("khatmahWirdVal", `${dailyPages} ${s.khatmahPageUnit}`);
+
+  if (khatmahPage >= totalPages) {
+    setText("khatmahStatusTxt", s.khatmahDoneMsg);
+  } else {
+    const startP = khatmahPage + 1;
+    const endP = Math.min(totalPages, khatmahPage + dailyPages);
+    setText("khatmahStatusTxt", s.khatmahRangeMsg.replace("{a}", String(startP)).replace("{b}", String(endP)).replace("{r}", String(rem)));
+  }
+
+  document.querySelectorAll(".khatmah-preset-btn").forEach((b) => {
+    b.classList.toggle("active", Number(b.dataset.kdays) === khatmahDays);
+  });
+}
+
+function renderAllahNames() {
+  const box = $("namesGridBox");
+  if (!box) return;
+  const q = ($("namesSearchInput") ? $("namesSearchInput").value : "").trim().toLowerCase();
+  const filtered = ALLAH_NAMES_99.filter(([num, ar, tr, mAr, mFr, mEn]) => {
+    if (!q) return true;
+    const arPlain = stripDiacritics(ar);
+    return String(num) === q || ar.includes(q) || arPlain.includes(q) || tr.toLowerCase().includes(q)
+      || mAr.includes(q) || mFr.toLowerCase().includes(q) || mEn.toLowerCase().includes(q);
+  });
+  box.innerHTML = "";
+  filtered.forEach(([num, ar, tr, mAr, mFr, mEn]) => {
+    const card = document.createElement("div");
+    card.className = "name-card";
+    const meaning = lang === "fr" ? mFr : (lang === "en" ? mEn : mAr);
+    card.innerHTML = `
+      <span class="name-num">${num}</span>
+      <span class="name-ar">${ar}</span>
+      ${lang !== "ar" ? `<span class="name-tr">${tr}</span>` : ""}
+      <span class="name-meaning">${meaning}</span>
+    `;
+    box.appendChild(card);
+  });
+}
+
+function getCurrencySymbol(code) {
+  if (code === "DZD") return lang === "ar" ? "دج" : "DA";
+  if (code === "EUR") return "€";
+  if (code === "USD") return "$";
+  if (code === "SAR") return lang === "ar" ? "ر.س" : "SAR";
+  return code;
+}
+
+function calculateZakatUI() {
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  const sym = getCurrencySymbol(zakatCurrency);
+  const goldG = Math.max(0, Number($("zakatGoldPriceInp") ? $("zakatGoldPriceInp").value : zakatGoldPrice) || 0);
+  const cash = Math.max(0, Number($("zakatCashInp") ? $("zakatCashInp").value : 0) || 0);
+  const goldVal = Math.max(0, Number($("zakatGoldValInp") ? $("zakatGoldValInp").value : 0) || 0);
+  const trade = Math.max(0, Number($("zakatTradeInp") ? $("zakatTradeInp").value : 0) || 0);
+  const debts = Math.max(0, Number($("zakatDebtsInp") ? $("zakatDebtsInp").value : 0) || 0);
+
+  const nisab = goldG * 85;
+  const net = Math.max(0, cash + goldVal + trade - debts);
+  const isDue = nisab > 0 && net >= nisab;
+  const dueAmt = isDue ? (net * 0.025) : 0;
+
+  const fmt = (n) => Math.round(n).toLocaleString();
+  setText("zakatNisabVal", `${fmt(nisab)} ${sym}`);
+  setText("zakatNetVal", `${fmt(net)} ${sym}`);
+  setText("zakatDueVal", `${fmt(dueAmt)} ${sym}`);
+  setText("zakatStatusNote", isDue ? s.zakatStatusDue : s.zakatStatusBelow);
+  if ($("zakatResultBox")) $("zakatResultBox").classList.toggle("due", isDue);
+}
+
+function updateMosquesCard() {
+  const locName = selectedLocation[lang] || selectedLocation.ar || "";
+  setText("mosquesLocPill", `${locName} (${selectedLocation.lat.toFixed(3)}, ${selectedLocation.lon.toFixed(3)})`);
+}
+
 function switchPage(pageName) {
-  activePage = ["prayers", "quran", "adhkar"].includes(pageName) ? pageName : "prayers";
+  activePage = ["prayers", "quran", "adhkar", "more"].includes(pageName) ? pageName : "prayers";
   persistState();
   $("pagePrayers").classList.toggle("active", activePage === "prayers");
   $("pageQuran").classList.toggle("active", activePage === "quran");
   $("pageAdhkar").classList.toggle("active", activePage === "adhkar");
+  $("pageMore").classList.toggle("active", activePage === "more");
   $("navPrayersBtn").classList.toggle("active", activePage === "prayers");
   $("navQuranBtn").classList.toggle("active", activePage === "quran");
   $("navAdhkarBtn").classList.toggle("active", activePage === "adhkar");
+  $("navMoreBtn").classList.toggle("active", activePage === "more");
   if (activePage === "quran" && readerState.open) {
     $("mainBottomNav").classList.add("hidden");
-    $("readerBottomBar").classList.toggle("open", readerBarVisible);
   } else {
-    $("readerBottomBar").classList.remove("open");
     $("mainBottomNav").classList.remove("hidden");
   }
   syncReaderFloatingControls();
   if (activePage === "adhkar") {
     switchP3Tab(p3SubTab);
+  }
+  if (activePage === "more") {
+    switchP4Tab(p4SubTab);
   }
   window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -5422,6 +6450,47 @@ function applyLanguageUI() {
   setText("navPrayersLbl", s.navPrayers);
   setText("navQuranLbl", s.navQuran);
   setText("navAdhkarLbl", s.navAdhkar);
+  setText("navMoreLbl", s.navMore);
+
+  // نصوص الصفحة الرابعة (التقويم والختمة والأسماء والزكاة)
+  setText("p4PageTitle", s.p4Title);
+  setText("p4PageSub", s.p4Sub);
+  setText("p4TabCal", s.p4TabCal);
+  setText("p4TabKhatmah", s.p4TabKhatmah);
+  setText("p4TabNames", s.p4TabNames);
+  setText("p4TabZakat", s.p4TabZakat);
+  setText("nextEventLbl", s.nextEventLbl);
+  setText("imsakTitleLbl", s.imsakTitle);
+  setText("thDay", s.thDay);
+  setText("thFajr", s.thFajr);
+  setText("thDhuhr", s.thDhuhr);
+  setText("thAsr", s.thAsr);
+  setText("thMaghrib", s.thMaghrib);
+  setText("thIsha", s.thIsha);
+  setText("khatmahTitleLbl", s.khatmahTitle);
+  setText("khatmahReadLbl", s.khatmahReadLbl);
+  setText("khatmahWirdLbl", s.khatmahWirdLbl);
+  setText("khatmahTargetDaysLbl", s.khatmahTargetDaysLbl);
+  setText("khatmahDoneTodayBtn", s.khatmahDoneBtn);
+  setText("khatmahOpenQuranBtn", s.khatmahOpenBtn);
+  setText("khatmahResetBtn", s.khatmahResetBtn);
+  if ($("namesSearchInput")) $("namesSearchInput").placeholder = s.namesSearchPh;
+  setText("zakatTitleLbl", s.zakatTitle);
+  setText("zakatCurrLbl", s.zakatCurrLbl);
+  setText("zakatGoldPriceLbl", s.zakatGoldPriceLbl);
+  setText("zakatCashLbl", s.zakatCashLbl);
+  setText("zakatGoldValLbl", s.zakatGoldValLbl);
+  setText("zakatTradeLbl", s.zakatTradeLbl);
+  setText("zakatDebtsLbl", s.zakatDebtsLbl);
+  setText("zakatNisabLbl", s.zakatNisabLbl);
+  setText("zakatNetLbl", s.zakatNetLbl);
+  setText("zakatDueLbl", s.zakatDueLbl);
+  setText("mosquesTitleLbl", s.mosquesTitle);
+  setText("mosquesDescLbl", s.mosquesDesc);
+  setText("openMosquesMapBtn", s.openMosquesBtn);
+  setText("mosquesGpsBtn", s.qiblaGpsBtn);
+  if ($("zakatCurrencySel")) $("zakatCurrencySel").value = zakatCurrency;
+  if ($("zakatGoldPriceInp")) $("zakatGoldPriceInp").value = String(zakatGoldPrice);
 
   // نصوص الصفحة الثالثة (الأذكار والسبحة والقبلة)
   setText("p3PageTitle", s.p3Title);
@@ -5493,7 +6562,6 @@ function applyLanguageUI() {
   setText("optViewHizb", s.optViewHizb);
   setText("optViewFavs", s.optViewFavs);
 
-  setText("mushafSettingsBtnLbl", s.mushafSettingsBtn);
   setText("qsModalTitle", s.qsTitle);
   setText("qsTabDisplay", s.qsTabDisplay);
   setText("qsTabText", s.qsTabText);
@@ -5531,6 +6599,7 @@ function applyLanguageUI() {
   setText("qsLblPlayCmds", s.qsLblPlayCmds);
   setText("qsLblAutoScroll", s.qsLblAutoScroll);
   setText("qsLblRepeatAyah", s.qsLblRepeatAyah);
+  setText("qsStopAudioBtn", s.qsStopAudio);
   setText("qDownloadMp3Link", s.dlMp3Lbl);
 
   applyThemeMode();
@@ -5543,6 +6612,11 @@ function applyLanguageUI() {
   renderAdhkarList();
   renderTasbihUI();
   updateQiblaDisplay();
+  renderIslamicCalendarSection();
+  renderKhatmahUI();
+  renderAllahNames();
+  calculateZakatUI();
+  updateMosquesCard();
   if (readerState.open) {
     populateReaderJumpSelect();
     if (readerState.ayahs.length) renderReaderAyahs();
@@ -5635,6 +6709,7 @@ function closeSettingsDrawer() {
 $("openSettingsBtn").addEventListener("click", openSettingsDrawer);
 $("openSettingsBtnQuran").addEventListener("click", openSettingsDrawer);
 $("openSettingsBtnAdhkar").addEventListener("click", openSettingsDrawer);
+$("openSettingsBtnMore").addEventListener("click", openSettingsDrawer);
 $("closeSettingsBtn").addEventListener("click", closeSettingsDrawer);
 $("sideBackdrop").addEventListener("click", closeSettingsDrawer);
 
@@ -5684,16 +6759,100 @@ $("stateSelect").addEventListener("change", () => {
   fetchAndRenderTimings();
 });
 
-$("gpsBtn").addEventListener("click", () => {
-  if (!navigator.geolocation) return;
-  navigator.geolocation.getCurrentPosition((pos) => {
-    const gpsLabel = (UI_STRINGS[lang] || UI_STRINGS.ar).gpsLocName;
-    selectedLocation = { lat: pos.coords.latitude, lon: pos.coords.longitude, ar: gpsLabel, fr: gpsLabel, en: gpsLabel };
-    persistState();
-    applyLanguageUI();
-    fetchAndRenderTimings();
-  }, () => {});
+let pendingGpsAction = "location"; // "location" | "mosques"
+let gpsRequestBusy = false;
+
+function setGpsModalStatus(type, msg) {
+  const st = $("gpsModalStatus");
+  if (!st) return;
+  st.className = "gps-modal-status" + (type ? " " + type : "");
+  st.textContent = msg || "";
+}
+
+function openGpsPromptModal(actionType) {
+  pendingGpsAction = actionType === "mosques" ? "mosques" : "location";
+  gpsRequestBusy = false;
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  setText("gpsModalTitle", s.gpsModalTitle);
+  setText("gpsModalDesc", pendingGpsAction === "mosques" ? s.gpsModalDescMosques : s.gpsModalDescLoc);
+  setText("gpsModalConfirmBtn", s.gpsModalConfirm);
+  setText("gpsModalCancelBtn", s.gpsModalCancel);
+  setText("gpsModalFallbackBtn", s.gpsModalFallbackMosques);
+  $("gpsModalConfirmBtn").disabled = false;
+  $("gpsModalFallbackBtn").classList.remove("show");
+  setGpsModalStatus("", "");
+  $("gpsPromptModal").classList.add("open");
+}
+
+function closeGpsPromptModal() {
+  gpsRequestBusy = false;
+  $("gpsPromptModal").classList.remove("open");
+}
+
+function openMosquesOnGoogleMaps(lat, lon) {
+  const url = `https://www.google.com/maps/search/mosque/@${lat},${lon},15z`;
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function executeGpsLocationLookup() {
+  if (gpsRequestBusy) return;
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  if (!navigator.geolocation) {
+    setGpsModalStatus("err", s.gpsModalErrUnsupported);
+    if (pendingGpsAction === "mosques") $("gpsModalFallbackBtn").classList.add("show");
+    return;
+  }
+  gpsRequestBusy = true;
+  $("gpsModalConfirmBtn").disabled = true;
+  setGpsModalStatus("info", s.gpsModalLocating);
+  $("gpsModalFallbackBtn").classList.remove("show");
+
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      gpsRequestBusy = false;
+      $("gpsModalConfirmBtn").disabled = false;
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+      const gpsLabel = s.gpsLocName;
+      selectedLocation = { lat, lon, ar: gpsLabel, fr: gpsLabel, en: gpsLabel };
+      persistState();
+      applyLanguageUI();
+      fetchAndRenderTimings();
+      setGpsModalStatus("ok", s.gpsModalSuccess);
+
+      const actionNow = pendingGpsAction;
+      setTimeout(() => {
+        closeGpsPromptModal();
+        if (actionNow === "mosques") {
+          openMosquesOnGoogleMaps(lat, lon);
+        }
+      }, 450);
+    },
+    (err) => {
+      gpsRequestBusy = false;
+      $("gpsModalConfirmBtn").disabled = false;
+      setText("gpsModalConfirmBtn", s.gpsModalRetry);
+      const isDenied = err && err.code === 1;
+      setGpsModalStatus("err", isDenied ? s.gpsModalErrDenied : s.gpsModalErrUnavailable);
+      if (pendingGpsAction === "mosques") {
+        $("gpsModalFallbackBtn").classList.add("show");
+      }
+    },
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+  );
+}
+
+$("gpsModalConfirmBtn").addEventListener("click", executeGpsLocationLookup);
+$("gpsModalCancelBtn").addEventListener("click", closeGpsPromptModal);
+$("gpsPromptModal").addEventListener("click", (e) => {
+  if (e.target === $("gpsPromptModal") && !gpsRequestBusy) closeGpsPromptModal();
 });
+$("gpsModalFallbackBtn").addEventListener("click", () => {
+  closeGpsPromptModal();
+  openMosquesOnGoogleMaps(selectedLocation.lat, selectedLocation.lon);
+});
+
+$("gpsBtn").addEventListener("click", () => openGpsPromptModal("location"));
 
 $("closeModalBtn").addEventListener("click", () => $("soundModal").classList.remove("open"));
 $("testPlayBtn").addEventListener("click", () => playSoundById(prayerSoundMap[activeModalPrayerKey] || defaultSoundId));
@@ -5716,6 +6875,93 @@ $("audioFileInput").addEventListener("change", (e) => {
 $("navPrayersBtn").addEventListener("click", () => switchPage("prayers"));
 $("navQuranBtn").addEventListener("click", () => switchPage("quran"));
 $("navAdhkarBtn").addEventListener("click", () => switchPage("adhkar"));
+$("navMoreBtn").addEventListener("click", () => switchPage("more"));
+
+// أحداث الصفحة الرابعة: التقويم، الختمة، أسماء الله الحسنى، الزكاة والمساجد
+document.querySelectorAll(".p4-tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => switchP4Tab(btn.dataset.p4tab));
+});
+
+$("calPrevMonthBtn").addEventListener("click", () => {
+  calViewMonth -= 1;
+  if (calViewMonth < 0) { calViewMonth = 11; calViewYear -= 1; }
+  calSelectedDay = 1;
+  renderIslamicCalendarSection();
+});
+
+$("calNextMonthBtn").addEventListener("click", () => {
+  calViewMonth += 1;
+  if (calViewMonth > 11) { calViewMonth = 0; calViewYear += 1; }
+  calSelectedDay = 1;
+  renderIslamicCalendarSection();
+});
+
+document.querySelectorAll(".khatmah-preset-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    khatmahDays = Math.max(1, Number(btn.dataset.kdays) || 30);
+    persistState();
+    renderKhatmahUI();
+  });
+});
+
+$("khatmahDoneTodayBtn").addEventListener("click", () => {
+  const dailyPages = Math.max(1, Math.ceil(604 / Math.max(1, khatmahDays)));
+  khatmahPage = Math.min(604, khatmahPage + dailyPages);
+  triggerLightVibrate(30);
+  persistState();
+  renderKhatmahUI();
+});
+
+$("khatmahMinusBtn").addEventListener("click", () => {
+  khatmahPage = Math.max(0, khatmahPage - 1);
+  persistState();
+  renderKhatmahUI();
+});
+
+$("khatmahPlusBtn").addEventListener("click", () => {
+  khatmahPage = Math.min(604, khatmahPage + 1);
+  persistState();
+  renderKhatmahUI();
+});
+
+$("khatmahResetBtn").addEventListener("click", () => {
+  khatmahPage = 0;
+  persistState();
+  renderKhatmahUI();
+});
+
+$("khatmahOpenQuranBtn").addEventListener("click", () => {
+  switchPage("quran");
+  if (!readerState.open) {
+    if (lastRead) openQuranSection(lastRead.mode, lastRead.id);
+    else openQuranSection("surah", 1);
+  }
+});
+
+$("namesSearchInput").addEventListener("input", renderAllahNames);
+
+const DEFAULT_GOLD_PRICES = { DZD: 15000, EUR: 82, USD: 88, SAR: 330 };
+$("zakatCurrencySel").addEventListener("change", (e) => {
+  zakatCurrency = e.target.value;
+  zakatGoldPrice = DEFAULT_GOLD_PRICES[zakatCurrency] || 15000;
+  if ($("zakatGoldPriceInp")) $("zakatGoldPriceInp").value = String(zakatGoldPrice);
+  persistState();
+  calculateZakatUI();
+});
+
+["zakatGoldPriceInp", "zakatCashInp", "zakatGoldValInp", "zakatTradeInp", "zakatDebtsInp"].forEach((id) => {
+  $(id).addEventListener("input", () => {
+    if (id === "zakatGoldPriceInp") {
+      zakatGoldPrice = Math.max(0, Number($(id).value) || 0);
+      persistState();
+    }
+    calculateZakatUI();
+  });
+});
+
+$("openMosquesMapBtn").addEventListener("click", () => openGpsPromptModal("mosques"));
+
+$("mosquesGpsBtn").addEventListener("click", () => openGpsPromptModal("location"));
 
 // أحداث الصفحة الثالثة: التبويبات والأذكار والسبحة والقبلة
 document.querySelectorAll(".p3-tab-btn").forEach((btn) => {
@@ -5815,9 +7061,7 @@ $("tasbihVibBtn").addEventListener("click", () => {
 });
 
 $("qiblaSensorBtn").addEventListener("click", enableQiblaCompass);
-$("qiblaGpsBtn").addEventListener("click", () => {
-  $("gpsBtn").click();
-});
+$("qiblaGpsBtn").addEventListener("click", () => openGpsPromptModal("location"));
 
 // فهرس المصحف
 $("qViewModeSelect").addEventListener("change", (e) => {
@@ -5855,8 +7099,7 @@ $("readerJumpSelect").addEventListener("change", (e) => {
   const mem = getRememberedSwipePosition(readerState.mode, newId);
   openQuranSection(readerState.mode, newId, mem ? mem.ayahNum : null);
 });
-$("readerFabBtn").addEventListener("click", showReaderBottomBar);
-$("openMushafSettingsBtn").addEventListener("click", () => openMushafSettingsSheet());
+$("readerFabBtn").addEventListener("click", () => openMushafSettingsSheet());
 
 $("closeMushafSettingsBtn").addEventListener("click", () => closeMushafSettingsSheet(false));
 $("mushafSettingsModal").addEventListener("click", (e) => {
@@ -5870,10 +7113,6 @@ window.addEventListener("popstate", () => {
   }
   if ($("mushafSettingsModal").classList.contains("open")) {
     closeMushafSettingsSheet(true);
-    return;
-  }
-  if (readerBarVisible) {
-    hideReaderBottomBar(true);
     return;
   }
 });
@@ -6011,7 +7250,6 @@ function togglePlayFullSurah() {
   }
 }
 
-$("qPlayPauseBtn").addEventListener("click", togglePlayFullSurah);
 $("readerPlayFabBtn").addEventListener("click", togglePlayFullSurah);
 
 // دعم المسح يمين ويسار للتنقل بين صفحات المصحف أو بين السور مع ذاكرة 50 ثانية
@@ -6052,14 +7290,6 @@ function handleMushafHorizontalSwipe(dir) {
 let qSwipeStartX = 0, qSwipeStartY = 0, qSwipeStartTime = 0, qSwipeTracking = false, qSwipeHorizontalLock = false;
 const mushafTouchEl = $("mushafSurface");
 if (mushafTouchEl) {
-  mushafTouchEl.addEventListener("click", (e) => {
-    if (!readerState.open || activePage !== "quran") return;
-    if (e.target && e.target.closest && e.target.closest(".reader-top-bar")) return;
-    if (readerBarVisible) {
-      if (e.target && e.target.closest && e.target.closest(".mini-icon-btn")) return;
-      hideReaderBottomBar(false);
-    }
-  });
 
   mushafTouchEl.addEventListener("touchstart", (e) => {
     if (!readerState.open || activePage !== "quran") return;
@@ -6133,7 +7363,7 @@ if (mushafTouchEl) {
   }, { passive: true });
 }
 
-$("qStopAudioBtn").addEventListener("click", stopQuranAudio);
+$("qsStopAudioBtn").addEventListener("click", stopQuranAudio);
 
 $("quranAudioEl").addEventListener("ended", () => {
   if (!readerState.isPlaying) return;
@@ -6204,24 +7434,7 @@ document.addEventListener("visibilitychange", () => {
 
 setupMediaSessionHandlers();
 
-$("readerPrevBtn").addEventListener("click", () => {
-  if (readerState.id > 1) {
-    saveCurrentSwipePosition();
-    const targetId = readerState.id - 1;
-    const mem = getRememberedSwipePosition(readerState.mode, targetId);
-    openQuranSection(readerState.mode, targetId, mem ? mem.ayahNum : null);
-  }
-});
 
-$("readerNextBtn").addEventListener("click", () => {
-  const maxId = readerState.mode === "surah" ? 114 : (readerState.mode === "juz" ? 30 : 60);
-  if (readerState.id < maxId) {
-    saveCurrentSwipePosition();
-    const targetId = readerState.id + 1;
-    const mem = getRememberedSwipePosition(readerState.mode, targetId);
-    openQuranSection(readerState.mode, targetId, mem ? mem.ayahNum : null);
-  }
-});
 
 setInterval(() => {
   if (baseTimings) renderPrayersList(baseTimings);
