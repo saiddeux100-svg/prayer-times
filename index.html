@@ -50,6 +50,9 @@ body.theme-blue {
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+}
+
+body, button, input, select {
   font-family: system-ui, -apple-system, sans-serif;
 }
 
@@ -58,7 +61,7 @@ html {
   padding: 0;
   width: 100%;
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100%;
   background-color: #061a14;
 }
@@ -68,13 +71,21 @@ body {
   padding: 10px 10px 88px;
   width: 100%;
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
   background: transparent;
   color: var(--txt);
   display: flex;
   justify-content: center;
   position: relative;
+}
+
+body.reader-active {
+  padding: 6px 8px 82px;
+}
+
+body.reader-active .meteor-ad-wrap {
+  display: none;
 }
 
 .bg-canvas {
@@ -687,54 +698,147 @@ button.gps-btn {
 }
 
 .reader-top-bar {
-  background: var(--card);
-  border: 1px solid var(--bdr);
-  border-radius: 16px;
-  padding: 9px 10px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #ffffff;
+  border: none;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.24);
+  border-radius: 16px 16px 0 0;
+  margin: -10px -12px 4px;
+  padding: 10px 12px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  backdrop-filter: blur(8px);
+}
+
+.mushaf-surface.qtheme-white .reader-top-bar {
+  background: #ffffff;
+  border-bottom-color: #e2e8f0;
+}
+
+.mushaf-surface.qtheme-dark .reader-top-bar {
+  background: #14171a;
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.mushaf-surface.qtheme-beige .reader-top-bar {
+  background: #d8c8aa;
+  border-bottom-color: rgba(120, 82, 34, 0.28);
+}
+
+.mushaf-surface.qtheme-parchment .reader-top-bar {
+  background: #dfca9d;
+  border-bottom-color: rgba(120, 82, 34, 0.34);
+  margin: -18px -20px 4px;
+  padding: 14px 20px 10px;
+}
+
+.mushaf-surface .reader-top-bar .reader-back-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 42px;
+  padding: 0;
+  border-radius: 12px;
+  background: #f2f8f5;
+  border: 1px solid rgba(15, 138, 95, 0.30);
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.mushaf-surface .reader-top-bar .reader-back-btn:active {
+  transform: scale(0.95);
+  opacity: 0.85;
+}
+
+.back-arrow-glyph {
+  display: inline-block;
+  font-size: 1.24rem;
+  line-height: 1;
+  font-weight: 700;
+  transform: translateY(-0.5px);
+}
+
+html[dir="ltr"] .back-arrow-glyph {
+  transform: scaleX(-1) translateY(-0.5px);
 }
 
 .reader-jump-select {
   flex: 1;
   min-width: 0;
-  background: transparent;
-  border: 1px solid var(--bdr);
-  color: #ffffff;
-  font-size: 0.88rem;
-  font-weight: 800;
-  padding: 7px 10px;
+  height: 42px;
+  border-radius: 12px;
+  background: #f2f8f5;
+  border: 1px solid rgba(15, 138, 95, 0.30);
+  color: inherit;
+  font-family: "Amiri", serif;
+  font-size: clamp(0.9rem, 4.1vw, 1.06rem);
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 4px 8px;
   text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .reader-jump-select option {
-  background: #0b261e;
-  color: #ffffff;
+  font-family: "Amiri", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  background: #ffffff;
+  color: #111827;
 }
 
-.reader-sub-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 0 4px;
-  font-size: 0.74rem;
-  color: var(--silver);
-  font-weight: 700;
+.mushaf-surface.qtheme-dark .reader-top-bar .reader-back-btn,
+.mushaf-surface.qtheme-dark .reader-jump-select {
+  background: #1c2228;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+}
+
+.mushaf-surface.qtheme-dark .reader-jump-select option {
+  background: #1c2228;
+  color: #f8fafc;
+}
+
+.mushaf-surface.qtheme-beige .reader-top-bar .reader-back-btn,
+.mushaf-surface.qtheme-beige .reader-jump-select {
+  background: #e6d8be;
+  border-color: rgba(120, 82, 34, 0.36);
+  color: #21180e;
+}
+
+.mushaf-surface.qtheme-beige .reader-jump-select option {
+  background: #e6d8be;
+  color: #21180e;
+}
+
+.mushaf-surface.qtheme-parchment .reader-top-bar .reader-back-btn,
+.mushaf-surface.qtheme-parchment .reader-jump-select {
+  background: #ead5a8;
+  border-color: rgba(120, 82, 34, 0.42);
+  color: #241608;
+}
+
+.mushaf-surface.qtheme-parchment .reader-jump-select option {
+  background: #ead5a8;
+  color: #241608;
 }
 
 /* مساحة المصحف والخلفيات الأربع: أبيض، مظلم، ورقي (صورة 1)، مخطوطة (صورة 2) */
 .mushaf-surface {
   border-radius: 18px;
-  padding: 14px 12px;
+  padding: 10px 12px 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: 62vh;
+  min-height: calc(100vh - 90px);
   transition: background-color 0.2s ease, color 0.2s ease;
+  touch-action: pan-y;
 }
 
 /* 1. الخلفية البيضاء (Moderne) */
@@ -772,33 +876,98 @@ button.gps-btn {
   background-position: center;
   border: 1.5px solid #bfa16c;
   color: #241608;
-  padding: 28px 22px;
+  padding: 18px 20px 26px;
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
 }
 
 .mushaf-surface .surah-banner {
-  text-align: center;
-  padding: 8px 10px;
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 13px;
   border-radius: 12px;
-  border: 1px solid rgba(15, 138, 95, 0.28);
-  background: rgba(15, 138, 95, 0.08);
+  border: 1px solid rgba(15, 138, 95, 0.30);
+  background: #f2f8f5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
 }
 
 .mushaf-surface.qtheme-dark .surah-banner {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: #1c2228;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
 }
 
-.mushaf-surface.qtheme-beige .surah-banner,
+.mushaf-surface.qtheme-beige .surah-banner {
+  background: #e1d0b2;
+  border-color: rgba(120, 82, 34, 0.38);
+}
+
 .mushaf-surface.qtheme-parchment .surah-banner {
-  background: rgba(120, 82, 34, 0.09);
-  border-color: rgba(120, 82, 34, 0.32);
+  background: #e3cc9b;
+  border-color: rgba(120, 82, 34, 0.44);
 }
 
 .surah-banner-title {
   font-family: "Amiri", serif;
-  font-size: 1.24rem;
+  font-size: 1.22rem;
   font-weight: 700;
+  line-height: 1.3;
+}
+
+.surah-banner-meta {
+  font-size: 0.78rem;
+  font-weight: 800;
+  opacity: 0.86;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.mushaf-surface.qtheme-beige .surah-banner-meta,
+.mushaf-surface.qtheme-parchment .surah-banner-meta {
+  background: rgba(120, 82, 34, 0.12);
+  color: #4a2d0d;
+}
+
+.mushaf-surface.qtheme-dark .surah-banner-meta {
+  background: rgba(255, 255, 255, 0.10);
+  color: #cbd5e1;
+}
+
+.ayah-item,
+.page-ayah-span {
+  scroll-margin-top: 76px;
+}
+
+#quranAyahsBox {
+  will-change: transform, opacity;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+
+#quranAyahsBox.dragging {
+  transition: none;
+}
+
+@keyframes pageGlideNext {
+  0% { opacity: 0.08; transform: translateX(-28px) scale(0.992); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes pageGlidePrev {
+  0% { opacity: 0.08; transform: translateX(28px) scale(0.992); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+#quranAyahsBox.swipe-next {
+  animation: pageGlideNext 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#quranAyahsBox.swipe-prev {
+  animation: pageGlidePrev 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .basmalah-line {
@@ -864,23 +1033,27 @@ button.gps-btn {
 }
 
 .font-uthmani .ayah-ar,
-.font-uthmani .mushaf-page-flow {
+.font-uthmani .mushaf-page-flow,
+.font-uthmani .mushaf-page-flow .page-ayah-span {
   font-family: "Amiri Quran", "Amiri", "Traditional Arabic", serif;
 }
 
 .font-indopak .ayah-ar,
-.font-indopak .mushaf-page-flow {
+.font-indopak .mushaf-page-flow,
+.font-indopak .mushaf-page-flow .page-ayah-span {
   font-family: "Scheherazade New", "Amiri", serif;
 }
 
 .font-plain .ayah-ar,
-.font-plain .mushaf-page-flow {
+.font-plain .mushaf-page-flow,
+.font-plain .mushaf-page-flow .page-ayah-span {
   font-family: "Amiri", system-ui, sans-serif;
   line-height: 2.05;
 }
 
 .font-modern .ayah-ar,
-.font-modern .mushaf-page-flow {
+.font-modern .mushaf-page-flow,
+.font-modern .mushaf-page-flow .page-ayah-span {
   font-family: system-ui, -apple-system, sans-serif;
   line-height: 1.95;
 }
@@ -998,23 +1171,23 @@ button.gps-btn {
   animation: slideUpBar 0.2s ease-out;
 }
 
-/* أيقونة الإعدادات العائمة أسفل اليسار */
+/* أيقونة الإعدادات العائمة أسفل اليسار (-15%: 37px) */
 .reader-fab-btn {
   position: fixed;
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-  left: max(16px, calc(50% - 204px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: max(14px, calc(50% - 206px));
   z-index: 83;
-  width: 54px;
-  height: 54px;
+  width: 37px;
+  height: 37px;
   border-radius: 50%;
   background: #0f8a5f;
   color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.90);
   display: none;
   align-items: center;
   justify-content: center;
   padding: 0;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
   cursor: pointer;
   transition: transform 0.15s ease;
 }
@@ -1024,6 +1197,72 @@ button.gps-btn {
 }
 
 .reader-fab-btn.show {
+  display: inline-flex;
+}
+
+/* زر قراءة كامل السورة العائم أسفل اليمين (-15% علو: 37px) */
+.reader-play-fab {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  right: max(14px, calc(50% - 206px));
+  z-index: 83;
+  height: 37px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #0f8a5f;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.90);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.18s ease;
+  white-space: nowrap;
+}
+
+.reader-play-fab:active {
+  transform: scale(0.94);
+}
+
+.reader-play-fab.show {
+  display: inline-flex;
+}
+
+.reader-play-fab.playing {
+  background: #b45309;
+  border-color: #fde68a;
+}
+
+/* رقم الصفحة في وسط الأسفل داخل إطار دائري (-15%: 37px وبنفس الخلفية الخضراء لزر الإعدادات) */
+.reader-page-circle {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 83;
+  min-width: 37px;
+  height: 37px;
+  padding: 0 7px;
+  border-radius: 50%;
+  background: #0f8a5f;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.90);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
+  user-select: none;
+}
+
+.reader-page-circle.show {
   display: inline-flex;
 }
 
@@ -1240,17 +1479,19 @@ button.gps-btn {
 }
 
 .qs-mode-card {
-  border-radius: 16px;
-  padding: 14px 10px;
+  border-radius: 15px;
+  padding: 13px 10px;
   background: #ffffff;
   border: 1.8px solid #e5e7eb;
   color: #111827;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 800;
+  text-align: center;
 }
 
 .qs-mode-card.active {
@@ -2104,18 +2345,11 @@ body.theme-blue .modal-panel {
 
     <!-- واجهة قراءة السورة / الجزء / الحزب -->
     <div class="reader-view" id="quranReaderView">
-      <div class="reader-top-bar">
-        <button type="button" id="readerBackBtn" style="flex-shrink:0;padding:8px 12px">←</button>
-        <select id="readerJumpSelect" class="reader-jump-select" aria-label="Jump"></select>
-        <button type="button" class="q-icon-btn" id="readerTopGearBtn" aria-label="Quran Settings">⚙</button>
-      </div>
-
-      <div class="reader-sub-bar">
-        <span id="readerSubTxt">...</span>
-        <span id="readerAudioStatusTop">...</span>
-      </div>
-
       <div class="mushaf-surface qtheme-beige font-uthmani" id="mushafSurface">
+        <div class="reader-top-bar">
+          <button type="button" id="readerBackBtn" class="reader-back-btn" aria-label="رجوع"><span class="back-arrow-glyph">➙</span></button>
+          <select id="readerJumpSelect" class="reader-jump-select" aria-label="Jump"></select>
+        </div>
         <div id="quranAyahsBox"></div>
       </div>
     </div>
@@ -2262,10 +2496,19 @@ body.theme-blue .modal-panel {
 
 <!-- أيقونة الإعدادات العائمة أسفل اليسار -->
 <button type="button" class="reader-fab-btn" id="readerFabBtn" aria-label="إظهار الشريط السفلي">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
     <circle cx="12" cy="12" r="3"/>
     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
   </svg>
+</button>
+
+<!-- رقم الصفحة في وسط الأسفل داخل إطار دائري -->
+<div class="reader-page-circle" id="readerPageCircle" aria-label="رقم الصفحة">1</div>
+
+<!-- زر قراءة كامل السورة العائم أسفل اليمين -->
+<button type="button" class="reader-play-fab" id="readerPlayFabBtn" aria-label="قراءة كامل السورة">
+  <span id="readerPlayFabIcon">▶</span>
+  <span id="readerPlayFabLbl">كامل السورة</span>
 </button>
 
 <!-- الشريط الثابت أسفل السورة المفتوحة: زر "إعدادات المصحف" + التحكم السريع -->
@@ -2359,19 +2602,21 @@ body.theme-blue .modal-panel {
       <div>
         <span class="qs-sec-lbl" id="qsLblReadMode">طريقة القراءة</span>
         <div class="qs-mode-grid">
-          <button type="button" class="qs-mode-card active" data-rmode="list" id="qsModeList">
+          <button type="button" class="qs-mode-card active" data-rmode="page" id="qsModePage">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
-              <circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/>
+              <rect x="5" y="3" width="14" height="18" rx="2"/>
+              <line x1="8" y1="8" x2="16" y2="8"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+              <line x1="8" y1="16" x2="13" y2="16"/>
             </svg>
-            <span id="qsModeListLbl">قائمة</span>
+            <span id="qsModePageLbl">صفحة واحدة</span>
           </button>
-          <button type="button" class="qs-mode-card" data-rmode="page" id="qsModePage">
+          <button type="button" class="qs-mode-card" data-rmode="pages" id="qsModePages">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M2 4h7a4 4 0 0 1 3 1.4A4 4 0 0 1 15 4h7v15h-7a3 3 0 0 0-3 2 3 3 0 0 0-3-2H2V4z"/>
               <line x1="12" y1="5.4" x2="12" y2="21"/>
             </svg>
-            <span id="qsModePageLbl">صفحة</span>
+            <span id="qsModePagesLbl">صفحات</span>
           </button>
         </div>
       </div>
@@ -2585,8 +2830,10 @@ body.theme-blue .modal-panel {
   </div>
 </div>
 
-<audio id="adhanAudioEl"></audio>
-<audio id="quranAudioEl" preload="none"></audio>
+<audio id="adhanAudioEl" playsinline></audio>
+<audio id="quranAudioEl" preload="auto" playsinline></audio>
+<audio id="quranAudioNextEl" preload="auto" playsinline></audio>
+<audio id="bgKeepAliveEl" loop playsinline preload="auto" src="data:audio/wav;base64,UklGRmQfAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAfAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=="></audio>
 
 <script>
 const LOCATIONS_DATA = [
@@ -2733,7 +2980,7 @@ const SURAHS_114 = [[1, "الفاتحة", "Al-Faatiha", 7, "M", "Prologue", "The
 const JUZ_30 = [[1, 1, 1], [2, 2, 142], [3, 2, 253], [4, 3, 93], [5, 4, 24], [6, 4, 148], [7, 5, 82], [8, 6, 111], [9, 7, 88], [10, 8, 41], [11, 9, 93], [12, 11, 6], [13, 12, 53], [14, 15, 1], [15, 17, 1], [16, 18, 75], [17, 21, 1], [18, 23, 1], [19, 25, 21], [20, 27, 56], [21, 29, 46], [22, 33, 31], [23, 36, 28], [24, 39, 32], [25, 41, 47], [26, 46, 1], [27, 51, 31], [28, 58, 1], [29, 67, 1], [30, 78, 1]];
 
 const RECITERS = [
-  { id: "everyayah_ghamdi", provider: "everyayah", folder: "Ghamadi_40kbps", surahId: "ar.alafasy", ar: "سعد الغامدي", fr: "Saad Al-Ghamdi", en: "Saad Al-Ghamdi" },
+  { id: "everyayah_ghamdi", provider: "everyayah", folder: "Ghamadi_40kbps", surahId: "ar.alafasy", fullSurahPrefix: "https://server7.mp3quran.net/s_gmd/", ar: "سعد الغامدي", fr: "Saad Al-Ghamdi", en: "Saad Al-Ghamdi" },
   { id: "ar.alafasy", provider: "islamic", bitrate: 128, surahId: "ar.alafasy", ar: "مشاري راشد العفاسي", fr: "Mishary Rashid Alafasy", en: "Mishary Rashid Alafasy" },
   { id: "ar.husary", provider: "islamic", bitrate: 128, surahId: "ar.husary", ar: "محمود خليل الحصري", fr: "Mahmoud Khalil Al-Husary", en: "Mahmoud Khalil Al-Husary" },
   { id: "ar.minshawi", provider: "islamic", bitrate: 128, surahId: "ar.minshawi", ar: "محمد صديق المنشاوي", fr: "Mohamed Siddiq Al-Minshawi", en: "Mohamed Siddiq Al-Minshawi" },
@@ -3123,8 +3370,10 @@ const UI_STRINGS = {
     bgParchment: "مخطوطة",
     qsLblFontSize: "حجم النص",
     qsLblReadMode: "طريقة القراءة",
-    modeList: "قائمة",
-    modePage: "صفحة",
+    modePage: "صفحة واحدة",
+    modePages: "صفحات",
+    playFullSurah: "كامل السورة",
+    pauseFullSurah: "إيقاف مؤقت",
     qsLblKeepAwake: "إبقاء الشاشة مضاءة أثناء القراءة",
     qsLblScript: "خيارات الخط",
     scUthmani: "عثماني",
@@ -3252,8 +3501,10 @@ const UI_STRINGS = {
     bgParchment: "Manuscrit",
     qsLblFontSize: "Taille du texte",
     qsLblReadMode: "Mode de lecture",
-    modeList: "Liste",
-    modePage: "Page",
+    modePage: "Une page",
+    modePages: "Pages",
+    playFullSurah: "Lire sourate",
+    pauseFullSurah: "Pause",
     qsLblKeepAwake: "Garder l'écran allumé pendant la lecture",
     qsLblScript: "Option de script",
     scUthmani: "Othman",
@@ -3381,8 +3632,10 @@ const UI_STRINGS = {
     bgParchment: "Parchment",
     qsLblFontSize: "Text Size",
     qsLblReadMode: "Reading Mode",
-    modeList: "List",
-    modePage: "Page",
+    modePage: "Single Page",
+    modePages: "Pages",
+    playFullSurah: "Play Surah",
+    pauseFullSurah: "Pause",
     qsLblKeepAwake: "Keep screen awake while reading",
     qsLblScript: "Script Option",
     scUthmani: "Uthmani",
@@ -3453,6 +3706,11 @@ const UI_STRINGS = {
 function readSavedState() {
   try {
     return JSON.parse(
+      localStorage.getItem("prayerQuranAppV23") ||
+      localStorage.getItem("prayerQuranAppV22") ||
+      localStorage.getItem("prayerQuranAppV21") ||
+      localStorage.getItem("prayerQuranAppV20") ||
+      localStorage.getItem("prayerQuranAppV19") ||
       localStorage.getItem("prayerQuranAppV18") ||
       localStorage.getItem("prayerQuranAppV17") ||
       localStorage.getItem("prayerQuranAppV16") ||
@@ -3492,7 +3750,7 @@ let uploadedFileName = saved.uploadedFileName || "";
 let quranSubTab = saved.quranSubTab || "surahs";
 let quranBg = ["white", "dark", "beige", "parchment"].includes(saved.quranBg) ? saved.quranBg : "beige";
 let quranFontSize = Number(saved.quranFontSize) || 25;
-let quranReadMode = saved.quranReadMode === "page" ? "page" : "list";
+let quranReadMode = ["page", "pages"].includes(saved.quranReadMode) ? saved.quranReadMode : "page";
 let quranKeepAwake = Boolean(saved.quranKeepAwake);
 let quranFont = ["uthmani", "indopak", "plain", "modern"].includes(saved.quranFont) ? saved.quranFont : "uthmani";
 let quranTajweed = Boolean(saved.quranTajweed);
@@ -3539,20 +3797,57 @@ let readerState = {
   mode: "surah",
   id: 1,
   ayahs: [],
+  pages: [],
+  currentPageIdx: 0,
   playingIdx: -1,
+  playMode: "ayah",
   isPlaying: false
 };
+
+const SURAH_MEMORY_TTL_MS = 50000;
+const surahSwipeMemory = {};
 
 let readerBarVisible = false;
 let readerBarHistoryPushed = false;
 let mushafModalHistoryPushed = false;
 let skipNextPopstate = false;
 
+function syncReaderFloatingControls() {
+  const inReader = readerState.open && activePage === "quran";
+  document.body.classList.toggle("reader-active", inReader);
+
+  const showFabs = inReader && !readerBarVisible;
+  if ($("readerFabBtn")) $("readerFabBtn").classList.toggle("show", showFabs);
+  if ($("readerPlayFabBtn")) $("readerPlayFabBtn").classList.toggle("show", showFabs);
+
+  const showPageCircle = showFabs && quranReadMode === "pages" && readerState.pages.length > 0;
+  const circle = $("readerPageCircle");
+  if (circle) {
+    circle.classList.toggle("show", showPageCircle);
+    if (showPageCircle) {
+      const curPg = readerState.pages[readerState.currentPageIdx] || readerState.pages[0];
+      circle.textContent = String(curPg ? curPg.pageNum : (readerState.currentPageIdx + 1));
+    }
+  }
+  syncPlayButtonsUI();
+}
+
+function syncPlayButtonsUI() {
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  setText("qPlayPauseBtn", readerState.isPlaying ? "⏸" : "▶");
+  const playFab = $("readerPlayFabBtn");
+  if (playFab) {
+    playFab.classList.toggle("playing", readerState.isPlaying);
+    setText("readerPlayFabIcon", readerState.isPlaying ? "⏸" : "▶");
+    setText("readerPlayFabLbl", readerState.isPlaying ? s.pauseFullSurah : s.playFullSurah);
+  }
+}
+
 function showReaderBottomBar() {
   if (!readerState.open || readerBarVisible) return;
   readerBarVisible = true;
   $("readerBottomBar").classList.add("open");
-  $("readerFabBtn").classList.remove("show");
+  syncReaderFloatingControls();
   if (!readerBarHistoryPushed) {
     try {
       history.pushState({ uiLayer: "readerBar" }, "");
@@ -3565,11 +3860,7 @@ function hideReaderBottomBar(fromPopstate) {
   const isPop = fromPopstate === true;
   readerBarVisible = false;
   $("readerBottomBar").classList.remove("open");
-  if (readerState.open && activePage === "quran") {
-    $("readerFabBtn").classList.add("show");
-  } else {
-    $("readerFabBtn").classList.remove("show");
-  }
+  syncReaderFloatingControls();
   if (!isPop && readerBarHistoryPushed) {
     readerBarHistoryPushed = false;
     skipNextPopstate = true;
@@ -3587,7 +3878,7 @@ function setText(id, val) {
 
 function persistState() {
   try {
-    localStorage.setItem("prayerQuranAppV18", JSON.stringify({
+    localStorage.setItem("prayerQuranAppV23", JSON.stringify({
       activePage, lang, themeMode, hijriDayOffset, authorityMethod,
       countryCode: selectedCountryCode, location: selectedLocation,
       defaultSoundId, prayerSoundMap, uploadedFileName,
@@ -3603,25 +3894,25 @@ function persistState() {
 
 function getQuranCache(key) {
   try {
-    const map = JSON.parse(localStorage.getItem("quranCacheV2") || "{}");
+    const map = JSON.parse(localStorage.getItem("quranCacheV3") || "{}");
     return map[key] || null;
   } catch (_) { return null; }
 }
 
 function setQuranCache(key, data) {
   try {
-    const map = JSON.parse(localStorage.getItem("quranCacheV2") || "{}");
+    const map = JSON.parse(localStorage.getItem("quranCacheV3") || "{}");
     const keys = Object.keys(map);
     if (keys.length >= 5) delete map[keys[0]];
     map[key] = data;
-    localStorage.setItem("quranCacheV2", JSON.stringify(map));
+    localStorage.setItem("quranCacheV3", JSON.stringify(map));
   } catch (_) {
-    try { localStorage.removeItem("quranCacheV2"); } catch (__) {}
+    try { localStorage.removeItem("quranCacheV3"); } catch (__) {}
   }
 }
 
 function toArabicDigits(num) {
-  return String(num).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+  return String(num);
 }
 
 function stripDiacritics(str) {
@@ -3633,8 +3924,15 @@ function stripDiacritics(str) {
 
 function stripBasmalahPrefix(text, surahNum, numInSurah) {
   if (surahNum === 1 || surahNum === 9 || numInSurah !== 1) return text;
-  const cleaned = text.replace(/^بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ\s*/, "").replace(/^بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\s*/, "");
-  return cleaned.trim() || text;
+  const words = text.trim().split(/\s+/);
+  if (words.length > 4) {
+    const firstFourPlain = stripDiacritics(words.slice(0, 4).join(" ")).replace(/ى/g, "ي");
+    if (firstFourPlain.startsWith("بسم الله الرحمن الرحيم") || firstFourPlain.startsWith("بسم الله الرحم")) {
+      const rest = words.slice(4).join(" ").trim();
+      if (rest) return rest;
+    }
+  }
+  return text;
 }
 
 function applyTajweedMarkup(rawText) {
@@ -3917,10 +4215,15 @@ function populateReaderJumpSelect() {
   const s = UI_STRINGS[lang] || UI_STRINGS.ar;
   sel.innerHTML = "";
   if (readerState.mode === "surah") {
-    SURAHS_114.forEach(([num, arName, latName]) => {
+    SURAHS_114.forEach(([num, arName, latName, ayahs, rev]) => {
       const opt = document.createElement("option");
       opt.value = String(num);
-      opt.textContent = `${num}. ${lang === "ar" ? arName : latName}`;
+      const revShort = rev === "M" ? s.makki : s.madani;
+      if (lang === "ar") {
+        opt.textContent = `${num}- ${s.surahWord} ${arName}\u00A0\u00A0\u00A0${revShort}\u00A0\u00A0${ayahs} ${s.ayahWord}`;
+      } else {
+        opt.textContent = `${num}- ${latName}\u00A0\u00A0${revShort}\u00A0\u00A0${ayahs} ${s.ayahWord}`;
+      }
       if (num === readerState.id) opt.selected = true;
       sel.appendChild(opt);
     });
@@ -4118,16 +4421,144 @@ function renderQuranDirectory() {
   }
 }
 
+const MEDIA_ARTWORK_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">' +
+  '<rect width="256" height="256" rx="48" fill="#0b261e"/>' +
+  '<circle cx="128" cy="128" r="96" fill="none" stroke="#4ade80" stroke-width="6"/>' +
+  '<path d="M56 76h54c12 0 18 8 18 18v88c0-10-8-16-20-16H56V76zm144 0h-54c-12 0-18 8-18 18v88c0-10 8-16 20-16h52V76z" fill="none" stroke="#f8fafc" stroke-width="10" stroke-linejoin="round"/>' +
+  '</svg>'
+);
+
+function setBackgroundKeepAlive(active) {
+  const ka = $("bgKeepAliveEl");
+  if (!ka) return;
+  try {
+    if (active) {
+      ka.volume = 0.001;
+      if (ka.paused) ka.play().catch(() => {});
+    } else {
+      ka.pause();
+      ka.currentTime = 0;
+    }
+  } catch (_) {}
+}
+
+function getFullSurahAudioUrl(recObj, surahId) {
+  if (recObj.fullSurahPrefix) {
+    return `${recObj.fullSurahPrefix}${String(surahId).padStart(3, "0")}.mp3`;
+  }
+  return `https://cdn.islamic.network/quran/audio-surah/128/${recObj.surahId}/${surahId}.mp3`;
+}
+
+function updateMediaSessionMetadata() {
+  if (!("mediaSession" in navigator)) return;
+  try {
+    const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+    const recObj = RECITERS.find((r) => r.id === quranReciter) || RECITERS[0];
+    let title = s.qTitle;
+    if (readerState.mode === "surah") {
+      const meta = SURAHS_114[readerState.id - 1];
+      if (meta) title = lang === "ar" ? `${s.surahWord} ${meta[1]}` : `${s.surahWord} ${meta[2]}`;
+    } else if (readerState.mode === "juz") {
+      title = `${s.juzWord} ${readerState.id}`;
+    } else {
+      title = `${s.hizbWord} ${readerState.id}`;
+    }
+    if (readerState.playMode === "ayah" && readerState.playingIdx >= 0 && readerState.ayahs[readerState.playingIdx]) {
+      const aNum = readerState.ayahs[readerState.playingIdx].numberInSurah;
+      title += ` — ${aNum}`;
+    }
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title,
+      artist: recObj[lang] || recObj.ar,
+      album: s.qTitle,
+      artwork: [{ src: MEDIA_ARTWORK_SVG, sizes: "256x256", type: "image/svg+xml" }]
+    });
+    navigator.mediaSession.playbackState = readerState.isPlaying ? "playing" : (readerState.playingIdx >= 0 || readerState.playMode === "surah" ? "paused" : "none");
+  } catch (_) {}
+}
+
+function setupMediaSessionHandlers() {
+  if (!("mediaSession" in navigator)) return;
+  const safeSet = (action, fn) => {
+    try { navigator.mediaSession.setActionHandler(action, fn); } catch (_) {}
+  };
+  safeSet("play", () => {
+    const el = $("quranAudioEl");
+    if (!el || !readerState.ayahs.length) return;
+    if (el.src) {
+      el.play().catch(() => {});
+      readerState.isPlaying = true;
+      if (readerState.playMode === "ayah") setBackgroundKeepAlive(true);
+      syncPlayButtonsUI();
+      updateMediaSessionMetadata();
+    } else {
+      togglePlayFullSurah();
+    }
+  });
+  safeSet("pause", () => {
+    const el = $("quranAudioEl");
+    if (el) el.pause();
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+    readerState.isPlaying = false;
+    setBackgroundKeepAlive(false);
+    syncPlayButtonsUI();
+    updateMediaSessionMetadata();
+  });
+  safeSet("stop", () => stopQuranAudio());
+  safeSet("previoustrack", () => {
+    if (readerState.playMode === "ayah" && readerState.playingIdx > 0) {
+      playQuranAyahAt(readerState.playingIdx - 1);
+    } else if (readerState.id > 1) {
+      openQuranSection(readerState.mode, readerState.id - 1).then(() => {
+        if (readerState.ayahs.length) playFullSurahOrAyahs();
+      });
+    }
+  });
+  safeSet("nexttrack", () => {
+    const maxId = readerState.mode === "surah" ? 114 : (readerState.mode === "juz" ? 30 : 60);
+    if (readerState.playMode === "ayah" && readerState.playingIdx + 1 < readerState.ayahs.length) {
+      playQuranAyahAt(readerState.playingIdx + 1);
+    } else if (readerState.id < maxId) {
+      openQuranSection(readerState.mode, readerState.id + 1).then(() => {
+        if (readerState.ayahs.length) playFullSurahOrAyahs();
+      });
+    }
+  });
+  safeSet("seekbackward", (details) => {
+    const el = $("quranAudioEl");
+    if (el && el.duration && isFinite(el.duration)) {
+      el.currentTime = Math.max(0, el.currentTime - (details.seekOffset || 10));
+    }
+  });
+  safeSet("seekforward", (details) => {
+    const el = $("quranAudioEl");
+    if (el && el.duration && isFinite(el.duration)) {
+      el.currentTime = Math.min(el.duration, el.currentTime + (details.seekOffset || 10));
+    }
+  });
+}
+
 function stopQuranAudio() {
   const el = $("quranAudioEl");
-  if (el) { el.pause(); el.currentTime = 0; }
+  if (el) {
+    el.pause();
+    el.currentTime = 0;
+    el.removeAttribute("src");
+    el.load();
+  }
+  const nextEl = $("quranAudioNextEl");
+  if (nextEl) { nextEl.pause(); nextEl.removeAttribute("src"); }
+  setBackgroundKeepAlive(false);
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
   readerState.isPlaying = false;
   readerState.playingIdx = -1;
-  setText("qPlayPauseBtn", "▶");
-  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
-  setText("readerAudioStatusTop", quranAudioEnabled ? s.audioReady : s.audioOff);
-  document.querySelectorAll(".playing").forEach((n) => n.classList.remove("playing"));
+  readerState.playMode = "ayah";
+  syncPlayButtonsUI();
+  if ("mediaSession" in navigator) {
+    try { navigator.mediaSession.playbackState = "none"; } catch (_) {}
+  }
+  document.querySelectorAll("#quranAyahsBox .playing").forEach((n) => n.classList.remove("playing"));
 }
 
 function getAyahAudioUrls(recObj, ayah) {
@@ -4145,10 +4576,56 @@ function getAyahAudioUrls(recObj, ayah) {
   ];
 }
 
+function preloadNextAyahAudio(idx) {
+  const nextEl = $("quranAudioNextEl");
+  if (!nextEl || idx + 1 >= readerState.ayahs.length) return;
+  const nextAyah = readerState.ayahs[idx + 1];
+  const recObj = RECITERS.find((r) => r.id === quranReciter) || RECITERS[0];
+  if (!nextAyah) return;
+  const [primaryUrl] = getAyahAudioUrls(recObj, nextAyah);
+  if (nextEl.src !== primaryUrl) {
+    nextEl.src = primaryUrl;
+    nextEl.load();
+  }
+}
+
+function playFullSurahContinuous() {
+  if (!quranAudioEnabled || readerState.mode !== "surah") {
+    playQuranAyahAt(0);
+    return;
+  }
+  const el = $("quranAudioEl");
+  const recObj = RECITERS.find((r) => r.id === quranReciter) || RECITERS[0];
+  if (!el) return;
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+  document.querySelectorAll("#quranAyahsBox .playing").forEach((n) => n.classList.remove("playing"));
+
+  readerState.playMode = "surah";
+  readerState.playingIdx = 0;
+  readerState.isPlaying = true;
+  setBackgroundKeepAlive(false);
+  syncPlayButtonsUI();
+  updateMediaSessionMetadata();
+
+  el.dataset.streamType = "surah";
+  el.dataset.fallbackUsed = "0";
+  el.dataset.fallbackUrl = "";
+  el.src = getFullSurahAudioUrl(recObj, readerState.id);
+  el.play().catch(() => {
+    playQuranAyahAt(0);
+  });
+}
+
+function playFullSurahOrAyahs() {
+  if (readerState.mode === "surah" && !quranRepeatAyah && !quranTransAudio) {
+    playFullSurahContinuous();
+  } else {
+    playQuranAyahAt(0);
+  }
+}
+
 function playQuranAyahAt(idx) {
-  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
   if (!quranAudioEnabled) {
-    setText("readerAudioStatusTop", s.audioOff);
     return;
   }
   if (idx < 0 || idx >= readerState.ayahs.length) {
@@ -4161,27 +4638,45 @@ function playQuranAyahAt(idx) {
   if (!el || !ayah) return;
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
 
+  readerState.playMode = "ayah";
   readerState.playingIdx = idx;
   readerState.isPlaying = true;
-  setText("qPlayPauseBtn", "⏸");
-  setText("readerAudioStatusTop", `${s.audioPlaying} ${ayah.numberInSurah}`);
+  setBackgroundKeepAlive(true);
+  syncPlayButtonsUI();
+  updateMediaSessionMetadata();
 
-  document.querySelectorAll(".playing").forEach((n) => n.classList.remove("playing"));
-  const domNode = document.querySelector(`[data-aidx="${idx}"]`);
+  if (quranReadMode === "pages" && readerState.pages.length && document.visibilityState === "visible") {
+    const targetPgIdx = readerState.pages.findIndex((pg) => pg.items.some((it) => it.globalIdx === idx));
+    if (targetPgIdx >= 0 && targetPgIdx !== readerState.currentPageIdx) {
+      readerState.currentPageIdx = targetPgIdx;
+      renderReaderAyahs();
+    }
+  }
+
+  document.querySelectorAll("#quranAyahsBox .playing").forEach((n) => n.classList.remove("playing"));
+  const domNode = document.querySelector(`#quranAyahsBox [data-aidx="${idx}"]`);
   if (domNode) {
     domNode.classList.add("playing");
-    if (quranAutoScroll) domNode.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (quranAutoScroll && document.visibilityState === "visible") {
+      domNode.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   }
 
   const [primaryUrl, fallbackUrl] = getAyahAudioUrls(recObj, ayah);
+  el.dataset.streamType = "ayah";
   el.dataset.fallbackUsed = "0";
   el.dataset.fallbackUrl = fallbackUrl;
   el.src = primaryUrl;
   el.play().catch(() => {});
+  preloadNextAyahAudio(idx);
 }
 
 function advanceAfterAyahAudio() {
   if (!readerState.isPlaying) return;
+  if (readerState.playMode === "surah") {
+    stopQuranAudio();
+    return;
+  }
   if (quranRepeatAyah) {
     playQuranAyahAt(readerState.playingIdx);
   } else if (readerState.playingIdx + 1 < readerState.ayahs.length) {
@@ -4218,6 +4713,7 @@ async function fetchQuranData(mode, id) {
       surahNum: id,
       juz: a.juz,
       hizbQuarter: a.hizbQuarter,
+      page: a.page || 1,
       text: a.text,
       trans: trList[i] ? trList[i].text : "",
       translit: litList[i] ? litList[i].text : ""
@@ -4242,6 +4738,7 @@ async function fetchQuranData(mode, id) {
       surahNum: a.surah ? a.surah.number : 1,
       juz: a.juz,
       hizbQuarter: a.hizbQuarter,
+      page: a.page || 1,
       text: a.text,
       trans: trList[i] ? trList[i].text : "",
       translit: litList[i] ? litList[i].text : ""
@@ -4270,6 +4767,7 @@ async function fetchQuranData(mode, id) {
           surahNum: a.surah ? a.surah.number : 1,
           juz: a.juz,
           hizbQuarter: a.hizbQuarter,
+          page: a.page || 1,
           quarterIdx: qi + 1,
           text: a.text,
           trans: trList[i] ? trList[i].text : "",
@@ -4294,44 +4792,124 @@ function formatArabicAyahHTML(rawText, surahNum, numInSurah) {
   return txt;
 }
 
-function renderReaderAyahs(scrollToNumInSurah) {
+function buildMushafPages(ayahs) {
+  const pages = [];
+  if (!ayahs || !ayahs.length) return pages;
+  const hasRealPage = ayahs.some((a) => typeof a.page === "number" && a.page > 0);
+  if (hasRealPage) {
+    const map = new Map();
+    ayahs.forEach((a, idx) => {
+      const pNum = a.page || 1;
+      if (!map.has(pNum)) {
+        const pgObj = { pageNum: pNum, items: [] };
+        map.set(pNum, pgObj);
+        pages.push(pgObj);
+      }
+      map.get(pNum).items.push({ ayah: a, globalIdx: idx });
+    });
+  } else {
+    const chunkSize = 12;
+    for (let i = 0; i < ayahs.length; i += chunkSize) {
+      const slice = ayahs.slice(i, i + chunkSize).map((a, j) => ({ ayah: a, globalIdx: i + j }));
+      pages.push({ pageNum: Math.floor(i / chunkSize) + 1, items: slice });
+    }
+  }
+  return pages;
+}
+
+function createSurahBannerEl(surahNum) {
+  const meta = SURAHS_114[surahNum - 1];
+  if (!meta) return null;
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  const revLbl = meta[4] === "M" ? s.makki : s.madani;
+  const titleText = lang === "ar" ? `${s.surahWord} ${meta[1]}` : `${meta[1]} — ${meta[2]}`;
+  const metaText = `${revLbl} • ${meta[3]} ${s.ayahWord}`;
+  const banner = document.createElement("div");
+  banner.className = "surah-banner";
+  banner.innerHTML = `<span class="surah-banner-title">${titleText}</span><span class="surah-banner-meta">${metaText}</span>`;
+  return banner;
+}
+
+function getCurrentVisibleAyahInfo() {
+  if (!readerState.ayahs.length) return null;
+  const nodes = document.querySelectorAll("#quranAyahsBox [data-aidx]");
+  for (let i = 0; i < nodes.length; i++) {
+    const rect = nodes[i].getBoundingClientRect();
+    if (rect.bottom > 78 && rect.top < window.innerHeight) {
+      const idx = Number(nodes[i].dataset.aidx);
+      const ayah = readerState.ayahs[idx];
+      if (ayah) {
+        return { ayahNum: ayah.numberInSurah, pageIdx: readerState.currentPageIdx };
+      }
+    }
+  }
+  const firstAyah = readerState.ayahs[0];
+  return firstAyah ? { ayahNum: firstAyah.numberInSurah, pageIdx: readerState.currentPageIdx } : null;
+}
+
+function saveCurrentSwipePosition() {
+  if (!readerState.open || !readerState.ayahs.length) return;
+  const info = getCurrentVisibleAyahInfo();
+  if (!info) return;
+  const key = `${readerState.mode}_${readerState.id}`;
+  surahSwipeMemory[key] = {
+    ayahNum: info.ayahNum,
+    pageIdx: info.pageIdx,
+    savedAt: Date.now()
+  };
+}
+
+function getRememberedSwipePosition(mode, id) {
+  const key = `${mode}_${id}`;
+  const mem = surahSwipeMemory[key];
+  if (!mem) return null;
+  if (Date.now() - mem.savedAt <= SURAH_MEMORY_TTL_MS) {
+    return mem;
+  }
+  delete surahSwipeMemory[key];
+  return null;
+}
+
+function triggerSwipeBoxAnimation(dir) {
   const box = $("quranAyahsBox");
   if (!box) return;
+  box.classList.remove("swipe-next", "swipe-prev");
+  void box.offsetWidth;
+  box.classList.add(dir > 0 ? "swipe-next" : "swipe-prev");
+}
+
+function renderAyahCollectionIntoBox(box, items, scrollToNumInSurah) {
   const s = UI_STRINGS[lang] || UI_STRINGS.ar;
   const isTransRtl = ["ur.jalandhry", "fa.makarem"].includes(quranTrans);
-  box.innerHTML = "";
+  const showExtras = quranShowTrans || quranShowTranslit;
+  let lastSurahNum = -1, lastQuarterIdx = -1;
+  let currentFlow = null;
 
-  // وضع الصفحة المتصلة (Page Mode)
-  if (quranReadMode === "page") {
-    let lastSurahNum = -1, lastQuarterIdx = -1;
-    let currentFlow = null;
+  items.forEach(({ ayah: a, globalIdx: idx }) => {
+    if (readerState.mode === "hizb" && a.quarterIdx && a.quarterIdx !== lastQuarterIdx) {
+      lastQuarterIdx = a.quarterIdx;
+      currentFlow = null;
+      const qDiv = document.createElement("div");
+      qDiv.className = "quarter-divider";
+      qDiv.textContent = `${s.quarterWord} ${a.quarterIdx} / 4 — ${s.hizbWord} ${readerState.id}`;
+      box.appendChild(qDiv);
+    }
+    if (a.surahNum !== lastSurahNum) {
+      lastSurahNum = a.surahNum;
+      currentFlow = null;
+      if (readerState.mode !== "surah") {
+        const banner = createSurahBannerEl(a.surahNum);
+        if (banner) box.appendChild(banner);
+      }
+      if (a.numberInSurah === 1 && a.surahNum !== 1 && a.surahNum !== 9) {
+        const bas = document.createElement("div");
+        bas.className = "basmalah-line";
+        bas.textContent = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+        box.appendChild(bas);
+      }
+    }
 
-    readerState.ayahs.forEach((a, idx) => {
-      if (readerState.mode === "hizb" && a.quarterIdx && a.quarterIdx !== lastQuarterIdx) {
-        lastQuarterIdx = a.quarterIdx;
-        currentFlow = null;
-        const qDiv = document.createElement("div");
-        qDiv.className = "quarter-divider";
-        qDiv.textContent = `${s.quarterWord} ${a.quarterIdx} / 4 — ${s.hizbWord} ${readerState.id}`;
-        box.appendChild(qDiv);
-      }
-      if (a.surahNum !== lastSurahNum) {
-        lastSurahNum = a.surahNum;
-        currentFlow = null;
-        const meta = SURAHS_114[a.surahNum - 1];
-        if (meta) {
-          const banner = document.createElement("div");
-          banner.className = "surah-banner";
-          banner.innerHTML = `<div class="surah-banner-title">سورة ${meta[1]}</div>`;
-          box.appendChild(banner);
-        }
-        if (a.numberInSurah === 1 && a.surahNum !== 1 && a.surahNum !== 9) {
-          const bas = document.createElement("div");
-          bas.className = "basmalah-line";
-          bas.textContent = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
-          box.appendChild(bas);
-        }
-      }
+    if (!showExtras) {
       if (!currentFlow) {
         currentFlow = document.createElement("div");
         currentFlow.className = "mushaf-page-flow";
@@ -4343,123 +4921,87 @@ function renderReaderAyahs(scrollToNumInSurah) {
       span.dataset.aidx = String(idx);
       if (a.numberInSurah === scrollToNumInSurah) span.dataset.target = "1";
       span.innerHTML = `${formatArabicAyahHTML(a.text, a.surahNum, a.numberInSurah)} <span class="ayah-num-mark">﴿${toArabicDigits(a.numberInSurah)}﴾</span> `;
-      span.addEventListener("click", () => playQuranAyahAt(idx));
+      span.addEventListener("click", (e) => {
+        if (readerBarVisible) {
+          e.stopPropagation();
+          hideReaderBottomBar(false);
+          return;
+        }
+        playQuranAyahAt(idx);
+      });
       currentFlow.appendChild(span);
-    });
+    } else {
+      currentFlow = null;
+      const item = document.createElement("div");
+      item.className = "ayah-item" + (readerState.playingIdx === idx ? " playing" : "");
+      item.dataset.aidx = String(idx);
+      if (a.numberInSurah === scrollToNumInSurah) item.dataset.target = "1";
 
-    syncMushafSettingsUI();
-    if (scrollToNumInSurah) {
-      const tgt = box.querySelector('[data-target="1"]');
-      if (tgt) tgt.scrollIntoView({ behavior: "smooth", block: "center" });
+      const arEl = document.createElement("div");
+      arEl.className = "ayah-ar";
+      arEl.style.fontSize = quranFontSize + "px";
+      arEl.innerHTML = `${formatArabicAyahHTML(a.text, a.surahNum, a.numberInSurah)} <span class="ayah-num-mark">﴿${toArabicDigits(a.numberInSurah)}﴾</span>`;
+      arEl.addEventListener("click", (e) => {
+        if (readerBarVisible) {
+          e.stopPropagation();
+          hideReaderBottomBar(false);
+          return;
+        }
+        playQuranAyahAt(idx);
+      });
+      item.appendChild(arEl);
+
+      if (quranShowTranslit && a.translit) {
+        const litEl = document.createElement("div");
+        litEl.className = "ayah-translit";
+        litEl.textContent = a.translit;
+        item.appendChild(litEl);
+      }
+
+      if (quranShowTrans && a.trans) {
+        const trEl = document.createElement("div");
+        trEl.className = "ayah-trans";
+        trEl.dir = isTransRtl ? "rtl" : "ltr";
+        trEl.style.textAlign = isTransRtl ? "right" : "left";
+        trEl.textContent = a.trans;
+        item.appendChild(trEl);
+      }
+
+      box.appendChild(item);
     }
-    return;
+  });
+}
+
+function renderReaderAyahs(scrollToNumInSurah, startAtLastPage) {
+  const box = $("quranAyahsBox");
+  if (!box) return;
+  readerState.pages = buildMushafPages(readerState.ayahs);
+  box.innerHTML = "";
+
+  if (quranReadMode === "pages") {
+    if (!readerState.pages.length) {
+      syncReaderFloatingControls();
+      return;
+    }
+    if (scrollToNumInSurah) {
+      const foundPg = readerState.pages.findIndex((pg) => pg.items.some((it) => it.ayah.numberInSurah === scrollToNumInSurah));
+      if (foundPg >= 0) readerState.currentPageIdx = foundPg;
+    } else if (startAtLastPage) {
+      readerState.currentPageIdx = readerState.pages.length - 1;
+    }
+    readerState.currentPageIdx = Math.max(0, Math.min(readerState.pages.length - 1, readerState.currentPageIdx));
+    const curPage = readerState.pages[readerState.currentPageIdx];
+    renderAyahCollectionIntoBox(box, curPage.items, scrollToNumInSurah);
+  } else {
+    const allItems = readerState.ayahs.map((a, idx) => ({ ayah: a, globalIdx: idx }));
+    renderAyahCollectionIntoBox(box, allItems, scrollToNumInSurah);
   }
 
-  // وضع القائمة (List Mode)
-  let lastSurahNum = -1, lastQuarterIdx = -1;
-  readerState.ayahs.forEach((a, idx) => {
-    if (readerState.mode === "hizb" && a.quarterIdx && a.quarterIdx !== lastQuarterIdx) {
-      lastQuarterIdx = a.quarterIdx;
-      const qDiv = document.createElement("div");
-      qDiv.className = "quarter-divider";
-      qDiv.textContent = `${s.quarterWord} ${a.quarterIdx} / 4 — ${s.hizbWord} ${readerState.id}`;
-      box.appendChild(qDiv);
-    }
-    if (a.surahNum !== lastSurahNum) {
-      lastSurahNum = a.surahNum;
-      const meta = SURAHS_114[a.surahNum - 1];
-      if (meta) {
-        const banner = document.createElement("div");
-        banner.className = "surah-banner";
-        banner.innerHTML = `<div class="surah-banner-title">سورة ${meta[1]}</div>`;
-        box.appendChild(banner);
-      }
-      if (a.numberInSurah === 1 && a.surahNum !== 1 && a.surahNum !== 9) {
-        const bas = document.createElement("div");
-        bas.className = "basmalah-line";
-        bas.textContent = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
-        box.appendChild(bas);
-      }
-    }
-
-    const isFav = quranFavs.some((f) => f.globalNum === a.number);
-    const cleanArPlain = stripBasmalahPrefix(a.text, a.surahNum, a.numberInSurah);
-    const item = document.createElement("div");
-    item.className = "ayah-item" + (readerState.playingIdx === idx ? " playing" : "");
-    item.dataset.aidx = String(idx);
-    if (a.numberInSurah === scrollToNumInSurah) item.dataset.target = "1";
-
-    const arEl = document.createElement("div");
-    arEl.className = "ayah-ar";
-    arEl.style.fontSize = quranFontSize + "px";
-    arEl.innerHTML = `${formatArabicAyahHTML(a.text, a.surahNum, a.numberInSurah)} <span class="ayah-num-mark">﴿${toArabicDigits(a.numberInSurah)}﴾</span>`;
-    item.appendChild(arEl);
-
-    if (quranShowTranslit && a.translit) {
-      const litEl = document.createElement("div");
-      litEl.className = "ayah-translit";
-      litEl.textContent = a.translit;
-      item.appendChild(litEl);
-    }
-
-    if (quranShowTrans && a.trans) {
-      const trEl = document.createElement("div");
-      trEl.className = "ayah-trans";
-      trEl.dir = isTransRtl ? "rtl" : "ltr";
-      trEl.style.textAlign = isTransRtl ? "right" : "left";
-      trEl.textContent = a.trans;
-      item.appendChild(trEl);
-    }
-
-    const metaRow = document.createElement("div");
-    metaRow.className = "ayah-actions";
-    const sMeta = SURAHS_114[a.surahNum - 1];
-    const hizbNumber = a.hizbQuarter ? Math.ceil(a.hizbQuarter / 4) : "";
-    const refText = `${sMeta ? sMeta[1] : ""} : ${a.numberInSurah} • ${s.juzWord} ${a.juz || ""}${hizbNumber ? " • " + s.hizbWord + " " + hizbNumber : ""}`;
-
-    const refSpan = document.createElement("span");
-    refSpan.className = "ayah-ref-pill";
-    refSpan.textContent = refText;
-
-    const btns = document.createElement("div");
-    btns.className = "ayah-btns";
-
-    const playBtn = document.createElement("button");
-    playBtn.type = "button";
-    playBtn.className = "mini-icon-btn";
-    playBtn.textContent = "▶";
-    playBtn.addEventListener("click", () => playQuranAyahAt(idx));
-
-    const favBtn = document.createElement("button");
-    favBtn.type = "button";
-    favBtn.className = "mini-icon-btn" + (isFav ? " fav-on" : "");
-    favBtn.textContent = isFav ? "★" : "☆";
-    favBtn.addEventListener("click", () => {
-      const exists = quranFavs.some((f) => f.globalNum === a.number);
-      if (exists) {
-        quranFavs = quranFavs.filter((f) => f.globalNum !== a.number);
-        favBtn.classList.remove("fav-on");
-        favBtn.textContent = "☆";
-      } else {
-        quranFavs.unshift({ globalNum: a.number, surahNum: a.surahNum, numInSurah: a.numberInSurah, text: cleanArPlain.slice(0, 140) });
-        favBtn.classList.add("fav-on");
-        favBtn.textContent = "★";
-      }
-      persistState();
-    });
-
-    btns.appendChild(playBtn);
-    btns.appendChild(favBtn);
-    metaRow.appendChild(refSpan);
-    metaRow.appendChild(btns);
-    item.appendChild(metaRow);
-    box.appendChild(item);
-  });
-
   syncMushafSettingsUI();
+  syncReaderFloatingControls();
   if (scrollToNumInSurah) {
     const tgt = box.querySelector('[data-target="1"]');
-    if (tgt) tgt.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (tgt) tgt.scrollIntoView({ behavior: "instant", block: "start" });
   }
 }
 
@@ -4469,18 +5011,21 @@ function updateMp3DownloadLink() {
   if (readerState.mode === "surah") {
     const recObj = RECITERS.find((r) => r.id === quranReciter) || RECITERS[0];
     dl.style.display = "flex";
-    dl.href = `https://cdn.islamic.network/quran/audio-surah/128/${recObj.surahId}/${readerState.id}.mp3`;
+    dl.href = getFullSurahAudioUrl(recObj, readerState.id);
   } else {
     dl.style.display = "none";
   }
 }
 
-async function openQuranSection(mode, id, scrollToNumInSurah) {
+async function openQuranSection(mode, id, scrollToNumInSurah, opts) {
   stopQuranAudio();
+  const options = opts || {};
   readerState.open = true;
   readerState.mode = mode;
   readerState.id = id;
   readerState.ayahs = [];
+  readerState.pages = [];
+  readerState.currentPageIdx = typeof options.pageIdx === "number" ? options.pageIdx : 0;
 
   lastRead = { mode, id };
   persistState();
@@ -4488,13 +5033,8 @@ async function openQuranSection(mode, id, scrollToNumInSurah) {
   $("quranIndexView").style.display = "none";
   $("quranReaderView").classList.add("open");
   $("mainBottomNav").classList.add("hidden");
-  if (readerBarVisible) {
-    $("readerBottomBar").classList.add("open");
-    $("readerFabBtn").classList.remove("show");
-  } else {
-    $("readerBottomBar").classList.remove("open");
-    $("readerFabBtn").classList.add("show");
-  }
+  $("readerBottomBar").classList.toggle("open", readerBarVisible);
+  syncReaderFloatingControls();
 
   populateReaderJumpSelect();
   updateMp3DownloadLink();
@@ -4503,27 +5043,19 @@ async function openQuranSection(mode, id, scrollToNumInSurah) {
   const s = UI_STRINGS[lang] || UI_STRINGS.ar;
   const maxId = mode === "surah" ? 114 : (mode === "juz" ? 30 : 60);
 
-  if (mode === "surah") {
-    const meta = SURAHS_114[id - 1];
-    const extra = lang === "fr" ? meta[5] : (lang === "en" ? meta[6] : (meta[4] === "M" ? s.makki : s.madani));
-    setText("readerSubTxt", `${meta[0]}. ${extra} • ${meta[3]} ${s.ayahWord}`);
-  } else if (mode === "juz") {
-    setText("readerSubTxt", `${s.juzWord} ${id} / 30 • ${s.hizbWord} ${id * 2 - 1} – ${id * 2}`);
-  } else {
-    setText("readerSubTxt", `${s.hizbWord} ${id} / 60 • ${s.juzWord} ${Math.ceil(id / 2)}`);
-  }
-
   $("readerPrevBtn").disabled = id <= 1;
   $("readerNextBtn").disabled = id >= maxId;
-  setText("readerAudioStatusTop", quranAudioEnabled ? s.audioReady : s.audioOff);
 
   const box = $("quranAyahsBox");
   box.innerHTML = `<div class="q-status-box">${s.loadingTxt}</div>`;
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (!scrollToNumInSurah) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 
   try {
     readerState.ayahs = await fetchQuranData(mode, id);
-    renderReaderAyahs(scrollToNumInSurah);
+    renderReaderAyahs(scrollToNumInSurah, Boolean(options.startAtLastPage));
+    if (options.swipeDir) triggerSwipeBoxAnimation(options.swipeDir);
   } catch (_) {
     box.innerHTML = `
       <div class="q-status-box">
@@ -4532,17 +5064,19 @@ async function openQuranSection(mode, id, scrollToNumInSurah) {
       </div>
     `;
     const rBtn = $("retryQuranLoadBtn");
-    if (rBtn) rBtn.addEventListener("click", () => openQuranSection(mode, id, scrollToNumInSurah));
+    if (rBtn) rBtn.addEventListener("click", () => openQuranSection(mode, id, scrollToNumInSurah, options));
   }
 }
 
 function closeQuranReader() {
+  saveCurrentSwipePosition();
   stopQuranAudio();
   readerState.open = false;
   hideReaderBottomBar(false);
   $("quranReaderView").classList.remove("open");
   $("quranIndexView").style.display = "flex";
   $("mainBottomNav").classList.remove("hidden");
+  syncReaderFloatingControls();
   updateWakeLock();
   renderQuranDirectory();
 }
@@ -4858,12 +5392,11 @@ function switchPage(pageName) {
   if (activePage === "quran" && readerState.open) {
     $("mainBottomNav").classList.add("hidden");
     $("readerBottomBar").classList.toggle("open", readerBarVisible);
-    $("readerFabBtn").classList.toggle("show", !readerBarVisible);
   } else {
     $("readerBottomBar").classList.remove("open");
-    $("readerFabBtn").classList.remove("show");
     $("mainBottomNav").classList.remove("hidden");
   }
+  syncReaderFloatingControls();
   if (activePage === "adhkar") {
     switchP3Tab(p3SubTab);
   }
@@ -4960,7 +5493,6 @@ function applyLanguageUI() {
   setText("optViewHizb", s.optViewHizb);
   setText("optViewFavs", s.optViewFavs);
 
-  setText("readerBackBtn", s.dir === "rtl" ? "→" : "←");
   setText("mushafSettingsBtnLbl", s.mushafSettingsBtn);
   setText("qsModalTitle", s.qsTitle);
   setText("qsTabDisplay", s.qsTabDisplay);
@@ -4974,8 +5506,8 @@ function applyLanguageUI() {
   setText("qsBgParchmentLbl", s.bgParchment);
   setText("qsLblFontSize", s.qsLblFontSize);
   setText("qsLblReadMode", s.qsLblReadMode);
-  setText("qsModeListLbl", s.modeList);
   setText("qsModePageLbl", s.modePage);
+  setText("qsModePagesLbl", s.modePages);
   setText("qsLblKeepAwake", s.qsLblKeepAwake);
 
   setText("qsLblScript", s.qsLblScript);
@@ -5013,8 +5545,9 @@ function applyLanguageUI() {
   updateQiblaDisplay();
   if (readerState.open) {
     populateReaderJumpSelect();
-    if (!readerState.isPlaying) setText("readerAudioStatusTop", quranAudioEnabled ? s.audioReady : s.audioOff);
+    if (readerState.ayahs.length) renderReaderAyahs();
   }
+  syncPlayButtonsUI();
 }
 
 // ===================== ربط الأحداث =====================
@@ -5317,12 +5850,14 @@ $("resumeOpenBtn").addEventListener("click", () => {
 // غرفة القراءة والشريط السفلي الثابت
 $("readerBackBtn").addEventListener("click", closeQuranReader);
 $("readerJumpSelect").addEventListener("change", (e) => {
+  saveCurrentSwipePosition();
   const newId = Number(e.target.value) || 1;
-  openQuranSection(readerState.mode, newId);
+  const mem = getRememberedSwipePosition(readerState.mode, newId);
+  openQuranSection(readerState.mode, newId, mem ? mem.ayahNum : null);
 });
 $("readerFabBtn").addEventListener("click", showReaderBottomBar);
 $("openMushafSettingsBtn").addEventListener("click", () => openMushafSettingsSheet());
-$("readerTopGearBtn").addEventListener("click", () => openMushafSettingsSheet());
+
 $("closeMushafSettingsBtn").addEventListener("click", () => closeMushafSettingsSheet(false));
 $("mushafSettingsModal").addEventListener("click", (e) => {
   if (e.target === $("mushafSettingsModal")) closeMushafSettingsSheet(false);
@@ -5364,10 +5899,14 @@ $("qsFontSizeSlider").addEventListener("input", (e) => {
 
 document.querySelectorAll(".qs-mode-card").forEach((btn) => {
   btn.addEventListener("click", () => {
+    const visible = getCurrentVisibleAyahInfo();
     quranReadMode = btn.dataset.rmode;
     persistState();
     syncMushafSettingsUI();
-    if (readerState.open && readerState.ayahs.length) renderReaderAyahs();
+    if (readerState.open && readerState.ayahs.length) {
+      renderReaderAyahs(visible ? visible.ayahNum : null);
+    }
+    syncReaderFloatingControls();
   });
 });
 
@@ -5417,14 +5956,17 @@ $("qsAudioEnableToggle").addEventListener("change", (e) => {
   quranAudioEnabled = e.target.checked;
   persistState();
   if (!quranAudioEnabled) stopQuranAudio();
-  else setText("readerAudioStatusTop", (UI_STRINGS[lang] || UI_STRINGS.ar).audioReady);
+  syncPlayButtonsUI();
 });
 
 $("quranReciterSelect").addEventListener("change", (e) => {
   quranReciter = e.target.value;
   persistState();
   updateMp3DownloadLink();
-  if (readerState.isPlaying && readerState.playingIdx >= 0) playQuranAyahAt(readerState.playingIdx);
+  if (readerState.isPlaying) {
+    if (readerState.playMode === "surah") playFullSurahContinuous();
+    else if (readerState.playingIdx >= 0) playQuranAyahAt(readerState.playingIdx);
+  }
 });
 
 $("qsTransAudioToggle").addEventListener("change", (e) => {
@@ -5443,27 +5985,162 @@ $("qsRepeatAyahToggle").addEventListener("change", (e) => {
   persistState();
 });
 
-$("qPlayPauseBtn").addEventListener("click", () => {
+function togglePlayFullSurah() {
   const el = $("quranAudioEl");
-  if (!quranAudioEnabled || !readerState.ayahs.length) return;
+  if (!readerState.ayahs.length) return;
+  if (!quranAudioEnabled) {
+    quranAudioEnabled = true;
+    if ($("qsAudioEnableToggle")) $("qsAudioEnableToggle").checked = true;
+    persistState();
+  }
   if (readerState.isPlaying) {
     el.pause();
+    setBackgroundKeepAlive(false);
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
     readerState.isPlaying = false;
-    setText("qPlayPauseBtn", "▶");
-  } else if (readerState.playingIdx >= 0 && el.src) {
+    syncPlayButtonsUI();
+    updateMediaSessionMetadata();
+  } else if ((readerState.playingIdx >= 0 || readerState.playMode === "surah") && el.src) {
     el.play().catch(() => {});
     readerState.isPlaying = true;
-    setText("qPlayPauseBtn", "⏸");
+    if (readerState.playMode === "ayah") setBackgroundKeepAlive(true);
+    syncPlayButtonsUI();
+    updateMediaSessionMetadata();
   } else {
-    playQuranAyahAt(0);
+    playFullSurahOrAyahs();
   }
-});
+}
+
+$("qPlayPauseBtn").addEventListener("click", togglePlayFullSurah);
+$("readerPlayFabBtn").addEventListener("click", togglePlayFullSurah);
+
+// دعم المسح يمين ويسار للتنقل بين صفحات المصحف أو بين السور مع ذاكرة 50 ثانية
+function handleMushafHorizontalSwipe(dir) {
+  if (!readerState.open || activePage !== "quran" || !readerState.ayahs.length) return;
+  const maxId = readerState.mode === "surah" ? 114 : (readerState.mode === "juz" ? 30 : 60);
+
+  if (quranReadMode === "pages" && readerState.pages.length) {
+    const nextPg = readerState.currentPageIdx + dir;
+    if (nextPg >= 0 && nextPg < readerState.pages.length) {
+      readerState.currentPageIdx = nextPg;
+      renderReaderAyahs();
+      triggerSwipeBoxAnimation(dir);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    const nextSectionId = readerState.id + dir;
+    if (nextSectionId >= 1 && nextSectionId <= maxId) {
+      saveCurrentSwipePosition();
+      const mem = getRememberedSwipePosition(readerState.mode, nextSectionId);
+      if (mem) {
+        openQuranSection(readerState.mode, nextSectionId, mem.ayahNum, { pageIdx: mem.pageIdx, swipeDir: dir });
+      } else {
+        openQuranSection(readerState.mode, nextSectionId, null, { startAtLastPage: dir < 0, swipeDir: dir });
+      }
+    }
+    return;
+  }
+
+  // خيار السورة في صفحة واحدة (قائمة أو صفحة واحدة): التنقل للسورة السابقة أو التالية مع عودة للآية خلال 50 ثانية
+  const nextSectionId = readerState.id + dir;
+  if (nextSectionId < 1 || nextSectionId > maxId) return;
+  saveCurrentSwipePosition();
+  const mem = getRememberedSwipePosition(readerState.mode, nextSectionId);
+  openQuranSection(readerState.mode, nextSectionId, mem ? mem.ayahNum : null, { swipeDir: dir });
+}
+
+let qSwipeStartX = 0, qSwipeStartY = 0, qSwipeStartTime = 0, qSwipeTracking = false, qSwipeHorizontalLock = false;
+const mushafTouchEl = $("mushafSurface");
+if (mushafTouchEl) {
+  mushafTouchEl.addEventListener("click", (e) => {
+    if (!readerState.open || activePage !== "quran") return;
+    if (e.target && e.target.closest && e.target.closest(".reader-top-bar")) return;
+    if (readerBarVisible) {
+      if (e.target && e.target.closest && e.target.closest(".mini-icon-btn")) return;
+      hideReaderBottomBar(false);
+    }
+  });
+
+  mushafTouchEl.addEventListener("touchstart", (e) => {
+    if (!readerState.open || activePage !== "quran") return;
+    if (!e.touches || e.touches.length !== 1) { qSwipeTracking = false; return; }
+    if ($("mushafSettingsModal").classList.contains("open") || $("settingsDrawer").classList.contains("open")) {
+      qSwipeTracking = false;
+      return;
+    }
+    qSwipeStartX = e.touches[0].clientX;
+    qSwipeStartY = e.touches[0].clientY;
+    qSwipeStartTime = Date.now();
+    qSwipeTracking = true;
+    qSwipeHorizontalLock = false;
+  }, { passive: true });
+
+  mushafTouchEl.addEventListener("touchmove", (e) => {
+    if (!qSwipeTracking || !e.touches || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - qSwipeStartX;
+    const dy = e.touches[0].clientY - qSwipeStartY;
+    if (!qSwipeHorizontalLock) {
+      if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        qSwipeHorizontalLock = true;
+      } else if (Math.abs(dy) > 14) {
+        qSwipeTracking = false;
+        return;
+      }
+    }
+    if (qSwipeHorizontalLock) {
+      const box = $("quranAyahsBox");
+      if (box) {
+        box.classList.add("dragging");
+        const clamped = Math.max(-36, Math.min(36, dx * 0.32));
+        const fade = Math.max(0.72, 1 - Math.abs(clamped) / 140);
+        box.style.transform = `translateX(${clamped.toFixed(1)}px)`;
+        box.style.opacity = fade.toFixed(2);
+      }
+    }
+  }, { passive: true });
+
+  const resetSwipeDragVisual = () => {
+    const box = $("quranAyahsBox");
+    if (box) {
+      box.classList.remove("dragging");
+      box.style.transform = "";
+      box.style.opacity = "";
+    }
+  };
+
+  mushafTouchEl.addEventListener("touchcancel", () => {
+    qSwipeTracking = false;
+    qSwipeHorizontalLock = false;
+    resetSwipeDragVisual();
+  }, { passive: true });
+
+  mushafTouchEl.addEventListener("touchend", (e) => {
+    if (!qSwipeTracking || !e.changedTouches || !e.changedTouches.length) {
+      resetSwipeDragVisual();
+      return;
+    }
+    qSwipeTracking = false;
+    qSwipeHorizontalLock = false;
+    const dx = e.changedTouches[0].clientX - qSwipeStartX;
+    const dy = e.changedTouches[0].clientY - qSwipeStartY;
+    const dt = Date.now() - qSwipeStartTime;
+    resetSwipeDragVisual();
+    if (Math.abs(dx) >= 52 && Math.abs(dx) > Math.abs(dy) * 1.4 && dt < 900) {
+      const isRtl = document.documentElement.dir === "rtl";
+      const dir = isRtl ? (dx > 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
+      handleMushafHorizontalSwipe(dir);
+    }
+  }, { passive: true });
+}
 
 $("qStopAudioBtn").addEventListener("click", stopQuranAudio);
 
 $("quranAudioEl").addEventListener("ended", () => {
   if (!readerState.isPlaying) return;
+  if (readerState.playMode === "surah") {
+    stopQuranAudio();
+    return;
+  }
   const curAyah = readerState.ayahs[readerState.playingIdx];
   if (quranTransAudio && curAyah && curAyah.trans && "speechSynthesis" in window) {
     try {
@@ -5481,6 +6158,11 @@ $("quranAudioEl").addEventListener("ended", () => {
 
 $("quranAudioEl").addEventListener("error", () => {
   const el = $("quranAudioEl");
+  if (!readerState.isPlaying) return;
+  if (el.dataset.streamType === "surah") {
+    playQuranAyahAt(0);
+    return;
+  }
   if (el.dataset.fallbackUsed === "0" && el.dataset.fallbackUrl) {
     el.dataset.fallbackUsed = "1";
     el.src = el.dataset.fallbackUrl;
@@ -5488,13 +6170,57 @@ $("quranAudioEl").addEventListener("error", () => {
   }
 });
 
+$("quranAudioEl").addEventListener("loadedmetadata", () => {
+  const el = $("quranAudioEl");
+  if ("mediaSession" in navigator && "setPositionState" in navigator.mediaSession && el && el.duration && isFinite(el.duration)) {
+    try {
+      navigator.mediaSession.setPositionState({
+        duration: el.duration,
+        playbackRate: el.playbackRate || 1,
+        position: Math.min(el.currentTime || 0, el.duration)
+      });
+    } catch (_) {}
+  }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    updateWakeLock();
+    if (readerState.isPlaying && readerState.playMode === "ayah" && readerState.playingIdx >= 0) {
+      if (quranReadMode === "pages" && readerState.pages.length) {
+        const targetPgIdx = readerState.pages.findIndex((pg) => pg.items.some((it) => it.globalIdx === readerState.playingIdx));
+        if (targetPgIdx >= 0 && targetPgIdx !== readerState.currentPageIdx) {
+          readerState.currentPageIdx = targetPgIdx;
+          renderReaderAyahs();
+        }
+      }
+      const domNode = document.querySelector(`#quranAyahsBox [data-aidx="${readerState.playingIdx}"]`);
+      if (domNode && quranAutoScroll) {
+        domNode.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+  }
+});
+
+setupMediaSessionHandlers();
+
 $("readerPrevBtn").addEventListener("click", () => {
-  if (readerState.id > 1) openQuranSection(readerState.mode, readerState.id - 1);
+  if (readerState.id > 1) {
+    saveCurrentSwipePosition();
+    const targetId = readerState.id - 1;
+    const mem = getRememberedSwipePosition(readerState.mode, targetId);
+    openQuranSection(readerState.mode, targetId, mem ? mem.ayahNum : null);
+  }
 });
 
 $("readerNextBtn").addEventListener("click", () => {
   const maxId = readerState.mode === "surah" ? 114 : (readerState.mode === "juz" ? 30 : 60);
-  if (readerState.id < maxId) openQuranSection(readerState.mode, readerState.id + 1);
+  if (readerState.id < maxId) {
+    saveCurrentSwipePosition();
+    const targetId = readerState.id + 1;
+    const mem = getRememberedSwipePosition(readerState.mode, targetId);
+    openQuranSection(readerState.mode, targetId, mem ? mem.ayahNum : null);
+  }
 });
 
 setInterval(() => {
