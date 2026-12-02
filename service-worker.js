@@ -1,5 +1,5 @@
-const CACHE_NAME = "prayer-quran-pwa-v2";
-const RUNTIME_CACHE = "prayer-quran-runtime-v2";
+const CACHE_NAME = "prayer-quran-pwa-v4";
+const RUNTIME_CACHE = "prayer-quran-runtime-v4";
 
 const CORE_ASSETS = [
   "./",
