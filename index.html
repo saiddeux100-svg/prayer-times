@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>مواقيت الصلاة والمصحف الشريف</title>
+<title>ميقات - أذان، قرآن وأذكار</title>
 <meta name="description" content="تطبيق شامل لمواقيت الصلاة، المصحف الشريف، الأذكار والسبحة والقبلة، التقويم الهجري، الختمة، أسماء الله الحسنى وحاسبة الزكاة" />
 <meta name="theme-color" id="metaThemeColor" content="#061a14" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="مواقيت والمصحف" />
+<meta name="apple-mobile-web-app-title" content="ميقات" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-maskable-512.png" />
@@ -341,6 +341,36 @@ body.theme-blue .bg-canvas {
   flex-shrink: 0;
   cursor: pointer;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+}
+
+.top-header .date-gear-row {
+  align-items: center;
+  gap: 7px;
+}
+
+.nearest-mosque-btn {
+  height: 42px;
+  padding: 0 9px;
+  border-radius: 12px;
+  background: var(--soft);
+  border: 1.4px solid var(--next-bdr);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.nearest-mosque-btn:active {
+  transform: scale(0.96);
+  opacity: 0.88;
 }
 
 select, input, button {
@@ -2872,6 +2902,14 @@ body.theme-blue .gps-modal-card {
           <div class="gregorian-title" id="gregorianDateTxt">...</div>
           <div class="hijri-sub" id="hijriDateTxt">...</div>
         </div>
+        <button type="button" class="nearest-mosque-btn" id="openMosquesMapBtn" aria-label="أقرب مسجد">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <path d="M12 2.5c-2.2 2.1-4.5 3.9-4.5 7h9c0-3.1-2.3-4.9-4.5-7z"/>
+            <path d="M5.5 9.5v10h13v-10"/>
+            <path d="M9.5 19.5v-4.5a2.5 2.5 0 0 1 5 0v4.5"/>
+          </svg>
+          <span id="nearestMosqueBtnLbl">أقرب مسجد</span>
+        </button>
         <button type="button" class="gear-btn" id="openSettingsBtn" aria-label="Settings">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <circle cx="12" cy="12" r="3"/>
@@ -3281,15 +3319,7 @@ body.theme-blue .gps-modal-card {
         </div>
       </div>
 
-      <div class="p4-card">
-        <strong style="font-size:.94rem;color:#fff" id="mosquesTitleLbl">أقرب المساجد إليك</strong>
-        <div style="font-size:.78rem;color:var(--silver);line-height:1.5" id="mosquesDescLbl">ابحث عن أقرب المساجد على خرائط جوجل انطلاقاً من موقعك الحالي أو المدينة المختارة.</div>
-        <div class="qibla-loc-pill" id="mosquesLocPill">...</div>
-        <div class="qibla-actions">
-          <button type="button" class="gps-btn" id="openMosquesMapBtn">🕌 فتح أقرب المساجد</button>
-          <button type="button" id="mosquesGpsBtn">تحديث GPS</button>
-        </div>
-      </div>
+
     </div>
   </section>
 </div>
@@ -3667,6 +3697,16 @@ body.theme-blue .gps-modal-card {
 <script>
 const LOCATIONS_DATA = [
   {
+    code: "SA", ar: "السعودية", fr: "Arabie saoudite", en: "Saudi Arabia", defaultMethod: "4",
+    states: [
+      { lat: 21.4225, lon: 39.8262, ar: "مكة المكرمة", fr: "La Mecque", en: "Makkah" },
+      { lat: 24.4672, lon: 39.6111, ar: "المدينة المنورة", fr: "Médine", en: "Madinah" },
+      { lat: 24.7136, lon: 46.6753, ar: "الرياض", fr: "Riyad", en: "Riyadh" },
+      { lat: 21.5433, lon: 39.1728, ar: "جدة", fr: "Djeddah", en: "Jeddah" },
+      { lat: 26.4207, lon: 50.0888, ar: "الدمام", fr: "Dammam", en: "Dammam" }
+    ]
+  },
+  {
     code: "DZ", ar: "الجزائر", fr: "Algérie", en: "Algeria", defaultMethod: "19",
     states: [
       { lat: 36.0680, lon: 4.4830, ar: "المنصورة — برج بوعريريج", fr: "Mansourah — Bordj Bou Arréridj", en: "Mansourah — Bordj Bou Arréridj" },
@@ -3752,14 +3792,6 @@ const LOCATIONS_DATA = [
     states: [
       { lat: 51.5074, lon: -0.1278, ar: "لندن الكبرى", fr: "Greater London", en: "Greater London" },
       { lat: 53.4808, lon: -2.2426, ar: "مانشستر الكبرى", fr: "Greater Manchester", en: "Greater Manchester" }
-    ]
-  },
-  {
-    code: "SA", ar: "السعودية", fr: "Arabie saoudite", en: "Saudi Arabia", defaultMethod: "4",
-    states: [
-      { lat: 21.4225, lon: 39.8262, ar: "مكة المكرمة", fr: "La Mecque", en: "Makkah" },
-      { lat: 24.4672, lon: 39.6111, ar: "المدينة المنورة", fr: "Médine", en: "Madinah" },
-      { lat: 24.7136, lon: 46.6753, ar: "الرياض", fr: "Riyad", en: "Riyadh" }
     ]
   }
 ];
@@ -4318,7 +4350,7 @@ const UI_STRINGS = {
     zakatStatusBelow: "المبلغ أقل من النصاب حالياً — لا تجب الزكاة",
     mosquesTitle: "أقرب المساجد إليك",
     mosquesDesc: "اعرض أقرب المساجد على خرائط جوجل انطلاقاً من موقعك الحالي أو المدينة المختارة.",
-    openMosquesBtn: "🕌 فتح أقرب المساجد",
+    openMosquesBtn: "أقرب مسجد",
     gpsModalTitle: "تفعيل الموقع الجغرافي (GPS / Localisation)",
     gpsModalDescLoc: "يرجى التأكد من تفعيل خدمة الموقع (GPS / Localisation) في إعدادات هاتفك أولاً، ثم اضغط على «متابعة» لتحديد موقعك بدقة.",
     gpsModalDescMosques: "للبحث عن أقرب المساجد إليك بدقة، يرجى التأكد من تفعيل خدمة الموقع (GPS / Localisation) في هاتفك أولاً، ثم اضغط على «متابعة».",
@@ -4512,7 +4544,7 @@ const UI_STRINGS = {
     zakatStatusBelow: "Montant inférieur au Nissab — pas de Zakat due",
     mosquesTitle: "Mosquées à proximité",
     mosquesDesc: "Affichez les mosquées les plus proches sur Google Maps selon votre position actuelle.",
-    openMosquesBtn: "🕌 Voir les mosquées",
+    openMosquesBtn: "Mosquée",
     gpsModalTitle: "Activer la localisation (GPS)",
     gpsModalDescLoc: "Veuillez activer la localisation (GPS) dans les paramètres de votre téléphone, puis appuyez sur « Continuer » pour détecter votre position.",
     gpsModalDescMosques: "Pour trouver les mosquées les plus proches, veuillez activer la localisation (GPS) sur votre téléphone, puis appuyez sur « Continuer ».",
@@ -4706,7 +4738,7 @@ const UI_STRINGS = {
     zakatStatusBelow: "Below Nisab threshold — Zakat is not due",
     mosquesTitle: "Nearby Mosques",
     mosquesDesc: "Find the closest mosques on Google Maps using your current GPS or selected city.",
-    openMosquesBtn: "🕌 Find Nearby Mosques",
+    openMosquesBtn: "Mosque",
     gpsModalTitle: "Enable Location Services (GPS)",
     gpsModalDescLoc: "Please make sure Location (GPS) is turned on in your phone settings first, then tap « Continue » to detect your location.",
     gpsModalDescMosques: "To find the nearest mosques accurately, please make sure Location (GPS) is enabled on your phone first, then tap « Continue ».",
@@ -4727,6 +4759,7 @@ const UI_STRINGS = {
 function readSavedState() {
   try {
     return JSON.parse(
+      localStorage.getItem("prayerQuranAppV29") ||
       localStorage.getItem("prayerQuranAppV28") ||
       localStorage.getItem("prayerQuranAppV27") ||
       localStorage.getItem("prayerQuranAppV26") ||
@@ -4757,14 +4790,19 @@ let activePage = ["prayers", "quran", "adhkar", "more"].includes(saved.activePag
 let lang = saved.lang || "ar";
 let themeMode = ["dark", "mosque", "blue"].includes(saved.themeMode) ? saved.themeMode : "dark";
 let hijriDayOffset = Number(saved.hijriDayOffset) || 0;
-let authorityMethod = saved.authorityMethod || "19";
-let selectedCountryCode = saved.countryCode || "DZ";
-let selectedLocation = saved.location || {
-  lat: 36.0680, lon: 4.4830,
-  ar: "المنصورة — برج بوعريريج، الجزائر",
-  fr: "Mansourah — Bordj Bou Arréridj, Algérie",
-  en: "Mansourah — Bordj Bou Arréridj, Algeria"
+const DEFAULT_MAKKAH_LOC = {
+  lat: 21.4225, lon: 39.8262,
+  ar: "مكة المكرمة، السعودية",
+  fr: "La Mecque, Arabie saoudite",
+  en: "Makkah, Saudi Arabia"
 };
+const isLegacyDefaultLoc = !saved.defaultMakkahApplied && (
+  !saved.location ||
+  (saved.countryCode === "DZ" && Math.abs((saved.location.lat || 0) - 36.0680) < 0.005 && Math.abs((saved.location.lon || 0) - 4.4830) < 0.005)
+);
+let authorityMethod = isLegacyDefaultLoc ? "4" : (saved.authorityMethod || "4");
+let selectedCountryCode = isLegacyDefaultLoc ? "SA" : (saved.countryCode || "SA");
+let selectedLocation = isLegacyDefaultLoc ? { ...DEFAULT_MAKKAH_LOC } : (saved.location || { ...DEFAULT_MAKKAH_LOC });
 let defaultSoundId = saved.defaultSoundId || "adhan_makkah";
 let prayerSoundMap = saved.prayerSoundMap || {
   Fajr: defaultSoundId, Sunrise: "silent_mode", Dhuhr: defaultSoundId,
@@ -4909,7 +4947,8 @@ function setText(id, val) {
 
 function persistState() {
   try {
-    localStorage.setItem("prayerQuranAppV28", JSON.stringify({
+    localStorage.setItem("prayerQuranAppV29", JSON.stringify({
+      defaultMakkahApplied: true,
       activePage, lang, themeMode, hijriDayOffset, authorityMethod,
       countryCode: selectedCountryCode, location: selectedLocation,
       defaultSoundId, prayerSoundMap, uploadedFileName,
@@ -6414,7 +6453,7 @@ function switchP4Tab(tabName) {
   if (p4SubTab === "cal") renderIslamicCalendarSection();
   if (p4SubTab === "khatmah") renderKhatmahUI();
   if (p4SubTab === "names") renderAllahNames();
-  if (p4SubTab === "zakat") { calculateZakatUI(); updateMosquesCard(); }
+  if (p4SubTab === "zakat") { calculateZakatUI(); }
 }
 
 function findNextIslamicEventAndWhiteDays() {
@@ -6659,11 +6698,6 @@ function calculateZakatUI() {
   if ($("zakatResultBox")) $("zakatResultBox").classList.toggle("due", isDue);
 }
 
-function updateMosquesCard() {
-  const locName = selectedLocation[lang] || selectedLocation.ar || "";
-  setText("mosquesLocPill", `${locName} (${selectedLocation.lat.toFixed(3)}, ${selectedLocation.lon.toFixed(3)})`);
-}
-
 function switchPage(pageName) {
   activePage = ["prayers", "quran", "adhkar", "more"].includes(pageName) ? pageName : "prayers";
   persistState();
@@ -6745,10 +6779,7 @@ function applyLanguageUI() {
   setText("zakatNisabLbl", s.zakatNisabLbl);
   setText("zakatNetLbl", s.zakatNetLbl);
   setText("zakatDueLbl", s.zakatDueLbl);
-  setText("mosquesTitleLbl", s.mosquesTitle);
-  setText("mosquesDescLbl", s.mosquesDesc);
-  setText("openMosquesMapBtn", s.openMosquesBtn);
-  setText("mosquesGpsBtn", s.qiblaGpsBtn);
+  setText("nearestMosqueBtnLbl", s.openMosquesBtn);
   if ($("zakatCurrencySel")) $("zakatCurrencySel").value = zakatCurrency;
   if ($("zakatGoldPriceInp")) $("zakatGoldPriceInp").value = String(zakatGoldPrice);
 
@@ -6880,7 +6911,6 @@ function applyLanguageUI() {
   renderKhatmahUI();
   renderAllahNames();
   calculateZakatUI();
-  updateMosquesCard();
   if (readerState.open) {
     populateReaderJumpSelect();
     if (readerState.ayahs.length) renderReaderAyahs();
@@ -7225,7 +7255,6 @@ $("zakatCurrencySel").addEventListener("change", (e) => {
 
 $("openMosquesMapBtn").addEventListener("click", () => openGpsPromptModal("mosques"));
 
-$("mosquesGpsBtn").addEventListener("click", () => openGpsPromptModal("location"));
 
 // أحداث الصفحة الثالثة: التبويبات والأذكار والسبحة والقبلة
 document.querySelectorAll(".p3-tab-btn").forEach((btn) => {
