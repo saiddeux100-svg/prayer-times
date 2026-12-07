@@ -1,25 +1,9 @@
 {
+  "adsEnabled": false,
   "intervalSec": 10,
-  "ads": [
-    {
-      "active": true,
-      "badge_ar": "إشهار",
-      "badge_fr": "Pub",
-      "badge_en": "Ad",
-      "ar": "مساحة إشهارية مدفوعة — تواصل معنا للإعلان هنا",
-      "fr": "Espace publicitaire sponsorisé — Contactez-nous",
-      "en": "Sponsored Ad Space — Contact us to advertise",
-      "url": "https://wa.me/213000000000"
-    },
-    {
-      "active": true,
-      "badge_ar": "إعلان",
-      "badge_fr": "Offre",
-      "badge_en": "Offer",
-      "ar": "أعلن عن منتجك أو خدمتك هنا بأسعار مناسبة",
-      "fr": "Annoncez votre produit ou service ici",
-      "en": "Promote your product or service here",
-      "url": ""
-    }
-  ]
+  "contactEmail": "saiddeux100@gmail.com",
+  "privacyPolicyUrl": "https://saiddeux100-svg.github.io/prayer-times/privacy-policy.html",
+  "disabledReciters": [],
+  "disabledAdhans": [],
+  "ads": []
 }
