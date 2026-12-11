@@ -7166,6 +7166,73 @@ function applyThemeMode() {
   updateBrowserThemeColor(readerState.open && activePage === "quran");
 }
 
+function renderCurrentAdBanner() {
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  const list = (Array.isArray(activeAdsList) && activeAdsList.length) ? activeAdsList : ADS_TEXTS;
+  const adObj = list[adIndex % list.length] || ADS_TEXTS[0];
+  const badgeTxt = adObj["badge_" + lang] || adObj.badge || s.adTag;
+  setText("adTag", badgeTxt);
+
+  const linkEl = $("adBannerText");
+  if (!linkEl) return;
+  const mainTxt = adObj[lang] || adObj.ar || adObj.fr || adObj.en || "";
+  const url = (typeof adObj.url === "string" && /^https?:\/\//i.test(adObj.url.trim())) ? adObj.url.trim() : "";
+
+  linkEl.innerHTML = "";
+  const txtSpan = document.createElement("span");
+  txtSpan.textContent = mainTxt;
+  txtSpan.style.overflow = "hidden";
+  txtSpan.style.textOverflow = "ellipsis";
+  linkEl.appendChild(txtSpan);
+
+  if (url) {
+    linkEl.href = url;
+    linkEl.target = "_blank";
+    linkEl.classList.add("has-link");
+    const ext = document.createElement("span");
+    ext.className = "ad-ext-icon";
+    ext.textContent = "↗";
+    linkEl.appendChild(ext);
+  } else {
+    linkEl.removeAttribute("href");
+    linkEl.removeAttribute("target");
+    linkEl.classList.remove("has-link");
+  }
+}
+
+function startAdAutoRotate() {
+  if (adRotateTimer) { clearInterval(adRotateTimer); adRotateTimer = null; }
+  if (activeAdsList.length > 1 && adRotateIntervalMs >= 3000) {
+    adRotateTimer = setInterval(() => {
+      adIndex = (adIndex + 1) % activeAdsList.length;
+      renderCurrentAdBanner();
+    }, adRotateIntervalMs);
+  }
+}
+
+async function fetchRemoteAds() {
+  try {
+    const sep = REMOTE_ADS_URL.includes("?") ? "&" : "?";
+    const res = await fetch(`${REMOTE_ADS_URL}${sep}t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const rawArr = Array.isArray(data) ? data : (data && Array.isArray(data.ads) ? data.ads : null);
+    if (!rawArr) return;
+    const validAds = rawArr.filter((item) => item && item.active !== false && (item.ar || item.fr || item.en));
+    if (validAds.length) {
+      activeAdsList = validAds;
+      adIndex = 0;
+      if (data && typeof data.intervalSec === "number" && data.intervalSec >= 3) {
+        adRotateIntervalMs = Math.round(data.intervalSec * 1000);
+      }
+      renderCurrentAdBanner();
+      startAdAutoRotate();
+    }
+  } catch (_) {
+    // في حال عدم توفر ads.json أو العمل دون إنترنت، يستمر الشريط بالإعلانات الافتراضية
+  }
+}
+
 function applyLanguageUI() {
   const s = UI_STRINGS[lang] || UI_STRINGS.ar;
   document.documentElement.lang = lang;
@@ -7351,72 +7418,7 @@ function applyLanguageUI() {
 }
 
 // ===================== ربط الأحداث =====================
-function renderCurrentAdBanner() {
-  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
-  const list = (Array.isArray(activeAdsList) && activeAdsList.length) ? activeAdsList : ADS_TEXTS;
-  const adObj = list[adIndex % list.length] || ADS_TEXTS[0];
-  const badgeTxt = adObj["badge_" + lang] || adObj.badge || s.adTag;
-  setText("adTag", badgeTxt);
 
-  const linkEl = $("adBannerText");
-  if (!linkEl) return;
-  const mainTxt = adObj[lang] || adObj.ar || adObj.fr || adObj.en || "";
-  const url = (typeof adObj.url === "string" && /^https?:\/\//i.test(adObj.url.trim())) ? adObj.url.trim() : "";
-
-  linkEl.innerHTML = "";
-  const txtSpan = document.createElement("span");
-  txtSpan.textContent = mainTxt;
-  txtSpan.style.overflow = "hidden";
-  txtSpan.style.textOverflow = "ellipsis";
-  linkEl.appendChild(txtSpan);
-
-  if (url) {
-    linkEl.href = url;
-    linkEl.target = "_blank";
-    linkEl.classList.add("has-link");
-    const ext = document.createElement("span");
-    ext.className = "ad-ext-icon";
-    ext.textContent = "↗";
-    linkEl.appendChild(ext);
-  } else {
-    linkEl.removeAttribute("href");
-    linkEl.removeAttribute("target");
-    linkEl.classList.remove("has-link");
-  }
-}
-
-function startAdAutoRotate() {
-  if (adRotateTimer) { clearInterval(adRotateTimer); adRotateTimer = null; }
-  if (activeAdsList.length > 1 && adRotateIntervalMs >= 3000) {
-    adRotateTimer = setInterval(() => {
-      adIndex = (adIndex + 1) % activeAdsList.length;
-      renderCurrentAdBanner();
-    }, adRotateIntervalMs);
-  }
-}
-
-async function fetchRemoteAds() {
-  try {
-    const sep = REMOTE_ADS_URL.includes("?") ? "&" : "?";
-    const res = await fetch(`${REMOTE_ADS_URL}${sep}t=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) return;
-    const data = await res.json();
-    const rawArr = Array.isArray(data) ? data : (data && Array.isArray(data.ads) ? data.ads : null);
-    if (!rawArr) return;
-    const validAds = rawArr.filter((item) => item && item.active !== false && (item.ar || item.fr || item.en));
-    if (validAds.length) {
-      activeAdsList = validAds;
-      adIndex = 0;
-      if (data && typeof data.intervalSec === "number" && data.intervalSec >= 3) {
-        adRotateIntervalMs = Math.round(data.intervalSec * 1000);
-      }
-      renderCurrentAdBanner();
-      startAdAutoRotate();
-    }
-  } catch (_) {
-    // في حال عدم توفر ads.json أو العمل دون إنترنت، يستمر الشريط بالإعلانات الافتراضية
-  }
-}
 
 $("nextAdBtn").addEventListener("click", () => {
   adIndex = (adIndex + 1) % Math.max(1, activeAdsList.length);
@@ -8171,6 +8173,48 @@ switchPage(activePage);
 fetchAndRenderTimings();
 startAdAutoRotate();
 fetchRemoteAds();
+
+function ensurePrayersPopulated() {
+  try {
+    const cSel = $("countrySelect");
+    const sSel = $("stateSelect");
+    if (cSel && cSel.options.length === 0) {
+      populateCountryAndStateSelectors();
+    }
+    const stack = $("prayersStack");
+    if (stack && stack.children.length === 0) {
+      renderPrayersList(baseTimings || computeFallbackTimings(selectedLocation.lat, selectedLocation.lon, new Date()));
+    }
+  } catch (_) {}
+}
+
+function safeInitApp() {
+  try {
+    setInterval(() => {
+      try {
+        ensurePrayersPopulated();
+        if (baseTimings) renderPrayersList(baseTimings);
+      } catch (_) {}
+    }, 1000);
+    applyLanguageUI();
+    switchPage(activePage);
+    fetchAndRenderTimings();
+    ensurePrayersPopulated();
+    startAdAutoRotate();
+    fetchRemoteAds();
+    setTimeout(ensurePrayersPopulated, 400);
+    setTimeout(ensurePrayersPopulated, 1500);
+  } catch (err) {
+    console.error("Miqat init error:", err);
+    try { ensurePrayersPopulated(); } catch (_) {}
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", safeInitApp);
+} else {
+  safeInitApp();
+}
 
 // ===================== تفعيل PWA (التثبيت والعمل دون إنترنت) =====================
 let deferredPwaPrompt = null;
