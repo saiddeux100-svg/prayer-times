@@ -3332,6 +3332,152 @@ button.gps-btn {
   animation: mqSplashZoomExit 0.62s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 </style>
+
+<style id="miqatCleanMinimalLayout">
+/* 1. بدء الصفحة من الأعلى مباشرة وإزالة الفراغ العلوي */
+body:not(.reader-active) {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+#pagePrayers,
+#pageQuran #quranIndexView {
+  gap: 6px;
+}
+
+/* 2. نقل الزخرفة الهندسية الموجودة في الأعلى إلى وسط الصفحة مع توسيط القوس العلوي */
+.bg-canvas::before {
+  -webkit-mask-image: radial-gradient(
+    ellipse 92% 40% at 50% 50%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.58) 46%,
+    rgba(0, 0, 0, 0.12) 78%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 92% 40% at 50% 50%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.58) 46%,
+    rgba(0, 0, 0, 0.12) 78%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.miqat-arch-deco {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 3. نزع الخانات في صفحة مواقيت الصلاة (مع الإبقاء على الخانة الذهبية .next-hero-card فقط) */
+#pagePrayers .top-header {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 4px 2px 8px;
+  overflow: visible;
+}
+
+#pagePrayers .prayers-stack {
+  gap: 0;
+  margin-top: 2px;
+}
+
+#pagePrayers .prayer-card,
+#pagePrayers .prayer-card.sunrise-row,
+#pagePrayers .prayer-card.active-now {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--bdr);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 13px 6px;
+}
+
+#pagePrayers .prayer-card:last-child {
+  border-bottom: none;
+}
+
+#pagePrayers .prayer-card.active-now .p-title,
+#pagePrayers .prayer-card.active-now .p-clock {
+  color: var(--brand-color);
+  text-shadow: none;
+}
+
+#pagePrayers .prayer-card .baf-btn,
+#pagePrayers .prayer-card.active-now .baf-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--txt);
+}
+
+#pagePrayers .prayer-card.active-now .baf-btn {
+  color: var(--brand-color);
+}
+
+/* 4. نزع الخانات في صفحة السور (المصحف) ووضع خط رقيق بين السور */
+#pageQuran #quranIndexView .top-header {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--bdr);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 4px 2px 10px;
+}
+
+#pageQuran .resume-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--bdr);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 10px 6px;
+}
+
+#pageQuran #quranListContainer.q-list {
+  gap: 0;
+}
+
+#pageQuran .surah-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--bdr);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 13px 6px;
+}
+
+#pageQuran .surah-card:last-child {
+  border-bottom: none;
+}
+
+#pageQuran .surah-card:active {
+  background: rgba(255, 255, 255, 0.06);
+  transform: none;
+}
+
+#pageQuran .juz-card,
+#pageQuran .hizb-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--bdr);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+</style>
 </head>
 <body>
 <div id="miqatSplashOverlay" dir="rtl" aria-label="ميقات">
