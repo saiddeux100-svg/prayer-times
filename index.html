@@ -4641,6 +4641,123 @@ body.theme-blue .gps-modal-overlay {
 }
 </style>
 
+
+<style id="miqatNoteFixV5">
+:root,
+body.theme-emerald {
+  --note-red: #ff5252;
+}
+body.theme-slate {
+  --note-red: #ff5a5a;
+}
+body.theme-blue {
+  --note-red: #dc2626;
+}
+#bottomControlsSection {
+  padding: 12px 2px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+#bottomControlsSection .miqat-runtime-edit-btn {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+#adhanNoteBox {
+  display: block !important;
+  width: 100%;
+  background: var(--note-bg);
+  border: 1px solid var(--note-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--txt);
+  text-align: start;
+}
+#adhanNoteBox .note-keyword {
+  color: var(--note-red) !important;
+  font-size: 0.96rem;
+  font-weight: 900;
+  margin-inline-end: 5px;
+}
+</style>
+
+
+<style id="miqatChevronFixV6">
+/* ضمان بقاء المواقيت الستة كلها واضحة مع مساحة نظيفة أسفل العشاء لظهور السهم الذهبي الملكي فوق الشريط السفلي دائماً */
+#pagePrayers .prayers-first-fold {
+  min-height: calc(100svh - 76px);
+  padding-bottom: 36px;
+}
+#pagePrayers .emblem-wrap {
+  width: clamp(54px, 7.2vh, 66px);
+  height: clamp(54px, 7.2vh, 66px);
+  margin: 2px 0 4px;
+}
+#pagePrayers .prayers-stack {
+  margin-top: 6px;
+  gap: 0;
+}
+#pagePrayers .prayer-card,
+#pagePrayers .prayer-card.sunrise-row {
+  padding: clamp(7px, 1.15vh, 10px) 10px;
+}
+#pagePrayers .prayer-card.active-now {
+  padding: clamp(8px, 1.3vh, 11px) 10px;
+}
+
+/* تثبيت السهم الذهبي الملكي أسفل منتصف الشاشة فوق الشريط السفلي مباشرة */
+#pagePrayers #scrollHintWrap {
+  position: fixed;
+  left: 50%;
+  bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(0);
+  z-index: 82;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  max-height: none;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#pagePrayers #scrollHintWrap.is-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(8px);
+  pointer-events: none;
+}
+#pagePrayers #scrollHintBtn {
+  background: transparent;
+  border: none;
+  padding: 6px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f3cc5a;
+  cursor: pointer;
+  animation: miqatRoyalChevronBounceV6 1.65s ease-in-out infinite;
+}
+body.theme-blue #pagePrayers #scrollHintBtn {
+  color: #cf9a1e;
+}
+#pagePrayers #scrollHintBtn svg {
+  width: 23px;
+  height: 14px;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(212, 160, 36, 0.55));
+}
+
+@keyframes miqatRoyalChevronBounceV6 {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(3.5px); }
+}
+</style>
+
 </head>
 <body>
 <div id="miqatSplashOverlay" dir="rtl" aria-label="ميقات">
@@ -4755,15 +4872,8 @@ body.theme-blue .gps-modal-overlay {
 
       <div class="scroll-hint-wrap" id="scrollHintWrap">
         <button class="scroll-hint-btn" type="button" id="scrollHintBtn" aria-label="اسحب للأسفل للمزيد">
-          <svg viewBox="0 0 36 22" aria-hidden="true">
-            <defs>
-              <linearGradient id="royalGoldChevronGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f7df8b"/>
-                <stop offset="50%" stop-color="#d4a024"/>
-                <stop offset="100%" stop-color="#f3d266"/>
-              </linearGradient>
-            </defs>
-            <path d="M5 5 L18 17.5 L31 5" fill="none" stroke="url(#royalGoldChevronGrad)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg viewBox="0 0 28 17" aria-hidden="true">
+            <polyline points="4 3.5 14 13.5 24 3.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
       </div>
@@ -4772,7 +4882,7 @@ body.theme-blue .gps-modal-overlay {
     <div class="below-fold-section" id="bottomControlsSection">
       <div class="adhan-note-box" id="adhanNoteBox">
         <span class="note-keyword" id="adhanNoteKeyword">ملاحظة:</span>
-        <span id="adhanNoteText">يُرجى تجنّب تعيين صوت الأذان الكامل كمنبّه لدخول وقت الصلاة؛ إذ قد يصدح الأذان سهواً ونسياناً أثناء وجودك في بيت الخلاء، وهو أمر مزعج وغير لائق، ويُفضّل الاكتفاء بنغمة خاصة كتنبيه بالأذان بدلاً منه.</span>
+        <span id="adhanNoteText">يُنصح بتجنّب ضبط صوت الأذان الكامل كتنبيه للصلاة، لاحتمال صدوره سهواً أو نسياناً داخل دورة المياه أو في موضع غير لائق؛ ويُستحسن الاكتفاء بنغمة تنبيه خاصة بالأذان.</span>
       </div>
     </div>
   </section>
@@ -6038,7 +6148,7 @@ const UI_STRINGS = {
     nextPillTxt: "الصلاة القادمة",
     themeSwitchedToast: "تم التبديل إلى ثيم: ",
     noteKeyword: "ملاحظة:",
-    adhanNoteText: "يُرجى تجنّب تعيين صوت الأذان الكامل كمنبّه لدخول وقت الصلاة؛ إذ قد يصدح الأذان سهواً ونسياناً أثناء وجودك في بيت الخلاء، وهو أمر مزعج وغير لائق، ويُفضّل الاكتفاء بنغمة خاصة كتنبيه بالأذان بدلاً منه.",
+    adhanNoteText: "يُنصح بتجنّب ضبط صوت الأذان الكامل كتنبيه للصلاة، لاحتمال صدوره سهواً أو نسياناً داخل دورة المياه أو في موضع غير لائق؛ ويُستحسن الاكتفاء بنغمة تنبيه خاصة بالأذان.",
     lblHijriCalOpt: "التقويم الهجري (Calendrier musulman)",
     calUm: "قياسي (أم القرى)",
     calM1: "تعديل (-1 يوم)",
@@ -9230,19 +9340,39 @@ safeOn("cycleThemeBtn", "click", () => {
 
 let __scrollHintForceHideUntil = 0;
 
+function positionScrollHintAboveNav() {
+  const wrap = $("scrollHintWrap");
+  const nav = $("mainBottomNav");
+  if (!wrap) return;
+  let navH = 66;
+  if (nav) {
+    const r = nav.getBoundingClientRect();
+    if (r && r.height > 30) navH = Math.round(r.height);
+  }
+  wrap.style.bottom = (navH + 6) + "px";
+}
+
 function updateScrollHintVisibility() {
   const wrap = $("scrollHintWrap");
   if (!wrap) return;
-  if (activePage !== "prayers") {
+  positionScrollHintAboveNav();
+
+  const overlayOpen =
+    ($("settingsDrawer") && $("settingsDrawer").classList.contains("open")) ||
+    ($("soundModal") && $("soundModal").classList.contains("open")) ||
+    ($("gpsPromptModal") && $("gpsPromptModal").classList.contains("open"));
+
+  if (activePage !== "prayers" || overlayOpen) {
     wrap.classList.add("is-hidden");
     return;
   }
-  const y = window.scrollY || document.documentElement.scrollTop || 0;
+
+  const y = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
   if (Date.now() < __scrollHintForceHideUntil) {
     wrap.classList.add("is-hidden");
     return;
   }
-  if (y > 32) {
+  if (y > 24) {
     wrap.classList.add("is-hidden");
   } else {
     wrap.classList.remove("is-hidden");
@@ -9252,7 +9382,7 @@ function updateScrollHintVisibility() {
 safeOn("scrollHintBtn", "click", () => {
   const wrap = $("scrollHintWrap");
   if (wrap) wrap.classList.add("is-hidden");
-  __scrollHintForceHideUntil = Date.now() + 700;
+  __scrollHintForceHideUntil = Date.now() + 800;
   const target = $("bottomControlsSection");
   if (target) {
     target.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -9263,22 +9393,96 @@ safeOn("scrollHintBtn", "click", () => {
 
 window.addEventListener("scroll", updateScrollHintVisibility, { passive: true });
 window.addEventListener("resize", updateScrollHintVisibility, { passive: true });
-setTimeout(updateScrollHintVisibility, 200);
+window.addEventListener("load", updateScrollHintVisibility, { passive: true });
+[120, 450, 1200].forEach((ms) => setTimeout(updateScrollHintVisibility, ms));
 
-// منع تكرار صندوق الملاحظة إذا قام miqat-v3-runtime.js بحقن نسخة إضافية
-setTimeout(() => {
+// إزالة أي ملاحظة مكررة يحقنها miqat-v3-runtime.js والإبقاء على ملاحظة واحدة بليغة مع كلمة "ملاحظة:" بالأحمر
+let __miqatNoteCleanupBusy = false;
+function cleanupDuplicatePrayerNotes() {
+  if (__miqatNoteCleanupBusy) return;
+  __miqatNoteCleanupBusy = true;
   try {
     const pPage = $("pagePrayers");
     const ownNote = $("adhanNoteBox");
-    if (pPage && ownNote) {
-      const others = Array.from(pPage.querySelectorAll("div, p, section")).filter(
-        (el) => el !== ownNote && !ownNote.contains(el) && !el.contains(ownNote) &&
-                el.textContent && el.textContent.includes("بيت الخلاء")
-      );
-      if (others.length > 0) ownNote.style.display = "none";
-    }
-  } catch (_) {}
-}, 900);
+    const bottomSec = $("bottomControlsSection");
+    if (!pPage || !ownNote || !bottomSec) return;
+
+    const notePattern = /(دورة المياه|موضع غير لائق|بيت الخلاء|الأذان الكامل|الاذان الكامل|salle de bain|toilettes|Adhan complet|full Adhan|restroom|bathroom)/i;
+    const editBtnPattern = /(تعديل مواقيت|تعدييل مواقيت|Modifier les horaires|Adjust prayer|Edit prayer)/i;
+
+    // 1) إخفاء أي صندوق ملاحظة إضافي يحقنه السكربت الخارجي (مع استثناء صندوقنا #adhanNoteBox وأي عنصر يحتوي على أزرار)
+    const candidates = Array.from(pPage.querySelectorAll("div, p, aside, section, span"));
+    candidates.forEach((el) => {
+      if (el === ownNote || ownNote.contains(el) || el.contains(ownNote)) return;
+      if (el.id === "prayersFirstFold" || el.id === "bottomControlsSection" || el.id === "prayersStack") return;
+      if (el.querySelector("button, select, input")) return;
+      const txt = (el.textContent || "").trim();
+      if (!txt || txt.length > 420) return;
+      if (!notePattern.test(txt)) return;
+      // استهداف العنصر الحاوي للملاحظة وليس جزءاً داخلياً فقط إن كان أبوه أيضاً صندوق ملاحظة خالياً من الأزرار
+      let target = el;
+      while (
+        target.parentElement &&
+        target.parentElement !== pPage &&
+        target.parentElement !== bottomSec &&
+        target.parentElement.id !== "prayersFirstFold" &&
+        !target.parentElement.contains(ownNote) &&
+        !target.parentElement.querySelector("button, select, input") &&
+        (target.parentElement.textContent || "").trim().length <= 420
+      ) {
+        target = target.parentElement;
+      }
+      if (target.style.display !== "none") {
+        target.style.setProperty("display", "none", "important");
+        target.setAttribute("data-miqat-dup-note", "1");
+      }
+    });
+
+    // 2) نقل زر "تعديل مواقيت الصلاة" المحقون خارجياً إلى أسفل الصفحة فوق الملاحظة مباشرة ليظل أعلى الصفحة مرتباً
+    const btns = Array.from(pPage.querySelectorAll("button"));
+    btns.forEach((btn) => {
+      if (bottomSec.contains(btn)) return;
+      if (btn.closest(".top-header") || btn.closest("#prayersStack") || btn.closest("#scrollHintWrap")) return;
+      const bTxt = (btn.textContent || "").trim();
+      if (editBtnPattern.test(bTxt)) {
+        const oldParent = btn.parentElement;
+        btn.classList.add("miqat-runtime-edit-btn");
+        bottomSec.insertBefore(btn, ownNote);
+        if (
+          oldParent &&
+          oldParent !== pPage &&
+          oldParent !== bottomSec &&
+          oldParent.id !== "prayersFirstFold" &&
+          oldParent.id !== "prayersStack" &&
+          !oldParent.contains(ownNote)
+        ) {
+          const visibleChildren = Array.from(oldParent.children).filter(
+            (ch) => ch.style.display !== "none" && ch.getAttribute("data-miqat-dup-note") !== "1"
+          );
+          if (visibleChildren.length === 0) {
+            oldParent.style.setProperty("display", "none", "important");
+          }
+        }
+      }
+    });
+
+    // ضمان بقاء ملاحظتنا الوحيدة ظاهرة دائماً
+    ownNote.style.removeProperty("display");
+  } catch (_) {
+  } finally {
+    __miqatNoteCleanupBusy = false;
+  }
+}
+
+(function initNoteDedupObserver() {
+  const pPage = $("pagePrayers");
+  if (!pPage) return;
+  [150, 500, 1000, 2000, 3500].forEach((ms) => setTimeout(cleanupDuplicatePrayerNotes, ms));
+  if (typeof MutationObserver !== "undefined") {
+    const obs = new MutationObserver(() => cleanupDuplicatePrayerNotes());
+    obs.observe(pPage, { childList: true, subtree: true });
+  }
+})();
 
 safeOn("hijriCalSelect", "change", (e) => {
   hijriDayOffset = Number(e.target.value) || 0;
