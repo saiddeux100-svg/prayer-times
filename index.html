@@ -5016,6 +5016,121 @@ body:not(.reader-active) {
 }
 </style>
 
+
+<style id="miqatHeightsAndFoldV10">
+/* 1. توحيد ارتفاع خانات الموقع الجغرافي (الدولة، المدينة، GPS) مع خانة الإعدادات وخانة أقرب مسجد بالضبط (36px) */
+#pagePrayers .top-action.mosque-framed-btn,
+#pagePrayers .top-action.settings-framed-btn {
+  height: 36px !important;
+  min-height: 36px !important;
+  box-sizing: border-box !important;
+}
+
+#pagePrayers .location-controls {
+  align-items: center !important;
+}
+
+#pagePrayers .location-controls .select-wrapper {
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+#pagePrayers .location-controls .loc-select {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 34px !important;
+  font-size: 0.80rem !important;
+  box-sizing: border-box !important;
+}
+
+#pagePrayers .location-controls .gps-btn {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 13px !important;
+  font-size: 0.78rem !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* 2. زيادة ارتفاع خانات مواقيت الصلاة بشكل واضح ومريح مع بقاء الصلوات الست + زر التعديل داخل الشاشة الأولى */
+#pagePrayers .header-center {
+  margin-top: 8px !important;
+}
+
+#pagePrayers .greg-date {
+  margin-bottom: 8px !important;
+}
+
+#pagePrayers .prayers-stack {
+  gap: 6px !important;
+  margin-top: 12px !important;
+  margin-bottom: 0 !important;
+}
+
+#pagePrayers .prayer-card,
+#pagePrayers .prayer-card.sunrise-row {
+  padding: 10px 12px !important;
+  min-height: clamp(46px, 6.6svh, 58px) !important;
+  gap: 8px !important;
+}
+
+#pagePrayers .prayer-card.active-now {
+  padding: 11px 12px !important;
+  min-height: clamp(50px, 7.2svh, 62px) !important;
+  border-radius: 13px !important;
+}
+
+#pagePrayers .prayer-card .p-title,
+#pagePrayers .prayer-card .p-clock {
+  font-size: 0.96rem !important;
+  line-height: 1.25 !important;
+}
+
+/* منع قص اسم الصلاة (مثل الفجر) عند تفعيل أزرار تعديل الدقائق (- 0 +) */
+#pagePrayers .prayer-card .p-left {
+  gap: 7px !important;
+  min-width: 0 !important;
+}
+
+#pagePrayers .prayer-card .p-title {
+  flex-shrink: 0 !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+#pagePrayers .prayer-card .baf-btn,
+#pagePrayers .prayer-card.active-now .baf-btn {
+  width: 32px !important;
+  height: 32px !important;
+  padding: 3px !important;
+}
+
+#pagePrayers .prayer-card .next-countdown-gold {
+  min-height: 33px !important;
+  padding: 5px 10px !important;
+  min-width: 78px !important;
+  font-size: 0.94rem !important;
+  border-radius: 10px !important;
+}
+
+/* 3. تنسيق زر تعديل مواقيت الصلاة (أو حفظ/إلغاء) أسفل العشاء مباشرة وبقاء الملاحظة خارج الشاشة الأولى */
+#pagePrayers .miqat-edit-btn-polished {
+  margin-top: 12px !important;
+  margin-bottom: 0 !important;
+  width: 100% !important;
+}
+
+#bottomControlsSection {
+  padding: 12px 0 22px !important;
+  gap: 10px !important;
+}
+</style>
+
 </head>
 <body>
 <div id="miqatSplashOverlay" dir="rtl" aria-label="ميقات">
@@ -9603,9 +9718,52 @@ safeOn("cycleThemeBtn", "click", () => {
 
 let __scrollHintForceHideUntil = 0;
 
-function adjustPrayerFoldSpacing() {
+function adjustPrayerFoldSpacing(navH) {
   const stack = $("prayersStack");
+  const bottomSec = $("bottomControlsSection");
+  const pPage = $("pagePrayers");
   if (stack) stack.style.marginBottom = "0px";
+  if (!bottomSec || !pPage || activePage !== "prayers") return;
+
+  const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  let contentEndDocY = 0;
+
+  if (stack) {
+    const sr = stack.getBoundingClientRect();
+    if (sr && sr.height > 40) {
+      contentEndDocY = Math.max(contentEndDocY, sr.bottom + scrollY);
+    }
+  }
+
+  // احتساب أسفل زر "تعديل مواقيت الصلاة" أو أزرار "حفظ/إلغاء التعديلات" قبل صندوق الملاحظة
+  const foldBtns = Array.from(pPage.querySelectorAll("button")).filter((btn) => {
+    if (
+      btn.closest(".top-header") ||
+      btn.closest("#prayersStack") ||
+      btn.closest("#scrollHintWrap") ||
+      btn.closest("#bottomControlsSection")
+    ) return false;
+    const cs = window.getComputedStyle(btn);
+    if (cs.display === "none" || cs.visibility === "hidden") return false;
+    const br = btn.getBoundingClientRect();
+    return br && br.height > 12;
+  });
+
+  foldBtns.forEach((btn) => {
+    const br = btn.getBoundingClientRect();
+    if (br && br.height > 12) {
+      contentEndDocY = Math.max(contentEndDocY, br.bottom + scrollY);
+    }
+  });
+
+  if (contentEndDocY < 100) return;
+
+  const foldY = (window.innerHeight || 760) - (navH || 66);
+  const gap = Math.max(24, Math.min(360, Math.round(foldY - contentEndDocY + 18)));
+  const nextMt = gap + "px";
+  if (bottomSec.style.marginTop !== nextMt) {
+    bottomSec.style.marginTop = nextMt;
+  }
 }
 
 function positionScrollHintAboveNav() {
@@ -9618,7 +9776,7 @@ function positionScrollHintAboveNav() {
     if (r && r.height > 30) navH = Math.round(r.height);
   }
   wrap.style.bottom = (navH + 6) + "px";
-  adjustPrayerFoldSpacing();
+  adjustPrayerFoldSpacing(navH);
 }
 
 function updateScrollHintVisibility() {
@@ -9728,6 +9886,9 @@ function cleanupDuplicatePrayerNotes() {
     // ضمان بقاء الملاحظة الوحيدة ظاهرة دائماً
     if (ownNote.style.display === "none") {
       ownNote.style.removeProperty("display");
+    }
+    if (typeof updateScrollHintVisibility === "function") {
+      requestAnimationFrame(updateScrollHintVisibility);
     }
   } catch (_) {
   } finally {
