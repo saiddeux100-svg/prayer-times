@@ -4127,21 +4127,26 @@ html[dir="ltr"] .select-arrow {
 /* Toast عائم */
 .miqat-toast {
   position: fixed;
-  bottom: 74px;
+  bottom: 84px;
   left: 50%;
   transform: translateX(-50%) translateY(10px);
-  background: var(--txt);
-  color: var(--app-bg);
-  padding: 7px 16px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
+  background: rgba(10, 32, 24, 0.96);
+  color: #f8fafc;
+  border: 1.2px solid rgba(232, 188, 60, 0.65);
+  padding: 10px 16px;
+  border-radius: 15px;
+  font-size: 0.80rem;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
+  max-width: min(90vw, 390px);
+  width: max-content;
+  white-space: normal;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;
-  z-index: 150;
-  white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  z-index: 265;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
 }
 .miqat-toast.show {
   opacity: 0.95;
@@ -5755,13 +5760,138 @@ body.qbody-gray .qp-status-badge {
   background: rgba(15, 138, 95, 0.12);
   color: #0f7653;
 }
+.qp-reciter-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  width: fit-content;
+  margin-top: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 188, 60, 0.36);
+  background: rgba(232, 188, 60, 0.12);
+  color: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.18s ease;
+}
+.qp-reciter-pill-btn:active { transform: scale(0.95); }
+.qp-reciter-pill-btn svg {
+  width: 12px;
+  height: 12px;
+  stroke: #e8bc3c;
+  fill: none;
+  stroke-width: 2.2;
+  flex-shrink: 0;
+}
+body.qbody-white .qp-reciter-pill-btn,
+body.qbody-gray .qp-reciter-pill-btn {
+  border-color: rgba(15, 138, 95, 0.34);
+  background: rgba(15, 138, 95, 0.09);
+}
+body.qbody-white .qp-reciter-pill-btn svg,
+body.qbody-gray .qp-reciter-pill-btn svg {
+  stroke: #0f8a5f;
+}
 .qp-reciter-name {
-  font-size: 0.73rem;
-  font-weight: 600;
-  opacity: 0.78;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.qp-change-reciter-btn {
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 188, 60, 0.55);
+  background: rgba(232, 188, 60, 0.16);
+  color: #f9d977;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.18s ease;
+}
+.qp-change-reciter-btn:active { transform: scale(0.93); }
+.qp-change-reciter-btn svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  flex-shrink: 0;
+}
+body.qbody-white .qp-change-reciter-btn,
+body.qbody-gray .qp-change-reciter-btn {
+  border-color: rgba(15, 138, 95, 0.45);
+  background: rgba(15, 138, 95, 0.12);
+  color: #0f7653;
+}
+
+/* قائمة اختيار قارئ القرآن المنبثقة فوق قارئ الأوديو */
+.qp-reciter-popover {
+  position: fixed;
+  left: 50%;
+  bottom: calc(146px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(10px);
+  width: calc(100% - 28px);
+  max-width: 420px;
+  max-height: 52vh;
+  z-index: 95;
+  border-radius: 18px;
+  padding: 10px 11px;
+  background: rgba(10, 34, 26, 0.98);
+  color: #f8fafc;
+  border: 1.3px solid rgba(232, 188, 60, 0.55);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.qp-reciter-popover.open {
+  display: flex;
+  transform: translateX(-50%) translateY(0);
+}
+body.qbody-white .qp-reciter-popover,
+body.qbody-gray .qp-reciter-popover {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #0f8a5f;
+}
+.qp-reciter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+  max-height: 38vh;
+  padding-inline-end: 2px;
+}
+.qp-reciter-opt {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(148, 163, 184, 0.10);
+  color: inherit;
+  font-size: 0.80rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: start;
+}
+.qp-reciter-opt.active {
+  background: #0f8a5f;
+  border-color: #34d399;
+  color: #ffffff;
 }
 .qp-close-btn {
   width: 30px;
@@ -6628,6 +6758,15 @@ body.qbody-gray .qp-timer-popover {
   </div>
 </div>
 
+<!-- قائمة اختيار قارئ القرآن المنبثقة فوق قارئ الأوديو -->
+<div class="qp-reciter-popover" id="qPlayerReciterPopover" role="dialog" aria-label="تغيير قارئ القرآن">
+  <div class="qp-timer-head">
+    <span id="qpReciterMenuTitle">تغيير قارئ القرآن</span>
+    <button type="button" id="qpReciterCloseBtn" style="padding:2px 8px;font-size:.75rem;border-radius:8px">✕</button>
+  </div>
+  <div class="qp-reciter-list" id="qpReciterListBox"></div>
+</div>
+
 <!-- قارئ الصوت السفلي الأنيق للمصحف الشريف -->
 <div class="q-audio-player-bar" id="quranAudioPlayerBar" aria-label="مشغل تلاوة القرآن">
   <div class="qp-drag-handle" aria-hidden="true"></div>
@@ -6638,8 +6777,16 @@ body.qbody-gray .qp-timer-popover {
         <span class="qp-surah-name" id="qpSurahTitle">سورة الفاتحة</span>
         <span class="qp-status-badge" id="qpStatusBadge">يتلو الآن</span>
       </div>
-      <div class="qp-reciter-name" id="qpReciterName">مشاري راشد العفاسي</div>
+      <button type="button" class="qp-reciter-pill-btn" id="qpReciterInlineBtn" aria-label="تغيير قارئ القرآن">
+        <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        <span class="qp-reciter-name" id="qpReciterName">مشاري راشد العفاسي</span>
+        <span style="font-size:.66rem;opacity:.85">▾</span>
+      </button>
     </div>
+    <button type="button" class="qp-change-reciter-btn" id="qpChangeReciterBtn" aria-label="تغيير قارئ القرآن">
+      <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+      <span id="qpReciterBtnLbl">القارئ</span>
+    </button>
     <button type="button" class="qp-close-btn" id="qpCloseStopBtn" aria-label="إيقاف وإغلاق المشغل">✕</button>
   </div>
 
@@ -7610,6 +7757,9 @@ const UI_STRINGS = {
     qpStoppedTimerToast: "تم إيقاف القراءة حسب المؤقت المحدد",
     qpStoppedFlipToast: "تم إيقاف القراءة لقلب الهاتف",
     qpStoppedSwipeToast: "تم إيقاف التلاوة",
+    qpReciterBtnLbl: "القارئ",
+    qpReciterMenuTitle: "تغيير قارئ القرآن",
+    noInternetAudioMsg: "عدم توفر الإنترنت، الرجاء التحقق من الشبكة وإعادة المحاولة.",
     qsLblKeepAwake: "إبقاء الشاشة مضاءة أثناء القراءة",
     qsLblScript: "خيارات الخط",
     scUthmani: "عثماني",
@@ -7845,6 +7995,9 @@ const UI_STRINGS = {
     qpStoppedTimerToast: "Lecture arrêtée par le minuteur",
     qpStoppedFlipToast: "Lecture arrêtée (téléphone retourné)",
     qpStoppedSwipeToast: "Récitation arrêtée",
+    qpReciterBtnLbl: "Récitateur",
+    qpReciterMenuTitle: "Choisir le récitateur",
+    noInternetAudioMsg: "Connexion Internet indisponible, veuillez vérifier votre réseau et réessayer.",
     qsLblKeepAwake: "Garder l'écran allumé pendant la lecture",
     qsLblScript: "Option de script",
     scUthmani: "Othman",
@@ -8080,6 +8233,9 @@ const UI_STRINGS = {
     qpStoppedTimerToast: "Recitation stopped by sleep timer",
     qpStoppedFlipToast: "Recitation stopped (phone flipped)",
     qpStoppedSwipeToast: "Recitation stopped",
+    qpReciterBtnLbl: "Reciter",
+    qpReciterMenuTitle: "Change Quran Reciter",
+    noInternetAudioMsg: "No internet connection available, please check your network and try again.",
     qsLblKeepAwake: "Keep screen awake while reading",
     qsLblScript: "Script Option",
     scUthmani: "Uthmani",
@@ -8850,17 +9006,53 @@ function openSoundModal(prayerObj) {
 }
 
 // ===================== الصفحة الثانية: المصحف الشريف =====================
+function renderPlayerReciterPopoverList() {
+  const box = $("qpReciterListBox");
+  if (!box) return;
+  box.innerHTML = "";
+  RECITERS.forEach((r) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const isSel = r.id === quranReciter;
+    btn.className = "qp-reciter-opt" + (isSel ? " active" : "");
+    const nameSpan = document.createElement("span");
+    nameSpan.textContent = r[lang] || r.ar;
+    const markSpan = document.createElement("span");
+    markSpan.textContent = isSel ? "✓" : "";
+    btn.appendChild(nameSpan);
+    btn.appendChild(markSpan);
+    btn.addEventListener("click", () => {
+      quranReciter = r.id;
+      persistState();
+      populateRecitersSelect();
+      updateMp3DownloadLink();
+      if ($("qPlayerReciterPopover")) $("qPlayerReciterPopover").classList.remove("open");
+      syncQuranPlayerBarUI();
+      if (!checkInternetBeforeAudioPlay()) return;
+      if (readerState.mode === "surah" && !quranRepeatAyah && !quranTransAudio) {
+        playFullSurahContinuous();
+      } else {
+        const idx = readerState.playingIdx >= 0 ? readerState.playingIdx : 0;
+        playQuranAyahAt(idx);
+      }
+    });
+    box.appendChild(btn);
+  });
+}
+
 function populateRecitersSelect() {
   const sel = $("quranReciterSelect");
-  if (!sel) return;
-  sel.innerHTML = "";
-  RECITERS.forEach((r) => {
-    const opt = document.createElement("option");
-    opt.value = r.id;
-    opt.textContent = r[lang] || r.ar;
-    if (r.id === quranReciter) opt.selected = true;
-    sel.appendChild(opt);
-  });
+  if (sel) {
+    sel.innerHTML = "";
+    RECITERS.forEach((r) => {
+      const opt = document.createElement("option");
+      opt.value = r.id;
+      opt.textContent = r[lang] || r.ar;
+      if (r.id === quranReciter) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+  renderPlayerReciterPopoverList();
 }
 
 function populateReaderJumpSelect() {
@@ -9186,8 +9378,9 @@ function setQuranPlayerBarOpen(open) {
   const bar = $("quranAudioPlayerBar");
   if (bar) bar.classList.toggle("open", quranPlayerBarOpen);
   if (document.body) document.body.classList.toggle("q-player-open", quranPlayerBarOpen && readerState.open);
-  if (!quranPlayerBarOpen && $("qPlayerTimerPopover")) {
-    $("qPlayerTimerPopover").classList.remove("open");
+  if (!quranPlayerBarOpen) {
+    if ($("qPlayerTimerPopover")) $("qPlayerTimerPopover").classList.remove("open");
+    if ($("qPlayerReciterPopover")) $("qPlayerReciterPopover").classList.remove("open");
   }
   syncQuranPlayerBarUI();
 }
@@ -9209,6 +9402,8 @@ function syncQuranPlayerBarUI() {
   }
   setText("qpSurahTitle", title);
   setText("qpReciterName", recObj[lang] || recObj.ar);
+  setText("qpReciterBtnLbl", s.qpReciterBtnLbl);
+  setText("qpReciterMenuTitle", s.qpReciterMenuTitle);
   setText("qpPrevLbl", s.qpPrevLbl);
   setText("qpNextLbl", s.qpNextLbl);
   setText("qpTimerMenuTitle", s.qpTimerMenuTitle);
@@ -9494,6 +9689,7 @@ function preloadNextAyahAudio(idx) {
 }
 
 function playFullSurahContinuous() {
+  if (!checkInternetBeforeAudioPlay()) return;
   if (!quranAudioEnabled) {
     quranAudioEnabled = true;
     if ($("qsAudioEnableToggle")) $("qsAudioEnableToggle").checked = true;
@@ -9579,6 +9775,9 @@ function playFullSurahOrAyahs() {
 
 function playQuranAyahAt(idx) {
   if (!quranAudioEnabled) {
+    return;
+  }
+  if (!checkInternetBeforeAudioPlay()) {
     return;
   }
   if (idx < 0 || idx >= readerState.ayahs.length) {
@@ -10973,13 +11172,13 @@ function switchPage(pageName) {
 }
 
 let __miqatToastTimer = null;
-function showMiqatToast(msg) {
+function showMiqatToast(msg, durationMs) {
   const el = $("miqatToastMsg");
   if (!el) return;
   el.textContent = msg;
   el.classList.add("show");
   if (__miqatToastTimer) clearTimeout(__miqatToastTimer);
-  __miqatToastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+  __miqatToastTimer = setTimeout(() => el.classList.remove("show"), Number(durationMs) || 2400);
 }
 
 function updateThemePillLabel() {
@@ -12043,9 +12242,24 @@ safeOn("qsRepeatAyahToggle", "change", (e) => {
   persistState();
 });
 
+function checkInternetBeforeAudioPlay() {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+    readerState.isPlaying = false;
+    syncPlayButtonsUI();
+    syncQuranPlayerBarUI();
+    showMiqatToast(s.noInternetAudioMsg, 3600);
+    return false;
+  }
+  return true;
+}
+
 function togglePlayFullSurah() {
   const el = $("quranAudioEl");
   if (!readerState.ayahs.length) return;
+  if (!readerState.isPlaying && !checkInternetBeforeAudioPlay()) {
+    return;
+  }
   if (!quranAudioEnabled) {
     quranAudioEnabled = true;
     if ($("qsAudioEnableToggle")) $("qsAudioEnableToggle").checked = true;
@@ -12217,6 +12431,15 @@ function recoverWebSurahStreamAtLastPos() {
   const el = $("quranAudioEl");
   if (!el || !readerState.isPlaying || readerState.playMode !== "surah") return;
   const resumeAt = Math.max(0, __webLastKnownSurahTime || el.currentTime || 0);
+  if ((typeof navigator !== "undefined" && navigator.onLine === false) || (resumeAt < 0.5 && __webSurahRetryCount >= 1)) {
+    __webSurahRetryCount = 0;
+    const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+    readerState.isPlaying = false;
+    syncPlayButtonsUI();
+    syncQuranPlayerBarUI();
+    showMiqatToast(s.noInternetAudioMsg, 3600);
+    return;
+  }
   if (__webSurahRetryCount >= 5) {
     __webSurahRetryCount = 0;
     playQuranAyahAt(0);
@@ -12334,8 +12557,24 @@ safeOn("qpRepeatBtn", "click", () => {
   syncNativeQuranNotificationState();
 });
 
+function togglePlayerReciterPopover(ev) {
+  if (ev) ev.stopPropagation();
+  if ($("qPlayerTimerPopover")) $("qPlayerTimerPopover").classList.remove("open");
+  renderPlayerReciterPopoverList();
+  const pop = $("qPlayerReciterPopover");
+  if (pop) pop.classList.toggle("open");
+}
+
+safeOn("qpChangeReciterBtn", "click", togglePlayerReciterPopover);
+safeOn("qpReciterInlineBtn", "click", togglePlayerReciterPopover);
+
+safeOn("qpReciterCloseBtn", "click", () => {
+  if ($("qPlayerReciterPopover")) $("qPlayerReciterPopover").classList.remove("open");
+});
+
 safeOn("qpTimerBtn", "click", (ev) => {
   if (ev) ev.stopPropagation();
+  if ($("qPlayerReciterPopover")) $("qPlayerReciterPopover").classList.remove("open");
   const pop = $("qPlayerTimerPopover");
   if (pop) pop.classList.toggle("open");
 });
@@ -12517,14 +12756,23 @@ if (seekSliderEl) {
   nativeQP.addListener("onPlaybackStopped", (info) => {
     const reason = (info && info.reason) ? String(info.reason) : "user";
     const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+    if (reason === "offline" || (reason === "error" && typeof navigator !== "undefined" && navigator.onLine === false)) {
+      readerState.isPlaying = false;
+      readerState.playingIdx = -1;
+      syncPlayButtonsUI();
+      syncQuranPlayerBarUI();
+      showMiqatToast(s.noInternetAudioMsg, 3600);
+      return;
+    }
     if (reason === "error") {
-      if (readerState.ayahs && readerState.ayahs.length) {
+      if (readerState.ayahs && readerState.ayahs.length && (typeof navigator === "undefined" || navigator.onLine !== false)) {
         setQuranPlayerBarOpen(true);
         playQuranAyahAt(0);
       } else {
         readerState.isPlaying = false;
         syncPlayButtonsUI();
         syncQuranPlayerBarUI();
+        showMiqatToast(s.noInternetAudioMsg, 3600);
       }
       return;
     }
