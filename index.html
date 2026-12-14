@@ -5797,6 +5797,7 @@ body.qbody-gray .qp-status-badge {
   transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
 }
 .qp-ctrl-btn:active { transform: scale(0.93); }
+html[dir="rtl"] .qp-flip-rtl { transform: scaleX(-1); }
 .qp-ctrl-btn svg {
   width: 16px;
   height: 16px;
@@ -6612,7 +6613,7 @@ body.qbody-gray .qp-timer-popover {
 
   <div class="qp-controls-row">
     <button type="button" class="qp-ctrl-btn" id="qpPrevSurahBtn" aria-label="السورة السابقة">
-      <svg viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+      <svg class="qp-flip-rtl" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
       <span id="qpPrevLbl">السابقة</span>
     </button>
 
@@ -6622,7 +6623,7 @@ body.qbody-gray .qp-timer-popover {
     </button>
 
     <button type="button" class="qp-ctrl-btn" id="qpNextSurahBtn" aria-label="السورة التالية">
-      <svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      <svg class="qp-flip-rtl" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
       <span id="qpNextLbl">التالية</span>
     </button>
 
@@ -7135,12 +7136,12 @@ const JUZ_30 = [[1, 1, 1], [2, 2, 142], [3, 2, 253], [4, 3, 93], [5, 4, 24], [6,
 
 const RECITERS = [
   { id: "everyayah_ghamdi", provider: "everyayah", folder: "Ghamadi_40kbps", surahId: "ar.alafasy", fullSurahPrefix: "https://server7.mp3quran.net/s_gmd/", ar: "سعد الغامدي", fr: "Saad Al-Ghamdi", en: "Saad Al-Ghamdi" },
-  { id: "ar.alafasy", provider: "islamic", bitrate: 128, surahId: "ar.alafasy", ar: "مشاري راشد العفاسي", fr: "Mishary Rashid Alafasy", en: "Mishary Rashid Alafasy" },
-  { id: "ar.husary", provider: "islamic", bitrate: 128, surahId: "ar.husary", ar: "محمود خليل الحصري", fr: "Mahmoud Khalil Al-Husary", en: "Mahmoud Khalil Al-Husary" },
-  { id: "ar.minshawi", provider: "islamic", bitrate: 128, surahId: "ar.minshawi", ar: "محمد صديق المنشاوي", fr: "Mohamed Siddiq Al-Minshawi", en: "Mohamed Siddiq Al-Minshawi" },
-  { id: "ar.mahermuaiqly", provider: "islamic", bitrate: 128, surahId: "ar.mahermuaiqly", ar: "ماهر المعيقلي", fr: "Maher Al-Muaiqly", en: "Maher Al-Muaiqly" },
-  { id: "ar.shaatree", provider: "islamic", bitrate: 128, surahId: "ar.shaatree", ar: "أبو بكر الشاطري", fr: "Abu Bakr Al-Shatri", en: "Abu Bakr Al-Shatri" },
-  { id: "ar.abdulbasitmurattal", provider: "islamic", bitrate: 192, surahId: "ar.abdulbasitmurattal", ar: "عبد الباسط عبد الصمد (مرتل)", fr: "Abdul Basit (Murattal)", en: "Abdul Basit (Murattal)" }
+  { id: "ar.alafasy", provider: "islamic", bitrate: 128, surahId: "ar.alafasy", fullSurahPrefix: "https://server8.mp3quran.net/afs/", ar: "مشاري راشد العفاسي", fr: "Mishary Rashid Alafasy", en: "Mishary Rashid Alafasy" },
+  { id: "ar.husary", provider: "islamic", bitrate: 128, surahId: "ar.husary", fullSurahPrefix: "https://server13.mp3quran.net/husr/", ar: "محمود خليل الحصري", fr: "Mahmoud Khalil Al-Husary", en: "Mahmoud Khalil Al-Husary" },
+  { id: "ar.minshawi", provider: "islamic", bitrate: 128, surahId: "ar.minshawi", fullSurahPrefix: "https://server10.mp3quran.net/minsh/", ar: "محمد صديق المنشاوي", fr: "Mohamed Siddiq Al-Minshawi", en: "Mohamed Siddiq Al-Minshawi" },
+  { id: "ar.mahermuaiqly", provider: "islamic", bitrate: 128, surahId: "ar.mahermuaiqly", fullSurahPrefix: "https://server12.mp3quran.net/maher/", ar: "ماهر المعيقلي", fr: "Maher Al-Muaiqly", en: "Maher Al-Muaiqly" },
+  { id: "ar.shaatree", provider: "islamic", bitrate: 128, surahId: "ar.shaatree", fullSurahPrefix: "https://server11.mp3quran.net/shatri/", ar: "أبو بكر الشاطري", fr: "Abu Bakr Al-Shatri", en: "Abu Bakr Al-Shatri" },
+  { id: "ar.abdulbasitmurattal", provider: "islamic", bitrate: 192, surahId: "ar.abdulbasitmurattal", fullSurahPrefix: "https://server7.mp3quran.net/basit/", ar: "عبد الباسط عبد الصمد (مرتل)", fr: "Abdul Basit (Murattal)", en: "Abdul Basit (Murattal)" }
 ];
 
 const TRANS_SPEECH_LANG = {
@@ -9075,16 +9076,34 @@ function formatAudioClock(sec) {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+const MP3QURAN_PREFIX_BY_ID = {
+  "everyayah_ghamdi": "https://server7.mp3quran.net/s_gmd/",
+  "ar.alafasy": "https://server8.mp3quran.net/afs/",
+  "ar.husary": "https://server13.mp3quran.net/husr/",
+  "ar.husarymujawwad": "https://server13.mp3quran.net/husr/Almusshaf-Al-Mojawwad/",
+  "ar.minshawi": "https://server10.mp3quran.net/minsh/",
+  "ar.mahermuaiqly": "https://server12.mp3quran.net/maher/",
+  "ar.shaatree": "https://server11.mp3quran.net/shatri/",
+  "ar.abdulbasitmurattal": "https://server7.mp3quran.net/basit/",
+  "ar.abdulsamad": "https://server7.mp3quran.net/basit/Almusshaf-Al-Mojawwad/",
+  "ar.abdurrahmaansudais": "https://server11.mp3quran.net/sds/",
+  "ar.saoodshuraym": "https://server7.mp3quran.net/shur/",
+  "ar.hudhaify": "https://server9.mp3quran.net/hthfi/",
+  "ar.ahmedajamy": "https://server10.mp3quran.net/ajm/",
+  "ar.abdullahbasfar": "https://server6.mp3quran.net/bsfr/",
+  "ar.muhammadayyoub": "https://server8.mp3quran.net/ayyub/",
+  "ar.muhammadjibreel": "https://server8.mp3quran.net/jbrl/"
+};
+
 function getFullSurahAudioUrl(recObj, surahId) {
   const sPad = String(surahId).padStart(3, "0");
-  if (recObj.fullSurahPrefix) {
-    return `${recObj.fullSurahPrefix}${sPad}.mp3`;
-  }
-  return `https://cdn.islamic.network/quran/audio-surah/128/${recObj.surahId}/${surahId}.mp3`;
+  const prefix = (recObj && (recObj.fullSurahPrefix || MP3QURAN_PREFIX_BY_ID[recObj.id])) || "https://server8.mp3quran.net/afs/";
+  return `${prefix}${sPad}.mp3`;
 }
 
 function getFullSurahFallbackUrl(surahId) {
-  return `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${surahId}.mp3`;
+  const sPad = String(surahId).padStart(3, "0");
+  return `https://server8.mp3quran.net/afs/${sPad}.mp3`;
 }
 
 function getNativeQuranPlayerPlugin() {
@@ -9112,7 +9131,7 @@ function syncNativeQuranNotificationState() {
       surahTitle,
       reciterName: recObj[lang] || recObj.ar,
       reciterId: recObj.surahId || recObj.id || "ar.alafasy",
-      fullSurahPrefix: recObj.fullSurahPrefix || "",
+      fullSurahPrefix: recObj.fullSurahPrefix || MP3QURAN_PREFIX_BY_ID[recObj.id] || "https://server8.mp3quran.net/afs/",
       repeatSurah: Boolean(quranRepeatSurah),
       sleepMode: qSleepMode,
       sleepEndAt: qSleepEndAt || 0,
@@ -9463,7 +9482,7 @@ function playFullSurahContinuous() {
       surahTitle,
       reciterName,
       reciterId: recObj.surahId || recObj.id || "ar.alafasy",
-      fullSurahPrefix: recObj.fullSurahPrefix || "",
+      fullSurahPrefix: recObj.fullSurahPrefix || MP3QURAN_PREFIX_BY_ID[recObj.id] || "https://server8.mp3quran.net/afs/",
       primaryUrl,
       fallbackUrl,
       repeatSurah: Boolean(quranRepeatSurah),
@@ -12318,6 +12337,17 @@ if (seekSliderEl) {
   nativeQP.addListener("onPlaybackStopped", (info) => {
     const reason = (info && info.reason) ? String(info.reason) : "user";
     const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+    if (reason === "error") {
+      if (readerState.ayahs && readerState.ayahs.length) {
+        setQuranPlayerBarOpen(true);
+        playQuranAyahAt(0);
+      } else {
+        readerState.isPlaying = false;
+        syncPlayButtonsUI();
+        syncQuranPlayerBarUI();
+      }
+      return;
+    }
     if (reason === "timer") {
       qSleepMode = "off";
       qSleepEndAt = 0;
