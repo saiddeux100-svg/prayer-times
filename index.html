@@ -777,27 +777,37 @@ button.gps-btn {
   border-color: var(--next-bdr);
 }
 
+.s-ar-group {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 11px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
 .s-num-plain {
-  min-width: 24px;
-  text-align: center;
+  min-width: 1.4em;
+  text-align: start;
   font-weight: 800;
   font-size: 0.88rem;
   color: var(--txt);
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
 
 .s-callig {
   font-family: "Amiri", "Scheherazade New", serif;
-  font-size: 1.42rem;
+  font-size: 1.38rem;
   font-weight: 700;
   color: var(--txt);
   line-height: 1.2;
-  min-width: 82px;
-  text-align: center;
+  text-align: start;
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
-/* الخانة الوسطى: مكية - 7 آية وتحتها ترجمتها بالفرنسية */
+/* الخانة الوسطى: مكية أو مدنية في الأعلى وتحتها عدد الآيات */
 .s-meta-col {
   flex: 1;
   min-width: 0;
@@ -807,41 +817,50 @@ button.gps-btn {
   justify-content: center;
   text-align: center;
   direction: rtl;
-  gap: 3px;
+  gap: 2px;
 }
 
 .s-main-name {
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  color: var(--txt);
+  color: var(--primary);
   white-space: nowrap;
-  line-height: 1.25;
-}
-
-.s-sub-name {
-  font-size: 0.72rem;
-  color: var(--mut);
-  font-weight: 700;
-  white-space: nowrap;
-  direction: ltr;
-  unicode-bidi: isolate;
   line-height: 1.2;
 }
 
-/* الخانة اليسرى: اسم السورة فقط (مثل Al-Faatiha) */
+.s-sub-name {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--mut);
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+/* الخانة اليسرى: الترقيم + اسم السورة بالفرنسية بنفس المسافة والترتيب */
 .s-fr-col {
   min-width: 0;
-  max-width: 36%;
-  display: flex;
-  align-items: center;
+  max-width: 40%;
+  display: inline-flex;
+  align-items: baseline;
   justify-content: flex-end;
+  gap: 11px;
   text-align: left;
   direction: ltr;
   flex-shrink: 1;
 }
 
+.s-fr-num {
+  min-width: 1.4em;
+  text-align: end;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--txt);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
 .s-fr-main {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 800;
   color: var(--txt);
   white-space: nowrap;
@@ -3565,7 +3584,8 @@ body:not(.reader-active) {
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  padding: 13px 6px;
+  padding: 13px 4px;
+  gap: 8px;
 }
 
 #pageQuran .surah-card:last-child {
@@ -4319,7 +4339,6 @@ select, input, button {
 .q-list-heading,
 .s-num-plain,
 .s-callig,
-.s-main-name,
 .juz-title,
 .hizb-num,
 .adhkar-ar,
@@ -6170,6 +6189,47 @@ body.qbody-gray .qp-timer-popover {
   background: #0f8a5f;
   border-color: #34d399;
   color: #ffffff;
+}
+</style>
+
+
+<style id="miqatPrayerRowsAndFoldV14">
+#pagePrayers .royal-top-grid .emblem-wrap {
+  width: clamp(62px, 7.6svh, 74px) !important;
+  height: clamp(62px, 7.6svh, 74px) !important;
+}
+#pagePrayers .header-center {
+  margin-top: 6px !important;
+}
+#pagePrayers .greg-date {
+  margin-bottom: 6px !important;
+}
+#pagePrayers .prayers-stack {
+  gap: 5px !important;
+  margin-top: 8px !important;
+}
+#pagePrayers .prayer-card,
+#pagePrayers .prayer-card.sunrise-row {
+  padding: 10px 12px !important;
+  min-height: clamp(47px, 6.2svh, 55px) !important;
+}
+#pagePrayers .prayer-card.active-now {
+  padding: 11px 12px !important;
+  min-height: clamp(50px, 6.6svh, 58px) !important;
+}
+#pagePrayers .prayer-card .p-title,
+#pagePrayers .prayer-card .p-clock {
+  font-size: 0.98rem !important;
+}
+#pagePrayers .miqat-edit-btn-polished {
+  margin-top: 9px !important;
+  margin-bottom: 0 !important;
+  padding: 10px 14px !important;
+}
+#bottomControlsSection {
+  margin-top: 26svh !important;
+  padding-top: 14px !important;
+  padding-bottom: 24px !important;
 }
 </style>
 
@@ -9469,18 +9529,18 @@ function renderQuranDirectory() {
       card.className = "surah-card";
       card.dir = "rtl";
       const arRevLbl = rev === "M" ? "مكية" : "مدنية";
-      const frRevLbl = rev === "M" ? "Mecquoise" : "Médinoise";
-      const frVersetWord = ayahs === 1 ? "verset" : "versets";
-      const midArLine = `${arRevLbl} - ${ayahs} آية`;
-      const midFrLine = `${frRevLbl} - ${ayahs} ${frVersetWord}`;
+      const arAyahUnit = ayahs === 7 ? "7 آيات" : `${ayahs} آية`;
       card.innerHTML = `
-        <span class="s-num-plain">${num}</span>
-        <span class="s-callig">${arName}</span>
+        <div class="s-ar-group" dir="rtl">
+          <span class="s-num-plain">${num}</span>
+          <span class="s-callig">${arName}</span>
+        </div>
         <div class="s-meta-col" dir="rtl">
-          <span class="s-main-name">${midArLine}</span>
-          <span class="s-sub-name" dir="ltr">${midFrLine}</span>
+          <span class="s-main-name">${arRevLbl}</span>
+          <span class="s-sub-name">${arAyahUnit}</span>
         </div>
         <div class="s-fr-col" dir="ltr">
+          <span class="s-fr-num">${num}</span>
           <span class="s-fr-main">${latName}</span>
         </div>
       `;
