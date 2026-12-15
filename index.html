@@ -781,13 +781,13 @@ button.gps-btn {
   display: inline-flex;
   align-items: baseline;
   justify-content: flex-start;
-  gap: 11px;
+  gap: 10px;
   min-width: 0;
   flex-shrink: 0;
 }
 
 .s-num-plain {
-  min-width: 1.4em;
+  min-width: 1.45em;
   text-align: start;
   font-weight: 800;
   font-size: 0.88rem;
@@ -798,7 +798,7 @@ button.gps-btn {
 
 .s-callig {
   font-family: "Amiri", "Scheherazade New", serif;
-  font-size: 1.38rem;
+  font-size: 1.42rem;
   font-weight: 700;
   color: var(--txt);
   line-height: 1.2;
@@ -807,52 +807,41 @@ button.gps-btn {
   flex-shrink: 0;
 }
 
-/* الخانة الوسطى: مكية أو مدنية في الأعلى وتحتها عدد الآيات */
+/* الخانة الوسطى: عبارة (مكية - 7 آية) بالعربية فقط بلون مختلف (ذهبي) وحجم أصغر نسبياً */
 .s-meta-col {
   flex: 1;
   min-width: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   direction: rtl;
-  gap: 2px;
 }
 
 .s-main-name {
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 0.77rem;
+  font-weight: 700;
   color: var(--primary);
   white-space: nowrap;
-  line-height: 1.2;
+  line-height: 1.25;
+  opacity: 0.94;
 }
 
-.s-sub-name {
-  font-size: 0.71rem;
-  font-weight: 700;
-  color: var(--mut);
-  white-space: nowrap;
-  line-height: 1.2;
-}
-
-/* الخانة اليسرى: الترقيم + اسم السورة بالفرنسية بنفس المسافة والترتيب */
+/* الخانة اليسرى: الترقيم + اسم السورة بالفرنسية بنفس الطريقة بدون شرطة */
 .s-fr-col {
   min-width: 0;
-  max-width: 40%;
+  max-width: 39%;
   display: inline-flex;
   align-items: baseline;
   justify-content: flex-end;
-  gap: 11px;
+  gap: 9px;
   text-align: left;
   direction: ltr;
   flex-shrink: 1;
 }
 
 .s-fr-num {
-  min-width: 1.4em;
-  text-align: end;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 800;
   color: var(--txt);
   font-variant-numeric: tabular-nums;
@@ -860,7 +849,7 @@ button.gps-btn {
 }
 
 .s-fr-main {
-  font-size: 0.86rem;
+  font-size: 0.87rem;
   font-weight: 800;
   color: var(--txt);
   white-space: nowrap;
@@ -5201,13 +5190,13 @@ body:not(.reader-active) {
 
 #pagePrayers .prayers-stack {
   gap: 6px !important;
-  margin-top: 4px !important;
+  margin-top: 12px !important;
   margin-bottom: 0 !important;
 }
 
 #pagePrayers .prayer-card,
 #pagePrayers .prayer-card.sunrise-row {
-  padding: 10px 12px !important;
+  padding: 12px 12px !important;
   min-height: clamp(46px, 6.6svh, 58px) !important;
   gap: 8px !important;
 }
@@ -6189,47 +6178,6 @@ body.qbody-gray .qp-timer-popover {
   background: #0f8a5f;
   border-color: #34d399;
   color: #ffffff;
-}
-</style>
-
-
-<style id="miqatPrayerRowsAndFoldV15">
-#pagePrayers .royal-top-grid .emblem-wrap {
-  width: clamp(58px, 7.2svh, 70px) !important;
-  height: clamp(58px, 7.2svh, 70px) !important;
-}
-#pagePrayers .header-center {
-  margin-top: 6px !important;
-}
-#pagePrayers .greg-date {
-  margin-bottom: 6px !important;
-}
-#pagePrayers .prayers-stack {
-  gap: 5px !important;
-  margin-top: 8px !important;
-}
-#pagePrayers .prayer-card,
-#pagePrayers .prayer-card.sunrise-row {
-  padding: 10px 12px !important;
-  min-height: clamp(46px, 6svh, 54px) !important;
-}
-#pagePrayers .prayer-card.active-now {
-  padding: 11px 12px !important;
-  min-height: clamp(49px, 6.4svh, 57px) !important;
-}
-#pagePrayers .prayer-card .p-title,
-#pagePrayers .prayer-card .p-clock {
-  font-size: 0.98rem !important;
-}
-#pagePrayers .miqat-edit-btn-polished {
-  margin-top: 9px !important;
-  margin-bottom: 4px !important;
-  padding: 10px 14px !important;
-}
-#bottomControlsSection {
-  margin-top: 12px !important;
-  padding-top: 4px !important;
-  padding-bottom: 24px !important;
 }
 </style>
 
@@ -9529,15 +9477,14 @@ function renderQuranDirectory() {
       card.className = "surah-card";
       card.dir = "rtl";
       const arRevLbl = rev === "M" ? "مكية" : "مدنية";
-      const arAyahUnit = ayahs === 7 ? "7 آيات" : `${ayahs} آية`;
+      const midArLine = `${arRevLbl} - ${ayahs} آية`;
       card.innerHTML = `
         <div class="s-ar-group" dir="rtl">
           <span class="s-num-plain">${num}</span>
           <span class="s-callig">${arName}</span>
         </div>
         <div class="s-meta-col" dir="rtl">
-          <span class="s-main-name">${arRevLbl}</span>
-          <span class="s-sub-name">${arAyahUnit}</span>
+          <span class="s-main-name">${midArLine}</span>
         </div>
         <div class="s-fr-col" dir="ltr">
           <span class="s-fr-num">${num}</span>
