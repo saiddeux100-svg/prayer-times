@@ -5764,30 +5764,17 @@ html[dir="ltr"] .more-item-chevron svg {
 body.q-player-open .reader-fab-btn,
 body.q-player-open .reader-play-fab-btn,
 body.q-player-open .reader-page-circle {
-  bottom: calc(156px + env(safe-area-inset-bottom, 0px)) !important;
+  bottom: calc(220px + env(safe-area-inset-bottom, 0px)) !important;
 }
 body.q-player-open .mushaf-surface {
-  padding-bottom: 206px !important;
+  padding-bottom: 268px !important;
 }
 
 /* ==========================================================================
    قارئ الأوديو السفلي بأسلوب المحاكاة الواقعية (Skeuomorphic UI Media Widget)
    وخلفية الرمادي الفحمي المتدرج (Charcoal Gray Gradient)
    ========================================================================== */
-body:has(#mainBottomNav:not(.hidden)) .q-audio-player-bar.open {
-  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-}
-
-.q-audio-player-bar,
-body.theme-blue:not(.reader-active) .q-audio-player-bar,
-.mushaf-surface.qtheme-white ~ .q-audio-player-bar,
-body.reader-active.qbody-white .q-audio-player-bar,
-body.reader-active.qbody-gray .q-audio-player-bar,
-body.reader-active.qbody-beige .q-audio-player-bar,
-body.reader-active.qbody-parchment .q-audio-player-bar,
-body.reader-active.qbody-crinkled .q-audio-player-bar,
-body.theme-slate:not(.reader-active) .q-audio-player-bar,
-body.reader-active.qbody-dark .q-audio-player-bar {
+.q-audio-player-bar {
   position: fixed;
   left: 50%;
   bottom: calc(10px + env(safe-area-inset-bottom, 0px));
@@ -5837,6 +5824,9 @@ body.reader-active.qbody-dark .q-audio-player-bar {
   transform: translateX(-50%) translateY(0);
   opacity: 1;
   pointer-events: auto;
+}
+body:not(.reader-active) .q-audio-player-bar.open {
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
 }
 .q-audio-player-bar.qp-swiping {
   transition: none !important;
@@ -6182,19 +6172,10 @@ html[dir="rtl"] .qp-flip-rtl {
 /* القوائم المنبثقة فوق القارئ (اختيار القارئ ومؤقت الإيقاف) بنفس الطابع الفحمي الواقعي */
 .qp-reciter-popover,
 .qp-surah-popover,
-.qp-timer-popover,
-body.qbody-white .qp-reciter-popover,
-body.qbody-white .qp-surah-popover,
-body.qbody-gray .qp-reciter-popover,
-body.qbody-gray .qp-surah-popover,
-body.theme-blue:not(.reader-active) .qp-reciter-popover,
-body.theme-blue:not(.reader-active) .qp-surah-popover,
-body.qbody-white .qp-timer-popover,
-body.qbody-gray .qp-timer-popover,
-body.theme-blue:not(.reader-active) .qp-timer-popover {
+.qp-timer-popover {
   position: fixed;
   left: 50%;
-  bottom: calc(156px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(220px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%) translateY(10px);
   width: calc(100% - 28px);
   max-width: 420px;
@@ -6226,6 +6207,11 @@ body.theme-blue:not(.reader-active) .qp-timer-popover {
 .qp-timer-popover.open {
   display: flex;
   transform: translateX(-50%) translateY(0);
+}
+body:not(.reader-active) .qp-reciter-popover.open,
+body:not(.reader-active) .qp-surah-popover.open,
+body:not(.reader-active) .qp-timer-popover.open {
+  bottom: calc(284px + env(safe-area-inset-bottom, 0px));
 }
 
 .qp-reciter-list {
@@ -9828,7 +9814,9 @@ function setQuranPlayerBarOpen(open) {
   const bar = $("quranAudioPlayerBar");
   if (bar) {
     if (quranPlayerBarOpen) {
-      bar.classList.remove("qp-dismiss-left", "qp-dismiss-right");
+      bar.classList.remove("qp-dismiss-left", "qp-dismiss-right", "qp-swiping");
+      bar.style.transform = "";
+      bar.style.opacity = "";
     }
     bar.classList.toggle("open", quranPlayerBarOpen);
   }
@@ -9836,6 +9824,7 @@ function setQuranPlayerBarOpen(open) {
   if (!quranPlayerBarOpen) {
     if ($("qPlayerTimerPopover")) $("qPlayerTimerPopover").classList.remove("open");
     if ($("qPlayerReciterPopover")) $("qPlayerReciterPopover").classList.remove("open");
+    if ($("qPlayerSurahPopover")) $("qPlayerSurahPopover").classList.remove("open");
   }
   syncQuranPlayerBarUI();
 }
@@ -10293,6 +10282,7 @@ function playQuranAyahAt(idx) {
   readerState.playMode = "ayah";
   readerState.playingIdx = idx;
   readerState.isPlaying = true;
+  setQuranPlayerBarOpen(true);
   setBackgroundKeepAlive(true);
   syncPlayButtonsUI();
   syncQuranPlayerBarUI();
@@ -12633,7 +12623,14 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 safeOn("readerFabBtn", "click", () => openMushafSettingsSheet());
 safeOn("readerPlayFabBtn", "click", () => {
-  setQuranPlayerBarOpen(true);
+  if (!quranPlayerBarOpen) {
+    setQuranPlayerBarOpen(true);
+    if (!readerState.isPlaying) {
+      togglePlayFullSurah();
+    }
+  } else {
+    togglePlayFullSurah();
+  }
 });
 
 safeOn("closeMushafSettingsBtn", "click", () => closeMushafSettingsSheet(false));
