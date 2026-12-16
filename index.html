@@ -1661,6 +1661,35 @@ html[dir="ltr"] .back-arrow-glyph {
   display: inline-flex;
 }
 
+/* زر اختصار تشغيل قارئ الأوديو العائم أسفل اليمين بنفس حجم وشكل زر الإعدادات */
+.reader-play-fab-btn {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  right: 14px;
+  z-index: 83;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: #0f8a5f;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.90);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.reader-play-fab-btn:active {
+  transform: scale(0.92);
+}
+
+.reader-play-fab-btn.show {
+  display: inline-flex;
+}
+
 /* رقم الصفحة في وسط الأسفل داخل إطار دائري (-15%: 37px وبنفس الخلفية الخضراء لزر الإعدادات) */
 .reader-page-circle {
   position: fixed;
@@ -5733,6 +5762,7 @@ html[dir="ltr"] .more-item-chevron svg {
 <style id="miqatQuranBottomPlayerV13">
 /* رفع أزرار المصحف العائمة بسلاسة عند ظهور قارئ الصوت السفلي */
 body.q-player-open .reader-fab-btn,
+body.q-player-open .reader-play-fab-btn,
 body.q-player-open .reader-page-circle {
   bottom: calc(146px + env(safe-area-inset-bottom, 0px)) !important;
 }
@@ -6874,6 +6904,13 @@ body.qbody-gray .qp-timer-popover {
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
     <circle cx="12" cy="12" r="3"/>
     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+  </svg>
+</button>
+
+<!-- زر اختصار تشغيل قارئ الأوديو العائم أسفل اليمين -->
+<button type="button" class="reader-play-fab-btn" id="readerPlayFabBtn" aria-label="قارئ الأوديو">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M8 5.5v13l11-6.5-11-6.5z"/>
   </svg>
 </button>
 
@@ -8688,6 +8725,7 @@ function syncReaderFloatingControls() {
   syncReaderBodyTheme(inReader);
 
   if ($("readerFabBtn")) $("readerFabBtn").classList.toggle("show", inReader);
+  if ($("readerPlayFabBtn")) $("readerPlayFabBtn").classList.toggle("show", inReader);
 const showPageCircle = inReader && quranReadMode === "pages" && readerState.pages.length > 0;
   const circle = $("readerPageCircle");
   if (circle) {
@@ -9700,6 +9738,13 @@ function syncQuranPlayerBarUI() {
   setText("qpTimerOpt30", s.qpTimerMinFmt.replace("{m}", "30"));
   setText("qpTimerOpt45", s.qpTimerMinFmt.replace("{m}", "45"));
   setText("qpTimerOpt60", s.qpTimerMinFmt.replace("{m}", "60"));
+
+  const playFab = $("readerPlayFabBtn");
+  if (playFab) {
+    playFab.innerHTML = readerState.isPlaying
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+      : '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>';
+  }
 
   // زر التشغيل / الإيقاف المؤقت
   const ppBtn = $("qpPlayPauseBtn");
@@ -12450,6 +12495,9 @@ window.addEventListener("scroll", () => {
   });
 }, { passive: true });
 safeOn("readerFabBtn", "click", () => openMushafSettingsSheet());
+safeOn("readerPlayFabBtn", "click", () => {
+  setQuranPlayerBarOpen(true);
+});
 
 safeOn("closeMushafSettingsBtn", "click", () => closeMushafSettingsSheet(false));
 safeOn("mushafSettingsModal", "click", (e) => {
