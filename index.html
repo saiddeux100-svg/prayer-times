@@ -2954,6 +2954,15 @@ html[dir="ltr"] .settings-drawer { left: 0; }
   color: var(--silver);
 }
 
+.drawer-lbl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  direction: ltr;
+  width: 100%;
+}
+
 .theme-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -7336,7 +7345,10 @@ body:not(.reader-active) .qp-timer-popover.open {
   </div>
 
   <div class="drawer-section">
-    <span class="drawer-lbl" id="lblLangOpt">...</span>
+    <div class="drawer-lbl-row" dir="ltr">
+      <span class="drawer-lbl" id="lblLangOptLeft">Langages</span>
+      <span class="drawer-lbl" id="lblLangOpt" dir="rtl">اللغة الافتراضية</span>
+    </div>
     <select id="drawerLangSelect">
       <option value="ar">العربية</option>
       <option value="fr">Français</option>
@@ -11865,7 +11877,8 @@ function applyLanguageUI() {
   setText("qDirW", s.dirW);
 
   setText("drawerHeading", s.drawerHeading);
-  setText("lblLangOpt", s.lblLangOpt);
+  setText("lblLangOpt", "اللغة الافتراضية");
+  setText("lblLangOptLeft", lang === "en" ? "Languages" : "Langages");
   if ($("drawerLangSelect")) $("drawerLangSelect").value = lang;
 
   setText("lblThemeOpt", s.lblThemeOpt);
