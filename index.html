@@ -5951,40 +5951,6 @@ body.qbody-gray .qp-reciter-pill-btn svg {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.qp-change-reciter-btn {
-  height: 30px;
-  padding: 0 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(232, 188, 60, 0.55);
-  background: rgba(232, 188, 60, 0.16);
-  color: #f9d977;
-  font-size: 0.68rem;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  flex-shrink: 0;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: transform 0.12s ease, background 0.18s ease;
-}
-.qp-change-reciter-btn:active { transform: scale(0.93); }
-.qp-change-reciter-btn svg {
-  width: 13px;
-  height: 13px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2.2;
-  flex-shrink: 0;
-}
-body.qbody-white .qp-change-reciter-btn,
-body.qbody-gray .qp-change-reciter-btn {
-  border-color: rgba(15, 138, 95, 0.45);
-  background: rgba(15, 138, 95, 0.12);
-  color: #0f7653;
-}
-
 /* قائمة اختيار قارئ القرآن المنبثقة فوق قارئ الأوديو */
 .qp-reciter-popover {
   position: fixed;
@@ -6958,10 +6924,6 @@ body.qbody-gray .qp-timer-popover {
         <span style="font-size:.66rem;opacity:.85">▾</span>
       </button>
     </div>
-    <button type="button" class="qp-change-reciter-btn" id="qpChangeReciterBtn" aria-label="تغيير قارئ القرآن">
-      <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-      <span id="qpReciterBtnLbl">القارئ</span>
-    </button>
     <button type="button" class="qp-close-btn" id="qpCloseStopBtn" aria-label="إيقاف وإغلاق المشغل">✕</button>
   </div>
 
@@ -9727,7 +9689,6 @@ function syncQuranPlayerBarUI() {
   }
   setText("qpSurahTitle", title);
   setText("qpReciterName", recObj[lang] || recObj.ar);
-  setText("qpReciterBtnLbl", s.qpReciterBtnLbl);
   setText("qpReciterMenuTitle", s.qpReciterMenuTitle);
   setText("qpPrevLbl", s.qpPrevLbl);
   setText("qpNextLbl", s.qpNextLbl);
@@ -12973,7 +12934,6 @@ function togglePlayerReciterPopover(ev) {
   if (pop) pop.classList.toggle("open");
 }
 
-safeOn("qpChangeReciterBtn", "click", togglePlayerReciterPopover);
 safeOn("qpReciterInlineBtn", "click", togglePlayerReciterPopover);
 
 safeOn("qpReciterCloseBtn", "click", () => {
