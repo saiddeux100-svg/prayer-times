@@ -9323,11 +9323,11 @@ function renderPlayerReciterPopoverList() {
       if ($("qPlayerReciterPopover")) $("qPlayerReciterPopover").classList.remove("open");
       syncQuranPlayerBarUI();
       if (!checkInternetBeforeAudioPlay()) return;
-      if (readerState.mode === "surah" && !quranRepeatAyah && !quranTransAudio) {
+      if (readerState.mode === "surah") {
         playFullSurahContinuous();
       } else {
         const idx = readerState.playingIdx >= 0 ? readerState.playingIdx : 0;
-        playQuranAyahAt(idx);
+        playQuranAyahAt(idx, { keepBarOpen: true });
       }
     });
     box.appendChild(btn);
@@ -9871,7 +9871,8 @@ function syncQuranPlayerBarUI() {
 
   const playFab = $("readerPlayFabBtn");
   if (playFab) {
-    playFab.innerHTML = readerState.isPlaying
+    const isSurahBarPlaying = Boolean(readerState.isPlaying && readerState.playMode === "surah" && quranPlayerBarOpen);
+    playFab.innerHTML = isSurahBarPlaying
       ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
       : '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>';
   }
@@ -10125,8 +10126,15 @@ function setupMediaSessionHandlers() {
   });
 }
 
+let __ayahPlaySeq = 0;
+
 function stopQuranAudio(closeBar) {
   const shouldClose = closeBar !== false;
+  __ayahPlaySeq++;
+  readerState.isPlaying = false;
+  readerState.playingIdx = -1;
+  readerState.playMode = "ayah";
+
   const el = $("quranAudioEl");
   if (el) {
     el.pause();
@@ -10146,9 +10154,6 @@ function stopQuranAudio(closeBar) {
     nativeQP.stop().catch(() => {});
   }
 
-  readerState.isPlaying = false;
-  readerState.playingIdx = -1;
-  readerState.playMode = "ayah";
   syncPlayButtonsUI();
   if (shouldClose) {
     setQuranPlayerBarOpen(false);
@@ -10189,6 +10194,14 @@ function preloadNextAyahAudio(idx) {
   }
 }
 
+function handleAyahTap(idx) {
+  if (readerState.isPlaying && readerState.playMode === "ayah" && readerState.playingIdx === idx) {
+    stopQuranAudio(true);
+    return;
+  }
+  playQuranAyahAt(idx, { keepBarOpen: false });
+}
+
 function playFullSurahContinuous() {
   if (!checkInternetBeforeAudioPlay()) return;
   if (!quranAudioEnabled) {
@@ -10196,10 +10209,18 @@ function playFullSurahContinuous() {
     if ($("qsAudioEnableToggle")) $("qsAudioEnableToggle").checked = true;
     persistState();
   }
+  __ayahPlaySeq++;
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+  document.querySelectorAll("#quranAyahsBox .playing").forEach((n) => n.classList.remove("playing"));
+  const nextEl = $("quranAudioNextEl");
+  if (nextEl) { nextEl.pause(); nextEl.removeAttribute("src"); }
+  __webLastKnownSurahTime = 0;
+  __webSurahRetryCount = 0;
+
   setQuranPlayerBarOpen(true);
 
   if (readerState.mode !== "surah") {
-    playQuranAyahAt(0);
+    playQuranAyahAt(0, { keepBarOpen: true });
     return;
   }
 
@@ -10213,11 +10234,8 @@ function playFullSurahContinuous() {
   const primaryUrl = getFullSurahAudioUrl(recObj, readerState.id);
   const fallbackUrl = getFullSurahFallbackUrl(readerState.id);
 
-  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
-  document.querySelectorAll("#quranAyahsBox .playing").forEach((n) => n.classList.remove("playing"));
-
   readerState.playMode = "surah";
-  readerState.playingIdx = 0;
+  readerState.playingIdx = -1;
   readerState.isPlaying = true;
   syncPlayButtonsUI();
   syncQuranPlayerBarUI();
@@ -10227,7 +10245,7 @@ function playFullSurahContinuous() {
   const nativeQP = getNativeQuranPlayerPlugin();
   if (nativeQP) {
     const webEl = $("quranAudioEl");
-    if (webEl) { webEl.pause(); webEl.removeAttribute("src"); }
+    if (webEl) { webEl.pause(); webEl.currentTime = 0; webEl.removeAttribute("src"); webEl.load(); }
     setBackgroundKeepAlive(false);
 
     nativeQP.playSurah({
@@ -10251,12 +10269,14 @@ function playFullSurahContinuous() {
   setBackgroundKeepAlive(true);
   startPlayerProgressLoop();
 
+  el.pause();
   el.dataset.streamType = "surah";
   el.dataset.fallbackUsed = "0";
   el.dataset.fallbackUrl = fallbackUrl;
   el.src = primaryUrl;
+  el.load();
   el.play().catch(() => {
-    playQuranAyahAt(0);
+    playQuranAyahAt(0, { keepBarOpen: true });
   });
 }
 
@@ -10265,11 +10285,11 @@ function playFullSurahOrAyahs() {
     playFullSurahContinuous();
   } else {
     setQuranPlayerBarOpen(true);
-    playQuranAyahAt(0);
+    playQuranAyahAt(0, { keepBarOpen: true });
   }
 }
 
-function playQuranAyahAt(idx) {
+function playQuranAyahAt(idx, opts) {
   if (!quranAudioEnabled) {
     return;
   }
@@ -10280,25 +10300,34 @@ function playQuranAyahAt(idx) {
     handleSurahPlaybackEnded();
     return;
   }
+  const keepBarOpen = Boolean(opts && opts.keepBarOpen);
   const ayah = readerState.ayahs[idx];
   const recObj = RECITERS.find((r) => r.id === quranReciter) || RECITERS[0];
   const el = $("quranAudioEl");
   if (!el || !ayah) return;
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
 
+  const seq = ++__ayahPlaySeq;
+  readerState.playMode = "ayah";
+  readerState.playingIdx = idx;
+  readerState.isPlaying = true;
+
+  // إيقاف مشغل السورة الأصلي إن كان يعمل دون التأثير على وضع القراءة بالآية
   const nativeQP = getNativeQuranPlayerPlugin();
   if (nativeQP) {
     nativeQP.stop().catch(() => {});
   }
 
-  readerState.playMode = "ayah";
-  readerState.playingIdx = idx;
-  readerState.isPlaying = true;
-  setQuranPlayerBarOpen(true);
+  setQuranPlayerBarOpen(keepBarOpen);
   setBackgroundKeepAlive(true);
   syncPlayButtonsUI();
   syncQuranPlayerBarUI();
-  startPlayerProgressLoop();
+  if (keepBarOpen) {
+    startPlayerProgressLoop();
+  } else {
+    clearInterval(qPlayerProgressTimer);
+    qPlayerProgressTimer = null;
+  }
   updateMediaSessionMetadata();
 
   if (quranReadMode === "pages" && readerState.pages.length && document.visibilityState === "visible") {
@@ -10319,16 +10348,27 @@ function playQuranAyahAt(idx) {
   }
 
   const [primaryUrl, fallbackUrl] = getAyahAudioUrls(recObj, ayah);
+  el.pause();
   el.dataset.streamType = "ayah";
   el.dataset.fallbackUsed = "0";
   el.dataset.fallbackUrl = fallbackUrl;
   el.src = primaryUrl;
-  el.play().catch(() => {});
+  el.load();
+  el.play().catch(() => {
+    if (seq !== __ayahPlaySeq || !readerState.isPlaying || readerState.playMode !== "ayah") return;
+    if (el.dataset.fallbackUsed === "0" && fallbackUrl) {
+      el.dataset.fallbackUsed = "1";
+      el.src = fallbackUrl;
+      el.load();
+      el.play().catch(() => {});
+    }
+  });
   preloadNextAyahAudio(idx);
 }
 
 function handleSurahPlaybackEnded() {
   if (!readerState.isPlaying) return;
+  const keepBar = Boolean(quranPlayerBarOpen);
   // 1) إذا اختار المستخدم التوقف عند نهاية السورة
   if (qSleepMode === "end_of_surah") {
     qSleepMode = "off";
@@ -10343,11 +10383,26 @@ function handleSurahPlaybackEnded() {
     if (readerState.playMode === "surah") {
       playFullSurahContinuous();
     } else {
-      playQuranAyahAt(0);
+      playQuranAyahAt(0, { keepBarOpen: keepBar });
     }
     return;
   }
-  // 3) في الوضع الطبيعي: الانتقال التلقائي إلى السورة التالية دون توقف
+  // 3) في وضع القراءة بالآية بدون شريط القارئ السفلي: الانتقال للسورة التالية بالآية أو التوقف عند الناس
+  if (readerState.playMode === "ayah" && !keepBar) {
+    const maxId = readerState.mode === "surah" ? 114 : (readerState.mode === "juz" ? 30 : 60);
+    const nextId = Number(readerState.id) + 1;
+    if (nextId <= maxId) {
+      openQuranSection(readerState.mode, nextId, null, { keepPlayerOpen: false, preserveNativePlayback: true }).then(() => {
+        if (readerState.ayahs.length) {
+          playQuranAyahAt(0, { keepBarOpen: false });
+        }
+      });
+    } else {
+      stopQuranAudio(true);
+    }
+    return;
+  }
+  // 4) في الوضع الطبيعي لقارئ السورة: الانتقال التلقائي إلى السورة التالية دون توقف
   goToAdjacentSurahAndPlay(1);
 }
 
@@ -10357,10 +10412,11 @@ function advanceAfterAyahAudio() {
     handleSurahPlaybackEnded();
     return;
   }
+  const keepBar = Boolean(quranPlayerBarOpen);
   if (quranRepeatAyah) {
-    playQuranAyahAt(readerState.playingIdx);
+    playQuranAyahAt(readerState.playingIdx, { keepBarOpen: keepBar });
   } else if (readerState.playingIdx + 1 < readerState.ayahs.length) {
-    playQuranAyahAt(readerState.playingIdx + 1);
+    playQuranAyahAt(readerState.playingIdx + 1, { keepBarOpen: keepBar });
   } else {
     handleSurahPlaybackEnded();
   }
@@ -10737,19 +10793,21 @@ function renderAyahCollectionIntoBox(box, items, scrollToNumInSurah) {
         currentFlow.style.fontSize = quranFontSize + "px";
         box.appendChild(currentFlow);
       }
+      const isAyahHighlighted = Boolean(readerState.isPlaying && readerState.playMode === "ayah" && readerState.playingIdx === idx);
       const span = document.createElement("span");
-      span.className = "page-ayah-span" + (readerState.playingIdx === idx ? " playing" : "");
+      span.className = "page-ayah-span" + (isAyahHighlighted ? " playing" : "");
       span.dataset.aidx = String(idx);
       if (a.numberInSurah === scrollToNumInSurah) span.dataset.target = "1";
       span.innerHTML = `${formatArabicAyahHTML(a.text, a.surahNum, a.numberInSurah)} ${renderAyahBadgeHTML(a.numberInSurah)}`;
       span.appendChild(createAyahStarButton(a));
       span.appendChild(document.createTextNode(" "));
-      span.addEventListener("click", () => playQuranAyahAt(idx));
+      span.addEventListener("click", () => handleAyahTap(idx));
       currentFlow.appendChild(span);
     } else {
       currentFlow = null;
+      const isAyahHighlighted = Boolean(readerState.isPlaying && readerState.playMode === "ayah" && readerState.playingIdx === idx);
       const item = document.createElement("div");
-      item.className = "ayah-item" + (readerState.playingIdx === idx ? " playing" : "");
+      item.className = "ayah-item" + (isAyahHighlighted ? " playing" : "");
       item.dataset.aidx = String(idx);
       if (a.numberInSurah === scrollToNumInSurah) item.dataset.target = "1";
 
@@ -10758,7 +10816,7 @@ function renderAyahCollectionIntoBox(box, items, scrollToNumInSurah) {
       arEl.style.fontSize = quranFontSize + "px";
       arEl.innerHTML = `${formatArabicAyahHTML(a.text, a.surahNum, a.numberInSurah)} ${renderAyahBadgeHTML(a.numberInSurah)}`;
       arEl.appendChild(createAyahStarButton(a));
-      arEl.addEventListener("click", () => playQuranAyahAt(idx));
+      arEl.addEventListener("click", () => handleAyahTap(idx));
       item.appendChild(arEl);
 
       if (quranShowTranslit && a.translit) {
@@ -12636,10 +12694,31 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 safeOn("readerFabBtn", "click", () => openMushafSettingsSheet());
 safeOn("readerPlayFabBtn", "click", () => {
+  if (readerState.playMode === "ayah" && (readerState.isPlaying || readerState.playingIdx >= 0)) {
+    __ayahPlaySeq++;
+    const el = $("quranAudioEl");
+    if (el) {
+      el.pause();
+      el.currentTime = 0;
+    }
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+    document.querySelectorAll("#quranAyahsBox .playing").forEach((n) => n.classList.remove("playing"));
+    readerState.playingIdx = -1;
+    readerState.isPlaying = false;
+    if (readerState.mode === "surah") {
+      playFullSurahContinuous();
+    } else {
+      setQuranPlayerBarOpen(true);
+      playQuranAyahAt(0, { keepBarOpen: true });
+    }
+    return;
+  }
   if (!quranPlayerBarOpen) {
-    setQuranPlayerBarOpen(true);
-    if (!readerState.isPlaying) {
-      togglePlayFullSurah();
+    if (readerState.mode === "surah") {
+      playFullSurahContinuous();
+    } else {
+      setQuranPlayerBarOpen(true);
+      playQuranAyahAt(0, { keepBarOpen: true });
     }
   } else {
     togglePlayFullSurah();
@@ -12749,7 +12828,7 @@ safeOn("quranReciterSelect", "change", (e) => {
   updateMp3DownloadLink();
   if (readerState.isPlaying) {
     if (readerState.playMode === "surah") playFullSurahContinuous();
-    else if (readerState.playingIdx >= 0) playQuranAyahAt(readerState.playingIdx);
+    else if (readerState.playingIdx >= 0) playQuranAyahAt(readerState.playingIdx, { keepBarOpen: quranPlayerBarOpen });
   }
 });
 
@@ -12997,7 +13076,7 @@ function recoverWebSurahStreamAtLastPos() {
   }
   if (__webSurahRetryCount >= 5) {
     __webSurahRetryCount = 0;
-    playQuranAyahAt(0);
+    playQuranAyahAt(0, { keepBarOpen: quranPlayerBarOpen });
     return;
   }
   __webSurahRetryCount++;
@@ -13164,7 +13243,7 @@ if (seekSliderEl) {
         el.currentTime = Math.max(0, Math.min(el.duration, ratio * el.duration));
       } else if (readerState.ayahs.length) {
         const targetIdx = Math.min(readerState.ayahs.length - 1, Math.floor(ratio * readerState.ayahs.length));
-        playQuranAyahAt(targetIdx);
+        playQuranAyahAt(targetIdx, { keepBarOpen: true });
       }
     }
     qIsSeekingSlider = false;
@@ -13213,6 +13292,7 @@ if (seekSliderEl) {
 
   nativeQP.addListener("onPlaybackUpdate", (info) => {
     if (!info) return;
+    if (readerState.playMode === "ayah" && !info.isPlaying) return;
     const wasPlaying = readerState.isPlaying;
     readerState.isPlaying = Boolean(info.isPlaying);
     if (info.isPlaying) {
@@ -13310,6 +13390,7 @@ if (seekSliderEl) {
   })();
 
   nativeQP.addListener("onPlaybackStopped", (info) => {
+    if (readerState.playMode === "ayah") return;
     const reason = (info && info.reason) ? String(info.reason) : "user";
     const s = UI_STRINGS[lang] || UI_STRINGS.ar;
     if (reason === "offline" || (reason === "error" && typeof navigator !== "undefined" && navigator.onLine === false)) {
@@ -13323,7 +13404,7 @@ if (seekSliderEl) {
     if (reason === "error") {
       if (readerState.ayahs && readerState.ayahs.length && (typeof navigator === "undefined" || navigator.onLine !== false)) {
         setQuranPlayerBarOpen(true);
-        playQuranAyahAt(0);
+        playQuranAyahAt(0, { keepBarOpen: true });
       } else {
         readerState.isPlaying = false;
         syncPlayButtonsUI();
