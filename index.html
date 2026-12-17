@@ -14971,15 +14971,14 @@ if (seekSliderEl) {
 
 
 
-let fontWeightMode = "normal";
+let fontWeightMode = "thin";
 
 function applyFontWeightMode() {
-  document.body.classList.remove("fw-thin", "fw-bold");
-  if (fontWeightMode === "thin") {
-    document.body.classList.add("fw-thin");
-  } else if (fontWeightMode === "bold") {
-    document.body.classList.add("fw-bold");
+  if (fontWeightMode !== "thin" && fontWeightMode !== "bold") {
+    fontWeightMode = "thin";
   }
+  document.body.classList.remove("fw-thin", "fw-bold");
+  document.body.classList.add(fontWeightMode === "bold" ? "fw-bold" : "fw-thin");
   document.querySelectorAll("[data-fweight]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.fweight === fontWeightMode);
   });
@@ -14988,7 +14987,8 @@ function applyFontWeightMode() {
 document.querySelectorAll("[data-fweight]").forEach((btn) => {
   btn.addEventListener("click", () => {
     const nextMode = btn.dataset.fweight;
-    fontWeightMode = (fontWeightMode === nextMode) ? "normal" : nextMode;
+    if (!nextMode) return;
+    fontWeightMode = nextMode;
     persistState();
     applyFontWeightMode();
   });
