@@ -6005,17 +6005,24 @@ body:not(.reader-active) .q-audio-player-bar.open {
 }
 
 .qp-seek-slider {
+  --qp-progress: 0%;
   -webkit-appearance: none;
   appearance: none;
   flex: 1;
   height: 7px;
   border-radius: 999px;
   padding: 0;
-  background: linear-gradient(180deg, #111315 0%, #1c1e22 100%);
+  background: linear-gradient(
+    90deg,
+    #16a34a 0%,
+    #22c55e var(--qp-progress),
+    #141619 var(--qp-progress),
+    #1c1e22 100%
+  );
   border-top: 1px solid rgba(0, 0, 0, 0.90);
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
-  accent-color: var(--qp-accent);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65);
+  accent-color: #22c55e;
   cursor: pointer;
   outline: none;
 }
@@ -6779,6 +6786,21 @@ body:not(.reader-active) .qp-timer-popover.open {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </span>
         </button>
+
+        <!-- 9: للإعلان والتواصل -->
+        <button type="button" class="more-menu-item" data-more-sec="advertise">
+          <span class="more-item-icon">
+            <span class="more-item-num">9</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </span>
+          <span class="more-item-body">
+            <span class="more-item-title" id="moreItemAdsTitle">للإعلان والتواصل</span>
+            <span class="more-item-sub" id="moreItemAdsSub">تواصل معنا لوضع إشهارك داخل تطبيق ميقات</span>
+          </span>
+          <span class="more-item-chevron" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </span>
+        </button>
       </div>
     </div>
 
@@ -6973,6 +6995,28 @@ body:not(.reader-active) .qp-timer-popover.open {
             </div>
             <div id="zakatStatusNote" style="font-size:.74rem;color:var(--silver);text-align:center;margin-top:2px">...</div>
           </div>
+        </div>
+      </div>
+
+      <!-- القسم الفرعي: للإعلان والتواصل -->
+      <div class="p4-pane" id="paneAdvertise">
+        <div class="p4-card" style="gap:12px">
+          <strong style="font-size:.96rem;color:var(--txt)" id="adsContactHeading">أعلن معنا في تطبيق ميقات</strong>
+          <div id="adsContactDesc" style="font-size:.82rem;line-height:1.7;color:var(--silver)">
+            هل ترغب في الإعلان عن نشاطك التجاري أو منتجك أو خدمتك داخل تطبيق ميقات؟ تواصل معنا مباشرة عبر البريد الإلكتروني وسنرد عليك في أقرب وقت.
+          </div>
+
+          <div style="background:var(--soft);border:1px solid var(--bdr);border-radius:13px;padding:11px 12px;display:flex;flex-direction:column;gap:4px;text-align:center">
+            <span id="adsContactEmailLbl" style="font-size:.73rem;color:var(--mut);font-weight:700">البريد الإلكتروني للإعلانات</span>
+            <strong id="adsContactEmailVal" style="font-size:.92rem;color:var(--primary);direction:ltr;word-break:break-all">saiddeux100@gmail.com</strong>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <a id="adsContactMailBtn" href="mailto:saiddeux100@gmail.com?subject=Miqat%20Advertising%20Inquiry" class="gps-btn" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;font-size:.80rem;font-weight:800;border-radius:12px">✉️ إرسال بريد</a>
+            <button type="button" id="adsContactCopyBtn" style="padding:10px 8px;font-size:.80rem;font-weight:800;border-radius:12px">📋 نسخ البريد</button>
+          </div>
+
+          <a id="adsContactWaBtn" href="" target="_blank" rel="noopener noreferrer" style="display:none;text-decoration:none;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:12px;background:#16a34a;color:#ffffff;font-size:.82rem;font-weight:800">💬 تواصل عبر واتساب</a>
         </div>
       </div>
     </div>
@@ -7383,6 +7427,11 @@ body:not(.reader-active) .qp-timer-popover.open {
       <option value="12" id="optAuthFr">...</option>
       <option value="2" id="optAuthIsna">...</option>
     </select>
+  </div>
+
+  <div class="drawer-section">
+    <span class="drawer-lbl" id="lblDrawerAdsOpt">للإعلان في التطبيق</span>
+    <button type="button" id="openAdsContactFromDrawerBtn" style="width:100%;padding:9px 10px;text-align:center;font-size:.8rem;font-weight:800">📢 تواصل معنا لوضع إشهار</button>
   </div>
 
   <div class="drawer-section" id="pwaInstallSection" style="display:none">
@@ -8104,6 +8153,17 @@ const UI_STRINGS = {
     moreItemNamesSub: "99 اسماً مع معانيها والبحث السريع",
     moreItemZakatTitle: "حاسبة الزكاة",
     moreItemZakatSub: "حساب النصاب والزكاة الواجبة (2.5%) بمختلف العملات",
+    moreItemAdsTitle: "للإعلان والتواصل",
+    moreItemAdsSub: "تواصل معنا لوضع إشهارك داخل تطبيق ميقات",
+    lblDrawerAdsOpt: "للإعلان في التطبيق",
+    btnDrawerAdsOpt: "📢 تواصل معنا لوضع إشهار",
+    adsContactHeading: "أعلن معنا في تطبيق ميقات",
+    adsContactDesc: "هل ترغب في الإعلان عن نشاطك التجاري أو منتجك أو خدمتك داخل تطبيق ميقات؟ تواصل معنا مباشرة عبر البريد الإلكتروني وسنرد عليك في أقرب وقت.",
+    adsContactEmailLbl: "البريد الإلكتروني للإعلانات",
+    adsContactMailBtn: "✉️ إرسال بريد",
+    adsContactCopyBtn: "📋 نسخ البريد",
+    adsContactWaBtn: "💬 تواصل عبر واتساب",
+    adsContactCopiedToast: "تم نسخ البريد الإلكتروني بنجاح",
     allEventsListTitle: "قائمة تواريخ المناسبات الدينية",
     p4TabCal: "التقويم",
     p4TabKhatmah: "الختمة",
@@ -8342,6 +8402,17 @@ const UI_STRINGS = {
     moreItemNamesSub: "Les 99 Noms d'Allah avec significations et recherche",
     moreItemZakatTitle: "Calculateur de Zakat",
     moreItemZakatSub: "Calcul du Nissab et de la Zakat due (2,5%)",
+    moreItemAdsTitle: "Publicité & Contact",
+    moreItemAdsSub: "Contactez-nous pour diffuser votre annonce dans Miqat",
+    lblDrawerAdsOpt: "Publicité dans l'application",
+    btnDrawerAdsOpt: "📢 Annoncer sur Miqat",
+    adsContactHeading: "Annoncez sur l'application Miqat",
+    adsContactDesc: "Vous souhaitez promouvoir votre entreprise, produit ou service sur l'application Miqat ? Contactez-nous directement par e-mail et nous vous répondrons rapidement.",
+    adsContactEmailLbl: "E-mail dédié aux annonces",
+    adsContactMailBtn: "✉️ Envoyer un e-mail",
+    adsContactCopyBtn: "📋 Copier l'e-mail",
+    adsContactWaBtn: "💬 Contacter sur WhatsApp",
+    adsContactCopiedToast: "Adresse e-mail copiée",
     allEventsListTitle: "Liste des dates des événements religieux",
     p4TabCal: "Calendrier",
     p4TabKhatmah: "Khatma",
@@ -8580,6 +8651,17 @@ const UI_STRINGS = {
     moreItemNamesSub: "All 99 Names with meanings and instant search",
     moreItemZakatTitle: "Zakat Calculator",
     moreItemZakatSub: "Calculate Nisab threshold and Zakat due (2.5%)",
+    moreItemAdsTitle: "Advertise & Contact",
+    moreItemAdsSub: "Contact us to place your ad inside Miqat",
+    lblDrawerAdsOpt: "Advertise in App",
+    btnDrawerAdsOpt: "📢 Advertise on Miqat",
+    adsContactHeading: "Advertise on Miqat App",
+    adsContactDesc: "Want to promote your business, product, or service inside the Miqat app? Contact us directly by email and we will get back to you promptly.",
+    adsContactEmailLbl: "Advertising Email",
+    adsContactMailBtn: "✉️ Send Email",
+    adsContactCopyBtn: "📋 Copy Email",
+    adsContactWaBtn: "💬 Contact on WhatsApp",
+    adsContactCopiedToast: "Email copied to clipboard",
     allEventsListTitle: "Upcoming Islamic Occasions Dates",
     p4TabCal: "Calendar",
     p4TabKhatmah: "Khatmah",
@@ -9983,6 +10065,15 @@ function setQuranSleepTimer(modeVal) {
   syncNativeQuranNotificationState();
 }
 
+function updateSeekSliderFill(sliderEl) {
+  const s = sliderEl || $("qPlayerSeekSlider");
+  if (!s) return;
+  const maxVal = Number(s.max) || 1000;
+  const curVal = Number(s.value) || 0;
+  const pct = Math.max(0, Math.min(100, (curVal / maxVal) * 100));
+  s.style.setProperty("--qp-progress", pct.toFixed(2) + "%");
+}
+
 function startPlayerProgressLoop() {
   clearInterval(qPlayerProgressTimer);
   qPlayerProgressTimer = setInterval(() => {
@@ -9996,6 +10087,7 @@ function startPlayerProgressLoop() {
       setText("qpDurationTxt", dur > 0 ? formatAudioClock(dur) : "--:--");
       if (!qIsSeekingSlider && dur > 0) {
         slider.value = String(Math.round((cur / dur) * 1000));
+        updateSeekSliderFill(slider);
       }
     } else {
       const totalAyahs = readerState.ayahs.length || 1;
@@ -10004,6 +10096,7 @@ function startPlayerProgressLoop() {
       setText("qpDurationTxt", `${totalAyahs}`);
       if (!qIsSeekingSlider) {
         slider.value = String(Math.round(((curIdx + 1) / totalAyahs) * 1000));
+        updateSeekSliderFill(slider);
       }
     }
   }, 450);
@@ -10147,6 +10240,13 @@ function stopQuranAudio(closeBar) {
   setBackgroundKeepAlive(false);
   clearInterval(qPlayerProgressTimer);
   qPlayerProgressTimer = null;
+  const resetSlider = $("qPlayerSeekSlider");
+  if (resetSlider) {
+    resetSlider.value = "0";
+    updateSeekSliderFill(resetSlider);
+  }
+  setText("qpElapsedTxt", "00:00");
+  setText("qpDurationTxt", "--:--");
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
 
   const nativeQP = getNativeQuranPlayerPlugin();
@@ -10216,6 +10316,11 @@ function playFullSurahContinuous() {
   if (nextEl) { nextEl.pause(); nextEl.removeAttribute("src"); }
   __webLastKnownSurahTime = 0;
   __webSurahRetryCount = 0;
+  const initSlider = $("qPlayerSeekSlider");
+  if (initSlider) {
+    initSlider.value = "0";
+    updateSeekSliderFill(initSlider);
+  }
 
   setQuranPlayerBarOpen(true);
 
@@ -11306,6 +11411,56 @@ function restoreExternalPanesToPageAdhkar() {
   });
 }
 
+let miqatAdsContactEmail = "saiddeux100@gmail.com";
+let miqatAdsWhatsappUrl = "";
+
+function syncAdsContactUI() {
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  setText("moreItemAdsTitle", s.moreItemAdsTitle);
+  setText("moreItemAdsSub", s.moreItemAdsSub);
+  setText("lblDrawerAdsOpt", s.lblDrawerAdsOpt);
+  setText("openAdsContactFromDrawerBtn", s.btnDrawerAdsOpt);
+  setText("adsContactHeading", s.adsContactHeading);
+  setText("adsContactDesc", s.adsContactDesc);
+  setText("adsContactEmailLbl", s.adsContactEmailLbl);
+  setText("adsContactEmailVal", miqatAdsContactEmail);
+  setText("adsContactMailBtn", s.adsContactMailBtn);
+  setText("adsContactCopyBtn", s.adsContactCopyBtn);
+  setText("adsContactWaBtn", s.adsContactWaBtn);
+
+  const mailBtn = $("adsContactMailBtn");
+  if (mailBtn) {
+    const subj = lang === "fr"
+      ? "Demande de publicité - Application Miqat"
+      : (lang === "en" ? "Advertising Inquiry - Miqat App" : "طلب إشهار في تطبيق ميقات");
+    mailBtn.href = `mailto:${miqatAdsContactEmail}?subject=${encodeURIComponent(subj)}`;
+  }
+  const waBtn = $("adsContactWaBtn");
+  if (waBtn) {
+    if (miqatAdsWhatsappUrl && /^https?:\/\//i.test(miqatAdsWhatsappUrl)) {
+      waBtn.href = miqatAdsWhatsappUrl;
+      waBtn.style.display = "inline-flex";
+    } else {
+      waBtn.style.display = "none";
+    }
+  }
+}
+window.updateMiqatAdsContactInfo = function (email, whatsapp) {
+  if (typeof email === "string" && email.includes("@")) {
+    miqatAdsContactEmail = email.trim();
+  }
+  if (typeof whatsapp === "string") {
+    const cleaned = whatsapp.trim();
+    if (/^https?:\/\//i.test(cleaned)) {
+      miqatAdsWhatsappUrl = cleaned;
+    } else {
+      const digits = cleaned.replace(/[^\d]/g, "");
+      miqatAdsWhatsappUrl = digits.length >= 8 ? `https://wa.me/${digits}` : "";
+    }
+  }
+  syncAdsContactUI();
+};
+
 function getMoreSectionTitle(sec) {
   const s = UI_STRINGS[lang] || UI_STRINGS.ar;
   const map = {
@@ -11316,7 +11471,8 @@ function getMoreSectionTitle(sec) {
     qibla: s.moreItemQiblaTitle || s.p3TabQibla,
     khatmah: s.moreItemKhatmahTitle || s.p4TabKhatmah,
     names: s.moreItemNamesTitle || s.p4TabNames,
-    zakat: s.moreItemZakatTitle || s.p4TabZakat
+    zakat: s.moreItemZakatTitle || s.p4TabZakat,
+    advertise: s.moreItemAdsTitle
   };
   return map[sec] || s.p4Title;
 }
@@ -11328,14 +11484,14 @@ function closeMoreSection() {
   const detV = $("moreDetailView");
   if (menuV) menuV.classList.remove("hidden");
   if (detV) detV.classList.remove("open");
-  ["paneEvents", "paneCal", "paneKhatmah", "paneNames", "paneZakat"].forEach((pid) => {
+  ["paneEvents", "paneCal", "paneKhatmah", "paneNames", "paneZakat", "paneAdvertise"].forEach((pid) => {
     if ($(pid)) $(pid).classList.remove("active");
   });
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function openMoreSection(secName) {
-  const allowed = ["adhkar", "events", "cal", "tasbih", "qibla", "khatmah", "names", "zakat"];
+  const allowed = ["adhkar", "events", "cal", "tasbih", "qibla", "khatmah", "names", "zakat", "advertise"];
   if (!allowed.includes(secName)) {
     closeMoreSection();
     return;
@@ -11353,7 +11509,7 @@ function openMoreSection(secName) {
   if (detV) detV.classList.add("open");
   setText("moreDetailTitle", getMoreSectionTitle(secName));
 
-  ["paneEvents", "paneCal", "paneKhatmah", "paneNames", "paneZakat"].forEach((pid) => {
+  ["paneEvents", "paneCal", "paneKhatmah", "paneNames", "paneZakat", "paneAdvertise"].forEach((pid) => {
     if ($(pid)) $(pid).classList.remove("active");
   });
 
@@ -11382,6 +11538,9 @@ function openMoreSection(secName) {
   } else if (secName === "zakat") {
     if ($("paneZakat")) $("paneZakat").classList.add("active");
     calculateZakatUI();
+  } else if (secName === "advertise") {
+    if ($("paneAdvertise")) $("paneAdvertise").classList.add("active");
+    syncAdsContactUI();
   }
   window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -11814,6 +11973,9 @@ async function fetchRemoteAds() {
     if (!res.ok) return;
     const data = await res.json();
     const rawArr = Array.isArray(data) ? data : (data && Array.isArray(data.ads) ? data.ads : null);
+    if (data && typeof data === "object" && typeof window.updateMiqatAdsContactInfo === "function") {
+      window.updateMiqatAdsContactInfo(data.adsEmail || data.contactEmail || "", data.adsWhatsapp || "");
+    }
     if (!rawArr) return;
     const validAds = rawArr.filter((item) => item && item.active !== false && (item.ar || item.fr || item.en));
     if (validAds.length) {
@@ -11862,6 +12024,7 @@ function applyLanguageUI() {
   setText("moreItemNamesSub", s.moreItemNamesSub);
   setText("moreItemZakatTitle", s.moreItemZakatTitle);
   setText("moreItemZakatSub", s.moreItemZakatSub);
+  syncAdsContactUI();
   setText("allEventsListTitle", s.allEventsListTitle);
   if (moreActiveSection) {
     setText("moreDetailTitle", getMoreSectionTitle(moreActiveSection));
@@ -12058,7 +12221,35 @@ safeOn("openSettingsBtn", "click", openSettingsDrawer);
 safeOn("openSettingsBtnQuran", "click", openSettingsDrawer);
 safeOn("openSettingsBtnAdhkar", "click", openSettingsDrawer);
 safeOn("openSettingsBtnMore", "click", openSettingsDrawer);
+safeOn("openSettingsBtnMoreDetail", "click", openSettingsDrawer);
 safeOn("closeSettingsBtn", "click", closeSettingsDrawer);
+safeOn("openAdsContactFromDrawerBtn", "click", () => {
+  closeSettingsDrawer();
+  if (readerState.open && typeof closeQuranReader === "function") {
+    closeQuranReader();
+  }
+  switchAppPage("more");
+  openMoreSection("advertise");
+});
+safeOn("adsContactCopyBtn", "click", () => {
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  const doFallbackCopy = () => {
+    const ta = document.createElement("textarea");
+    ta.value = miqatAdsContactEmail;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    navigator.clipboard.writeText(miqatAdsContactEmail).catch(doFallbackCopy);
+  } else {
+    doFallbackCopy();
+  }
+  if (typeof showMiqatToast === "function") showMiqatToast(s.adsContactCopiedToast);
+});
 safeOn("sideBackdrop", "click", closeSettingsDrawer);
 
 safeOn("drawerLangSelect", "change", (e) => {
@@ -13224,8 +13415,10 @@ document.querySelectorAll(".qp-timer-opt").forEach((btn) => {
 
 const seekSliderEl = $("qPlayerSeekSlider");
 if (seekSliderEl) {
+  updateSeekSliderFill(seekSliderEl);
   seekSliderEl.addEventListener("input", () => {
     qIsSeekingSlider = true;
+    updateSeekSliderFill(seekSliderEl);
     const el = $("quranAudioEl");
     if (readerState.playMode === "surah" && el && el.duration && isFinite(el.duration)) {
       const targetSec = (Number(seekSliderEl.value) / 1000) * el.duration;
@@ -13309,6 +13502,7 @@ if (seekSliderEl) {
     setText("qpDurationTxt", dur > 0 ? formatAudioClock(dur / 1000) : "--:--");
     if (slider && !qIsSeekingSlider && dur > 0) {
       slider.value = String(Math.round((pos / dur) * 1000));
+      updateSeekSliderFill(slider);
     }
 
     const newSurah = Number(info.surahNum) || 0;
