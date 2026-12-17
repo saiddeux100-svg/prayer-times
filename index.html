@@ -7130,6 +7130,18 @@ body.fw-thin .adhkar-ar,
 body.fw-thin .surah-card .s-callig {
   font-weight: 400 !important;
 }
+body.fw-thin svg,
+body.fw-thin .prayer-card svg,
+body.fw-thin .home-sc-icon svg,
+body.fw-thin .home-top-action-btn svg,
+body.fw-thin .nav-item svg,
+body.fw-thin .more-item-icon svg,
+body.fw-thin .top-action svg,
+body.fw-thin .gear-btn svg,
+body.fw-thin .q-icon-btn svg,
+body.fw-thin .gps-btn svg {
+  stroke-width: 1.15 !important;
+}
 body.fw-bold,
 body.fw-bold button,
 body.fw-bold input,
@@ -9109,6 +9121,9 @@ const UI_STRINGS = {
     homeAdCtaDetails: "اضغط للتفاصيل ↗",
     homeAdCtaContact: "للإعلان والتواصل ↗",
     drawerHeading: "الضبط والإعدادات",
+    lblFontWeightOpt: "سمك الخط",
+    btnFontThin: "ترقيق الخط",
+    btnFontBold: "تغليظ الخط",
     lblLangOpt: "اللغة الافتراضية",
     lblThemeOpt: "الثيم والخلفية",
     themeEmerald: "أخضر زمردي",
@@ -9370,6 +9385,9 @@ const UI_STRINGS = {
     homeAdCtaDetails: "Voir les détails ↗",
     homeAdCtaContact: "Annoncer ici ↗",
     drawerHeading: "Paramètres et réglages",
+    lblFontWeightOpt: "Épaisseur de police",
+    btnFontThin: "Affiner le texte",
+    btnFontBold: "Épaissir le texte",
     lblLangOpt: "Langue par défaut",
     lblThemeOpt: "Thème et arrière-plan",
     themeEmerald: "Vert Émeraude",
@@ -9633,6 +9651,9 @@ const UI_STRINGS = {
     homeAdCtaDetails: "View details ↗",
     homeAdCtaContact: "Advertise here ↗",
     drawerHeading: "Settings & Preferences",
+    lblFontWeightOpt: "Font Weight",
+    btnFontThin: "Thin Font",
+    btnFontBold: "Bold Font",
     lblLangOpt: "Default Language",
     lblThemeOpt: "Theme & Background",
     themeEmerald: "Emerald Green",
@@ -13398,6 +13419,9 @@ function applyLanguageUI() {
   setText("qDirW", s.dirW);
 
   setText("drawerHeading", s.drawerHeading);
+  setText("lblFontWeightOpt", s.lblFontWeightOpt || "سمك الخط");
+  setText("btnFontThin", s.btnFontThin || "ترقيق الخط");
+  setText("btnFontBold", s.btnFontBold || "تغليظ الخط");
   setText("lblLangOpt", "اللغة الافتراضية");
   setText("lblLangOptLeft", lang === "en" ? "Languages" : "Langages");
   if ($("drawerLangSelect")) $("drawerLangSelect").value = lang;
