@@ -345,7 +345,7 @@ body.reader-active .reader-view {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -6395,8 +6395,8 @@ body:not(.reader-active) .qp-timer-popover.open {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  min-width: 96px;
-  height: 34px;
+  min-width: 108px;
+  height: 36px;
   padding: 0 10px;
   background: var(--select-bg);
   border: 1px solid var(--bdr);
@@ -6459,93 +6459,122 @@ body:not(.reader-active) .qp-timer-popover.open {
   transform: scale(0.96);
 }
 
-/* البطاقة الذهبية للصلاة القادمة في الرئيسية */
+/* صف الصلاة القادمة المبسط بدون بطاقة مع خانة عدّاد ذهبية مستطيلة بحجم أزرار الأعلى */
 .home-hero-card {
   width: 100%;
-  background: var(--royal-gold-bg);
-  border: 1px solid var(--royal-gold-border);
-  box-shadow: var(--royal-gold-shadow);
-  border-radius: 18px;
-  padding: 12px 15px 11px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--divider);
+  border-bottom: 1px solid var(--divider);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 13px 2px;
+  margin-top: 4px;
+  margin-bottom: -8px;
+  min-height: 58px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 3px;
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.14s ease;
-}
-.home-hero-card:active {
-  transform: scale(0.985);
-}
-.home-hero-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.04) 48%, rgba(255,255,255,0.18) 100%);
-  pointer-events: none;
-}
-.home-hero-top {
-  width: 100%;
-  display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   position: relative;
-  z-index: 1;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+.home-hero-card:active {
+  background: var(--active-row-bg);
+}
+.home-hero-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: start;
 }
 .home-hero-label {
-  font-size: clamp(0.95rem, 4.1vw, 1.05rem);
-  font-weight: 900;
+  font-size: clamp(0.90rem, 3.85vw, 1.00rem);
+  font-weight: 800;
   line-height: 1.25;
-  color: var(--royal-gold-sub);
+  color: var(--primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-hero-sep {
+  color: var(--mut);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.85;
+  flex-shrink: 0;
 }
 .home-hero-time-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  background: rgba(255, 255, 255, 0.36);
-  padding: 5px 14px;
-  min-height: 31px;
-  border-radius: 999px;
-  font-size: 0.98rem;
+  background: transparent;
+  padding: 0;
+  min-height: 0;
+  border-radius: 0;
+  font-size: clamp(0.94rem, 4.0vw, 1.02rem);
   font-weight: 900;
   line-height: 1.15;
-  letter-spacing: 0.3px;
-  color: var(--royal-gold-text);
+  letter-spacing: 0.25px;
+  color: var(--txt);
   direction: ltr;
   font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.home-hero-countdown-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 112px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  background: var(--rg-grad);
+  border: 1px solid var(--rg-border);
+  box-shadow: var(--rg-shadow);
+  color: #0e0a01;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.home-hero-countdown-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.02) 48%, rgba(255,255,255,0.12) 100%);
+  pointer-events: none;
+}
+.home-countdown-minus {
+  position: relative;
+  z-index: 1;
+  font-size: 1.24rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #0e0a01;
+  text-shadow: 0 1px 0 rgba(255, 248, 220, 0.35);
+  transform: translateY(-0.5px);
 }
 .home-hero-countdown {
-  font-size: clamp(1.85rem, 6.4vw, 2.22rem);
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1.06rem, 4.4vw, 1.16rem);
   font-weight: 900;
-  color: var(--royal-gold-text);
+  color: #0e0a01;
+  text-shadow: 0 1px 0 rgba(255, 248, 220, 0.35);
   font-variant-numeric: tabular-nums;
   direction: ltr;
-  line-height: 1.15;
-  margin: 2px 0 5px;
-  letter-spacing: 0.8px;
-  position: relative;
-  z-index: 1;
-}
-.home-hero-track {
-  width: 100%;
-  height: 4.5px;
-  background: var(--royal-gold-track);
-  border-radius: 999px;
-  overflow: hidden;
-  position: relative;
-  z-index: 1;
-}
-.home-hero-fill {
-  height: 100%;
-  width: 24%;
-  background: var(--royal-gold-fill);
-  border-radius: 999px;
-  transition: width 0.5s linear;
+  line-height: 1;
+  margin: 0;
+  letter-spacing: 0.45px;
 }
 
 
@@ -6635,47 +6664,83 @@ html[dir="ltr"] .home-sc-arrow svg {
   transform: scaleX(-1);
 }
 
-/* ===== الخانة الكبيرة للإشهار في أسفل الصفحة الرئيسية ===== */
+/* ===== الخانة الديناميكية بزوايا دائرية للإشهار (تتكيّف تلقائياً مع أبعاد الصورة) ===== */
 .home-bottom-slot {
   width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 8px;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 #miqatAdBanner.home-ad-box {
-  min-height: 112px;
-  border-radius: 18px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 118px;
+  height: auto;
+  border-radius: 16px;
   background: var(--card);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
-  margin-bottom: 0;
+  margin: 0 auto;
   align-items: stretch;
+  transition: max-width 0.24s ease;
+}
+#miqatAdBanner.home-ad-box.ad-mode-text,
+#miqatAdBanner.home-ad-box.ad-img-landscape {
+  max-width: 100%;
+}
+#miqatAdBanner.home-ad-box.ad-img-square {
+  max-width: 340px;
+}
+#miqatAdBanner.home-ad-box.ad-img-portrait {
+  max-width: 310px;
 }
 #miqatAdBanner.home-ad-box .meteor-ad-inner {
-  padding: 11px 13px;
+  height: auto;
+  padding: 12px 14px;
   flex-direction: column;
   align-items: stretch;
   justify-content: space-between;
-  gap: 7px;
-  border-radius: 18px;
+  gap: 9px;
+  border-radius: 16px;
+  overflow: hidden;
 }
 .home-ad-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-shrink: 0;
 }
 .home-ad-media {
   display: none;
   width: 100%;
-  max-height: 148px;
+  height: auto;
+  max-width: 100%;
+  max-height: 360px;
   border-radius: 12px;
-  object-fit: cover;
+  object-fit: contain;
   border: 1px solid var(--divider);
+  background: rgba(0, 0, 0, 0.12);
+  margin: 0 auto;
+  cursor: pointer;
 }
 .home-ad-media.show {
   display: block;
+}
+#miqatAdBanner.home-ad-box.ad-img-landscape .home-ad-media.show {
+  width: 100%;
+  max-height: 220px;
+}
+#miqatAdBanner.home-ad-box.ad-img-square .home-ad-media.show {
+  width: 100%;
+  max-height: 300px;
+}
+#miqatAdBanner.home-ad-box.ad-img-portrait .home-ad-media.show {
+  width: auto;
+  max-width: 100%;
+  max-height: 360px;
 }
 .home-ad-body-link {
   display: flex;
@@ -6687,34 +6752,41 @@ html[dir="ltr"] .home-sc-arrow svg {
   text-decoration: none;
   color: var(--txt);
   padding: 4px 2px;
-  min-height: 54px;
+  min-height: 44px;
   cursor: pointer;
+}
+.home-ad-body-link.is-empty {
+  display: none;
 }
 .home-ad-body-link:active {
   opacity: 0.8;
 }
 .home-ad-title {
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   font-weight: 900;
   color: var(--primary);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 .home-ad-title:empty {
   display: none;
 }
 .home-ad-desc {
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--txt);
-  line-height: 1.5;
+  line-height: 1.55;
+}
+.home-ad-desc:empty {
+  display: none;
 }
 .home-ad-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 6px;
+  padding-top: 7px;
   border-top: 1px solid var(--divider);
+  flex-shrink: 0;
 }
 .home-ad-cta {
   font-size: 0.74rem;
@@ -6734,11 +6806,14 @@ html[dir="ltr"] .home-sc-arrow svg {
 /* ===== بطاقة «آية ودعاء اليوم» البديلة تلقائياً عند إيقاف الإشهار ===== */
 .home-daily-card {
   display: none;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
   flex-direction: column;
   gap: 9px;
   min-height: 124px;
   padding: 14px 15px;
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--card);
   border: 1px solid var(--bdr);
   backdrop-filter: blur(8px);
@@ -6806,6 +6881,286 @@ html[dir="ltr"] .home-sc-arrow svg {
   color: var(--primary);
   text-align: center;
   opacity: 0.9;
+}
+</style>
+
+
+<style id="miqatCalmPaletteV15">
+/* ==========================================================================
+   توزيع الألوان الهادئ والمريح للعين (Champagne Gold + Soft Off-White + Sage)
+   مع الإبقاء على صورة التطبيق وخانة موعد الصلاة القادمة (العدّاد الذهبي) كما هي دون أي تعديل
+   ========================================================================== */
+
+:root,
+body.theme-emerald {
+  --calm-icon: #e8f1ed;
+  --calm-arrow: #8fb3a5;
+  --calm-sub: #b5d2c7;
+  --calm-gold: #d4bd82;
+  --calm-gold-soft: rgba(212, 189, 130, 0.13);
+  --calm-gold-bdr: rgba(212, 189, 130, 0.38);
+  --calm-gold-ink: #171409;
+  --primary: #d4bd82;
+  --primary-soft: rgba(212, 189, 130, 0.13);
+  --primary-txt: #171409;
+  --silver: #bfd9cf;
+  --acc: #d4bd82;
+  --acc-txt: #171409;
+  --brand-color: #e4cf96;
+  --next-bdr: rgba(212, 189, 130, 0.45);
+  --prayer-icon: #e8f1ed;
+  --chevron-color: #c9b47e;
+  --badge-bg: rgba(212, 189, 130, 0.15);
+  --badge-text: #dfd0a2;
+  --active-row-bg: rgba(212, 189, 130, 0.08);
+  --nav-active-txt: #e5cb84;
+  --nav-active-bg: rgba(212, 189, 130, 0.13);
+  --nav-active-bdr: rgba(212, 189, 130, 0.40);
+}
+
+body.theme-slate {
+  --calm-icon: #e5edf5;
+  --calm-arrow: #8fa3b8;
+  --calm-sub: #b4c4d6;
+  --calm-gold: #d4bd82;
+  --calm-gold-soft: rgba(212, 189, 130, 0.12);
+  --calm-gold-bdr: rgba(212, 189, 130, 0.36);
+  --calm-gold-ink: #11161f;
+  --primary: #d4bd82;
+  --primary-soft: rgba(212, 189, 130, 0.12);
+  --primary-txt: #11161f;
+  --silver: #c2d1e0;
+  --acc: #d4bd82;
+  --acc-txt: #11161f;
+  --brand-color: #e4cf96;
+  --next-bdr: rgba(212, 189, 130, 0.44);
+  --prayer-icon: #e5edf5;
+  --chevron-color: #c9b47e;
+  --badge-bg: rgba(212, 189, 130, 0.14);
+  --badge-text: #dfd0a2;
+  --active-row-bg: rgba(212, 189, 130, 0.08);
+  --nav-active-txt: #e5cb84;
+  --nav-active-bg: rgba(212, 189, 130, 0.13);
+  --nav-active-bdr: rgba(212, 189, 130, 0.38);
+}
+
+/* 1. الصفحة الرئيسية: تحويل الأيقونات والنصوص الثانوية والأسهم إلى الأبيض الناعم والرمادي المائل للأخضر */
+body:not(.theme-blue) .home-top-action-btn svg,
+body:not(.theme-blue) .top-action svg,
+body:not(.theme-blue) .select-arrow,
+body:not(.theme-blue) .gear-btn,
+body:not(.theme-blue) .q-icon-btn {
+  color: var(--calm-icon) !important;
+  stroke: var(--calm-icon) !important;
+}
+
+body:not(.theme-blue) .gear-btn,
+body:not(.theme-blue) .q-icon-btn {
+  background: var(--select-bg) !important;
+  border-color: var(--bdr) !important;
+}
+
+body:not(.theme-blue) .theme-dot-indicator {
+  background: var(--calm-icon) !important;
+  box-shadow: none !important;
+  opacity: 0.88;
+}
+
+body:not(.theme-blue) .theme-btn {
+  background: var(--select-bg) !important;
+  color: var(--calm-icon) !important;
+  border-color: var(--bdr) !important;
+}
+
+body:not(.theme-blue) .home-city-pill {
+  color: var(--calm-icon) !important;
+  border-color: var(--bdr) !important;
+}
+
+/* نص "الصلاة القادمة: ..." بأبيض ناعم واضح مع بقاء خانة العدّاد الذهبي الملكي كما هي تماماً */
+body:not(.theme-blue) .home-hero-label {
+  color: var(--calm-icon) !important;
+}
+
+body:not(.theme-blue) .home-sc-icon {
+  color: #5fd1a5 !important;
+  opacity: 0.96;
+}
+
+body:not(.theme-blue) .home-sc-arrow {
+  color: var(--calm-arrow) !important;
+  opacity: 0.9;
+}
+
+/* تهدئة إطار الإشهار وشارته وعنوانه بدون توهّج أصفر فاقع */
+body:not(.theme-blue) #miqatAdBanner .meteor-glow {
+  opacity: 0.24 !important;
+}
+body:not(.theme-blue) #miqatAdBanner .meteor-beam {
+  opacity: 0.55 !important;
+}
+body:not(.theme-blue) #miqatAdBanner .ad-badge {
+  background: var(--calm-gold) !important;
+  color: var(--calm-gold-ink) !important;
+}
+body:not(.theme-blue) #miqatAdBanner .home-ad-title {
+  color: var(--calm-gold) !important;
+}
+body:not(.theme-blue) #miqatAdBanner .home-ad-cta {
+  color: var(--calm-sub) !important;
+}
+body:not(.theme-blue) #miqatAdBanner .ad-next-btn {
+  color: var(--calm-icon) !important;
+}
+body:not(.theme-blue) .home-daily-badge,
+body:not(.theme-blue) .home-daily-ref {
+  color: var(--calm-gold) !important;
+}
+body:not(.theme-blue) .home-daily-refresh {
+  color: var(--calm-icon) !important;
+}
+
+/* 2. صفحة مواقيت الصلاة: تهدئة أيقونات الصوت والسهم السفلي وزر التعديل مع إبقاء خانة العدّاد والشعار دون مساس */
+body:not(.theme-blue) #pagePrayers .prayer-card .baf-btn:not(.silent) {
+  color: var(--calm-icon) !important;
+  opacity: 0.88;
+}
+body:not(.theme-blue) #pagePrayers .prayer-card.active-now .baf-btn:not(.silent) {
+  color: var(--calm-gold) !important;
+  opacity: 1;
+}
+body:not(.theme-blue) #pagePrayers #scrollHintBtn {
+  color: var(--calm-gold) !important;
+}
+body:not(.theme-blue) #pagePrayers #scrollHintBtn svg {
+  filter: drop-shadow(0 1.5px 4px rgba(0, 0, 0, 0.35)) !important;
+}
+body:not(.theme-blue) .edit-times-btn,
+body:not(.theme-blue) #pagePrayers .miqat-edit-btn-polished {
+  background: var(--select-bg) !important;
+  color: var(--calm-icon) !important;
+  border-color: var(--bdr) !important;
+}
+
+/* 3. صفحة المصحف الشريف (قائمة السور): إزالة تكرار الأصفر عن 114 سورة */
+body:not(.theme-blue) .surah-quick-play-btn {
+  color: var(--calm-icon) !important;
+  opacity: 0.86;
+}
+body:not(.theme-blue) .surah-quick-play-btn.is-playing {
+  color: var(--calm-gold) !important;
+  opacity: 1;
+}
+body:not(.theme-blue) .s-main-name {
+  color: var(--calm-arrow) !important;
+  opacity: 0.96;
+}
+
+/* 4. صفحات الأذكار والقبلة والمزيد والأزرار التفاعلية */
+body:not(.theme-blue) button.gps-btn,
+body:not(.theme-blue) #pagePrayers .gps-btn,
+body:not(.theme-blue) .p3-tab-btn.active,
+body:not(.theme-blue) .p4-tab-btn.active,
+body:not(.theme-blue) .adhkar-prayer-btn.active,
+body:not(.theme-blue) .khatmah-preset-btn.active,
+body:not(.theme-blue) .event-days-pill,
+body:not(.theme-blue) .qibla-status-badge.aligned,
+body:not(.theme-blue) .adhkar-card.done .adhkar-count-pill {
+  background: var(--calm-gold) !important;
+  color: var(--calm-gold-ink) !important;
+  border: 1px solid var(--calm-gold-bdr) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+}
+
+body:not(.theme-blue) .adhkar-progress-fill,
+body:not(.theme-blue) .khatmah-bar-fill {
+  background: var(--calm-gold) !important;
+}
+
+body:not(.theme-blue) .tasbih-ring-fg {
+  stroke: var(--calm-gold) !important;
+}
+body:not(.theme-blue) .qibla-top-pointer {
+  border-top-color: var(--calm-gold) !important;
+}
+
+body:not(.theme-blue) .more-item-icon {
+  background: var(--select-bg) !important;
+  border-color: var(--bdr) !important;
+  color: var(--calm-icon) !important;
+}
+body:not(.theme-blue) .more-item-num {
+  background: var(--calm-gold) !important;
+  color: var(--calm-gold-ink) !important;
+}
+body:not(.theme-blue) .more-item-chevron {
+  color: var(--calm-arrow) !important;
+}
+body:not(.theme-blue) .more-back-btn {
+  background: var(--select-bg) !important;
+  border-color: var(--bdr) !important;
+  color: var(--calm-icon) !important;
+}
+body:not(.theme-blue) .event-date-day,
+body:not(.theme-blue) .event-rem-pill,
+body:not(.theme-blue) .name-tr {
+  color: var(--calm-gold) !important;
+}
+
+/* 5. التبويب النشط في الشريط السفلي: لمسة ذهبية هادئة ومتوازنة */
+body:not(.theme-blue) .nav-item.active {
+  color: #e5cb84 !important;
+  background: rgba(212, 189, 130, 0.13) !important;
+  border-color: rgba(212, 189, 130, 0.40) !important;
+}
+
+
+/* 7. التحكم في تغليظ أو ترقيق الخط من القائمة العلوية في الإعدادات */
+body.fw-thin,
+body.fw-thin button,
+body.fw-thin input,
+body.fw-thin select,
+body.fw-thin .p-title,
+body.fw-thin .p-clock,
+body.fw-thin .gregorian-title,
+body.fw-thin .hijri-sub,
+body.fw-thin .home-sc-title,
+body.fw-thin .more-item-title,
+body.fw-thin .adhkar-ar,
+body.fw-thin .surah-card .s-callig {
+  font-weight: 400 !important;
+}
+body.fw-bold,
+body.fw-bold button,
+body.fw-bold input,
+body.fw-bold select,
+body.fw-bold .p-title,
+body.fw-bold .p-clock,
+body.fw-bold .gregorian-title,
+body.fw-bold .hijri-sub,
+body.fw-bold .home-sc-title,
+body.fw-bold .more-item-title,
+body.fw-bold .adhkar-ar,
+body.fw-bold .surah-card .s-callig {
+  font-weight: 800 !important;
+}
+
+/* 6. مطابقة خلفية زر GPS وخانة الوقت المتبقي تماماً مع التدرج الذهبي الملكي لصورة التطبيق */
+body:not(.theme-blue) #pagePrayers .location-controls button.gps-btn,
+body.theme-blue #pagePrayers .location-controls button.gps-btn,
+body #pagePrayers .prayer-card .next-countdown-gold,
+body #pageHome .home-hero-countdown-box {
+  background: linear-gradient(135deg, #ffe37e 0%, #f5c842 36%, #d99f22 74%, #b57910 100%) !important;
+  border: 1px solid rgba(255, 232, 148, 0.82) !important;
+  color: #0a3108 !important;
+  box-shadow: 0 4px 14px rgba(181, 121, 16, 0.42), inset 0 1px 0 rgba(255, 246, 209, 0.65) !important;
+}
+body #pagePrayers .location-controls button.gps-btn svg {
+  stroke: #0a3108 !important;
+}
+body #pageHome .home-hero-countdown,
+body #pageHome .home-countdown-minus {
+  color: #0a3108 !important;
 }
 </style>
 
@@ -6889,15 +7244,16 @@ html[dir="ltr"] .home-sc-arrow svg {
       </div>
     </div>
 
-    <!-- بطاقة الصلاة القادمة والعد التنازلي -->
+    <!-- صف الصلاة القادمة والعد التنازلي المبسط -->
     <div class="home-hero-card" id="homeHeroCard" role="button" tabindex="0">
-      <div class="home-hero-top">
+      <div class="home-hero-info">
         <span class="home-hero-label" id="homeNextLabel">الصلاة القادمة: ...</span>
+        <span class="home-hero-sep" aria-hidden="true">•</span>
         <span class="home-hero-time-pill" id="homeNextTimePill">--:--</span>
       </div>
-      <div class="home-hero-countdown" id="homeNextCountdown">00:00:00</div>
-      <div class="home-hero-track">
-        <div class="home-hero-fill" id="homeGoldProgressBar"></div>
+      <div class="home-hero-countdown-box" dir="ltr">
+        <span class="home-countdown-minus" aria-hidden="true">−</span>
+        <span class="home-hero-countdown" id="homeNextCountdown">00:00:00</span>
       </div>
     </div>
 
@@ -6973,14 +7329,14 @@ html[dir="ltr"] .home-sc-arrow svg {
         <svg class="meteor-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="geminiAuraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f9d977" />
-              <stop offset="50%" stop-color="#22c55e" />
-              <stop offset="100%" stop-color="#e4b640" />
+              <stop offset="0%" stop-color="#cbb47a" />
+              <stop offset="50%" stop-color="#3c8a6b" />
+              <stop offset="100%" stop-color="#b59c62" />
             </linearGradient>
           </defs>
-          <rect class="meteor-track" x="0.7" y="0.7" width="98.6" height="98.6" rx="16" ry="16" pathLength="100" vector-effect="non-scaling-stroke" />
-          <rect class="meteor-glow" x="0.7" y="0.7" width="98.6" height="98.6" rx="16" ry="16" pathLength="100" vector-effect="non-scaling-stroke" />
-          <rect class="meteor-beam" x="0.7" y="0.7" width="98.6" height="98.6" rx="16" ry="16" pathLength="100" vector-effect="non-scaling-stroke" />
+          <rect class="meteor-track" x="0.7" y="0.7" width="98.6" height="98.6" rx="5" ry="5" pathLength="100" vector-effect="non-scaling-stroke" />
+          <rect class="meteor-glow" x="0.7" y="0.7" width="98.6" height="98.6" rx="5" ry="5" pathLength="100" vector-effect="non-scaling-stroke" />
+          <rect class="meteor-beam" x="0.7" y="0.7" width="98.6" height="98.6" rx="5" ry="5" pathLength="100" vector-effect="non-scaling-stroke" />
         </svg>
         <div class="meteor-ad-inner">
           <div class="home-ad-head">
@@ -7685,9 +8041,8 @@ html[dir="ltr"] .home-sc-arrow svg {
             <strong id="adsContactEmailVal" style="font-size:.92rem;color:var(--primary);direction:ltr;word-break:break-all">saiddeux100@gmail.com</strong>
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-            <a id="adsContactMailBtn" href="mailto:saiddeux100@gmail.com?subject=Miqat%20Advertising%20Inquiry" class="gps-btn" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;font-size:.80rem;font-weight:800;border-radius:12px">✉️ إرسال بريد</a>
-            <button type="button" id="adsContactCopyBtn" style="padding:10px 8px;font-size:.80rem;font-weight:800;border-radius:12px">📋 نسخ البريد</button>
+          <div>
+            <a id="adsContactMailBtn" href="mailto:saiddeux100@gmail.com?subject=Miqat%20Advertising%20Inquiry" style="width:100%;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 12px;font-size:.82rem;font-weight:800;border-radius:12px;background:var(--soft);border:1px solid var(--bdr);color:var(--txt)">✉️ إرسال بريد</a>
           </div>
 
           <a id="adsContactWaBtn" href="" target="_blank" rel="noopener noreferrer" style="display:none;text-decoration:none;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:12px;background:#16a34a;color:#ffffff;font-size:.82rem;font-weight:800">💬 تواصل عبر واتساب</a>
@@ -8070,6 +8425,14 @@ html[dir="ltr"] .home-sc-arrow svg {
     <button type="button" id="closeSettingsBtn">✕</button>
   </div>
 
+  <div class="drawer-section" id="fontWeightDrawerSection">
+    <span class="drawer-lbl" id="lblFontWeightOpt">سمك الخط</span>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      <button type="button" class="theme-choice" data-fweight="thin" id="btnFontThin" style="font-weight:500">ترقيق الخط</button>
+      <button type="button" class="theme-choice" data-fweight="bold" id="btnFontBold" style="font-weight:800">تغليظ الخط</button>
+    </div>
+  </div>
+
   <div class="drawer-section">
     <div class="drawer-lbl-row" dir="ltr">
       <span class="drawer-lbl" id="lblLangOptLeft">Langages</span>
@@ -8157,6 +8520,7 @@ html[dir="ltr"] .home-sc-arrow svg {
       <button type="button" class="gps-btn" id="gpsModalConfirmBtn">متابعة وتحديد الموقع</button>
       <button type="button" id="gpsModalCancelBtn">إلغاء</button>
     </div>
+    <button type="button" class="gps-modal-fallback" id="gpsModalSettingsBtn">⚙️ فتح إعدادات الموقع (GPS)</button>
     <button type="button" class="gps-modal-fallback" id="gpsModalFallbackBtn">فتح حسب المدينة المختارة</button>
   </div>
 </div>
@@ -9709,7 +10073,7 @@ function persistState() {
       activePage, lang, themeMode, hijriDayOffset, authorityMethod,
       countryCode: selectedCountryCode, location: selectedLocation,
       defaultSoundId, prayerSoundMap, uploadedFileName,
-      quranSubTab, quranBg, quranFontSize, quranReadMode, quranKeepAwake,
+      fontWeightMode, quranSubTab, quranBg, quranFontSize, quranReadMode, quranKeepAwake,
       quranFont, quranTajweed, quranShowTrans, quranTrans, quranShowTranslit,
       quranAudioEnabled, quranReciter, quranTransAudio, quranAutoScroll, quranRepeatAyah,
       quranFavs, lastRead,
@@ -12677,6 +13041,7 @@ function syncHomeSlotDisplay(showAd) {
   const dailyEl = $("homeDailyCard");
   if (adEl) adEl.style.display = showAd ? "" : "none";
   if (dailyEl) dailyEl.classList.toggle("show", !showAd);
+  if (showAd && typeof syncAdBannerSvgBorder === "function") requestAnimationFrame(syncAdBannerSvgBorder);
   if (!showAd) renderHomeDailyCard();
 }
 window.syncHomeSlotDisplay = syncHomeSlotDisplay;
@@ -12702,6 +13067,7 @@ function switchPage(pageName) {
   syncReaderFloatingControls();
   if (activePage === "home") {
     renderHomeDailyCard();
+    if (typeof syncAdBannerSvgBorder === "function") requestAnimationFrame(syncAdBannerSvgBorder);
   }
   if (activePage === "adhkar") {
     restoreExternalPanesToPageAdhkar();
@@ -12752,7 +13118,64 @@ function applyThemeMode() {
   updateBrowserThemeColor(readerState.open && activePage === "quran");
 }
 
+let adBannerResizeObserver = null;
+
+function syncAdBannerSvgBorder() {
+  const banner = $("miqatAdBanner");
+  if (!banner) return;
+  const svg = banner.querySelector(".meteor-svg");
+  if (!svg) return;
+  const rect = banner.getBoundingClientRect();
+  const w = Math.round(rect.width);
+  const h = Math.round(rect.height);
+  if (w < 24 || h < 24) return;
+  const r = Math.min(16, Math.floor(Math.min(w, h) / 2) - 1);
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.querySelectorAll("rect").forEach((el) => {
+    el.setAttribute("x", "0.8");
+    el.setAttribute("y", "0.8");
+    el.setAttribute("width", String(Math.max(1, w - 1.6)));
+    el.setAttribute("height", String(Math.max(1, h - 1.6)));
+    el.setAttribute("rx", String(r));
+    el.setAttribute("ry", String(r));
+  });
+}
+
+function ensureAdBannerResizeObserver() {
+  const banner = $("miqatAdBanner");
+  if (!banner) return;
+  if (!adBannerResizeObserver) {
+    if (typeof ResizeObserver === "function") {
+      adBannerResizeObserver = new ResizeObserver(() => syncAdBannerSvgBorder());
+      adBannerResizeObserver.observe(banner);
+    } else {
+      adBannerResizeObserver = true;
+    }
+    window.addEventListener("resize", syncAdBannerSvgBorder, { passive: true });
+  }
+}
+
+function applyAdImageAspectMode(imgEl) {
+  const banner = $("miqatAdBanner");
+  if (!banner) return;
+  banner.classList.remove("ad-mode-text", "ad-img-landscape", "ad-img-square", "ad-img-portrait");
+  if (imgEl && imgEl.classList.contains("show") && imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0) {
+    const ratio = imgEl.naturalWidth / imgEl.naturalHeight;
+    if (ratio >= 1.2) {
+      banner.classList.add("ad-img-landscape");
+    } else if (ratio >= 0.85) {
+      banner.classList.add("ad-img-square");
+    } else {
+      banner.classList.add("ad-img-portrait");
+    }
+  } else {
+    banner.classList.add("ad-mode-text");
+  }
+  requestAnimationFrame(syncAdBannerSvgBorder);
+}
+
 function renderCurrentAdBanner() {
+  ensureAdBannerResizeObserver();
   const s = UI_STRINGS[lang] || UI_STRINGS.ar;
   const list = (Array.isArray(activeAdsList) && activeAdsList.length) ? activeAdsList : ADS_TEXTS;
   const safeIdx = adIndex % list.length;
@@ -12762,8 +13185,8 @@ function renderCurrentAdBanner() {
 
   const linkEl = $("adBannerText");
   if (!linkEl) return;
-  const titleTxt = adObj["title_" + lang] || adObj.title || "";
-  const mainTxt = adObj[lang] || adObj.ar || adObj.fr || adObj.en || "";
+  const titleTxt = (adObj["title_" + lang] || adObj.title || "").trim();
+  const mainTxt = (adObj[lang] || adObj.ar || adObj.fr || adObj.en || "").trim();
   const imgUrl = (typeof adObj.image === "string" && /^(https?:\/\/|data:image\/)/i.test(adObj.image.trim())) ? adObj.image.trim() : "";
   const url = (typeof adObj.url === "string" && /^(https?:\/\/|mailto:)/i.test(adObj.url.trim())) ? adObj.url.trim() : "";
   const ctaTxt = adObj["cta_" + lang] || adObj.cta || (url ? (s.homeAdCtaDetails || "↗") : (s.homeAdCtaContact || "↗"));
@@ -12772,20 +13195,40 @@ function renderCurrentAdBanner() {
   setText("adBannerDesc", mainTxt);
   setText("adBannerCta", ctaTxt);
   setText("adBannerCounter", list.length > 1 ? `${safeIdx + 1} / ${list.length}` : "");
+  linkEl.classList.toggle("is-empty", !titleTxt && !mainTxt && !!imgUrl);
 
   const nextBtn = $("nextAdBtn");
   if (nextBtn) nextBtn.style.display = list.length > 1 ? "inline-flex" : "none";
 
   const imgEl = $("adBannerImage");
   if (imgEl) {
+    imgEl.onload = null;
+    imgEl.onerror = null;
     if (imgUrl) {
-      imgEl.src = imgUrl;
       imgEl.alt = titleTxt || mainTxt || badgeTxt;
       imgEl.classList.add("show");
+      imgEl.onload = () => applyAdImageAspectMode(imgEl);
+      imgEl.onerror = () => {
+        imgEl.removeAttribute("src");
+        imgEl.classList.remove("show");
+        linkEl.classList.remove("is-empty");
+        applyAdImageAspectMode(null);
+      };
+      imgEl.onclick = () => linkEl.click();
+      imgEl.src = imgUrl;
+      if (imgEl.complete && imgEl.naturalWidth > 0) {
+        applyAdImageAspectMode(imgEl);
+      } else {
+        requestAnimationFrame(syncAdBannerSvgBorder);
+      }
     } else {
       imgEl.removeAttribute("src");
       imgEl.classList.remove("show");
+      imgEl.onclick = null;
+      applyAdImageAspectMode(null);
     }
+  } else {
+    requestAnimationFrame(syncAdBannerSvgBorder);
   }
 
   if (url) {
@@ -13403,6 +13846,10 @@ function openGpsPromptModal(actionType) {
   setText("gpsModalCancelBtn", s.gpsModalCancel);
   setText("gpsModalFallbackBtn", s.gpsModalFallbackMosques);
   $("gpsModalConfirmBtn").disabled = false;
+  if ($("gpsModalSettingsBtn")) {
+    setText("gpsModalSettingsBtn", s.gpsModalOpenSettings || "⚙️ فتح إعدادات الموقع (GPS)");
+    $("gpsModalSettingsBtn").classList.add("show");
+  }
   $("gpsModalFallbackBtn").classList.remove("show");
   setGpsModalStatus("", "");
   $("gpsPromptModal").classList.add("open");
@@ -13458,6 +13905,7 @@ function executeGpsLocationLookup() {
       setText("gpsModalConfirmBtn", s.gpsModalRetry);
       const isDenied = err && err.code === 1;
       setGpsModalStatus("err", isDenied ? s.gpsModalErrDenied : s.gpsModalErrUnavailable);
+      if ($("gpsModalSettingsBtn")) $("gpsModalSettingsBtn").classList.add("show");
       if (pendingGpsAction === "mosques") {
         $("gpsModalFallbackBtn").classList.add("show");
       }
@@ -13507,7 +13955,7 @@ safeOn("homeThemeBtn", "click", () => {
   if (btn) btn.click();
 });
 safeOn("homeHeroCard", "click", () => switchPage("prayers"));
-safeOn("homeCityPill", "click", () => switchPage("prayers"));
+safeOn("homeCityPill", "click", () => openGpsPromptModal("location"));
 document.querySelectorAll(".home-shortcut-card").forEach((btn) => {
   btn.addEventListener("click", () => switchPage(btn.dataset.homeGo || "prayers"));
 });
@@ -14499,6 +14947,42 @@ if (seekSliderEl) {
 
 
 
+let fontWeightMode = "normal";
+
+function applyFontWeightMode() {
+  document.body.classList.remove("fw-thin", "fw-bold");
+  if (fontWeightMode === "thin") {
+    document.body.classList.add("fw-thin");
+  } else if (fontWeightMode === "bold") {
+    document.body.classList.add("fw-bold");
+  }
+  document.querySelectorAll("[data-fweight]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.fweight === fontWeightMode);
+  });
+}
+
+document.querySelectorAll("[data-fweight]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const nextMode = btn.dataset.fweight;
+    fontWeightMode = (fontWeightMode === nextMode) ? "normal" : nextMode;
+    persistState();
+    applyFontWeightMode();
+  });
+});
+
+safeOn("gpsModalSettingsBtn", "click", () => {
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  try {
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App && typeof window.Capacitor.Plugins.App.openUrl === "function") {
+      window.Capacitor.Plugins.App.openUrl({ url: "app-settings:" }).catch(() => {});
+      return;
+    }
+  } catch (_) {}
+  if (typeof showMiqatToast === "function") {
+    showMiqatToast(s.gpsOpenSettingsHint || "افتح إعدادات الهاتف ← الموقع (Location / GPS) لتشغيله");
+  }
+});
+
 function ensurePrayersPopulated() {
   try {
     const cSel = $("countrySelect");
@@ -14520,6 +15004,7 @@ function safeInitApp() {
     const prayerLogo = document.querySelector("#pagePrayers .emblem-img");
     const homeLogo = $("homeEmblemImg");
     if (prayerLogo && homeLogo && prayerLogo.src) homeLogo.src = prayerLogo.src;
+    applyFontWeightMode();
     applyLanguageUI();
     switchPage(activePage);
     fetchAndRenderTimings();
