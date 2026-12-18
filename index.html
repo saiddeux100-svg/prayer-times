@@ -8491,6 +8491,13 @@ body #pageHome .home-countdown-minus {
     <button type="button" id="openAdsContactFromDrawerBtn" style="width:100%;padding:9px 10px;text-align:center;font-size:.8rem;font-weight:800">📢 تواصل معنا لوضع إشهار</button>
   </div>
 
+  <div class="drawer-section" id="realtimeAdhanSection">
+    <span class="drawer-lbl" id="lblRealtimeAdhanOpt">ضبط الأذان في الوقت الفعلي</span>
+    <button type="button" class="gps-btn" id="realtimeAdhanSetupBtn" style="width:100%;padding:9px 10px;text-align:center;font-size:.78rem;font-weight:800">ضبط الأذان الفعلي (البطارية والإشعارات)</button>
+    <button type="button" id="realtimeAdhanCheckBtn" style="width:100%;padding:8px 10px;text-align:center;font-size:.76rem;font-weight:800">فحص جاهزية الأذان الآن</button>
+    <div id="realtimeAdhanStatusTxt" style="font-size:.71rem;color:var(--mut);line-height:1.5;text-align:center"></div>
+  </div>
+
   <div class="drawer-section" id="pwaInstallSection" style="display:none">
     <span class="drawer-lbl" id="lblPwaInstall">تثبيت التطبيق على الهاتف</span>
     <button type="button" class="gps-btn" id="pwaInstallBtn" style="width:100%;padding:10px">📲 تثبيت التطبيق الآن</button>
@@ -9124,6 +9131,9 @@ const UI_STRINGS = {
     lblFontWeightOpt: "سمك الخط",
     btnFontThin: "ترقيق الخط",
     btnFontBold: "تغليظ الخط",
+    lblRealtimeAdhanOpt: "ضبط الأذان في الوقت الفعلي",
+    btnRealtimeAdhanSetup: "ضبط الأذان الفعلي (البطارية والإشعارات)",
+    btnRealtimeAdhanCheck: "فحص جاهزية الأذان الآن",
     lblLangOpt: "اللغة الافتراضية",
     lblThemeOpt: "الثيم والخلفية",
     themeEmerald: "أخضر زمردي",
@@ -9388,6 +9398,9 @@ const UI_STRINGS = {
     lblFontWeightOpt: "Épaisseur de police",
     btnFontThin: "Affiner le texte",
     btnFontBold: "Épaissir le texte",
+    lblRealtimeAdhanOpt: "Adhan en temps réel",
+    btnRealtimeAdhanSetup: "Régler l'Adhan (Batterie & Notifications)",
+    btnRealtimeAdhanCheck: "Vérifier l'état de l'Adhan",
     lblLangOpt: "Langue par défaut",
     lblThemeOpt: "Thème et arrière-plan",
     themeEmerald: "Vert Émeraude",
@@ -9654,6 +9667,9 @@ const UI_STRINGS = {
     lblFontWeightOpt: "Font Weight",
     btnFontThin: "Thin Font",
     btnFontBold: "Bold Font",
+    lblRealtimeAdhanOpt: "Real-Time Adhan",
+    btnRealtimeAdhanSetup: "Setup Adhan (Battery & Notifications)",
+    btnRealtimeAdhanCheck: "Check Adhan Readiness",
     lblLangOpt: "Default Language",
     lblThemeOpt: "Theme & Background",
     themeEmerald: "Emerald Green",
@@ -13422,6 +13438,9 @@ function applyLanguageUI() {
   setText("lblFontWeightOpt", s.lblFontWeightOpt || "سمك الخط");
   setText("btnFontThin", s.btnFontThin || "ترقيق الخط");
   setText("btnFontBold", s.btnFontBold || "تغليظ الخط");
+  setText("lblRealtimeAdhanOpt", s.lblRealtimeAdhanOpt || "ضبط الأذان في الوقت الفعلي");
+  setText("btnRealtimeAdhanSetup", s.btnRealtimeAdhanSetup || "ضبط الأذان الفعلي (البطارية والإشعارات)");
+  setText("btnRealtimeAdhanCheck", s.btnRealtimeAdhanCheck || "فحص جاهزية الأذان الآن");
   setText("lblLangOpt", "اللغة الافتراضية");
   setText("lblLangOptLeft", lang === "en" ? "Languages" : "Langages");
   if ($("drawerLangSelect")) $("drawerLangSelect").value = lang;
@@ -13548,6 +13567,84 @@ safeOn("openSettingsBtnAdhkar", "click", openSettingsDrawer);
 safeOn("openSettingsBtnMore", "click", openSettingsDrawer);
 safeOn("openSettingsBtnMoreDetail", "click", openSettingsDrawer);
 safeOn("closeSettingsBtn", "click", closeSettingsDrawer);
+async function setupRealtimeAdhanMechanism(showToastMsg) {
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  const statusEl = $("realtimeAdhanStatusTxt");
+  let notifStatus = "unsupported";
+  let keepAliveOk = false;
+
+  // 1. طلب إذن الإشعارات
+  try {
+    if ("Notification" in window) {
+      if (Notification.permission === "granted") {
+        notifStatus = "granted";
+      } else if (Notification.permission !== "denied") {
+        const perm = await Notification.requestPermission();
+        notifStatus = perm;
+      } else {
+        notifStatus = "denied";
+      }
+    }
+  } catch (_) {}
+
+  // 2. تفعيل WakeLock لإبقاء الشاشة/العمل أثناء الاستخدام النشط
+  try {
+    if (navigator.wakeLock && typeof navigator.wakeLock.request === "function" && document.visibilityState === "visible") {
+      await navigator.wakeLock.request("screen");
+    }
+  } catch (_) {}
+
+  // 3. تهيئة عنصر الصوت الخلفي الخفيف وتفعيل وضع الإبقاء
+  try {
+    const ka = $("bgKeepAliveEl");
+    if (ka) {
+      ka.volume = 0.01;
+      await ka.play();
+      keepAliveOk = true;
+    }
+  } catch (_) {}
+
+  // 4. محاولة فتح إعدادات التطبيق/البطارية في أندرويد إن توفرت عبر Capacitor
+  let openedNative = false;
+  try {
+    const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (capApp && typeof capApp.openUrl === "function") {
+      await capApp.openUrl({ url: "app-settings:" });
+      openedNative = true;
+    }
+  } catch (_) {}
+
+  const msg = (lang === "fr")
+    ? `Notifications: ${notifStatus} | Maintien audio: ${keepAliveOk ? "actif" : "en attente"}. Désactivez l'optimisation batterie d'Android pour Miqat.`
+    : (lang === "en")
+      ? `Notifications: ${notifStatus} | Audio keep-alive: ${keepAliveOk ? "active" : "pending"}. Set Miqat battery to Unrestricted in Android.`
+      : `الإشعارات: ${notifStatus === "granted" ? "مفعّلة" : notifStatus === "denied" ? "مرفوضة (فعّلها من إعدادات الهاتف)" : "غير مدعومة"} • ثبات المؤقت: ${keepAliveOk ? "نشط" : "بانتظار التفاعل"}. اجعل بطارية «ميقات» بلا قيود (Unrestricted) في أندرويد.`;
+
+  if (statusEl) statusEl.textContent = msg;
+  if (showToastMsg && typeof showToast === "function") {
+    showToast(openedNative ? msg : (msg + (lang === "ar" ? " — افتح إعدادات التطبيق > البطارية > غير مقيّد." : "")));
+  }
+}
+
+safeOn("realtimeAdhanSetupBtn", "click", () => {
+  setupRealtimeAdhanMechanism(true);
+});
+
+safeOn("realtimeAdhanCheckBtn", "click", () => {
+  const statusEl = $("realtimeAdhanStatusTxt");
+  const notif = ("Notification" in window) ? Notification.permission : "unsupported";
+  const online = navigator.onLine ? "online" : "offline";
+  const ka = $("bgKeepAliveEl");
+  const kaActive = !!(ka && !ka.paused);
+  const summary = (lang === "fr")
+    ? `État: notif=${notif}, réseau=${online}, audio=${kaActive ? "actif" : "inactif"}.`
+    : (lang === "en")
+      ? `Status: notif=${notif}, network=${online}, audio=${kaActive ? "active" : "idle"}.`
+      : `الحالة: الإشعارات (${notif}) • الاتصال (${online}) • المؤقت الصوتي (${kaActive ? "نشط" : "متوقف"}). لتفادي التأخير في أندرويد: أوقف تحسين البطارية عن ميقات.`;
+  if (statusEl) statusEl.textContent = summary;
+  if (typeof showToast === "function") showToast(summary);
+});
+
 safeOn("openAdsContactFromDrawerBtn", "click", () => {
   closeSettingsDrawer();
   if (readerState.open && typeof closeQuranReader === "function") {
