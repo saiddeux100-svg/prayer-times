@@ -8836,6 +8836,622 @@ html[dir="ltr"] #pageHome .home-hero-label {
   padding: 10px 12px;
   text-align: center;
 }
+
+/* ===== تحديث v5: إيقاف خانة المعلومات بالنقر + صفحة الويجت بـ 3 تبويبات ومعاينة الهاتف ===== */
+.mq-info-card.is-paused .mq-info-counter {
+  border-color: var(--mqi-cta-bdr) !important;
+  color: var(--mqi-cta-txt) !important;
+  background: var(--mqi-cta-bg) !important;
+}
+.mq-info-card.is-paused .mq-info-progress {
+  opacity: 0.48;
+}
+
+/* 3 تبويبات علوية في صفحة الويجت */
+.mq-wtabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 15px;
+  background: var(--card);
+  border: 1px solid var(--bdr);
+}
+.mq-wtab {
+  padding: 9px 4px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mut);
+  font-size: 0.77rem;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.mq-wtab.active {
+  background: var(--rg-grad, linear-gradient(135deg, #f9d977, #d4a024));
+  border-color: var(--rg-border, rgba(249, 217, 119, 0.7));
+  color: #140e02 !important;
+  box-shadow: 0 3px 10px rgba(199, 142, 30, 0.30);
+}
+body.theme-blue .mq-wtab.active {
+  background: linear-gradient(135deg, #1a5276, #2980b9);
+  border-color: rgba(26, 82, 118, 0.5);
+  color: #ffffff !important;
+}
+
+/* بطاقة العرض التوضيحي بالهاتف */
+.mq-wstage-card,
+.mq-wcolors-card {
+  background: var(--card);
+  border: 1px solid var(--bdr);
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mq-wstage-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mq-wstage-titles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mq-wstage-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--txt);
+}
+.mq-wstage-sub {
+  font-size: 0.74rem;
+  line-height: 1.48;
+  color: var(--mut);
+}
+.mq-wstage-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f9d977, #d4a024);
+  color: #140e02;
+  font-size: 0.68rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.mq-wshape-bar {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 1fr;
+  gap: 5px;
+}
+.mq-wshape-bar.hidden {
+  display: none;
+}
+.mq-wshape-btn {
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--divider);
+  background: var(--soft);
+  color: var(--mut);
+  font-size: 0.70rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+.mq-wshape-btn.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* إطار شاشة الهاتف الواقعية (مطابق للفيديو التوضيحي) */
+.mq-phone-frame {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto;
+  border-radius: 26px;
+  padding: 10px 12px 10px;
+  background: #061332;
+  border: 2.5px solid rgba(148, 184, 232, 0.34);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mq-phone-wall {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 95% 65% at 85% 20%, rgba(37, 132, 255, 0.72) 0%, transparent 62%),
+    radial-gradient(ellipse 80% 70% at 12% 78%, rgba(29, 78, 216, 0.75) 0%, transparent 64%),
+    radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.25) 0%, transparent 55%),
+    linear-gradient(155deg, #030b24 0%, #0b2a78 48%, #041033 100%);
+}
+.mq-phone-status {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.90);
+  padding: 0 4px;
+}
+.mq-ps-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.mq-ps-batt {
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 0.60rem;
+}
+
+.mq-phone-widget-zone {
+  position: relative;
+  z-index: 2;
+  min-height: 222px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 4px 0;
+}
+
+.mq-phone-widget-shell {
+  position: relative;
+  width: 100%;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease;
+  display: flex;
+  justify-content: center;
+}
+.mq-phone-widget-shell.shape-tall {
+  width: 56%;
+}
+.mq-phone-widget-shell.shape-square {
+  width: 88%;
+}
+.mq-phone-widget-shell.shape-wide,
+.mq-phone-widget-shell.shape-card {
+  width: 100%;
+}
+
+/* مقابض تغيير الحجم البيضاء الأنيقة مثل شاشة أندرويد في الفيديو */
+.mq-resize-corner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-color: rgba(255, 255, 255, 0.72);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 4;
+}
+.mq-phone-widget-shell.show-handles .mq-resize-corner {
+  opacity: 0.92;
+}
+.mq-resize-corner.tl { top: -4px; left: -4px; border-top-width: 2.2px; border-left-width: 2.2px; border-top-left-radius: 7px; }
+.mq-resize-corner.tr { top: -4px; right: -4px; border-top-width: 2.2px; border-right-width: 2.2px; border-top-right-radius: 7px; }
+.mq-resize-corner.bl { bottom: -4px; left: -4px; border-bottom-width: 2.2px; border-left-width: 2.2px; border-bottom-left-radius: 7px; }
+.mq-resize-corner.br { bottom: -4px; right: -4px; border-bottom-width: 2.2px; border-right-width: 2.2px; border-bottom-right-radius: 7px; }
+
+.mq-live-widget-mount {
+  width: 100%;
+  transition: opacity 0.25s ease, transform 0.28s ease;
+}
+.mq-live-widget-mount.is-switching {
+  opacity: 0.55;
+  transform: scale(0.975);
+}
+
+/* ويجت ذكي داخل الهاتف */
+.mq-pw-smart {
+  width: 100%;
+  border-radius: 17px;
+  padding: 8px 9px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: background 0.42s ease;
+}
+.mq-pw-smart.fw-thin { font-weight: 400; }
+.mq-pw-smart.fw-bold { font-weight: 800; }
+.mq-pws-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--pws-div, rgba(255, 255, 255, 0.20));
+}
+.mq-pws-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.mq-pws-city {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mq-pws-logo {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.mq-pws-logo.gold-ring {
+  background: linear-gradient(135deg, #0d3b8e, #061a4a);
+  padding: 1.5px;
+}
+.mq-pws-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+.mq-pws-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3.5px 7px;
+  border-radius: 9px;
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+}
+.mq-pws-hgrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  direction: rtl;
+}
+.mq-pws-hcell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 1px;
+  border-radius: 8px;
+  gap: 2px;
+  text-align: center;
+}
+.mq-pws-hcell b {
+  font-size: 0.54rem;
+  font-weight: inherit;
+  opacity: 0.90;
+}
+.mq-pws-hcell span {
+  font-size: 0.58rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ويجت كلاسيكي وناعم داخل الهاتف */
+.mq-pw-styled {
+  width: 100%;
+  border-radius: 18px;
+  padding: 10px 10px 9px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  direction: rtl;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.mq-pw-styled::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 18%, rgba(255, 255, 255, 0.14), transparent 52%);
+  pointer-events: none;
+}
+.mq-pwst-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mq-pwst-loc {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.mq-pwst-loc strong {
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mq-pwst-loc span {
+  font-size: 0.58rem;
+  opacity: 0.80;
+}
+.mq-pwst-theme-pill {
+  padding: 2.5px 7px;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+}
+.mq-pw-styled.is-light .mq-pwst-theme-pill {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(61, 36, 44, 0.18);
+}
+.mq-pwst-mid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.mq-pwst-bar {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.20);
+  overflow: hidden;
+}
+.mq-pw-styled.is-light .mq-pwst-bar {
+  background: rgba(61, 36, 44, 0.14);
+}
+.mq-pwst-bar i {
+  display: block;
+  width: 64%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e5b85b, #f7dc94);
+}
+.mq-pwst-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+.mq-pwst-cell {
+  padding: 4.5px 2px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+}
+.mq-pw-styled.is-light .mq-pwst-cell {
+  background: rgba(255, 255, 255, 0.65);
+}
+.mq-pwst-cell b {
+  font-size: 0.54rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.mq-pwst-cell span {
+  font-size: 0.60rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.mq-pwst-nav {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.mq-pwst-nav span {
+  font-size: 0.54rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 3px 2px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.10);
+}
+.mq-pw-styled.is-light .mq-pwst-nav span {
+  background: rgba(255, 255, 255, 0.70);
+}
+
+/* نقاط التنقل بين الألوان المختارة أسفل الويجت داخل الهاتف */
+.mq-phone-stack-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 10px;
+}
+.mq-phone-stack-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition: all 0.25s ease;
+}
+.mq-phone-stack-dots span.active {
+  width: 16px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.mq-phone-apps {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  padding-top: 4px;
+}
+.mq-papp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.mq-papp-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.30);
+}
+.mq-papp-miqat {
+  background: linear-gradient(135deg, #f5c842, #0d6e4c);
+}
+.mq-papp i {
+  font-style: normal;
+  font-size: 0.52rem;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+}
+.mq-phone-homebar {
+  position: relative;
+  z-index: 2;
+  width: 72px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  margin: 2px auto 0;
+}
+
+/* شبكة تحديد الألوان المتعددة */
+.mq-wcolors-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mq-wcolors-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--txt);
+}
+.mq-wcolors-count {
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  border: 1px solid var(--divider);
+  color: var(--primary);
+  font-size: 0.70rem;
+  font-weight: 800;
+}
+.mq-wcolors-hint {
+  font-size: 0.73rem;
+  line-height: 1.5;
+  color: var(--mut);
+}
+.mq-wcolors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.mq-wcolors-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mq-wchip {
+  position: relative;
+  padding: 10px 4px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  font-size: 0.73rem;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.mq-wchip:active {
+  transform: scale(0.95);
+}
+.mq-wchip.selected {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(245, 200, 66, 0.65), 0 5px 14px rgba(0, 0, 0, 0.30);
+}
+body.theme-blue .mq-wchip.selected {
+  border-color: #1a5276;
+  box-shadow: 0 0 0 2px rgba(41, 128, 185, 0.45), 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+.mq-wchip:not(.selected) {
+  opacity: 0.74;
+}
+
+.mq-wfont-wrap.hidden {
+  display: none;
+}
+.mq-wfont-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 6px;
+}
+.mq-wfont-btn {
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--bdr);
+  background: var(--soft);
+  color: var(--txt);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mq-wfont-btn.active {
+  background: var(--rg-grad, linear-gradient(135deg, #f9d977, #d4a024));
+  border-color: var(--rg-border, rgba(249, 217, 119, 0.7));
+  color: #140e02 !important;
+  font-weight: 800;
+}
+body.theme-blue .mq-wfont-btn.active {
+  background: linear-gradient(135deg, #1a5276, #2980b9);
+  color: #ffffff !important;
+}
+.mq-wcta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
 </style>
 
 </head>
@@ -9784,92 +10400,95 @@ html[dir="ltr"] #pageHome .home-hero-label {
         </div>
       </div>
 
-      <!-- القسم الفرعي: صفحة اختيار الويجت -->
+      <!-- القسم الفرعي: صفحة اختيار الويجت المتقدمة (3 تبويبات + معاينة هاتف حيّة + تحديد عدة ألوان) -->
       <div class="p4-pane" id="paneWidgets">
-        <div class="mq-w-intro" id="mqWidgetsIntro">اختر شكل الويجت المفضّل لديك لإضافته مباشرة إلى شاشتك الرئيسية ومتابعة أوقات الصلاة بلمحة واحدة.</div>
+        <!-- 3 اختيارات في الأعلى (الافتراضي: ويجت ذكي) -->
+        <div class="mq-wtabs" id="mqWTabBar" role="tablist" aria-label="أنواع الويجت">
+          <button type="button" class="mq-wtab active" data-wtab="adaptive" id="mqWTabAdaptive" role="tab" aria-selected="true">ويجت ذكي</button>
+          <button type="button" class="mq-wtab" data-wtab="classic" id="mqWTabClassic" role="tab" aria-selected="false">ويجت كلاسيكي</button>
+          <button type="button" class="mq-wtab" data-wtab="soft" id="mqWTabSoft" role="tab" aria-selected="false">ويجت ناعم</button>
+        </div>
 
-        <!-- 1: ميقات – كلاسيكي -->
-        <div class="mq-w-card">
-          <div class="mq-w-preview mq-w-preview-classic">
-            <div class="mq-wp-top">
-              <span class="mq-wp-brand">ميقات</span>
-              <span class="mq-wp-next">العصر • 15:22</span>
+        <!-- عرض توضيحي حيّ بجودة عالية للويجت وهو مركّب على شاشة الهاتف -->
+        <div class="mq-wstage-card">
+          <div class="mq-wstage-head">
+            <div class="mq-wstage-titles">
+              <div class="mq-wstage-title" id="mqWStageTitle">ميقات – الويجت الذكي</div>
+              <div class="mq-wstage-sub" id="mqWStageSub">يتكيّف تلقائياً مع الحجم العمودي والمربع والأفقي ويتنقّل بين ألوانك المختارة</div>
             </div>
-            <div class="mq-wp-grid">
-              <span><b>الفجر</b>05:31</span>
-              <span><b>الظهر</b>12:18</span>
-              <span class="is-on"><b>العصر</b>15:22</span>
-              <span><b>المغرب</b>17:43</span>
-              <span><b>العشاء</b>19:13</span>
-            </div>
-            <div class="mq-wp-dots">
-              <i style="background:#0f766e"></i>
-              <i style="background:#1d4ed8"></i>
-              <i style="background:#7f1d1d"></i>
-              <i style="background:#111827"></i>
-            </div>
+            <span class="mq-wstage-badge" id="mqWStageBadge">PRO</span>
           </div>
-          <div class="mq-w-body">
-            <div class="mq-w-title" id="mqWClassicTitle">ميقات – كلاسيكي</div>
-            <div class="mq-w-desc" id="mqWClassicDesc">تصميم إسلامي فخم بـ 4 خلفيات (زمردي، لازوردي، عنابي، كسوة) قابلة للتبديل بلمسة واحدة من الويجت.</div>
-            <button type="button" class="mq-w-btn mq-w-btn-primary" data-pin-widget="classic" id="mqWClassicBtn">＋ إضافة للشاشة الرئيسية</button>
+
+          <!-- أزرار التحكم بشكل المعاينة (تظهر للويجت الذكي) -->
+          <div class="mq-wshape-bar" id="mqWShapeBar">
+            <button type="button" class="mq-wshape-btn active" data-wshape="auto" id="mqWShapeAuto">✨ عرض متحرك</button>
+            <button type="button" class="mq-wshape-btn" data-wshape="tall" id="mqWShapeTall">عمودي</button>
+            <button type="button" class="mq-wshape-btn" data-wshape="square" id="mqWShapeSquare">مربع</button>
+            <button type="button" class="mq-wshape-btn" data-wshape="wide" id="mqWShapeWide">أفقي</button>
+          </div>
+
+          <!-- شاشة الهاتف التوضيحية الحية (مطابقة لشاشة أندرويد الفعلية) -->
+          <div class="mq-phone-frame" id="mqPhoneFrame" dir="ltr">
+            <div class="mq-phone-wall" aria-hidden="true"></div>
+            <div class="mq-phone-status">
+              <span class="mq-ps-time" id="mqPhoneClock">23:10</span>
+              <span class="mq-ps-right">
+                <svg width="13" height="10" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><path d="M8 9.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zm-3.5-2.3a5.2 5.2 0 0 1 7 0l-1.1 1.2a3.6 3.6 0 0 0-4.8 0L4.5 7.3zm-2.8-2.8a9 9 0 0 1 12.6 0l-1.1 1.2a7.4 7.4 0 0 0-10.4 0L1.7 4.5z"/></svg>
+                <span class="mq-ps-batt">84%</span>
+              </span>
+            </div>
+
+            <!-- منطقة تركيب الويجت الحيّة داخل شاشة الهاتف -->
+            <div class="mq-phone-widget-zone" id="mqPhoneWidgetZone">
+              <div class="mq-phone-widget-shell" id="mqPhoneWidgetShell">
+                <span class="mq-resize-corner tl" aria-hidden="true"></span>
+                <span class="mq-resize-corner tr" aria-hidden="true"></span>
+                <span class="mq-resize-corner bl" aria-hidden="true"></span>
+                <span class="mq-resize-corner br" aria-hidden="true"></span>
+                <div class="mq-live-widget-mount" id="mqLiveWidgetMount"></div>
+              </div>
+              <div class="mq-phone-stack-dots" id="mqPhoneStackDots" aria-hidden="true"></div>
+            </div>
+
+            <!-- صف أيقونات التطبيقات في أسفل شاشة الهاتف لتوضيح المظهر الواقعي -->
+            <div class="mq-phone-apps" aria-hidden="true">
+              <div class="mq-papp"><span class="mq-papp-ico mq-papp-miqat">🕌</span><i>Miqat</i></div>
+              <div class="mq-papp"><span class="mq-papp-ico" style="background:#22c55e">💬</span><i>WhatsApp</i></div>
+              <div class="mq-papp"><span class="mq-papp-ico" style="background:#0ea5e9">✈️</span><i>Telegram</i></div>
+              <div class="mq-papp"><span class="mq-papp-ico" style="background:#2563eb">f</span><i>Facebook</i></div>
+              <div class="mq-papp"><span class="mq-papp-ico" style="background:#f8fafc;color:#0f172a">G</span><i>Google</i></div>
+            </div>
+            <div class="mq-phone-homebar" aria-hidden="true"></div>
           </div>
         </div>
 
-        <!-- 2: ميقات – لمسة ناعمة -->
-        <div class="mq-w-card">
-          <div class="mq-w-preview mq-w-preview-soft">
-            <div class="mq-wp-top">
-              <span class="mq-wp-brand">ميقات</span>
-              <span class="mq-wp-next">العصر • 15:22</span>
-            </div>
-            <div class="mq-wp-grid">
-              <span><b>الفجر</b>05:31</span>
-              <span><b>الظهر</b>12:18</span>
-              <span class="is-on"><b>العصر</b>15:22</span>
-              <span><b>المغرب</b>17:43</span>
-              <span><b>العشاء</b>19:13</span>
-            </div>
-            <div class="mq-wp-dots">
-              <i style="background:#f3ede0"></i>
-              <i style="background:#ddd6fe"></i>
-              <i style="background:#fbcfe8"></i>
-            </div>
+        <!-- قسم اختيار الألوان المتعددة (يمكن تحديد لون أو عدة ألوان ليتنقل الويجت بينها على الشاشة) -->
+        <div class="mq-wcolors-card">
+          <div class="mq-wcolors-head">
+            <span class="mq-wcolors-title" id="mqWColorsTitle">اختر ألوان الويجت</span>
+            <span class="mq-wcolors-count" id="mqWColorsCount">3 ألوان مختارة</span>
           </div>
-          <div class="mq-w-body">
-            <div class="mq-w-title" id="mqWSoftTitle">ميقات – لمسة ناعمة</div>
-            <div class="mq-w-desc" id="mqWSoftDesc">ألوان فاتحة هادئة (لؤلؤي، لافندر، وردي ناعم) تناسب الخلفيات المضيئة بوضوح مريح للعين.</div>
-            <button type="button" class="mq-w-btn mq-w-btn-primary" data-pin-widget="soft" id="mqWSoftBtn">＋ إضافة للشاشة الرئيسية</button>
-          </div>
-        </div>
+          <div class="mq-wcolors-hint" id="mqWColorsHint">يمكنك تحديد أكثر من لون معاً ليتنقّل الويجت بينها تلقائياً وبلمسة واحدة على شاشتك الرئيسية.</div>
 
-        <!-- 3: ميقات – الويجت الذكي -->
-        <div class="mq-w-card">
-          <div class="mq-w-preview mq-w-preview-adaptive">
-            <div class="mq-wp-top">
-              <span class="mq-wp-brand">ميقات الذكي</span>
-              <span class="mq-wp-badge">أفقي / عمودي</span>
+          <div class="mq-wcolors-grid" id="mqWColorsGrid"></div>
+
+          <!-- اختيار سمك الخط (للويجت الذكي) -->
+          <div class="mq-wfont-wrap" id="mqWFontWrap">
+            <div class="mq-wcolors-head" style="margin-top:4px">
+              <span class="mq-wcolors-title" id="mqWFontTitle">سمك خط الويجت</span>
             </div>
-            <div class="mq-wp-grid">
-              <span><b>الفجر</b>05:31</span>
-              <span><b>الظهر</b>12:18</span>
-              <span class="is-on"><b>العصر</b>15:22</span>
-              <span><b>المغرب</b>17:43</span>
-              <span><b>العشاء</b>19:13</span>
-            </div>
-            <div class="mq-wp-dots">
-              <i style="background:#f5c842"></i>
-              <i style="background:#10b981"></i>
-              <i style="background:#2563eb"></i>
-              <i style="background:#334155"></i>
+            <div class="mq-wfont-row">
+              <button type="button" class="mq-wfont-btn active" data-wfont="thin" id="mqWFontThin">خط رقيق</button>
+              <button type="button" class="mq-wfont-btn" data-wfont="bold" id="mqWFontBold">خط خشن</button>
             </div>
           </div>
-          <div class="mq-w-body">
-            <div class="mq-w-title" id="mqWAdaptiveTitle">ميقات – الويجت الذكي</div>
-            <div class="mq-w-desc" id="mqWAdaptiveDesc">يتكيّف تلقائياً مع الحجم الأفقي والعمودي، مع إمكانية اختيار الثيم وسمك الخط مباشرة.</div>
-            <div class="mq-w-actions">
-              <button type="button" class="mq-w-btn mq-w-btn-primary" data-pin-widget="adaptive" id="mqWAdaptiveBtn">＋ إضافة للشاشة الرئيسية</button>
-              <button type="button" class="mq-w-btn mq-w-btn-ghost" id="mqWCustomizeBtn">🎨 تخصيص الألوان</button>
+
+          <!-- أزرار الحفظ والإضافة للشاشة الرئيسية -->
+          <div class="mq-wcta-stack">
+            <button type="button" class="mq-w-btn mq-w-btn-primary" id="mqWPinSelectedBtn">＋ حفظ الألوان وإضافة للشاشة الرئيسية</button>
+            <div class="mq-w-actions" id="mqWSecondaryActions">
+              <button type="button" class="mq-w-btn mq-w-btn-ghost" id="mqWSaveOnlyBtn">💾 تطبيق الألوان على المثبّت</button>
+              <button type="button" class="mq-w-btn mq-w-btn-ghost" id="mqWCustomizeBtn">🎨 تخصيص متقدم</button>
             </div>
           </div>
         </div>
@@ -18766,6 +19385,8 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   let mqiSlides = [];
   let mqiRenderedSig = "";
   let mqiTickRunning = false;
+  let mqiUserPaused = false;
+  let mqiDownTarget = null;
 
   const mqiCardEl = document.getElementById("homeDiscCarousel");
   const mqiViewportEl = document.getElementById("homeDiscViewport");
@@ -18797,7 +19418,15 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   function updateMqiCounter() {
     if (!mqiCounterEl) return;
     const total = mqiSlides.length;
-    mqiCounterEl.textContent = total > 0 ? `${mqiIndex + 1} / ${total}` : "0 / 0";
+    const base = total > 0 ? `${mqiIndex + 1} / ${total}` : "0 / 0";
+    mqiCounterEl.textContent = mqiUserPaused ? `⏸ ${base}` : base;
+  }
+
+  function setMqiPaused(paused) {
+    mqiUserPaused = Boolean(paused);
+    if (mqiCardEl) mqiCardEl.classList.toggle("is-paused", mqiUserPaused);
+    if (!mqiUserPaused) mqiLastTick = performance.now();
+    updateMqiCounter();
   }
 
   function resetMqiProgress() {
@@ -18892,7 +19521,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       mqiSlides.length > 1
     );
 
-    if (visible && !mqiHovered && !mqiDragging && !mqiIsAnimating) {
+    if (visible && !mqiHovered && !mqiDragging && !mqiIsAnimating && !mqiUserPaused) {
       mqiElapsedMs += dt;
       const ratio = Math.min(mqiElapsedMs / MQI_AUTO_MS, 1);
       if (mqiProgressEl) mqiProgressEl.style.transform = `scaleX(${ratio})`;
@@ -19131,13 +19760,14 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 
   if (mqiViewportEl) {
     mqiViewportEl.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("button") || mqiSlides.length <= 1) return;
+      if (e.target.closest("button, a") || mqiSlides.length <= 1) return;
       if (mqiIsAnimating && mqiAnimTimer) {
         clearTimeout(mqiAnimTimer);
         mqiAnimTimer = null;
         mqiIsAnimating = false;
         resetMqiInactiveSlides(mqiIndex);
       }
+      mqiDownTarget = e.target;
       mqiDragging = true;
       mqiDragMoved = false;
       mqiPointerId = e.pointerId;
@@ -19195,33 +19825,47 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 
     function endMqiDrag(e) {
       if (!mqiDragging || (e && e.pointerId !== mqiPointerId)) return;
+      const wasCleanTap = Boolean(
+        !mqiDragMoved &&
+        Math.abs(mqiDeltaX) < 8 &&
+        e && e.type === "pointerup" &&
+        mqiDownTarget &&
+        !mqiDownTarget.closest("button, a, .mq-info-cta, .mq-info-arrow") &&
+        mqiDownTarget.closest(".mq-info-copy, .mq-info-slide")
+      );
       mqiDragging = false;
       mqiViewportEl.classList.remove("dragging");
       mqiLastTick = performance.now();
 
-      const threshold = Math.max(40, mqiViewportEl.clientWidth * 0.15);
-      if (mqiDeltaX < -threshold) {
-        transitionMqiTo(mqiIndex + 1, "rtl", true);
-      } else if (mqiDeltaX > threshold) {
-        transitionMqiTo(mqiIndex - 1, "ltr", true);
+      if (wasCleanTap) {
+        setMqiPaused(!mqiUserPaused);
+        resetMqiInactiveSlides(mqiIndex);
       } else {
-        const currentSlide = mqiSlides[mqiIndex];
-        if (currentSlide) {
-          currentSlide.classList.add("animating");
-          currentSlide.style.transform = "translateX(0)";
+        const threshold = Math.max(40, mqiViewportEl.clientWidth * 0.15);
+        if (mqiDeltaX < -threshold) {
+          transitionMqiTo(mqiIndex + 1, "rtl", true);
+        } else if (mqiDeltaX > threshold) {
+          transitionMqiTo(mqiIndex - 1, "ltr", true);
+        } else {
+          const currentSlide = mqiSlides[mqiIndex];
+          if (currentSlide) {
+            currentSlide.classList.add("animating");
+            currentSlide.style.transform = "translateX(0)";
+          }
+          if (mqiPreviewIdx !== null && mqiSlides[mqiPreviewIdx]) {
+            const previewSlide = mqiSlides[mqiPreviewIdx];
+            previewSlide.classList.add("animating");
+            previewSlide.style.transform = mqiDeltaX < 0 ? "translateX(100%)" : "translateX(-100%)";
+          }
+          setTimeout(() => {
+            if (!mqiDragging && !mqiIsAnimating) resetMqiInactiveSlides(mqiIndex);
+          }, 480);
         }
-        if (mqiPreviewIdx !== null && mqiSlides[mqiPreviewIdx]) {
-          const previewSlide = mqiSlides[mqiPreviewIdx];
-          previewSlide.classList.add("animating");
-          previewSlide.style.transform = mqiDeltaX < 0 ? "translateX(100%)" : "translateX(-100%)";
-        }
-        setTimeout(() => {
-          if (!mqiDragging && !mqiIsAnimating) resetMqiInactiveSlides(mqiIndex);
-        }, 480);
       }
       mqiDeltaX = 0;
       mqiPreviewIdx = null;
       mqiPointerId = null;
+      mqiDownTarget = null;
     }
 
     mqiViewportEl.addEventListener("pointerup", endMqiDrag);
@@ -19312,64 +19956,185 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 <script src="./miqat-v3-runtime.js"></script>
 
 <script id="miqatWidgetPickerScript">
-(function initMiqatWidgetPicker() {
-  if (window.__MIQAT_WIDGET_PICKER_READY__) return;
-  window.__MIQAT_WIDGET_PICKER_READY__ = true;
+(function initMiqatWidgetPickerV2() {
+  if (window.__MIQAT_WIDGET_PICKER_V2__) return;
+  window.__MIQAT_WIDGET_PICKER_V2__ = true;
+
+  const PREFS_KEY = "miqat_widget_picker_prefs_v2";
+
+  const SMART_THEMES = [
+    { id: "gold",    ar: "ذهبي",    fr: "Or",       en: "Gold",    bg: "linear-gradient(135deg,#c8911e,#f6d36b,#b87d12)", pill: "linear-gradient(45deg,#051847,#0e62e8,#04143b)", txt: "#140e02", accent: "#0a2463", pillTxt: "#ffffff", chipTxt: "#140e02", goldRing: true },
+    { id: "blue",    ar: "أزرق",    fr: "Bleu",     en: "Blue",    bg: "linear-gradient(135deg,#2563eb,#1d4ed8,#0f172a)", pill: "linear-gradient(45deg,#38bdf8,#0284c7,#0369a1)", txt: "#ffffff", accent: "#7dd3fc", pillTxt: "#ffffff", chipTxt: "#ffffff" },
+    { id: "emerald", ar: "زمردي",   fr: "Émeraude", en: "Emerald", bg: "linear-gradient(135deg,#10b981,#065f46,#022c22)", pill: "linear-gradient(90deg,#fde047,#eab308,#ca8a04)", txt: "#ffffff", accent: "#fde047", pillTxt: "#052e16", chipTxt: "#ffffff" },
+    { id: "royal",   ar: "ملكي",    fr: "Royal",    en: "Royal",   bg: "linear-gradient(135deg,#4f46e5,#312e81,#17153b)", pill: "linear-gradient(90deg,#fbbf24,#f59e0b,#d97706)", txt: "#ffffff", accent: "#fde68a", pillTxt: "#1e1b4b", chipTxt: "#ffffff" },
+    { id: "orange",  ar: "برتقالي", fr: "Orange",   en: "Orange",  bg: "linear-gradient(135deg,#fb923c,#ea580c,#9a3412)", pill: "linear-gradient(90deg,#431407,#7c2d12,#9a3412)", txt: "#ffffff", accent: "#fef08a", pillTxt: "#fffbeb", chipTxt: "#ffffff" },
+    { id: "green",   ar: "أخضر",    fr: "Vert",     en: "Green",   bg: "linear-gradient(135deg,#22c55e,#15803d,#052e16)", pill: "linear-gradient(90deg,#fef08a,#eab308,#ca8a04)", txt: "#ffffff", accent: "#fef08a", pillTxt: "#052e16", chipTxt: "#ffffff" },
+    { id: "coral",   ar: "مرجاني",  fr: "Corail",   en: "Coral",   bg: "linear-gradient(135deg,#fb7185,#e11d48,#881337)", pill: "linear-gradient(90deg,#4c0519,#881337,#9f1239)", txt: "#ffffff", accent: "#fef08a", pillTxt: "#fff1f2", chipTxt: "#ffffff" },
+    { id: "sky",     ar: "سماوي",   fr: "Ciel",     en: "Sky",     bg: "linear-gradient(135deg,#38bdf8,#0284c7,#0c4a6e)", pill: "linear-gradient(90deg,#082f49,#0369a1,#075985)", txt: "#ffffff", accent: "#fef08a", pillTxt: "#ffffff", chipTxt: "#ffffff" },
+    { id: "night",   ar: "ليلي",    fr: "Nuit",     en: "Night",   bg: "linear-gradient(135deg,#1e293b,#0f172a,#020617)", pill: "linear-gradient(45deg,#38bdf8,#2563eb,#1d4ed8)", txt: "#f8fafc", accent: "#38bdf8", pillTxt: "#ffffff", chipTxt: "#f8fafc" },
+    { id: "gray",    ar: "رمادي",   fr: "Gris",     en: "Gray",    bg: "linear-gradient(135deg,#64748b,#334155,#1e293b)", pill: "linear-gradient(90deg,#fde047,#eab308,#ca8a04)", txt: "#ffffff", accent: "#fde047", pillTxt: "#0f172a", chipTxt: "#ffffff" },
+    { id: "black",   ar: "أسود",    fr: "Noir",     en: "Black",   bg: "linear-gradient(135deg,#18181b,#09090b,#000000)", pill: "linear-gradient(90deg,#10b981,#059669,#047857)", txt: "#ffffff", accent: "#34d399", pillTxt: "#ffffff", chipTxt: "#ffffff" },
+    { id: "glass",   ar: "شفاف",    fr: "Verre",    en: "Glass",   bg: "linear-gradient(135deg,rgba(15,23,42,0.72),rgba(30,41,59,0.62),rgba(2,6,23,0.72))", pill: "linear-gradient(45deg,rgba(14,165,233,0.9),rgba(37,99,235,0.9))", txt: "#ffffff", accent: "#7dd3fc", pillTxt: "#ffffff", chipTxt: "#ffffff" }
+  ];
+
+  const CLASSIC_THEMES = [
+    { id: "0", key: "emerald",  ar: "زمردي إسلامي", fr: "Émeraude",  en: "Emerald",  bg: "linear-gradient(150deg,#0b4d37 0%,#062c20 55%,#031912 100%)", pill: "linear-gradient(90deg,#16a34a,#15803d)", txt: "#ffffff", accent: "#e5b85b", chipTxt: "#ffffff", light: false },
+    { id: "1", key: "lapis",    ar: "لازوردي ملكي", fr: "Lapis",     en: "Lapis",    bg: "linear-gradient(150deg,#1e3a8a 0%,#13255c 55%,#091334 100%)", pill: "linear-gradient(90deg,#2563eb,#1d4ed8)", txt: "#ffffff", accent: "#e5b85b", chipTxt: "#ffffff", light: false },
+    { id: "2", key: "burgundy", ar: "عنابي فاخر",   fr: "Bordeaux",  en: "Burgundy", bg: "linear-gradient(150deg,#7f1d1d 0%,#4c1118 55%,#27070c 100%)", pill: "linear-gradient(90deg,#be123c,#881337)", txt: "#ffffff", accent: "#e5b85b", chipTxt: "#ffffff", light: false },
+    { id: "3", key: "kiswah",   ar: "كسوة ذهبي",    fr: "Kiswah",    en: "Kiswah",   bg: "linear-gradient(150deg,#262420 0%,#141311 55%,#070706 100%)", pill: "linear-gradient(90deg,#d99b26,#b47b15)", txt: "#ffffff", accent: "#f5d379", chipTxt: "#f5d379", light: false }
+  ];
+
+  const SOFT_THEMES = [
+    { id: "0", key: "pearl",    ar: "لؤلؤي ناعم",  fr: "Perle",        en: "Pearl",     bg: "linear-gradient(150deg,#fbf6ee 0%,#f2e6dc 55%,#e8d6cb 100%)", pill: "linear-gradient(90deg,#d17a84,#b85e69)", txt: "#3d242c", accent: "#a96e72", chipTxt: "#3d242c", light: true },
+    { id: "1", key: "lavender", ar: "لافندر هادئ", fr: "Lavande",      en: "Lavender",  bg: "linear-gradient(150deg,#5b3a82 0%,#3c2559 55%,#241538 100%)", pill: "linear-gradient(90deg,#9333ea,#6b21a8)", txt: "#ffffff", accent: "#e5b85b", chipTxt: "#ffffff", light: false },
+    { id: "2", key: "rose",     ar: "وردي مخملي",  fr: "Rose velours", en: "Soft Rose", bg: "linear-gradient(150deg,#8d3b52 0%,#5f2436 55%,#39131f 100%)", pill: "linear-gradient(90deg,#c95b72,#9a3b52)", txt: "#ffffff", accent: "#f3c6cc", chipTxt: "#ffffff", light: false },
+    { id: "3", key: "mint",     ar: "نعناعي هادئ", fr: "Menthe douce", en: "Soft Mint", bg: "linear-gradient(150deg,#e6f7f1 0%,#cdeee3 55%,#b3e2d3 100%)", pill: "linear-gradient(90deg,#0d9488,#0f766e)", txt: "#133a32", accent: "#0f766e", chipTxt: "#133a32", light: true }
+  ];
 
   const WP_STR = {
     ar: {
       menuTitle: "اختيار الويجت",
-      menuSub: "استعرض أشكال ويجت الشاشة الرئيسية وأضفها بضغطة واحدة",
-      intro: "اختر شكل الويجت المفضّل لديك لإضافته مباشرة إلى شاشتك الرئيسية ومتابعة أوقات الصلاة بلمحة واحدة.",
-      classicTitle: "ميقات – كلاسيكي",
-      classicDesc: "تصميم إسلامي فخم بـ 4 خلفيات (زمردي، لازوردي، عنابي، كسوة) قابلة للتبديل بلمسة واحدة من الويجت.",
-      softTitle: "ميقات – لمسة ناعمة",
-      softDesc: "ألوان فاتحة هادئة (لؤلؤي، لافندر، وردي ناعم) تناسب الخلفيات المضيئة بوضوح مريح للعين.",
+      menuSub: "استعرض الويجت الذكي والكلاسيكي والناعم وحدد عدة ألوان",
+      tabAdaptive: "ويجت ذكي",
+      tabClassic: "ويجت كلاسيكي",
+      tabSoft: "ويجت ناعم",
       adaptiveTitle: "ميقات – الويجت الذكي",
-      adaptiveDesc: "يتكيّف تلقائياً مع الحجم الأفقي والعمودي، مع إمكانية اختيار الثيم وسمك الخط مباشرة.",
-      addBtn: "＋ إضافة للشاشة الرئيسية",
-      customBtn: "🎨 تخصيص الألوان",
+      adaptiveSub: "يتكيّف تلقائياً مع الحجم العمودي والمربع والأفقي ويتنقّل بين ألوانك المختارة.",
+      classicTitle: "ميقات – كلاسيكي (4 صور)",
+      classicSub: "تصميم إسلامي فخم بـ 4 خلفيات كلاسيكية يمكنك التبديل بينها من الشاشة الرئيسية.",
+      softTitle: "ميقات – لمسة ناعمة (4 صور)",
+      softSub: "ألوان هادئة ومريحة بـ 4 خلفيات ناعمة تتنقّل بينها مباشرة من شاشتك.",
+      shapeAuto: "✨ عرض متحرك",
+      shapeTall: "عمودي",
+      shapeSquare: "مربع",
+      shapeWide: "أفقي",
+      colorsTitleAdaptive: "ألوان الويجت الذكي (12 لوناً)",
+      colorsTitleClassic: "خلفيات الويجت الكلاسيكي (4 صور)",
+      colorsTitleSoft: "خلفيات الويجت الناعم (4 صور)",
+      colorsHint: "حدد لوناً واحداً أو عدة ألوان معاً ليتنقّل الويجت بينها على شاشتك الرئيسية.",
+      countOne: "لون واحد مختار",
+      countMany: (n) => `${n} ألوان مختارة (تبديل تلقائي)`,
+      fontTitle: "سمك خط الويجت",
+      fontThin: "خط رقيق",
+      fontBold: "خط خشن",
+      pinBtn: "＋ حفظ الألوان وإضافة للشاشة الرئيسية",
+      saveOnlyBtn: "💾 تطبيق على المثبّت",
+      customBtn: "🎨 تخصيص متقدم",
+      changeThemePill: "🎨 غير اللون",
+      navLabels: ["القبلة", "المسبحة", "الأذكار", "التقويم"],
       hint: "💡 يمكنك أيضاً إضافة أي ويجت يدوياً بالضغط المطوّل على شاشتك الرئيسية ← «الأدوات / Widgets» ← «ميقات».",
-      toastRequested: "أكّد الإضافة من نافذة أندرويد لظهور الويجت على شاشتك الرئيسية.",
-      toastManual: "أضف الويجت بالضغط المطوّل على الشاشة الرئيسية ← الأدوات (Widgets) ← ميقات."
+      toastSaved: "تم حفظ الألوان المختارة وتحديث الويجت بنجاح.",
+      toastRequested: "تم حفظ ألوانك — أكّد الإضافة من نافذة أندرويد لظهور الويجت على شاشتك.",
+      toastManual: "تم حفظ ألوانك — أضف الويجت بالضغط المطوّل على الشاشة الرئيسية ← الأدوات ← ميقات."
     },
     fr: {
       menuTitle: "Choisir un widget",
-      menuSub: "Découvrez les widgets d'écran d'accueil et ajoutez-les en un clic",
-      intro: "Choisissez le style de widget que vous préférez pour l'ajouter directement sur votre écran d'accueil.",
-      classicTitle: "Miqat – Classique",
-      classicDesc: "Style islamique élégant avec 4 fonds (Émeraude, Lapis, Bordeaux, Kiswah) modifiables en un toucher.",
-      softTitle: "Miqat – Touche douce",
-      softDesc: "Teintes claires apaisantes (Perle, Lavande, Rose doux) idéales pour les fonds lumineux.",
+      menuSub: "Widget intelligent, classique et doux avec sélection multicolore",
+      tabAdaptive: "Widget intelligent",
+      tabClassic: "Classique",
+      tabSoft: "Touche douce",
       adaptiveTitle: "Miqat – Widget intelligent",
-      adaptiveDesc: "S'adapte automatiquement en format horizontal ou vertical, avec thèmes et épaisseur de police au choix.",
-      addBtn: "＋ Ajouter à l'écran d'accueil",
-      customBtn: "🎨 Personnaliser",
-      hint: "💡 Vous pouvez aussi l'ajouter manuellement : appui long sur l'écran d'accueil → Widgets → Miqat.",
-      toastRequested: "Confirmez l'ajout dans la fenêtre Android pour placer le widget sur votre écran.",
-      toastManual: "Ajoutez le widget par appui long sur l'écran d'accueil → Widgets → Miqat."
+      adaptiveSub: "S'adapte en vertical, carré ou horizontal et alterne entre vos couleurs sélectionnées.",
+      classicTitle: "Miqat – Classique (4 images)",
+      classicSub: "Style islamique élégant avec 4 fonds classiques à faire défiler sur votre écran.",
+      softTitle: "Miqat – Touche douce (4 images)",
+      softSub: "Teintes apaisantes avec 4 fonds doux modifiables directement sur l'écran d'accueil.",
+      shapeAuto: "✨ Démo animée",
+      shapeTall: "Vertical",
+      shapeSquare: "Carré",
+      shapeWide: "Horizontal",
+      colorsTitleAdaptive: "Couleurs du widget (12 thèmes)",
+      colorsTitleClassic: "Fonds Classique (4 images)",
+      colorsTitleSoft: "Fonds Touche douce (4 images)",
+      colorsHint: "Sélectionnez une ou plusieurs couleurs pour que le widget alterne entre elles sur votre écran.",
+      countOne: "1 couleur sélectionnée",
+      countMany: (n) => `${n} couleurs (rotation auto)`,
+      fontTitle: "Épaisseur de police",
+      fontThin: "Police fine",
+      fontBold: "Police grasse",
+      pinBtn: "＋ Enregistrer et ajouter à l'écran",
+      saveOnlyBtn: "💾 Appliquer au widget",
+      customBtn: "🎨 Avancé",
+      changeThemePill: "🎨 Couleur",
+      navLabels: ["Qibla", "Tasbih", "Adhkar", "Calendrier"],
+      hint: "💡 Ou ajoutez-le manuellement : appui long sur l'écran d'accueil → Widgets → Miqat.",
+      toastSaved: "Couleurs enregistrées et widget mis à jour.",
+      toastRequested: "Couleurs enregistrées — confirmez l'ajout dans la fenêtre Android.",
+      toastManual: "Couleurs enregistrées — ajoutez le widget via appui long → Widgets → Miqat."
     },
     en: {
       menuTitle: "Choose a Widget",
-      menuSub: "Preview home-screen widgets and add them in one tap",
-      intro: "Pick your favorite widget style to add it straight to your home screen and track prayers at a glance.",
-      classicTitle: "Miqat – Classic",
-      classicDesc: "Rich Islamic design with 4 backgrounds (Emerald, Lapis, Burgundy, Kiswah) switchable with one tap.",
-      softTitle: "Miqat – Soft Touch",
-      softDesc: "Calm light tones (Pearl, Lavender, Soft Rose) tailored for bright wallpapers with clear legibility.",
+      menuSub: "Smart, Classic, and Soft widgets with multi-color cycling",
+      tabAdaptive: "Smart Widget",
+      tabClassic: "Classic",
+      tabSoft: "Soft Touch",
       adaptiveTitle: "Miqat – Smart Widget",
-      adaptiveDesc: "Automatically adapts to horizontal and vertical sizes with customizable color themes and font weight.",
-      addBtn: "＋ Add to Home Screen",
-      customBtn: "🎨 Customize Colors",
-      hint: "💡 You can also add any widget manually: long-press your home screen → Widgets → Miqat.",
-      toastRequested: "Confirm in the Android prompt to place the widget on your home screen.",
-      toastManual: "Long-press your home screen → Widgets → Miqat to place the widget."
+      adaptiveSub: "Auto-adapts to vertical, square, or horizontal shapes and cycles your chosen colors.",
+      classicTitle: "Miqat – Classic (4 Images)",
+      classicSub: "Rich Islamic design with 4 classic backgrounds you can cycle on your home screen.",
+      softTitle: "Miqat – Soft Touch (4 Images)",
+      softSub: "Calm soothing palette with 4 soft backgrounds switchable right on your home screen.",
+      shapeAuto: "✨ Live Demo",
+      shapeTall: "Vertical",
+      shapeSquare: "Square",
+      shapeWide: "Horizontal",
+      colorsTitleAdaptive: "Smart Widget Colors (12 Themes)",
+      colorsTitleClassic: "Classic Backgrounds (4 Images)",
+      colorsTitleSoft: "Soft Backgrounds (4 Images)",
+      colorsHint: "Select one or multiple colors together so your widget cycles between them on your home screen.",
+      countOne: "1 color selected",
+      countMany: (n) => `${n} colors (auto-cycling)`,
+      fontTitle: "Widget Font Weight",
+      fontThin: "Thin Font",
+      fontBold: "Bold Font",
+      pinBtn: "＋ Save Colors & Add to Home Screen",
+      saveOnlyBtn: "💾 Apply to Installed",
+      customBtn: "🎨 Advanced",
+      changeThemePill: "🎨 Theme",
+      navLabels: ["Qibla", "Tasbih", "Adhkar", "Calendar"],
+      hint: "💡 Or add manually: long-press your home screen → Widgets → Miqat.",
+      toastSaved: "Selected colors saved and widget updated.",
+      toastRequested: "Colors saved — confirm in the Android prompt to add the widget.",
+      toastManual: "Colors saved — long-press your home screen → Widgets → Miqat."
     }
   };
+
+  function loadPrefs() {
+    const def = {
+      adaptive: ["gold", "emerald", "blue"],
+      classic: ["0", "1", "2", "3"],
+      soft: ["0", "1", "2", "3"],
+      fontWeight: "thin"
+    };
+    try {
+      const raw = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
+      if (raw && typeof raw === "object") {
+        if (Array.isArray(raw.adaptive) && raw.adaptive.length) def.adaptive = raw.adaptive;
+        if (Array.isArray(raw.classic) && raw.classic.length) def.classic = raw.classic;
+        if (Array.isArray(raw.soft) && raw.soft.length) def.soft = raw.soft;
+        if (raw.fontWeight === "bold" || raw.fontWeight === "thin") def.fontWeight = raw.fontWeight;
+      }
+    } catch (_) {}
+    return def;
+  }
+
+  let wpPrefs = loadPrefs();
+  let activeWTab = "adaptive";
+  let activeShapeMode = "auto"; // auto | tall | square | wide
+  let demoStep = 0;
+  let demoTimer = null;
+
+  function savePrefsLocal() {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify(wpPrefs)); } catch (_) {}
+  }
 
   function getStr() {
     const l = (typeof lang !== "undefined" && WP_STR[lang]) ? lang : "ar";
     return WP_STR[l];
+  }
+
+  function getCurLang() {
+    return (typeof lang !== "undefined" && ["ar", "fr", "en"].includes(lang)) ? lang : "ar";
   }
 
   function showNotice(msg) {
@@ -19386,77 +20151,389 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     }
   }
 
-  window.renderWidgetPickerUI = function () {
-    const t = getStr();
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    set("moreItemWidgetsTitle", t.menuTitle);
-    set("moreItemWidgetsSub", t.menuSub);
-    set("mqWidgetsIntro", t.intro);
-    set("mqWClassicTitle", t.classicTitle);
-    set("mqWClassicDesc", t.classicDesc);
-    set("mqWClassicBtn", t.addBtn);
-    set("mqWSoftTitle", t.softTitle);
-    set("mqWSoftDesc", t.softDesc);
-    set("mqWSoftBtn", t.addBtn);
-    set("mqWAdaptiveTitle", t.adaptiveTitle);
-    set("mqWAdaptiveDesc", t.adaptiveDesc);
-    set("mqWAdaptiveBtn", t.addBtn);
-    set("mqWCustomizeBtn", t.customBtn);
-    set("mqWidgetsManualHint", t.hint);
-    if (typeof moreActiveSection !== "undefined" && moreActiveSection === "widgets") {
-      set("moreDetailTitle", t.menuTitle);
+  function getLivePrayerRows() {
+    const l = getCurLang();
+    const names = l === "fr"
+      ? ["Fajr", "Chorouq", "Dhuhr", "Asr", "Maghrib", "Isha"]
+      : (l === "en"
+        ? ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"]
+        : ["الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"]);
+    const keys = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
+    const fallback = ["06:17", "07:49", "12:40", "15:14", "17:31", "18:58"];
+    const bt = (typeof baseTimings !== "undefined" && baseTimings) ? baseTimings : null;
+    const times = keys.map((k, i) => bt && bt[k] ? String(bt[k]).split(" ")[0] : fallback[i]);
+
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    let nextIdx = 0;
+    for (let i = 0; i < times.length; i++) {
+      const parts = times[i].split(":");
+      if (parts.length === 2) {
+        const m = Number(parts[0]) * 60 + Number(parts[1]);
+        if (m > nowMin) { nextIdx = i; break; }
+      }
     }
+    const cityEl = document.getElementById("homeCityPillTxt");
+    const rawCity = cityEl ? String(cityEl.textContent || "").trim() : "";
+    const shortCity = rawCity && rawCity !== "..." ? rawCity.split(/[-–—،,]/)[0].trim() : (l === "ar" ? "المنصورة" : "Makkah");
+    const hijriEl = document.getElementById("homeHijriDate");
+    const hijri = hijriEl ? String(hijriEl.textContent || "").trim() : "";
+    const cdEl = document.getElementById("homeNextCountdown");
+    const cd = cdEl && cdEl.textContent && cdEl.textContent !== "00:00:00" ? `-${cdEl.textContent}` : "-07:06:18";
+    const logoEl = document.getElementById("homeEmblemImg");
+    const logoSrc = (logoEl && logoEl.src) ? logoEl.src : "";
+
+    return { names, times, nextIdx, shortCity, hijri, cd, logoSrc };
+  }
+
+  function getCatalogForTab(tab) {
+    if (tab === "classic") return CLASSIC_THEMES;
+    if (tab === "soft") return SOFT_THEMES;
+    return SMART_THEMES;
+  }
+
+  function renderLivePhoneWidget(animateSwitch) {
+    const mount = document.getElementById("mqLiveWidgetMount");
+    const shell = document.getElementById("mqPhoneWidgetShell");
+    const dotsEl = document.getElementById("mqPhoneStackDots");
+    const clockEl = document.getElementById("mqPhoneClock");
+    if (!mount || !shell) return;
+
+    const now = new Date();
+    if (clockEl) {
+      clockEl.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    }
+
+    const catalog = getCatalogForTab(activeWTab);
+    const selIds = wpPrefs[activeWTab] && wpPrefs[activeWTab].length ? wpPrefs[activeWTab] : [catalog[0].id];
+    const activeSelIdx = demoStep % selIds.length;
+    const themeObj = catalog.find((c) => c.id === selIds[activeSelIdx]) || catalog[0];
+    const live = getLivePrayerRows();
+    const s = getStr();
+
+    if (dotsEl) {
+      dotsEl.innerHTML = selIds.length > 1
+        ? selIds.map((_, idx) => `<span class="${idx === activeSelIdx ? "active" : ""}"></span>`).join("")
+        : "";
+    }
+
+    if (animateSwitch) {
+      mount.classList.add("is-switching");
+      setTimeout(() => mount.classList.remove("is-switching"), 180);
+    }
+
+    if (activeWTab === "adaptive") {
+      const autoShapes = ["tall", "square", "wide"];
+      const shape = activeShapeMode === "auto"
+        ? autoShapes[Math.floor(demoStep / Math.max(1, Math.min(2, selIds.length))) % autoShapes.length]
+        : activeShapeMode;
+
+      shell.className = `mq-phone-widget-shell shape-${shape} ${activeShapeMode === "auto" ? "show-handles" : ""}`;
+      const fwCls = wpPrefs.fontWeight === "bold" ? "fw-bold" : "fw-thin";
+      const logoImg = live.logoSrc ? `<img class="mq-pws-logo ${themeObj.goldRing ? "gold-ring" : ""}" src="${live.logoSrc}" alt="" />` : "";
+
+      if (shape === "wide") {
+        const colsHtml = live.names.map((nm, idx) => {
+          const act = idx === live.nextIdx;
+          const st = act
+            ? `background:${themeObj.pill};color:${themeObj.pillTxt};`
+            : `color:${themeObj.txt};`;
+          return `<div class="mq-pws-hcell" style="${st}"><b>${nm}</b><span>${live.times[idx]}</span></div>`;
+        }).join("");
+
+        mount.innerHTML = `
+          <div class="mq-pw-smart ${fwCls}" style="background:${themeObj.bg};color:${themeObj.txt}">
+            <div class="mq-pws-hdr">
+              <span class="mq-pws-left" style="color:${themeObj.accent}">⚙ ${selIds.length > 1 ? "🎨 " : ""}${live.cd}</span>
+              <span class="mq-pws-city">${live.shortCity}</span>
+              ${logoImg}
+            </div>
+            <div class="mq-pws-hgrid">${colsHtml}</div>
+          </div>`;
+      } else {
+        const rowsHtml = live.names.map((nm, idx) => {
+          const act = idx === live.nextIdx;
+          const st = act
+            ? `background:${themeObj.pill};color:${themeObj.pillTxt};`
+            : `color:${themeObj.txt};`;
+          return `<div class="mq-pws-row" style="${st}"><span>${live.times[idx]}</span><span>${nm}</span></div>`;
+        }).join("");
+
+        mount.innerHTML = `
+          <div class="mq-pw-smart ${fwCls}" style="background:${themeObj.bg};color:${themeObj.txt}">
+            <div class="mq-pws-hdr">
+              <span class="mq-pws-left" style="color:${themeObj.accent}">⚙ ${selIds.length > 1 ? "🎨 " : ""}${live.cd}</span>
+              <span class="mq-pws-city">${shape === "tall" ? "" : live.shortCity}</span>
+              ${logoImg}
+            </div>
+            <div class="mq-pws-rows">${rowsHtml}</div>
+          </div>`;
+      }
+    } else {
+      shell.className = "mq-phone-widget-shell shape-card";
+      const fiveIdx = [0, 2, 3, 4, 5];
+      const nextSlot = fiveIdx.includes(live.nextIdx) ? live.nextIdx : 0;
+      const cellsHtml = fiveIdx.map((idx) => {
+        const act = idx === nextSlot;
+        const st = act
+          ? `background:${themeObj.pill};color:#ffffff;`
+          : `color:${themeObj.txt};`;
+        return `<div class="mq-pwst-cell" style="${st}"><b>${live.names[idx]}</b><span>${live.times[idx]}</span></div>`;
+      }).join("");
+      const navHtml = s.navLabels.map((lbl) => `<span>${lbl}</span>`).join("");
+
+      mount.innerHTML = `
+        <div class="mq-pw-styled ${themeObj.light ? "is-light" : ""}" style="background:${themeObj.bg};color:${themeObj.txt}">
+          <div class="mq-pwst-top">
+            <div class="mq-pwst-loc">
+              <strong>${live.shortCity}</strong>
+              <span>${live.hijri || "ميقات"}</span>
+            </div>
+            <span class="mq-pwst-theme-pill" style="color:${themeObj.accent}">${s.changeThemePill}</span>
+          </div>
+          <div class="mq-pwst-mid">
+            <span style="color:${themeObj.accent}">${live.names[nextSlot]}</span>
+            <span>${live.times[nextSlot]} • ${live.cd}</span>
+          </div>
+          <div class="mq-pwst-bar"><i></i></div>
+          <div class="mq-pwst-grid">${cellsHtml}</div>
+          <div class="mq-pwst-nav">${navHtml}</div>
+        </div>`;
+    }
+  }
+
+  function renderColorsGrid() {
+    const grid = document.getElementById("mqWColorsGrid");
+    const countEl = document.getElementById("mqWColorsCount");
+    if (!grid) return;
+
+    const l = getCurLang();
+    const s = getStr();
+    const catalog = getCatalogForTab(activeWTab);
+    const selected = wpPrefs[activeWTab] || [catalog[0].id];
+
+    grid.className = `mq-wcolors-grid ${activeWTab === "adaptive" ? "" : "cols-2"}`;
+    grid.innerHTML = "";
+
+    catalog.forEach((item) => {
+      const isSel = selected.includes(item.id);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `mq-wchip ${isSel ? "selected" : ""}`;
+      btn.style.background = item.bg;
+      btn.style.color = item.chipTxt;
+      const lbl = item[l] || item.ar;
+      btn.textContent = isSel ? `✓ ${lbl}` : lbl;
+      btn.addEventListener("click", () => {
+        const arr = [...(wpPrefs[activeWTab] || [])];
+        const pos = arr.indexOf(item.id);
+        if (pos >= 0) {
+          if (arr.length > 1) arr.splice(pos, 1);
+        } else {
+          arr.push(item.id);
+        }
+        wpPrefs[activeWTab] = arr;
+        savePrefsLocal();
+        // إظهار اللون المختار للتو فوراً في المعاينة
+        const newIdx = arr.indexOf(item.id);
+        demoStep = newIdx >= 0 ? newIdx : 0;
+        renderColorsGrid();
+        renderLivePhoneWidget(true);
+      });
+      grid.appendChild(btn);
+    });
+
+    if (countEl) {
+      countEl.textContent = selected.length === 1 ? s.countOne : s.countMany(selected.length);
+    }
+  }
+
+  function startWidgetDemoLoop() {
+    if (demoTimer) clearInterval(demoTimer);
+    demoTimer = setInterval(() => {
+      const pane = document.getElementById("paneWidgets");
+      const pageMore = document.getElementById("pageMore");
+      if (!pane || !pane.classList.contains("active") || !pageMore || !pageMore.classList.contains("active") || document.hidden) {
+        return;
+      }
+      const selLen = (wpPrefs[activeWTab] || []).length;
+      if (selLen > 1 || (activeWTab === "adaptive" && activeShapeMode === "auto")) {
+        demoStep++;
+        renderLivePhoneWidget(true);
+      }
+    }, 2600);
+  }
+
+  window.renderWidgetPickerUI = function () {
+    const s = getStr();
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+    set("moreItemWidgetsTitle", s.menuTitle);
+    set("moreItemWidgetsSub", s.menuSub);
+    set("mqWTabAdaptive", s.tabAdaptive);
+    set("mqWTabClassic", s.tabClassic);
+    set("mqWTabSoft", s.tabSoft);
+    set("mqWShapeAuto", s.shapeAuto);
+    set("mqWShapeTall", s.shapeTall);
+    set("mqWShapeSquare", s.shapeSquare);
+    set("mqWShapeWide", s.shapeWide);
+    set("mqWColorsHint", s.colorsHint);
+    set("mqWFontTitle", s.fontTitle);
+    set("mqWFontThin", s.fontThin);
+    set("mqWFontBold", s.fontBold);
+    set("mqWPinSelectedBtn", s.pinBtn);
+    set("mqWSaveOnlyBtn", s.saveOnlyBtn);
+    set("mqWCustomizeBtn", s.customBtn);
+    set("mqWidgetsManualHint", s.hint);
+
+    if (activeWTab === "adaptive") {
+      set("mqWStageTitle", s.adaptiveTitle);
+      set("mqWStageSub", s.adaptiveSub);
+      set("mqWStageBadge", "PRO • 12");
+      set("mqWColorsTitle", s.colorsTitleAdaptive);
+    } else if (activeWTab === "classic") {
+      set("mqWStageTitle", s.classicTitle);
+      set("mqWStageSub", s.classicSub);
+      set("mqWStageBadge", "4 / 4");
+      set("mqWColorsTitle", s.colorsTitleClassic);
+    } else {
+      set("mqWStageTitle", s.softTitle);
+      set("mqWStageSub", s.softSub);
+      set("mqWStageBadge", "4 / 4");
+      set("mqWColorsTitle", s.colorsTitleSoft);
+    }
+
+    document.querySelectorAll("[data-wtab]").forEach((b) => {
+      const act = b.dataset.wtab === activeWTab;
+      b.classList.toggle("active", act);
+      b.setAttribute("aria-selected", act ? "true" : "false");
+    });
+
+    const shapeBar = document.getElementById("mqWShapeBar");
+    if (shapeBar) shapeBar.classList.toggle("hidden", activeWTab !== "adaptive");
+    document.querySelectorAll("[data-wshape]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.wshape === activeShapeMode);
+    });
+
+    const fontWrap = document.getElementById("mqWFontWrap");
+    if (fontWrap) fontWrap.classList.toggle("hidden", activeWTab !== "adaptive");
+    document.querySelectorAll("[data-wfont]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.wfont === wpPrefs.fontWeight);
+    });
+
+    const custBtn = document.getElementById("mqWCustomizeBtn");
+    if (custBtn) custBtn.style.display = activeWTab === "adaptive" ? "" : "none";
+    const secRow = document.getElementById("mqWSecondaryActions");
+    if (secRow) secRow.style.gridTemplateColumns = activeWTab === "adaptive" ? "1fr 1fr" : "1fr";
+
+    if (typeof moreActiveSection !== "undefined" && moreActiveSection === "widgets") {
+      set("moreDetailTitle", s.menuTitle);
+    }
+
+    renderColorsGrid();
+    renderLivePhoneWidget(false);
+    startWidgetDemoLoop();
   };
 
   window.openMiqatWidgetPicker = function (fromHome) {
     window.__mqWidgetsReturnHome = Boolean(fromHome);
+    activeWTab = "adaptive";
+    activeShapeMode = "auto";
+    demoStep = 0;
     if (typeof switchPage === "function") switchPage("more");
     if (typeof openMoreSection === "function") openMoreSection("widgets");
     window.renderWidgetPickerUI();
   };
 
-  async function requestPinMiqatWidget(widgetType) {
-    const t = getStr();
+  async function saveSelectedThemesToNative(tab) {
+    const selected = wpPrefs[tab] || [];
+    try {
+      const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MiqatAdaptiveWidget;
+      if (plugin && typeof plugin.saveWidgetThemes === "function") {
+        await plugin.saveWidgetThemes({
+          widgetType: tab,
+          themesCsv: selected.join(","),
+          fontWeight: wpPrefs.fontWeight || "thin"
+        });
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  async function pinActiveWidget() {
+    const s = getStr();
+    await saveSelectedThemesToNative(activeWTab);
     try {
       const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MiqatAdaptiveWidget;
       if (plugin && typeof plugin.pinWidget === "function") {
-        const res = await plugin.pinWidget({ type: widgetType });
+        const res = await plugin.pinWidget({ type: activeWTab });
         if (res && res.requested) {
-          showNotice(t.toastRequested);
+          showNotice(s.toastRequested);
           return;
         }
       }
     } catch (_) {}
-    showNotice(t.toastManual);
+    showNotice(s.toastManual);
   }
 
-  async function openNativeWidgetCustomizer() {
-    const t = getStr();
-    try {
-      const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MiqatAdaptiveWidget;
-      if (plugin && typeof plugin.openWidgetCustomizer === "function") {
-        const res = await plugin.openWidgetCustomizer({});
-        if (res && res.opened) return;
-      }
-    } catch (_) {}
-    showNotice(t.toastManual);
-  }
-
-  document.querySelectorAll("[data-pin-widget]").forEach((btn) => {
-    btn.addEventListener("click", () => requestPinMiqatWidget(btn.dataset.pinWidget || "adaptive"));
+  document.querySelectorAll("[data-wtab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeWTab = btn.dataset.wtab || "adaptive";
+      demoStep = 0;
+      window.renderWidgetPickerUI();
+    });
   });
 
-  const custBtn = document.getElementById("mqWCustomizeBtn");
-  if (custBtn) custBtn.addEventListener("click", openNativeWidgetCustomizer);
+  document.querySelectorAll("[data-wshape]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeShapeMode = btn.dataset.wshape || "auto";
+      window.renderWidgetPickerUI();
+    });
+  });
 
-  if (typeof applyLanguageUI === "function" && !applyLanguageUI.__mqWpWrapped) {
+  document.querySelectorAll("[data-wfont]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      wpPrefs.fontWeight = btn.dataset.wfont === "bold" ? "bold" : "thin";
+      savePrefsLocal();
+      window.renderWidgetPickerUI();
+    });
+  });
+
+  const pinBtn = document.getElementById("mqWPinSelectedBtn");
+  if (pinBtn) pinBtn.addEventListener("click", pinActiveWidget);
+
+  const saveOnlyBtn = document.getElementById("mqWSaveOnlyBtn");
+  if (saveOnlyBtn) {
+    saveOnlyBtn.addEventListener("click", async () => {
+      await saveSelectedThemesToNative(activeWTab);
+      showNotice(getStr().toastSaved);
+    });
+  }
+
+  const custBtn = document.getElementById("mqWCustomizeBtn");
+  if (custBtn) {
+    custBtn.addEventListener("click", async () => {
+      await saveSelectedThemesToNative("adaptive");
+      try {
+        const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MiqatAdaptiveWidget;
+        if (plugin && typeof plugin.openWidgetCustomizer === "function") {
+          const res = await plugin.openWidgetCustomizer({});
+          if (res && res.opened) return;
+        }
+      } catch (_) {}
+      showNotice(getStr().toastManual);
+    });
+  }
+
+  if (typeof applyLanguageUI === "function" && !applyLanguageUI.__mqWpV2Wrapped) {
     const origApply = applyLanguageUI;
     applyLanguageUI = function () {
       const r = origApply.apply(this, arguments);
       window.renderWidgetPickerUI();
       return r;
     };
-    applyLanguageUI.__mqWpWrapped = true;
+    applyLanguageUI.__mqWpV2Wrapped = true;
   }
 
   window.renderWidgetPickerUI();
