@@ -7862,180 +7862,488 @@ body.theme-blue .drawer-lang-btn.active .lang-code-pill {
   color: var(--primary);
 }
 
-/* ===== 3. مساحة دليل الميزات / تطبيقاتنا / اللوحة اليومية في الصفحة الرئيسية ===== */
+/* ===== 3. مساحة خانة المعلومات / دليل الميزات / تطبيقاتنا / اللوحة اليومية في الصفحة الرئيسية ===== */
 .home-discovery-slot {
   width: 100%;
-  margin: 2px 0;
+  margin: 10px 0 2px;
 }
-.home-disc-carousel {
+
+/* البطاقة التفاعلية بنفس الشكل والأبعاد الدقيقة (1593 / 836) وتكيّف التدرجات مع الثيمات الثلاثة */
+.mq-info-card {
+  --mqi-bg: linear-gradient(155deg, #0d3b2c 0%, #07281d 45%, #041b13 100%);
+  --mqi-bdr: #1c5c46;
+  --mqi-shadow: 0 14px 34px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(118, 232, 194, 0.10);
+  --mqi-head-bg: rgba(8, 43, 31, 0.50);
+  --mqi-div: #194737;
+  --mqi-prog-rtl: linear-gradient(270deg, rgba(110, 231, 192, 0.35) 0%, #6ee7c0 40%, #f3d27d 92%, #fff3c8 100%);
+  --mqi-prog-ltr: linear-gradient(90deg, rgba(110, 231, 192, 0.35) 0%, #6ee7c0 40%, #f3d27d 92%, #fff3c8 100%);
+  --mqi-prog-glow: rgba(243, 210, 125, 0.52);
+  --mqi-gold-bg: linear-gradient(120deg, #f3d274 0%, #ffecae 52%, #e6bc58 100%);
+  --mqi-gold-bdr: rgba(255, 243, 200, 0.92);
+  --mqi-gold-txt: #122119;
+  --mqi-gold-star: #6e4e06;
+  --mqi-counter-bg: rgba(9, 46, 34, 0.84);
+  --mqi-counter-bdr: rgba(110, 231, 192, 0.34);
+  --mqi-counter-txt: #e6f7f0;
+  --mqi-kicker-bg: rgba(110, 231, 192, 0.12);
+  --mqi-kicker-bdr: rgba(110, 231, 192, 0.28);
+  --mqi-kicker-txt: #7ee8c7;
+  --mqi-title: #f4fbf8;
+  --mqi-desc: #b3d4c7;
+  --mqi-cta-bg: rgba(5, 29, 21, 0.62);
+  --mqi-cta-bdr: rgba(232, 201, 110, 0.78);
+  --mqi-cta-txt: #f6dc8d;
+  --mqi-cta-hover: rgba(243, 210, 125, 0.16);
+  --mqi-sym-bg: linear-gradient(145deg, rgba(243, 205, 112, 0.14), rgba(58, 210, 160, 0.12));
+  --mqi-sym-bdr: rgba(130, 224, 192, 0.30);
+  --mqi-sym-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 6px 16px rgba(0, 0, 0, 0.22);
+  --mqi-arrow-bg: rgba(7, 36, 26, 0.86);
+  --mqi-arrow-bdr: rgba(110, 231, 192, 0.40);
+  --mqi-arrow-txt: #e2f7ef;
+  --mqi-arrow-hover: rgba(16, 66, 48, 0.96);
+  --mqi-accent-1: #7ee8c7;
+  --mqi-accent-2: #f3d27d;
+  --mqi-accent-3: #e2f5ee;
+  --mqi-accent-3-soft: rgba(226, 245, 238, 0.38);
+  --mqi-badge-dot-bdr: #07281d;
+  --mqi-glow-1: radial-gradient(circle at 18% 82%, rgba(58, 210, 160, 0.16), transparent 48%), radial-gradient(circle at 86% 14%, rgba(242, 204, 111, 0.11), transparent 44%);
+  --mqi-glow-2: radial-gradient(circle at 20% 25%, rgba(243, 210, 125, 0.14), transparent 50%), radial-gradient(circle at 80% 80%, rgba(74, 222, 168, 0.13), transparent 48%);
+  --mqi-glow-3: radial-gradient(circle at 82% 20%, rgba(110, 231, 192, 0.15), transparent 50%), radial-gradient(circle at 18% 82%, rgba(243, 210, 125, 0.11), transparent 48%);
+  --mqi-glow-4: radial-gradient(circle at 18% 50%, rgba(74, 222, 168, 0.16), transparent 50%), radial-gradient(circle at 85% 20%, rgba(243, 210, 125, 0.10), transparent 45%);
+  --mqi-glow-5: radial-gradient(circle at 75% 75%, rgba(243, 210, 125, 0.13), transparent 48%), radial-gradient(circle at 22% 22%, rgba(110, 231, 192, 0.14), transparent 48%);
+  --mqi-glow-6: radial-gradient(circle at 50% 0%, rgba(110, 231, 192, 0.15), transparent 55%), radial-gradient(circle at 20% 90%, rgba(243, 210, 125, 0.12), transparent 46%);
+
+  position: relative;
   width: 100%;
+  aspect-ratio: 1593 / 836;
+  container-type: inline-size;
   border-radius: 16px;
-  background: var(--card);
-  border: 1px solid var(--divider);
-  padding: 11px 8px 10px;
+  border-radius: 4.1cqi;
+  border: 1.5px solid var(--mqi-bdr);
+  background: var(--mqi-bg);
+  box-shadow: var(--mqi-shadow);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  position: relative;
-  overflow: hidden;
-  touch-action: pan-y;
+  outline: none;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
-.home-disc-head {
+
+/* الثيم الليلي (الكحلي الداكن): الألوان الكحلية الأصلية 100% من 11111z.html */
+body.theme-slate .mq-info-card {
+  --mqi-bg: linear-gradient(155deg, #142736 0%, #0d1f2e 45%, #0a1a27 100%);
+  --mqi-bdr: #20465d;
+  --mqi-shadow: 0 14px 34px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(130, 229, 210, 0.08);
+  --mqi-head-bg: rgba(16, 36, 52, 0.45);
+  --mqi-div: #213846;
+  --mqi-prog-rtl: linear-gradient(270deg, rgba(130, 229, 210, 0.35) 0%, #82e5d2 40%, #f3d27d 92%, #fff3c8 100%);
+  --mqi-prog-ltr: linear-gradient(90deg, rgba(130, 229, 210, 0.35) 0%, #82e5d2 40%, #f3d27d 92%, #fff3c8 100%);
+  --mqi-prog-glow: rgba(243, 210, 125, 0.55);
+  --mqi-gold-bg: linear-gradient(120deg, #f3d274 0%, #ffecae 52%, #e6bc58 100%);
+  --mqi-gold-bdr: rgba(255, 243, 200, 0.92);
+  --mqi-gold-txt: #1c2430;
+  --mqi-gold-star: #6e4e06;
+  --mqi-counter-bg: rgba(16, 42, 64, 0.8);
+  --mqi-counter-bdr: rgba(119, 197, 206, 0.34);
+  --mqi-counter-txt: #e6f4f8;
+  --mqi-kicker-bg: rgba(130, 229, 210, 0.12);
+  --mqi-kicker-bdr: rgba(130, 229, 210, 0.28);
+  --mqi-kicker-txt: #82e5d2;
+  --mqi-title: #f4f9fc;
+  --mqi-desc: #b7ccd8;
+  --mqi-cta-bg: rgba(6, 23, 38, 0.55);
+  --mqi-cta-bdr: rgba(232, 201, 110, 0.8);
+  --mqi-cta-txt: #f6dc8d;
+  --mqi-cta-hover: rgba(243, 210, 125, 0.16);
+  --mqi-sym-bg: linear-gradient(145deg, rgba(243, 205, 112, 0.14), rgba(57, 203, 190, 0.12));
+  --mqi-sym-bdr: rgba(157, 212, 207, 0.3);
+  --mqi-sym-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 16px rgba(0, 0, 0, 0.22);
+  --mqi-arrow-bg: rgba(11, 32, 50, 0.86);
+  --mqi-arrow-bdr: rgba(119, 197, 206, 0.42);
+  --mqi-arrow-txt: #dff3f7;
+  --mqi-arrow-hover: rgba(24, 58, 82, 0.96);
+  --mqi-accent-1: #82e5d2;
+  --mqi-accent-2: #f3d27d;
+  --mqi-accent-3: #dcebf4;
+  --mqi-accent-3-soft: rgba(220, 235, 244, 0.38);
+  --mqi-badge-dot-bdr: #102537;
+  --mqi-glow-1: radial-gradient(circle at 18% 82%, rgba(58, 210, 183, 0.14), transparent 48%), radial-gradient(circle at 86% 14%, rgba(242, 204, 111, 0.11), transparent 44%);
+  --mqi-glow-2: radial-gradient(circle at 20% 25%, rgba(243, 210, 125, 0.14), transparent 50%), radial-gradient(circle at 80% 80%, rgba(104, 207, 199, 0.12), transparent 48%);
+  --mqi-glow-3: radial-gradient(circle at 82% 20%, rgba(130, 229, 210, 0.15), transparent 50%), radial-gradient(circle at 18% 82%, rgba(243, 210, 125, 0.11), transparent 48%);
+  --mqi-glow-4: radial-gradient(circle at 18% 50%, rgba(104, 207, 199, 0.16), transparent 50%), radial-gradient(circle at 85% 20%, rgba(243, 210, 125, 0.10), transparent 45%);
+  --mqi-glow-5: radial-gradient(circle at 75% 75%, rgba(243, 210, 125, 0.13), transparent 48%), radial-gradient(circle at 22% 22%, rgba(130, 229, 210, 0.13), transparent 48%);
+  --mqi-glow-6: radial-gradient(circle at 50% 0%, rgba(130, 229, 210, 0.15), transparent 55%), radial-gradient(circle at 20% 90%, rgba(243, 210, 125, 0.12), transparent 46%);
+}
+
+/* الثيم الأزرق السماوي الفاتح: نفس التدرجات والتوهجات الناعمة بتناغم كامل مع السماوي الفاتح */
+body.theme-blue .mq-info-card {
+  --mqi-bg: linear-gradient(155deg, #ffffff 0%, #eef7fd 46%, #dfeef9 100%);
+  --mqi-bdr: #a7cfe8;
+  --mqi-shadow: 0 12px 28px rgba(26, 82, 118, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --mqi-head-bg: rgba(212, 234, 249, 0.54);
+  --mqi-div: #c5dff0;
+  --mqi-prog-rtl: linear-gradient(270deg, rgba(41, 128, 185, 0.30) 0%, #2980b9 42%, #d4a024 90%, #f3d274 100%);
+  --mqi-prog-ltr: linear-gradient(90deg, rgba(41, 128, 185, 0.30) 0%, #2980b9 42%, #d4a024 90%, #f3d274 100%);
+  --mqi-prog-glow: rgba(41, 128, 185, 0.38);
+  --mqi-gold-bg: linear-gradient(120deg, #f3d274 0%, #ffecae 52%, #e6bc58 100%);
+  --mqi-gold-bdr: rgba(196, 148, 32, 0.56);
+  --mqi-gold-txt: #1c2430;
+  --mqi-gold-star: #6e4e06;
+  --mqi-counter-bg: rgba(255, 255, 255, 0.88);
+  --mqi-counter-bdr: rgba(26, 82, 118, 0.25);
+  --mqi-counter-txt: #1a5276;
+  --mqi-kicker-bg: rgba(41, 128, 185, 0.11);
+  --mqi-kicker-bdr: rgba(41, 128, 185, 0.28);
+  --mqi-kicker-txt: #1a5276;
+  --mqi-title: #122a3e;
+  --mqi-desc: #47667d;
+  --mqi-cta-bg: rgba(26, 82, 118, 0.08);
+  --mqi-cta-bdr: rgba(26, 82, 118, 0.42);
+  --mqi-cta-txt: #1a5276;
+  --mqi-cta-hover: rgba(41, 128, 185, 0.16);
+  --mqi-sym-bg: linear-gradient(145deg, rgba(243, 205, 112, 0.20), rgba(41, 128, 185, 0.13));
+  --mqi-sym-bdr: rgba(26, 82, 118, 0.22);
+  --mqi-sym-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 6px 14px rgba(26, 82, 118, 0.10);
+  --mqi-arrow-bg: rgba(255, 255, 255, 0.90);
+  --mqi-arrow-bdr: rgba(26, 82, 118, 0.30);
+  --mqi-arrow-txt: #1a5276;
+  --mqi-arrow-hover: rgba(235, 246, 253, 0.98);
+  --mqi-accent-1: #1f76ad;
+  --mqi-accent-2: #c48e1a;
+  --mqi-accent-3: #163d5c;
+  --mqi-accent-3-soft: rgba(22, 61, 92, 0.30);
+  --mqi-badge-dot-bdr: #f0f8fe;
+  --mqi-glow-1: radial-gradient(circle at 18% 82%, rgba(41, 128, 185, 0.12), transparent 48%), radial-gradient(circle at 86% 14%, rgba(242, 204, 111, 0.16), transparent 46%);
+  --mqi-glow-2: radial-gradient(circle at 20% 25%, rgba(243, 210, 125, 0.18), transparent 50%), radial-gradient(circle at 80% 80%, rgba(41, 128, 185, 0.11), transparent 48%);
+  --mqi-glow-3: radial-gradient(circle at 82% 20%, rgba(41, 128, 185, 0.12), transparent 50%), radial-gradient(circle at 18% 82%, rgba(243, 210, 125, 0.16), transparent 48%);
+  --mqi-glow-4: radial-gradient(circle at 18% 50%, rgba(41, 128, 185, 0.13), transparent 50%), radial-gradient(circle at 85% 20%, rgba(243, 210, 125, 0.15), transparent 45%);
+  --mqi-glow-5: radial-gradient(circle at 75% 75%, rgba(243, 210, 125, 0.17), transparent 48%), radial-gradient(circle at 22% 22%, rgba(41, 128, 185, 0.12), transparent 48%);
+  --mqi-glow-6: radial-gradient(circle at 50% 0%, rgba(41, 128, 185, 0.12), transparent 55%), radial-gradient(circle at 20% 90%, rgba(243, 210, 125, 0.16), transparent 46%);
+}
+
+.mq-info-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 6px;
-  gap: 8px;
+  padding: 3.1cqi 4cqi;
+  flex-shrink: 0;
+  gap: 2.5cqi;
+  background: var(--mqi-head-bg);
 }
-.home-disc-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--primary);
-  background: var(--primary-soft);
-  border: 1px solid var(--divider);
-  border-radius: 999px;
-  padding: 3px 10px;
-  line-height: 1.3;
-}
-.home-disc-counter {
-  font-size: 0.7rem;
-  color: var(--mut);
-  font-variant-numeric: tabular-nums;
-}
-.home-disc-stage {
-  display: flex;
+
+.mq-info-gold-badge {
+  display: inline-flex;
   align-items: center;
-  gap: 5px;
-  min-height: 126px;
-  direction: ltr;
+  gap: 1.5cqi;
+  padding: 1.1cqi 3.6cqi;
+  border-radius: 999px;
+  background: var(--mqi-gold-bg);
+  border: 1px solid var(--mqi-gold-bdr);
+  color: var(--mqi-gold-txt);
+  font-size: clamp(11px, 3.15cqi, 15px);
+  font-weight: 800;
+  line-height: 1.3;
+  box-shadow: 0 4px 16px rgba(242, 199, 91, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
 }
-.home-disc-arrow {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid var(--divider);
-  background: var(--soft);
-  color: var(--primary);
+
+.mq-info-gold-badge .mq-star {
+  font-size: 0.9em;
+  color: var(--mqi-gold-star);
+}
+
+.mq-info-counter {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  cursor: pointer;
-  padding: 0;
-  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
-}
-.home-disc-arrow:active {
-  transform: scale(0.9);
-  background: var(--primary-soft);
-  border-color: var(--primary);
-}
-.home-disc-slide {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 2px 4px;
-  animation: homeDiscFade 0.24s ease;
-}
-html[dir="rtl"] .home-disc-slide {
-  direction: rtl;
-  text-align: right;
-}
-html[dir="ltr"] .home-disc-slide {
+  min-width: 11.2cqi;
+  padding: 1cqi 2.6cqi;
+  border-radius: 999px;
+  background: var(--mqi-counter-bg);
+  border: 1px solid var(--mqi-counter-bdr);
+  color: var(--mqi-counter-txt);
+  font-size: clamp(11px, 2.9cqi, 14px);
+  font-weight: 700;
+  line-height: 1.25;
   direction: ltr;
-  text-align: left;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-@keyframes homeDiscFade {
-  from { opacity: 0.35; transform: translateY(3px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.home-disc-icon-wrap {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  background: var(--primary-soft);
-  border: 1px solid var(--divider);
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+.mq-info-divider {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: var(--mqi-div);
   flex-shrink: 0;
+  overflow: visible;
+}
+
+.mq-info-progress {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: auto;
+  width: 100%;
+  transform-origin: right center;
+  transform: scaleX(0);
+  background: var(--mqi-prog-rtl);
+  box-shadow: 0 0 8px var(--mqi-prog-glow);
+  border-radius: 2px 0 0 2px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mq-info-progress.dir-ltr {
+  left: 0;
+  right: auto;
+  transform-origin: left center;
+  background: var(--mqi-prog-ltr);
+  border-radius: 0 2px 2px 0;
+}
+
+.mq-info-deck {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
   overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
 }
-.home-disc-icon-wrap svg {
-  width: 23px;
-  height: 23px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+
+.mq-info-deck.dragging {
+  cursor: grabbing;
 }
-.home-disc-icon-wrap img {
+
+.mq-info-track {
+  position: relative;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
-.home-disc-text {
+
+.mq-info-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  direction: rtl;
+  padding-block: 0;
+  padding-inline: clamp(34px, 7.6cqi, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqi;
+  overflow: hidden;
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 0;
+}
+
+html[dir="ltr"] .mq-info-slide {
+  direction: ltr;
+}
+
+.mq-info-slide.active {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.mq-info-slide.animating {
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+}
+
+.mq-info-slide.dragging-preview {
+  opacity: 1;
+  z-index: 1;
+}
+
+.mq-info-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--mq-slide-glow, var(--mqi-glow-1));
+}
+
+.mq-info-slide[data-mqi-theme="1"] { --mq-slide-glow: var(--mqi-glow-1); }
+.mq-info-slide[data-mqi-theme="2"] { --mq-slide-glow: var(--mqi-glow-2); }
+.mq-info-slide[data-mqi-theme="3"] { --mq-slide-glow: var(--mqi-glow-3); }
+.mq-info-slide[data-mqi-theme="4"] { --mq-slide-glow: var(--mqi-glow-4); }
+.mq-info-slide[data-mqi-theme="5"] { --mq-slide-glow: var(--mqi-glow-5); }
+.mq-info-slide[data-mqi-theme="6"] { --mq-slide-glow: var(--mqi-glow-6); }
+
+.mq-info-copy {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: flex-start;
+  gap: 1.5cqi;
 }
-.home-disc-title {
-  font-size: 0.9rem;
+
+.mq-info-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6cqi 2.2cqi;
+  border-radius: 999px;
+  background: var(--mqi-kicker-bg);
+  border: 1px solid var(--mqi-kicker-bdr);
+  color: var(--mqi-kicker-txt);
+  font-size: clamp(9.5px, 2.3cqi, 11.5px);
   font-weight: 700;
-  color: var(--txt);
   line-height: 1.3;
 }
-.home-disc-desc {
-  font-size: 0.74rem;
-  color: var(--mut);
-  line-height: 1.48;
+
+.mq-info-copy h2 {
+  margin: 0;
+  font-size: clamp(14px, 4.1cqi, 20px);
+  font-weight: 800;
+  line-height: 1.28;
+  color: var(--mqi-title);
+}
+
+.mq-info-copy p {
+  margin: 0;
+  font-size: clamp(10.5px, 2.65cqi, 13px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--mqi-desc);
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.home-disc-actions {
-  margin-top: 3px;
-  display: flex;
+
+.mq-info-cta {
+  margin-top: 0.6cqi;
+  display: inline-flex;
   align-items: center;
-}
-.home-disc-cta {
-  padding: 5px 12px;
+  gap: 1.2cqi;
+  padding: 0.95cqi 3cqi;
   border-radius: 999px;
-  border: 1px solid var(--primary);
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-size: 0.72rem;
+  border: 1px solid var(--mqi-cta-bdr);
+  background: var(--mqi-cta-bg);
+  color: var(--mqi-cta-txt);
+  font-family: inherit;
+  font-size: clamp(10px, 2.45cqi, 12px);
   font-weight: 700;
   cursor: pointer;
-  line-height: 1.3;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
-.home-disc-cta:active {
-  transform: scale(0.96);
+
+.mq-info-cta:hover,
+.mq-info-cta:active {
+  background: var(--mqi-cta-hover);
+  transform: translateY(-1px);
 }
-.home-disc-dots {
+
+.mq-info-cta svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+}
+
+html[dir="ltr"] .mq-info-cta svg {
+  transform: scaleX(-1);
+}
+
+.mq-info-symbol {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 17.5cqi;
+  aspect-ratio: 1;
+  border-radius: 3.6cqi;
+  background: var(--mqi-sym-bg);
+  border: 1px solid var(--mqi-sym-bdr);
+  box-shadow: var(--mqi-sym-shadow);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding-top: 2px;
+  overflow: hidden;
 }
-.home-disc-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--divider);
-  transition: width 0.2s ease, background 0.2s ease;
+
+.mq-info-symbol svg {
+  width: 58%;
+  height: 58%;
+}
+
+.mq-info-symbol img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* الحفاظ على وضوح خطوط الأيقونات والأزرار داخل البطاقة حتى عند تفعيل الخط الرقيق */
+body.fw-thin .mq-info-card .mq-info-gold-badge { font-weight: 800 !important; }
+body.fw-thin .mq-info-card .mq-info-copy h2 { font-weight: 800 !important; }
+body.fw-thin .mq-info-card .mq-info-cta { font-weight: 700 !important; }
+body.fw-thin .mq-info-symbol svg .mqi-sw-3 { stroke-width: 3 !important; }
+body.fw-thin .mq-info-symbol svg .mqi-sw-28 { stroke-width: 2.8 !important; }
+body.fw-thin .mq-info-symbol svg .mqi-sw-26 { stroke-width: 2.6 !important; }
+body.fw-thin .mq-info-symbol svg .mqi-sw-24 { stroke-width: 2.4 !important; }
+body.fw-thin .mq-info-symbol svg .mqi-sw-2 { stroke-width: 2 !important; }
+body.fw-thin .mq-info-symbol svg .mqi-sw-18 { stroke-width: 1.8 !important; }
+body.fw-thin .mq-info-arrow svg,
+body.fw-thin .mq-info-cta svg { stroke-width: 2.4 !important; }
+
+.mq-info-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: clamp(24px, 5.2cqi, 30px);
+  height: clamp(24px, 5.2cqi, 30px);
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--mqi-arrow-bdr);
+  background: var(--mqi-arrow-bg);
+  color: var(--mqi-arrow-txt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
-.home-disc-dot.active {
-  width: 18px;
-  background: var(--primary);
+
+.mq-info-arrow:hover,
+.mq-info-arrow:active {
+  background: var(--mqi-arrow-hover);
+  border-color: rgba(243, 210, 125, 0.72);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.mq-info-arrow svg {
+  width: 52%;
+  height: 52%;
+  display: block;
+}
+
+.mq-arrow-prev { right: clamp(2px, 0.8cqi, 5px); }
+.mq-arrow-next { left: clamp(2px, 0.8cqi, 5px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-info-slide.animating,
+  .mq-info-arrow,
+  .mq-info-cta {
+    transition: none;
+  }
 }
 
 /* اللوحة اليومية السريعة (تظهر بعد 7 أيام إذا لم تُضف تطبيقات بعد) */
@@ -8351,35 +8659,31 @@ html[dir="ltr"] .home-disc-slide {
 
     <!-- المساحة التفاعلية بالصفحة الرئيسية: دليل ميزات التطبيق (7 أيام) ثم تطبيقاتنا أو اللوحة اليومية الذكية -->
     <div class="home-discovery-slot" id="homeDiscoverySlot">
-      <div class="home-disc-carousel" id="homeDiscCarousel" role="region" aria-label="ميزات تطبيق ميقات">
-        <div class="home-disc-head">
-          <span class="home-disc-badge" id="homeDiscBadge">✨ اكتشف ميزات ميقات</span>
-          <span class="home-disc-counter" id="homeDiscCounter" dir="ltr">1 / 6</span>
-        </div>
-
-        <div class="home-disc-stage" id="homeDiscStage">
-          <button type="button" class="home-disc-arrow home-disc-arrow-left" id="homeDiscLeftBtn" aria-label="السابق / التالي">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-
-          <div class="home-disc-slide" id="homeDiscSlide">
-            <div class="home-disc-icon-wrap" id="homeDiscIcon"></div>
-            <div class="home-disc-text">
-              <div class="home-disc-title" id="homeDiscTitle"></div>
-              <div class="home-disc-desc" id="homeDiscDesc"></div>
-              <div class="home-disc-actions">
-                <button type="button" class="home-disc-cta" id="homeDiscCtaBtn"></button>
-              </div>
-            </div>
+      <section class="mq-info-card" id="homeDiscCarousel" tabindex="0" role="region" aria-label="استعراض ميزات تطبيق ميقات">
+        <header class="mq-info-header">
+          <div class="mq-info-gold-badge">
+            <span class="mq-star" aria-hidden="true">✦</span>
+            <span id="homeDiscBadgeText">اكتشف ميزات تطبيق ميقات</span>
+            <span class="mq-star" aria-hidden="true">✦</span>
           </div>
+          <div class="mq-info-counter" id="homeDiscCounter" aria-live="polite">1 / 6</div>
+        </header>
 
-          <button type="button" class="home-disc-arrow home-disc-arrow-right" id="homeDiscRightBtn" aria-label="التالي / السابق">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
+        <div class="mq-info-divider" aria-hidden="true">
+          <div class="mq-info-progress" id="homeDiscProgress"></div>
         </div>
 
-        <div class="home-disc-dots" id="homeDiscDots" aria-hidden="true"></div>
-      </div>
+        <div class="mq-info-deck" id="homeDiscViewport">
+          <div class="mq-info-track" id="homeDiscTrack"></div>
+
+          <button type="button" class="mq-info-arrow mq-arrow-prev" id="homeDiscPrevBtn" aria-label="البطاقة السابقة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <button type="button" class="mq-info-arrow mq-arrow-next" id="homeDiscNextBtn" aria-label="البطاقة التالية">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+        </div>
+      </section>
 
       <div class="home-smart-hub" id="homeSmartHub" style="display:none">
         <div class="home-mini-prayers" id="homeMiniPrayers"></div>
@@ -18138,7 +18442,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     });
   });
 
-  // ===== 3) الصفحة الرئيسية: دليل الميزات (7 أيام) + السهمان + السحب + التحوّل المشروط =====
+  // ===== 3) الصفحة الرئيسية: خانة المعلومات (الشكل والحركة الكاملة + 7 أيام + تطبيقاتنا + اللوحة اليومية) =====
   let installTs = Date.now();
   try {
     const rawTs = Number(localStorage.getItem(INSTALL_TS_KEY) || 0);
@@ -18151,52 +18455,82 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 
   const GUIDE_SLIDES = [
     {
-      icon: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></svg>',
-      ar: { title: "الويجت الذكي على شاشتك", desc: "أضف ويجت «ميقات كلاسيكي» أو «لمسة ناعمة» لشاشتك الرئيسية لمتابعة الصلاة القادمة بلمحة واحدة وتخصيص ألوانه وخطوطه.", cta: "استكشف الويجت" },
-      fr: { title: "Widget intelligent d'accueil", desc: "Ajoutez le widget Miqat Classique ou Doux sur votre écran d'accueil avec thèmes et polices personnalisables.", cta: "Voir le widget" },
-      en: { title: "Smart Home-Screen Widgets", desc: "Add Miqat Classic or Soft widgets to your home screen to track the next prayer at a glance with custom themes.", cta: "Explore Widget" },
+      theme: "1",
+      icon: '<svg viewBox="0 0 64 64" fill="none"><rect class="mqi-sw-3" x="9" y="9" width="20" height="20" rx="5" stroke="var(--mqi-accent-1)" stroke-width="3"/><rect class="mqi-sw-3" x="35" y="9" width="20" height="20" rx="5" stroke="var(--mqi-accent-2)" stroke-width="3"/><rect class="mqi-sw-3" x="9" y="35" width="20" height="20" rx="5" stroke="var(--mqi-accent-3)" stroke-width="3"/><path class="mqi-sw-3" d="M45 36v18M36 45h18" stroke="var(--mqi-accent-2)" stroke-width="3" stroke-linecap="round"/></svg>',
+      ar: { kicker: "واجهة ذكية وسهلة", title: "الويجت الذي على شاشتك", desc: "تابع الصلاة القادمة ومواقيت الصلاة مباشرة من شاشتك الرئيسية، بلمحة واحدة.", cta: "استكشف الويجت" },
+      fr: { kicker: "Interface intelligente", title: "Le widget sur votre écran", desc: "Suivez la prochaine prière et les horaires directement depuis votre écran d'accueil, en un clin d'œil.", cta: "Explorer le widget" },
+      en: { kicker: "Smart & Easy UI", title: "Widget on Your Screen", desc: "Track the next prayer and daily times right from your home screen at a single glance.", cta: "Explore Widget" },
       action: () => { if (typeof switchPage === "function") switchPage("more"); }
     },
     {
-      icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
-      ar: { title: "اتجاه القبلة والأذكار والسبحة", desc: "حدّد اتجاه الكعبة بدقة عبر بوصلة القبلة، وتصفّح أذكار الصباح والمساء وبعد الصلاة مع السبحة الإلكترونية.", cta: "جرّب القبلة الآن" },
-      fr: { title: "Qibla, Adhkar & Tasbih", desc: "Trouvez la direction exacte de la Qibla, récitez les invocations du matin et du soir et utilisez le Tasbih numérique.", cta: "Ouvrir la Qibla" },
-      en: { title: "Qibla, Adhkar & Tasbih", desc: "Find the exact Qibla direction with the compass, read daily Adhkar, and count effortlessly with digital Tasbih.", cta: "Open Qibla" },
-      action: () => { if (typeof switchPage === "function") switchPage("adhkar"); if (typeof switchP3Tab === "function") switchP3Tab("qibla"); }
-    },
-    {
-      icon: '<svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7l-3 7h6l-3-7z"/><path d="M17 7l-3 7h6l-3-7z"/></svg>',
-      ar: { title: "حاسبة الزكاة بعملة ونصاب بلدك", desc: "تُضبط تلقائياً بعملة بلدك وسعر الذهب والنصاب المعتمد، مع تحديث موسمي تلقائي وإمكانية التعديل اليدوي بحرية.", cta: "افتح حاسبة الزكاة" },
-      fr: { title: "Calculateur de Zakat local", desc: "Adapté automatiquement à la devise et au Nisab de votre pays, avec mise à jour périodique et édition libre.", cta: "Calculer la Zakat" },
-      en: { title: "Local Zakat Calculator", desc: "Automatically uses your country's currency, 24K gold price, and Nisab with periodic updates and manual editing.", cta: "Open Calculator" },
-      action: () => { if (typeof switchPage === "function") switchPage("more"); if (typeof openMoreSection === "function") openMoreSection("zakat"); }
-    },
-    {
-      icon: '<svg viewBox="0 0 24 24"><path d="M2 4h7a4 4 0 0 1 3 1.4A4 4 0 0 1 15 4h7v15h-7a3 3 0 0 0-3 2 3 3 0 0 0-3-2H2V4z"/><line x1="12" y1="5.4" x2="12" y2="21"/></svg>',
-      ar: { title: "المصحف الشريف دون إنترنت", desc: "اقرأ القرآن الكريم كاملاً أوفلاين، استمع لأشهر القراء، واحفظ موضع توقفك تلقائياً بخطوط وخلفيات مريحة للعين.", cta: "افتح المصحف" },
-      fr: { title: "Saint Coran hors ligne", desc: "Lisez le Coran complet sans connexion, écoutez des récitateurs célèbres et reprenez votre lecture automatiquement.", cta: "Lire le Coran" },
-      en: { title: "Offline Holy Quran & Audio", desc: "Read the full Quran offline, listen to renowned reciters, and save your reading spot with comfortable themes.", cta: "Open Quran" },
-      action: () => { if (typeof switchPage === "function") switchPage("quran"); }
-    },
-    {
-      icon: '<svg viewBox="0 0 24 24"><path d="M12 3c-2.5 2.5-5 4.5-5 8h10c0-3.5-2.5-5.5-5-8z"/><path d="M5 11v9h14v-9"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg>',
-      ar: { title: "مواقيت دقيقة وأذان في الوقت الفعلي", desc: "تحديد تلقائي لبلدك ومدينتك عبر GPS مع هيئة الحساب الرسمية لبلدك وتنبيهات أذان متعددة قابلة للتخصيص.", cta: "مواقيت الصلاة" },
-      fr: { title: "Horaires précis & Adhan", desc: "Détection GPS de votre ville avec la méthode officielle de votre pays et alertes d'Adhan personnalisables.", cta: "Voir les horaires" },
-      en: { title: "Accurate Prayer Times & Adhan", desc: "Auto GPS detection with your country's official calculation method and customizable real-time Adhan alerts.", cta: "Prayer Times" },
+      theme: "2",
+      icon: '<svg viewBox="0 0 64 64" fill="none"><path class="mqi-sw-3" d="M30 8 34.8 22.2 49 27 34.8 31.8 30 46 25.2 31.8 11 27 25.2 22.2 30 8Z" stroke="var(--mqi-accent-2)" stroke-width="3" stroke-linejoin="round"/><path class="mqi-sw-26" d="M46 40 48.5 46.5 55 49 48.5 51.5 46 58 43.5 51.5 37 49 43.5 46.5 46 40Z" stroke="var(--mqi-accent-1)" stroke-width="2.6" stroke-linejoin="round"/></svg>',
+      ar: { kicker: "مواقيت الصلاة", title: "صلاتك في وقتها", desc: "تعرّف على مواقيت الفجر والظهر والعصر والمغرب والعشاء، واعرف الصلاة القادمة بسهولة.", cta: "اكتشف المواقيت" },
+      fr: { kicker: "Horaires de prière", title: "Votre prière à l'heure", desc: "Consultez les horaires de Fajr, Dhuhr, Asr, Maghrib et Isha et suivez la prochaine prière facilement.", cta: "Voir les horaires" },
+      en: { kicker: "Prayer Times", title: "Your Prayer on Time", desc: "Check Fajr, Dhuhr, Asr, Maghrib, and Isha timings and follow the next prayer effortlessly.", cta: "View Timings" },
       action: () => { if (typeof switchPage === "function") switchPage("prayers"); }
     },
     {
-      icon: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-      ar: { title: "التقويم الهجري، المناسبات والختمة", desc: "تابع التاريخ الهجري والمناسبات الدينية القادمة وخطط لختمة القرآن وأسماء الله الحسنى من مكان واحد.", cta: "المزيد والأدوات" },
-      fr: { title: "Calendrier Hégirien & Khatmah", desc: "Suivez les fêtes islamiques, le calendrier hégirien, votre suivi de Khatmah et les 99 Noms d'Allah.", cta: "Voir les outils" },
-      en: { title: "Hijri Calendar, Events & Khatmah", desc: "Track upcoming Islamic occasions, Hijri calendar, daily Quran Khatmah planner, and the 99 Names of Allah.", cta: "Explore Tools" },
-      action: () => { if (typeof switchPage === "function") switchPage("more"); if (typeof openMoreSection === "function") openMoreSection("events"); }
+      theme: "3",
+      icon: '<svg viewBox="0 0 64 64" fill="none"><path class="mqi-sw-3" d="M32 18c-5.5-3.5-13-4.5-20-3v32c7-1.5 14.5-.5 20 3 5.5-3.5 13-4.5 20-3V15c-7-1.5-14.5-.5-20 3Z" stroke="var(--mqi-accent-2)" stroke-width="3" stroke-linejoin="round"/><path class="mqi-sw-3" d="M32 18v32" stroke="var(--mqi-accent-1)" stroke-width="3" stroke-linecap="round"/><path class="mqi-sw-24" d="M18 25c3.5-.4 7 0 10 1.4M18 33c3.5-.4 7 0 10 1.4M46 25c-3.5-.4-7 0-10 1.4M46 33c-3.5-.4-7 0-10 1.4" stroke="var(--mqi-accent-3)" stroke-width="2.4" stroke-linecap="round"/></svg>',
+      ar: { kicker: "المصحف الشريف", title: "القرآن الكريم بين يديك", desc: "تصفّح سور القرآن الكريم وآياته ضمن تجربة قراءة هادئة ومريحة.", cta: "افتح المصحف" },
+      fr: { kicker: "Saint Coran", title: "Le Coran à portée de main", desc: "Parcourez les sourates et versets du Saint Coran dans une lecture calme et apaisante.", cta: "Ouvrir le Coran" },
+      en: { kicker: "Holy Quran", title: "The Quran in Your Hands", desc: "Browse surahs and verses of the Holy Quran with a calm, comfortable offline reading experience.", cta: "Open Quran" },
+      action: () => { if (typeof switchPage === "function") switchPage("quran"); }
+    },
+    {
+      theme: "4",
+      icon: '<svg viewBox="0 0 64 64" fill="none"><circle class="mqi-sw-3" cx="32" cy="32" r="22" stroke="var(--mqi-accent-1)" stroke-width="3"/><circle class="mqi-sw-18" cx="32" cy="32" r="15.5" stroke="var(--mqi-accent-3-soft)" stroke-width="1.8" stroke-dasharray="3 4"/><path class="mqi-sw-3" d="M40 24 35.5 35.5 24 40l4.5-11.5L40 24Z" stroke="var(--mqi-accent-2)" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="2.2" fill="var(--mqi-accent-2)"/></svg>',
+      ar: { kicker: "الأذكار والقبلة", title: "طمأنينة ترافق يومك", desc: "تصفّح أذكارك اليومية واستعن ببوصلة القبلة لمعرفة اتجاه الصلاة.", cta: "اكتشف المزيد" },
+      fr: { kicker: "Adhkar & Qibla", title: "La sérénité chaque jour", desc: "Récitez vos invocations quotidiennes et utilisez la boussole Qibla pour trouver la direction.", cta: "Découvrir" },
+      en: { kicker: "Adhkar & Qibla", title: "Peace Throughout Your Day", desc: "Read your daily Adhkar and use the Qibla compass to find the exact prayer direction.", cta: "Explore More" },
+      action: () => { if (typeof switchPage === "function") switchPage("adhkar"); if (typeof switchP3Tab === "function") switchP3Tab("qibla"); }
+    },
+    {
+      theme: "5",
+      icon: '<svg viewBox="0 0 64 64" fill="none"><path class="mqi-sw-3" d="M32 13v4" stroke="var(--mqi-accent-2)" stroke-width="3" stroke-linecap="round"/><path class="mqi-sw-3" d="M22 28a10 10 0 0 1 20 0c0 9.5 4.5 13.5 6.5 15.5h-33c2-2 6.5-6 6.5-15.5Z" stroke="var(--mqi-accent-3)" stroke-width="3" stroke-linejoin="round"/><path class="mqi-sw-3" d="M27.5 47.5a4.8 4.8 0 0 0 9 0" stroke="var(--mqi-accent-2)" stroke-width="3" stroke-linecap="round"/><circle class="mqi-sw-2" cx="44" cy="18" r="4.5" fill="var(--mqi-accent-1)" stroke="var(--mqi-badge-dot-bdr)" stroke-width="2"/></svg>',
+      ar: { kicker: "التنبيهات", title: "تذكير لطيف بمواقيت الصلاة", desc: "ابقَ على اطلاع بمواعيد الصلاة من خلال التنبيهات والتذكيرات.", cta: "اعرف التفاصيل" },
+      fr: { kicker: "Alertes & Adhan", title: "Rappels doux des prières", desc: "Restez informé des heures de prière grâce aux alertes d'Adhan et rappels personnalisés.", cta: "Voir les détails" },
+      en: { kicker: "Notifications", title: "Gentle Prayer Reminders", desc: "Stay on time for every prayer with customizable Adhan alerts and gentle reminders.", cta: "See Details" },
+      action: () => { if (typeof switchPage === "function") switchPage("prayers"); }
+    },
+    {
+      theme: "6",
+      icon: '<svg viewBox="0 0 64 64" fill="none"><rect class="mqi-sw-26" x="13" y="13" width="38" height="38" rx="6" transform="rotate(45 32 32)" stroke="var(--mqi-accent-1)" stroke-width="2.6"/><rect class="mqi-sw-28" x="13" y="13" width="38" height="38" rx="6" stroke="var(--mqi-accent-2)" stroke-width="2.8"/><circle class="mqi-sw-28" cx="32" cy="32" r="7" stroke="var(--mqi-accent-3)" stroke-width="2.8"/><circle cx="32" cy="32" r="2.2" fill="var(--mqi-accent-2)"/></svg>',
+      ar: { kicker: "كل أدواتك في مكان واحد", title: "اكتشف تجربة ميقات", desc: "استمتع بواجهة تجمع أدواتك اليومية في تصميم بسيط ومنظم.", cta: "ابدأ الاستكشاف" },
+      fr: { kicker: "Tous vos outils réunis", title: "Découvrez l'expérience Miqat", desc: "Profitez d'une interface réunissant Zakat, calendrier hégirien et Khatmah dans un design épuré.", cta: "Commencer" },
+      en: { kicker: "All Tools in One Place", title: "Discover the Miqat Experience", desc: "Enjoy a clean, organized interface bringing Zakat, Hijri calendar, and Khatmah together.", cta: "Start Exploring" },
+      action: () => { if (typeof switchPage === "function") switchPage("more"); }
     }
   ];
 
-  let homeDiscIdx = 0;
-  let homeDiscManualLocked = false;
-  let homeDiscTimer = null;
+  const MQI_AUTO_MS = 4500;
+  let mqiIndex = 0;
+  let mqiAutoDir = "rtl";
+  let mqiIsAnimating = false;
+  let mqiAnimTimer = null;
+  let mqiHovered = false;
+  let mqiDragging = false;
+  let mqiStartX = 0;
+  let mqiStartY = 0;
+  let mqiDeltaX = 0;
+  let mqiPointerId = null;
+  let mqiDragMoved = false;
+  let mqiPreviewIdx = null;
+  let mqiElapsedMs = 0;
+  let mqiLastTick = performance.now();
+  let mqiSlides = [];
+  let mqiRenderedSig = "";
+  let mqiTickRunning = false;
+
+  const mqiCardEl = document.getElementById("homeDiscCarousel");
+  const mqiViewportEl = document.getElementById("homeDiscViewport");
+  const mqiTrackEl = document.getElementById("homeDiscTrack");
+  const mqiCounterEl = document.getElementById("homeDiscCounter");
+  const mqiProgressEl = document.getElementById("homeDiscProgress");
+  const mqiPrevBtn = document.getElementById("homeDiscPrevBtn");
+  const mqiNextBtn = document.getElementById("homeDiscNextBtn");
+  const mqiBadgeTxtEl = document.getElementById("homeDiscBadgeText");
 
   function getValidRemoteApps() {
     const arr = remoteCountryConfig && Array.isArray(remoteCountryConfig.appsShowcase) ? remoteCountryConfig.appsShowcase : [];
@@ -18210,39 +18544,127 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     return "hub";
   }
 
-  function stopHomeDiscAuto() {
-    if (homeDiscTimer) {
-      clearInterval(homeDiscTimer);
-      homeDiscTimer = null;
-    }
+  function syncMqiProgressDirection() {
+    if (!mqiProgressEl) return;
+    if (mqiAutoDir === "ltr") mqiProgressEl.classList.add("dir-ltr");
+    else mqiProgressEl.classList.remove("dir-ltr");
   }
 
-  function lockHomeDiscManual() {
-    homeDiscManualLocked = true;
-    stopHomeDiscAuto();
+  function updateMqiCounter() {
+    if (!mqiCounterEl) return;
+    const total = mqiSlides.length;
+    mqiCounterEl.textContent = total > 0 ? `${mqiIndex + 1} / ${total}` : "0 / 0";
+  }
+
+  function resetMqiProgress() {
+    mqiElapsedMs = 0;
+    mqiLastTick = performance.now();
+    syncMqiProgressDirection();
+    if (mqiProgressEl) mqiProgressEl.style.transform = "scaleX(0)";
+  }
+
+  function resetMqiInactiveSlides(activeIdx) {
+    mqiSlides.forEach((s, i) => {
+      s.classList.remove("animating", "dragging-preview");
+      if (i === activeIdx) {
+        s.classList.add("active");
+        s.style.transform = "translateX(0)";
+        s.style.zIndex = "2";
+      } else {
+        s.classList.remove("active");
+        s.style.transform = "translateX(100%)";
+        s.style.zIndex = "0";
+      }
+    });
+  }
+
+  function transitionMqiTo(targetIdx, dir, fromDrag) {
+    const total = mqiSlides.length;
+    if (total <= 1) return;
+    const nextIdx = (targetIdx + total) % total;
+    if (nextIdx === mqiIndex) return;
+
+    if (mqiAnimTimer) {
+      clearTimeout(mqiAnimTimer);
+      mqiAnimTimer = null;
+    }
+
+    const outgoing = mqiSlides[mqiIndex];
+    const incoming = mqiSlides[nextIdx];
+    mqiAutoDir = dir;
+
+    const incomingStart = dir === "rtl" ? "100%" : "-100%";
+    const outgoingEnd = dir === "rtl" ? "-100%" : "100%";
+
+    mqiSlides.forEach((s) => {
+      if (s !== outgoing && s !== incoming) {
+        s.classList.remove("active", "animating", "dragging-preview");
+        s.style.zIndex = "0";
+      }
+    });
+
+    outgoing.classList.remove("animating", "dragging-preview");
+    incoming.classList.remove("animating", "dragging-preview");
+
+    if (!fromDrag) {
+      incoming.style.transform = `translateX(${incomingStart})`;
+      outgoing.style.transform = "translateX(0)";
+    }
+    incoming.classList.add("active");
+    incoming.style.zIndex = "3";
+    outgoing.style.zIndex = "2";
+
+    void incoming.offsetWidth;
+
+    mqiIsAnimating = true;
+    incoming.classList.add("animating");
+    outgoing.classList.add("animating");
+    incoming.style.transform = "translateX(0)";
+    outgoing.style.transform = `translateX(${outgoingEnd})`;
+
+    mqiIndex = nextIdx;
+    updateMqiCounter();
+    resetMqiProgress();
+
+    mqiAnimTimer = setTimeout(() => {
+      mqiIsAnimating = false;
+      resetMqiInactiveSlides(mqiIndex);
+      mqiAnimTimer = null;
+    }, 500);
+  }
+
+  function mqiTick(now) {
+    if (!mqiTickRunning) return;
+    const dt = Math.min(now - mqiLastTick, 250);
+    mqiLastTick = now;
+
+    const pageHome = document.getElementById("pageHome");
+    const visible = Boolean(
+      mqiCardEl &&
+      mqiCardEl.style.display !== "none" &&
+      pageHome &&
+      pageHome.classList.contains("active") &&
+      !document.hidden &&
+      mqiSlides.length > 1
+    );
+
+    if (visible && !mqiHovered && !mqiDragging && !mqiIsAnimating) {
+      mqiElapsedMs += dt;
+      const ratio = Math.min(mqiElapsedMs / MQI_AUTO_MS, 1);
+      if (mqiProgressEl) mqiProgressEl.style.transform = `scaleX(${ratio})`;
+      if (mqiElapsedMs >= MQI_AUTO_MS) {
+        const step = mqiAutoDir === "rtl" ? 1 : -1;
+        transitionMqiTo(mqiIndex + step, mqiAutoDir, false);
+      }
+    }
+    requestAnimationFrame(mqiTick);
   }
 
   function startHomeDiscAuto() {
-    stopHomeDiscAuto();
-    if (homeDiscManualLocked) return;
-    const mode = getHomeDiscoveryMode();
-    if (mode !== "guide" && mode !== "apps") return;
-    const total = mode === "guide" ? GUIDE_SLIDES.length : getValidRemoteApps().length;
-    if (total <= 1) return;
-    homeDiscTimer = setInterval(() => {
-      if (homeDiscManualLocked) { stopHomeDiscAuto(); return; }
-      homeDiscIdx = (homeDiscIdx + 1) % total;
-      renderHomeDiscoveryUI();
-    }, 5500);
-  }
-
-  function stepHomeDisc(delta, fromUser) {
-    if (fromUser) lockHomeDiscManual();
-    const mode = getHomeDiscoveryMode();
-    const total = mode === "guide" ? GUIDE_SLIDES.length : getValidRemoteApps().length;
-    if (total <= 0) return;
-    homeDiscIdx = (homeDiscIdx + delta + total) % total;
-    renderHomeDiscoveryUI();
+    if (mqiTickRunning) return;
+    mqiTickRunning = true;
+    mqiLastTick = performance.now();
+    requestAnimationFrame(mqiTick);
   }
 
   function renderHomeSmartHub() {
@@ -18305,130 +18727,266 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     }
   }
 
+  function buildMqiSlidesDOM(mode, l, items) {
+    if (!mqiTrackEl) return;
+    if (mqiAnimTimer) {
+      clearTimeout(mqiAnimTimer);
+      mqiAnimTimer = null;
+      mqiIsAnimating = false;
+    }
+    mqiTrackEl.innerHTML = "";
+    const ctaArrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+
+    items.forEach((item, idx) => {
+      const article = document.createElement("article");
+      article.className = "mq-info-slide";
+      article.setAttribute("data-mqi-theme", String((idx % 6) + 1));
+
+      let kicker = "";
+      let title = "";
+      let desc = "";
+      let cta = "";
+      let symbolHtml = "";
+      let onAction = null;
+
+      if (mode === "guide") {
+        const txt = item[l] || item.ar;
+        kicker = txt.kicker || "";
+        title = txt.title || "";
+        desc = txt.desc || "";
+        cta = txt.cta || "";
+        symbolHtml = item.icon || "";
+        onAction = item.action;
+      } else {
+        const cap = l.charAt(0).toUpperCase() + l.slice(1);
+        kicker = item["kicker" + cap] || item.kickerAr || (l === "fr" ? "Nos applications" : (l === "en" ? "Our Apps" : "من تطبيقاتنا"));
+        title = item["title" + cap] || item.titleAr || item.title || "";
+        desc = item["desc" + cap] || item.descAr || item.desc || "";
+        cta = item["cta" + cap] || item.ctaAr || (l === "fr" ? "Découvrir" : (l === "en" ? "Discover" : "تحميل التطبيق"));
+        symbolHtml = item.image
+          ? `<img src="${item.image}" alt="" />`
+          : '<svg viewBox="0 0 64 64" fill="none"><rect class="mqi-sw-3" x="12" y="12" width="40" height="40" rx="10" stroke="var(--mqi-accent-1)" stroke-width="3"/><path class="mqi-sw-3" d="M32 22v20M22 32h20" stroke="var(--mqi-accent-2)" stroke-width="3" stroke-linecap="round"/></svg>';
+        onAction = () => { if (item.url) window.open(item.url, "_blank", "noopener,noreferrer"); };
+      }
+
+      const copyDiv = document.createElement("div");
+      copyDiv.className = "mq-info-copy";
+
+      if (kicker) {
+        const kSpan = document.createElement("span");
+        kSpan.className = "mq-info-kicker";
+        kSpan.textContent = kicker;
+        copyDiv.appendChild(kSpan);
+      }
+
+      const h2 = document.createElement("h2");
+      h2.textContent = title;
+      copyDiv.appendChild(h2);
+
+      const p = document.createElement("p");
+      p.textContent = desc;
+      copyDiv.appendChild(p);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mq-info-cta";
+      btn.innerHTML = `<span></span>${ctaArrowSvg}`;
+      btn.querySelector("span").textContent = cta;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (typeof onAction === "function") onAction();
+      });
+      copyDiv.appendChild(btn);
+
+      const symDiv = document.createElement("div");
+      symDiv.className = "mq-info-symbol";
+      symDiv.setAttribute("aria-hidden", "true");
+      symDiv.innerHTML = symbolHtml;
+
+      article.appendChild(copyDiv);
+      article.appendChild(symDiv);
+      mqiTrackEl.appendChild(article);
+    });
+
+    mqiSlides = Array.from(mqiTrackEl.querySelectorAll(".mq-info-slide"));
+    if (mqiIndex >= mqiSlides.length) mqiIndex = 0;
+    const hideArrows = mqiSlides.length <= 1;
+    if (mqiPrevBtn) mqiPrevBtn.style.display = hideArrows ? "none" : "inline-flex";
+    if (mqiNextBtn) mqiNextBtn.style.display = hideArrows ? "none" : "inline-flex";
+
+    resetMqiInactiveSlides(mqiIndex);
+    updateMqiCounter();
+    resetMqiProgress();
+  }
+
   function renderHomeDiscoveryUI() {
-    const carEl = document.getElementById("homeDiscCarousel");
     const hubEl = document.getElementById("homeSmartHub");
-    if (!carEl || !hubEl) return;
+    if (!mqiCardEl || !hubEl) return;
     const l = (typeof lang !== "undefined" && ["ar", "fr", "en"].includes(lang)) ? lang : "ar";
     const mode = getHomeDiscoveryMode();
 
     if (mode === "hub") {
-      carEl.style.display = "none";
+      mqiCardEl.style.display = "none";
       hubEl.style.display = "flex";
-      stopHomeDiscAuto();
       renderHomeSmartHub();
       return;
     }
 
-    carEl.style.display = "flex";
+    mqiCardEl.style.display = "flex";
     hubEl.style.display = "none";
 
     const items = mode === "guide" ? GUIDE_SLIDES : getValidRemoteApps();
     if (!items.length) return;
-    homeDiscIdx = ((homeDiscIdx % items.length) + items.length) % items.length;
 
-    const badge = document.getElementById("homeDiscBadge");
-    const counter = document.getElementById("homeDiscCounter");
-    const iconBox = document.getElementById("homeDiscIcon");
-    const titleEl = document.getElementById("homeDiscTitle");
-    const descEl = document.getElementById("homeDiscDesc");
-    const ctaBtn = document.getElementById("homeDiscCtaBtn");
-    const dotsEl = document.getElementById("homeDiscDots");
-    const slideEl = document.getElementById("homeDiscSlide");
-
-    if (badge) {
+    if (mqiBadgeTxtEl) {
       if (mode === "guide") {
-        badge.textContent = l === "fr" ? "✨ Découvrir Miqat" : (l === "en" ? "✨ Discover Miqat" : "✨ اكتشف ميزات ميقات");
+        mqiBadgeTxtEl.textContent = l === "fr"
+          ? "Découvrir les atouts de Miqat"
+          : (l === "en" ? "Discover Miqat Features" : "اكتشف ميزات تطبيق ميقات");
       } else {
-        badge.textContent = l === "fr" ? "🚀 Nos applications" : (l === "en" ? "🚀 Our Apps" : "🚀 من تطبيقاتنا");
-      }
-    }
-    if (counter) counter.textContent = `${homeDiscIdx + 1} / ${items.length}`;
-
-    if (mode === "guide") {
-      const it = items[homeDiscIdx];
-      const txt = it[l] || it.ar;
-      if (iconBox) iconBox.innerHTML = it.icon;
-      if (titleEl) titleEl.textContent = txt.title;
-      if (descEl) descEl.textContent = txt.desc;
-      if (ctaBtn) {
-        ctaBtn.textContent = txt.cta;
-        ctaBtn.onclick = () => { if (typeof it.action === "function") it.action(); };
-      }
-    } else {
-      const app = items[homeDiscIdx];
-      const t = app["title" + l.charAt(0).toUpperCase() + l.slice(1)] || app.titleAr || app.title || "";
-      const d = app["desc" + l.charAt(0).toUpperCase() + l.slice(1)] || app.descAr || app.desc || "";
-      const c = app["cta" + l.charAt(0).toUpperCase() + l.slice(1)] || app.ctaAr || (l === "fr" ? "Découvrir ↗" : (l === "en" ? "Discover ↗" : "تحميل التطبيق ↗"));
-      if (iconBox) {
-        iconBox.innerHTML = app.image
-          ? `<img src="${app.image}" alt="" />`
-          : '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12h6M12 9v6"/></svg>';
-      }
-      if (titleEl) titleEl.textContent = t;
-      if (descEl) descEl.textContent = d;
-      if (ctaBtn) {
-        ctaBtn.textContent = c;
-        ctaBtn.onclick = () => { if (app.url) window.open(app.url, "_blank", "noopener,noreferrer"); };
+        mqiBadgeTxtEl.textContent = l === "fr"
+          ? "Nos autres applications"
+          : (l === "en" ? "Explore Our Apps" : "من تطبيقاتنا المميزة");
       }
     }
 
-    if (slideEl) {
-      slideEl.style.animation = "none";
-      void slideEl.offsetWidth;
-      slideEl.style.animation = "homeDiscFade 0.24s ease";
-    }
-
-    if (dotsEl) {
-      dotsEl.innerHTML = "";
-      items.forEach((_, idx) => {
-        const dot = document.createElement("span");
-        dot.className = "home-disc-dot" + (idx === homeDiscIdx ? " active" : "");
-        dot.addEventListener("click", () => {
-          lockHomeDiscManual();
-          homeDiscIdx = idx;
-          renderHomeDiscoveryUI();
-        });
-        dotsEl.appendChild(dot);
-      });
+    const sig = `${mode}|${l}|${items.length}|${mode === "apps" ? JSON.stringify(items.map((x) => x.titleAr || x.title || "")) : ""}`;
+    if (sig !== mqiRenderedSig) {
+      mqiRenderedSig = sig;
+      mqiAutoDir = l === "ar" ? "rtl" : "ltr";
+      buildMqiSlidesDOM(mode, l, items);
     }
   }
 
-  const leftBtn = document.getElementById("homeDiscLeftBtn");
-  const rightBtn = document.getElementById("homeDiscRightBtn");
-  if (leftBtn) {
-    leftBtn.addEventListener("click", () => {
-      const isRtl = (document.documentElement.dir === "rtl");
-      stepHomeDisc(isRtl ? 1 : -1, true);
+  if (mqiPrevBtn) {
+    mqiPrevBtn.addEventListener("click", () => {
+      transitionMqiTo(mqiIndex - 1, "ltr", false);
     });
   }
-  if (rightBtn) {
-    rightBtn.addEventListener("click", () => {
-      const isRtl = (document.documentElement.dir === "rtl");
-      stepHomeDisc(isRtl ? -1 : 1, true);
+  if (mqiNextBtn) {
+    mqiNextBtn.addEventListener("click", () => {
+      transitionMqiTo(mqiIndex + 1, "rtl", false);
+    });
+  }
+  if (mqiCardEl) {
+    mqiCardEl.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        transitionMqiTo(mqiIndex - 1, "ltr", false);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        transitionMqiTo(mqiIndex + 1, "rtl", false);
+      }
+    });
+    mqiCardEl.addEventListener("mouseenter", () => { mqiHovered = true; });
+    mqiCardEl.addEventListener("mouseleave", () => {
+      mqiHovered = false;
+      mqiLastTick = performance.now();
     });
   }
 
-  const stageEl = document.getElementById("homeDiscStage");
-  if (stageEl) {
-    let touchStartX = 0;
-    let touchStartY = 0;
-    stageEl.addEventListener("touchstart", (e) => {
-      if (!e.touches || !e.touches[0]) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-    }, { passive: true });
-    stageEl.addEventListener("touchend", (e) => {
-      if (!e.changedTouches || !e.changedTouches[0]) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
-        const isRtl = (document.documentElement.dir === "rtl");
-        if (dx < 0) stepHomeDisc(isRtl ? -1 : 1, true);
-        else stepHomeDisc(isRtl ? 1 : -1, true);
+  if (mqiViewportEl) {
+    mqiViewportEl.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button") || mqiSlides.length <= 1) return;
+      if (mqiIsAnimating && mqiAnimTimer) {
+        clearTimeout(mqiAnimTimer);
+        mqiAnimTimer = null;
+        mqiIsAnimating = false;
+        resetMqiInactiveSlides(mqiIndex);
       }
-    }, { passive: true });
+      mqiDragging = true;
+      mqiDragMoved = false;
+      mqiPointerId = e.pointerId;
+      mqiStartX = e.clientX;
+      mqiStartY = e.clientY;
+      mqiDeltaX = 0;
+      mqiPreviewIdx = null;
+      mqiViewportEl.classList.add("dragging");
+    });
+
+    mqiViewportEl.addEventListener("pointermove", (e) => {
+      if (!mqiDragging || e.pointerId !== mqiPointerId || mqiSlides.length <= 1) return;
+      const dx = e.clientX - mqiStartX;
+      const dy = e.clientY - mqiStartY;
+
+      if (!mqiDragMoved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+        mqiDragging = false;
+        mqiViewportEl.classList.remove("dragging");
+        resetMqiInactiveSlides(mqiIndex);
+        return;
+      }
+
+      if (Math.abs(dx) > 5) {
+        mqiDragMoved = true;
+        if (mqiViewportEl.setPointerCapture && !mqiViewportEl.hasPointerCapture(mqiPointerId)) {
+          try { mqiViewportEl.setPointerCapture(mqiPointerId); } catch (_) {}
+        }
+      }
+
+      mqiDeltaX = dx;
+      const total = mqiSlides.length;
+      const currentSlide = mqiSlides[mqiIndex];
+      currentSlide.classList.remove("animating");
+      currentSlide.style.transform = `translateX(${dx}px)`;
+
+      const nextPreview = dx < 0
+        ? (mqiIndex + 1) % total
+        : (mqiIndex - 1 + total) % total;
+
+      if (mqiPreviewIdx !== null && mqiPreviewIdx !== nextPreview) {
+        const oldPreview = mqiSlides[mqiPreviewIdx];
+        oldPreview.classList.remove("dragging-preview", "animating");
+        oldPreview.style.zIndex = "0";
+      }
+      mqiPreviewIdx = nextPreview;
+      const previewSlide = mqiSlides[mqiPreviewIdx];
+      previewSlide.classList.remove("animating");
+      previewSlide.classList.add("dragging-preview");
+      previewSlide.style.zIndex = "2";
+      currentSlide.style.zIndex = "3";
+
+      const offsetBase = dx < 0 ? "100%" : "-100%";
+      previewSlide.style.transform = `translateX(calc(${offsetBase} + ${dx}px))`;
+    });
+
+    function endMqiDrag(e) {
+      if (!mqiDragging || (e && e.pointerId !== mqiPointerId)) return;
+      mqiDragging = false;
+      mqiViewportEl.classList.remove("dragging");
+      mqiLastTick = performance.now();
+
+      const threshold = Math.max(40, mqiViewportEl.clientWidth * 0.15);
+      if (mqiDeltaX < -threshold) {
+        transitionMqiTo(mqiIndex + 1, "rtl", true);
+      } else if (mqiDeltaX > threshold) {
+        transitionMqiTo(mqiIndex - 1, "ltr", true);
+      } else {
+        const currentSlide = mqiSlides[mqiIndex];
+        if (currentSlide) {
+          currentSlide.classList.add("animating");
+          currentSlide.style.transform = "translateX(0)";
+        }
+        if (mqiPreviewIdx !== null && mqiSlides[mqiPreviewIdx]) {
+          const previewSlide = mqiSlides[mqiPreviewIdx];
+          previewSlide.classList.add("animating");
+          previewSlide.style.transform = mqiDeltaX < 0 ? "translateX(100%)" : "translateX(-100%)";
+        }
+        setTimeout(() => {
+          if (!mqiDragging && !mqiIsAnimating) resetMqiInactiveSlides(mqiIndex);
+        }, 480);
+      }
+      mqiDeltaX = 0;
+      mqiPreviewIdx = null;
+      mqiPointerId = null;
+    }
+
+    mqiViewportEl.addEventListener("pointerup", endMqiDrag);
+    mqiViewportEl.addEventListener("pointercancel", endMqiDrag);
   }
+
+  document.addEventListener("visibilitychange", () => {
+    mqiLastTick = performance.now();
+  });
 
   const resBar = document.getElementById("homeResumeBar");
   if (resBar) {
