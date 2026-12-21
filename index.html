@@ -7702,47 +7702,47 @@ body.theme-blue .mq-onboard-next {
 
 
 <style id="miqatV4UpgradesStyle">
-/* ===== 1. التوهّج المتناوب من اليمين إلى اليسار (دورة 6 ثوانٍ) ===== */
+/* ===== 1. التوهّج المتناوب السلس والهادئ (دورة 11 ثانية) ===== */
 #mainBottomNav {
   overflow: hidden !important;
 }
 #mainBottomNav::before {
   content: "";
   position: absolute;
-  top: -12%;
-  bottom: -12%;
-  width: 44%;
-  right: -52%;
+  top: -14%;
+  bottom: -14%;
+  width: 56%;
+  right: -64%;
   pointer-events: none;
   z-index: 3;
-  transform: skewX(-24deg);
+  transform: skewX(-22deg);
   background: linear-gradient(
     90deg,
     rgba(255, 236, 179, 0) 0%,
-    rgba(243, 213, 130, 0.14) 36%,
-    rgba(255, 245, 204, 0.34) 50%,
-    rgba(243, 213, 130, 0.14) 64%,
+    rgba(243, 213, 130, 0.09) 28%,
+    rgba(255, 245, 204, 0.26) 50%,
+    rgba(243, 213, 130, 0.09) 72%,
     rgba(255, 236, 179, 0) 100%
   );
-  animation: miqatRtlSweepBottom 6s cubic-bezier(0.38, 0.04, 0.25, 1) infinite;
+  animation: miqatRtlSweepBottom 11s ease-in-out infinite;
   will-change: right, opacity;
 }
 body.theme-blue #mainBottomNav::before {
   background: linear-gradient(
     90deg,
     rgba(56, 140, 235, 0) 0%,
-    rgba(116, 185, 255, 0.22) 36%,
-    rgba(255, 255, 255, 0.62) 50%,
-    rgba(116, 185, 255, 0.22) 64%,
+    rgba(116, 185, 255, 0.14) 28%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(116, 185, 255, 0.14) 72%,
     rgba(56, 140, 235, 0) 100%
   );
 }
 @keyframes miqatRtlSweepBottom {
-  0%   { right: -52%; opacity: 0; }
-  3%   { opacity: 1; }
-  20%  { opacity: 1; }
-  23%  { right: 118%; opacity: 0; }
-  100% { right: 118%; opacity: 0; }
+  0%   { right: -64%; opacity: 0; }
+  7%   { opacity: 1; }
+  29%  { opacity: 1; }
+  36%  { right: 122%; opacity: 0; }
+  100% { right: 122%; opacity: 0; }
 }
 
 #openSettingsBtnHome {
@@ -7754,38 +7754,38 @@ body.theme-blue #mainBottomNav::before {
   position: absolute;
   top: -20%;
   bottom: -20%;
-  width: 68%;
-  right: -85%;
+  width: 76%;
+  right: -94%;
   pointer-events: none;
   z-index: 2;
-  transform: skewX(-24deg);
+  transform: skewX(-22deg);
   background: linear-gradient(
     90deg,
     rgba(255, 236, 179, 0) 0%,
-    rgba(243, 213, 130, 0.22) 35%,
-    rgba(255, 248, 214, 0.56) 50%,
-    rgba(243, 213, 130, 0.22) 65%,
+    rgba(243, 213, 130, 0.14) 30%,
+    rgba(255, 248, 214, 0.38) 50%,
+    rgba(243, 213, 130, 0.14) 70%,
     rgba(255, 236, 179, 0) 100%
   );
-  animation: miqatRtlSweepSettings 6s cubic-bezier(0.38, 0.04, 0.25, 1) infinite;
+  animation: miqatRtlSweepSettings 11s ease-in-out infinite;
   will-change: right, opacity;
 }
 body.theme-blue #openSettingsBtnHome::after {
   background: linear-gradient(
     90deg,
     rgba(56, 140, 235, 0) 0%,
-    rgba(120, 190, 255, 0.28) 35%,
-    rgba(255, 255, 255, 0.78) 50%,
-    rgba(120, 190, 255, 0.28) 65%,
+    rgba(120, 190, 255, 0.18) 30%,
+    rgba(255, 255, 255, 0.62) 50%,
+    rgba(120, 190, 255, 0.18) 70%,
     rgba(56, 140, 235, 0) 100%
   );
 }
 @keyframes miqatRtlSweepSettings {
-  0%, 49% { right: -85%; opacity: 0; }
-  52%     { opacity: 1; }
-  69%     { opacity: 1; }
-  73%     { right: 135%; opacity: 0; }
-  100%    { right: 135%; opacity: 0; }
+  0%, 48% { right: -94%; opacity: 0; }
+  55%     { opacity: 1; }
+  77%     { opacity: 1; }
+  84%     { right: 142%; opacity: 0; }
+  100%    { right: 142%; opacity: 0; }
 }
 
 /* ===== 2. إعدادات اللغة في أعلى صفحة الإعدادات ===== */
@@ -8521,6 +8521,321 @@ body.fw-thin .mq-info-cta svg { stroke-width: 2.4 !important; }
   border-radius: 10px;
   padding: 7px 9px;
 }
+
+/* ===== التعديلات الثمانية الجديدة (v4.2) ===== */
+
+/* 1. نزع التوهج الدائري من خانة الإشهار وإبقاء إطار نظيف وثابت */
+#miqatAdBanner.home-ad-box {
+  border: 1px solid var(--bdr) !important;
+}
+#miqatAdBanner .meteor-svg,
+.meteor-glow,
+.meteor-beam {
+  display: none !important;
+  animation: none !important;
+}
+
+/* 5. تكبير عرض زر الإعدادات ليتساوى مع زر الثيم + نقل الجرس بجانب التاريخ */
+#pageHome .home-top-bar {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  gap: 8px !important;
+}
+#pageHome .home-top-action-btn {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 37px !important;
+  padding: 0 11px !important;
+  font-size: 0.74rem !important;
+  justify-content: center !important;
+}
+#pageHome .home-date-meta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: -1px;
+}
+.home-date-top-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 38px;
+  align-items: center;
+  gap: 6px;
+}
+.home-date-bell {
+  justify-self: start;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+}
+.home-date-center {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+.home-greg-txt {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--mut);
+  line-height: 1.25;
+}
+.home-date-spacer {
+  width: 38px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* 6. تلوين أيقونات الشريط السفلي الثابت بالأخضر النعناعي (#5fd1a5) */
+body:not(.theme-blue) #mainBottomNav .nav-item svg {
+  color: #5fd1a5 !important;
+  stroke: #5fd1a5 !important;
+  opacity: 0.94;
+}
+body:not(.theme-blue) #mainBottomNav .nav-item.active svg {
+  color: #6ee7b7 !important;
+  stroke: #6ee7b7 !important;
+  opacity: 1;
+}
+body.theme-blue #mainBottomNav .nav-item svg {
+  color: #16986c !important;
+  stroke: #16986c !important;
+  opacity: 0.92;
+}
+body.theme-blue #mainBottomNav .nav-item.active svg {
+  color: #0e7c57 !important;
+  stroke: #0e7c57 !important;
+  opacity: 1;
+}
+
+/* 7. تكبير خانة معلومات التطبيق قليلاً في الارتفاع والسماح بـ 3 أسطر للوصف */
+.mq-info-card {
+  aspect-ratio: 1593 / 950 !important;
+  min-height: 216px;
+}
+.mq-info-copy p {
+  -webkit-line-clamp: 3 !important;
+}
+
+/* 8. إظهار اسم الصلاة القادمة كاملاً في الفرنسية والإنجليزية والعربية دون قصّ */
+#pageHome .home-hero-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+#pageHome .home-hero-prefix {
+  font-size: clamp(0.86rem, 3.6vw, 0.96rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+body:not(.theme-blue) #pageHome .home-hero-prefix {
+  color: var(--calm-icon) !important;
+}
+#pageHome .home-hero-prayer-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+#pageHome .home-hero-label {
+  white-space: nowrap;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  flex-shrink: 0;
+}
+html[dir="ltr"] #pageHome .home-hero-card {
+  padding: 10px 2px;
+}
+html[dir="ltr"] #pageHome .home-hero-info {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+}
+html[dir="ltr"] #pageHome .home-hero-prefix {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  opacity: 0.84;
+}
+html[dir="ltr"] #pageHome .home-hero-label {
+  font-size: clamp(0.95rem, 4.1vw, 1.04rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* 3. تنسيق صفحة اختيار الويجت (#paneWidgets) */
+.mq-w-intro {
+  font-size: 0.80rem;
+  line-height: 1.6;
+  color: var(--mut);
+  background: var(--card);
+  border: 1px solid var(--bdr);
+  border-radius: 14px;
+  padding: 11px 13px;
+}
+.mq-w-card {
+  background: var(--card);
+  border: 1px solid var(--bdr);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mq-w-preview {
+  border-radius: 13px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.mq-w-preview-classic {
+  background: linear-gradient(145deg, #0b4a36 0%, #062c20 55%, #041c14 100%);
+  color: #f3fbf8;
+}
+.mq-w-preview-soft {
+  background: linear-gradient(145deg, #f9f6ef 0%, #ede6f7 55%, #f7e4ec 100%);
+  color: #1f2937;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+.mq-w-preview-adaptive {
+  background: linear-gradient(135deg, #1b3b6f 0%, #0f2744 55%, #07172a 100%);
+  color: #f8fafc;
+}
+.mq-wp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.mq-wp-brand {
+  color: #f5d379;
+}
+.mq-w-preview-soft .mq-wp-brand {
+  color: #0f766e;
+}
+.mq-wp-next, .mq-wp-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  background: rgba(245, 211, 121, 0.18);
+  color: #f9e29c;
+  border: 1px solid rgba(245, 211, 121, 0.38);
+}
+.mq-w-preview-soft .mq-wp-next {
+  background: rgba(15, 118, 110, 0.12);
+  color: #0f766e;
+  border-color: rgba(15, 118, 110, 0.3);
+}
+.mq-wp-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.mq-wp-grid span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 2px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.64rem;
+  font-variant-numeric: tabular-nums;
+}
+.mq-w-preview-soft .mq-wp-grid span {
+  background: rgba(255, 255, 255, 0.72);
+  color: #334155;
+}
+.mq-wp-grid span b {
+  font-size: 0.60rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.mq-wp-grid span.is-on {
+  background: linear-gradient(135deg, #f7d674, #d8a328);
+  color: #141002 !important;
+  font-weight: 800;
+}
+.mq-wp-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.mq-wp-dots i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+.mq-w-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mq-w-title {
+  font-size: 0.90rem;
+  font-weight: 800;
+  color: var(--txt);
+}
+.mq-w-desc {
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--mut);
+}
+.mq-w-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 2px;
+}
+.mq-w-btn {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 11px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, opacity 0.15s ease;
+}
+.mq-w-btn:active {
+  transform: scale(0.97);
+}
+.mq-w-btn-primary {
+  background: var(--rg-grad, linear-gradient(135deg, #f7d674, #d8a328));
+  border: 1px solid var(--rg-border, rgba(247, 214, 116, 0.7));
+  color: #141002 !important;
+}
+.mq-w-btn-ghost {
+  background: var(--soft);
+  border: 1px solid var(--bdr);
+  color: var(--txt);
+}
+.mq-w-hint {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--silver);
+  background: var(--soft);
+  border: 1px solid var(--divider);
+  border-radius: 13px;
+  padding: 10px 12px;
+  text-align: center;
+}
 </style>
 
 </head>
@@ -8621,25 +8936,28 @@ body.fw-thin .mq-info-cta svg { stroke-width: 2.4 !important; }
         <img class="home-emblem-img" id="homeEmblemImg" alt="ميقات" />
       </div>
 
-      <div class="home-top-end-wrap">
-      <button type="button" class="miqat-bell-btn" data-miqat-bell="1" aria-label="آية ودعاء آخر 15 يوماً">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <span class="miqat-bell-badge is-empty" data-miqat-bell-badge="1"></span>
-      </button>
-      <button type="button" class="home-top-action-btn" id="openSettingsBtnHome" aria-label="الإعدادات">
+      <button type="button" class="home-top-action-btn home-top-end" id="openSettingsBtnHome" aria-label="الإعدادات">
         <span id="homeSettingsLbl">الإعدادات</span>
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3"/>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
         </svg>
       </button>
-      </div>
     </div>
 
     <div class="home-date-meta">
-      <div class="home-hijri-txt" id="homeHijriDate">...</div>
+      <div class="home-date-top-grid">
+        <button type="button" class="miqat-bell-btn home-date-bell" data-miqat-bell="1" aria-label="آية ودعاء آخر 15 يوماً">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="miqat-bell-badge is-empty" data-miqat-bell-badge="1"></span>
+        </button>
+        <div class="home-date-center">
+          <div class="home-hijri-txt" id="homeHijriDate">...</div>
+          <div class="home-greg-txt" id="homeGregDate">...</div>
+        </div>
+        <div class="home-date-spacer" aria-hidden="true"></div>
+      </div>
       <div class="home-greg-row">
-        <span id="homeGregDate">...</span>
         <button type="button" class="home-city-pill" id="homeCityPill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg><span id="homeCityPillTxt">...</span></button>
       </div>
     </div>
@@ -8647,9 +8965,12 @@ body.fw-thin .mq-info-cta svg { stroke-width: 2.4 !important; }
     <!-- صف الصلاة القادمة والعد التنازلي المبسط -->
     <div class="home-hero-card" id="homeHeroCard" role="button" tabindex="0">
       <div class="home-hero-info">
-        <span class="home-hero-label" id="homeNextLabel">الصلاة القادمة: ...</span>
-        <span class="home-hero-sep" aria-hidden="true">•</span>
-        <span class="home-hero-time-pill" id="homeNextTimePill">--:--</span>
+        <span class="home-hero-prefix" id="homeNextPrefix">الصلاة القادمة:</span>
+        <div class="home-hero-prayer-line">
+          <span class="home-hero-label" id="homeNextLabel">...</span>
+          <span class="home-hero-sep" aria-hidden="true">•</span>
+          <span class="home-hero-time-pill" id="homeNextTimePill">--:--</span>
+        </div>
       </div>
       <div class="home-hero-countdown-box" dir="ltr">
         <span class="home-countdown-minus" aria-hidden="true">−</span>
@@ -8717,18 +9038,7 @@ body.fw-thin .mq-info-cta svg { stroke-width: 2.4 !important; }
     <!-- الخانة السفلية الكبيرة: إشهار (عن بُعد عبر ads.json) أو آية ودعاء اليوم تلقائياً عند إيقاف الإشهار -->
     <div class="home-bottom-slot" id="homeBottomSlot">
       <div class="meteor-ad-wrap home-ad-box" id="miqatAdBanner" role="region" aria-label="إشهار">
-        <svg class="meteor-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="geminiAuraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#cbb47a" />
-              <stop offset="50%" stop-color="#3c8a6b" />
-              <stop offset="100%" stop-color="#b59c62" />
-            </linearGradient>
-          </defs>
-          <rect class="meteor-track" x="0.7" y="0.7" width="98.6" height="98.6" rx="5" ry="5" pathLength="100" vector-effect="non-scaling-stroke" />
-          <rect class="meteor-glow" x="0.7" y="0.7" width="98.6" height="98.6" rx="5" ry="5" pathLength="100" vector-effect="non-scaling-stroke" />
-          <rect class="meteor-beam" x="0.7" y="0.7" width="98.6" height="98.6" rx="5" ry="5" pathLength="100" vector-effect="non-scaling-stroke" />
-        </svg>
+
         <div class="meteor-ad-inner">
           <div class="home-ad-head">
             <span class="ad-badge" id="adTag">إشهار</span>
@@ -9211,10 +9521,25 @@ body.fw-thin .mq-info-cta svg { stroke-width: 2.4 !important; }
           </span>
         </button>
 
-        <!-- 8: للإعلان والتواصل -->
-        <button type="button" class="more-menu-item" data-more-sec="advertise">
+        <!-- 8: اختيار وإضافة الويجت -->
+        <button type="button" class="more-menu-item" data-more-sec="widgets">
           <span class="more-item-icon">
             <span class="more-item-num">8</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+          </span>
+          <span class="more-item-body">
+            <span class="more-item-title" id="moreItemWidgetsTitle">اختيار الويجت</span>
+            <span class="more-item-sub" id="moreItemWidgetsSub">استعرض أشكال ويجت الشاشة الرئيسية وأضفها بضغطة واحدة</span>
+          </span>
+          <span class="more-item-chevron" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </span>
+        </button>
+
+        <!-- 9: للإعلان والتواصل -->
+        <button type="button" class="more-menu-item" data-more-sec="advertise">
+          <span class="more-item-icon">
+            <span class="more-item-num">9</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
           </span>
           <span class="more-item-body">
@@ -9456,6 +9781,101 @@ body.fw-thin .mq-info-cta svg { stroke-width: 2.4 !important; }
           </div>
 
           <a id="adsContactWaBtn" href="" target="_blank" rel="noopener noreferrer" style="display:none;text-decoration:none;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:12px;background:#16a34a;color:#ffffff;font-size:.82rem;font-weight:800">💬 تواصل عبر واتساب</a>
+        </div>
+      </div>
+
+      <!-- القسم الفرعي: صفحة اختيار الويجت -->
+      <div class="p4-pane" id="paneWidgets">
+        <div class="mq-w-intro" id="mqWidgetsIntro">اختر شكل الويجت المفضّل لديك لإضافته مباشرة إلى شاشتك الرئيسية ومتابعة أوقات الصلاة بلمحة واحدة.</div>
+
+        <!-- 1: ميقات – كلاسيكي -->
+        <div class="mq-w-card">
+          <div class="mq-w-preview mq-w-preview-classic">
+            <div class="mq-wp-top">
+              <span class="mq-wp-brand">ميقات</span>
+              <span class="mq-wp-next">العصر • 15:22</span>
+            </div>
+            <div class="mq-wp-grid">
+              <span><b>الفجر</b>05:31</span>
+              <span><b>الظهر</b>12:18</span>
+              <span class="is-on"><b>العصر</b>15:22</span>
+              <span><b>المغرب</b>17:43</span>
+              <span><b>العشاء</b>19:13</span>
+            </div>
+            <div class="mq-wp-dots">
+              <i style="background:#0f766e"></i>
+              <i style="background:#1d4ed8"></i>
+              <i style="background:#7f1d1d"></i>
+              <i style="background:#111827"></i>
+            </div>
+          </div>
+          <div class="mq-w-body">
+            <div class="mq-w-title" id="mqWClassicTitle">ميقات – كلاسيكي</div>
+            <div class="mq-w-desc" id="mqWClassicDesc">تصميم إسلامي فخم بـ 4 خلفيات (زمردي، لازوردي، عنابي، كسوة) قابلة للتبديل بلمسة واحدة من الويجت.</div>
+            <button type="button" class="mq-w-btn mq-w-btn-primary" data-pin-widget="classic" id="mqWClassicBtn">＋ إضافة للشاشة الرئيسية</button>
+          </div>
+        </div>
+
+        <!-- 2: ميقات – لمسة ناعمة -->
+        <div class="mq-w-card">
+          <div class="mq-w-preview mq-w-preview-soft">
+            <div class="mq-wp-top">
+              <span class="mq-wp-brand">ميقات</span>
+              <span class="mq-wp-next">العصر • 15:22</span>
+            </div>
+            <div class="mq-wp-grid">
+              <span><b>الفجر</b>05:31</span>
+              <span><b>الظهر</b>12:18</span>
+              <span class="is-on"><b>العصر</b>15:22</span>
+              <span><b>المغرب</b>17:43</span>
+              <span><b>العشاء</b>19:13</span>
+            </div>
+            <div class="mq-wp-dots">
+              <i style="background:#f3ede0"></i>
+              <i style="background:#ddd6fe"></i>
+              <i style="background:#fbcfe8"></i>
+            </div>
+          </div>
+          <div class="mq-w-body">
+            <div class="mq-w-title" id="mqWSoftTitle">ميقات – لمسة ناعمة</div>
+            <div class="mq-w-desc" id="mqWSoftDesc">ألوان فاتحة هادئة (لؤلؤي، لافندر، وردي ناعم) تناسب الخلفيات المضيئة بوضوح مريح للعين.</div>
+            <button type="button" class="mq-w-btn mq-w-btn-primary" data-pin-widget="soft" id="mqWSoftBtn">＋ إضافة للشاشة الرئيسية</button>
+          </div>
+        </div>
+
+        <!-- 3: ميقات – الويجت الذكي -->
+        <div class="mq-w-card">
+          <div class="mq-w-preview mq-w-preview-adaptive">
+            <div class="mq-wp-top">
+              <span class="mq-wp-brand">ميقات الذكي</span>
+              <span class="mq-wp-badge">أفقي / عمودي</span>
+            </div>
+            <div class="mq-wp-grid">
+              <span><b>الفجر</b>05:31</span>
+              <span><b>الظهر</b>12:18</span>
+              <span class="is-on"><b>العصر</b>15:22</span>
+              <span><b>المغرب</b>17:43</span>
+              <span><b>العشاء</b>19:13</span>
+            </div>
+            <div class="mq-wp-dots">
+              <i style="background:#f5c842"></i>
+              <i style="background:#10b981"></i>
+              <i style="background:#2563eb"></i>
+              <i style="background:#334155"></i>
+            </div>
+          </div>
+          <div class="mq-w-body">
+            <div class="mq-w-title" id="mqWAdaptiveTitle">ميقات – الويجت الذكي</div>
+            <div class="mq-w-desc" id="mqWAdaptiveDesc">يتكيّف تلقائياً مع الحجم الأفقي والعمودي، مع إمكانية اختيار الثيم وسمك الخط مباشرة.</div>
+            <div class="mq-w-actions">
+              <button type="button" class="mq-w-btn mq-w-btn-primary" data-pin-widget="adaptive" id="mqWAdaptiveBtn">＋ إضافة للشاشة الرئيسية</button>
+              <button type="button" class="mq-w-btn mq-w-btn-ghost" id="mqWCustomizeBtn">🎨 تخصيص الألوان</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mq-w-hint" id="mqWidgetsManualHint">
+          💡 يمكنك أيضاً إضافة أي ويجت يدوياً بالضغط المطوّل على شاشتك الرئيسية ← «الأدوات / Widgets» ← «ميقات».
         </div>
       </div>
     </div>
@@ -9914,10 +10334,7 @@ body.fw-thin .mq-info-cta svg { stroke-width: 2.4 !important; }
   </div>
 
   
-  <div class="drawer-section" id="drawerQuickGuideSection">
-    <span class="drawer-lbl" id="lblDrawerGuideOpt">دليل الاستخدام السريع</span>
-    <button type="button" id="openQuickGuideFromDrawerBtn" style="width:100%;padding:9px 10px;text-align:center;font-size:.8rem;font-weight:800">✨ عرض جولة التعريف بالتطبيق</button>
-  </div>
+
 
   <div class="drawer-section">
     <span class="drawer-lbl" id="lblDrawerAdsOpt">للإعلان في التطبيق</span>
@@ -9979,25 +10396,7 @@ body.fw-thin .mq-info-cta svg { stroke-width: 2.4 !important; }
 
 
 
-<!-- دليل الاستخدام السريع العصري (يظهر مرة واحدة عند أول تثبيت باللغات الثلاث) -->
-<div class="mq-onboard-overlay" id="miqatOnboardingOverlay" role="dialog" aria-modal="true" aria-label="Miqat Guide">
-  <div class="mq-onboard-card">
-    <div class="mq-onboard-top">
-      <span class="mq-onboard-step-pill" id="mqObStepPill">1 / 3</span>
-      <button type="button" class="mq-onboard-skip" id="mqObSkipBtn">تخطي</button>
-    </div>
-    <div class="mq-onboard-slide" id="mqObSlideContent"></div>
-    <div class="mq-onboard-dots" id="mqObDots">
-      <span class="mq-onboard-dot active"></span>
-      <span class="mq-onboard-dot"></span>
-      <span class="mq-onboard-dot"></span>
-    </div>
-    <div class="mq-onboard-footer">
-      <button type="button" class="mq-onboard-prev hidden" id="mqObPrevBtn">السابق</button>
-      <button type="button" class="mq-onboard-next" id="mqObNextBtn">التالي</button>
-    </div>
-  </div>
-</div>
+
 
 <div class="miqat-daily-modal" id="miqatDailyModal" role="dialog" aria-modal="true" aria-label="آية ودعاء آخر 15 يوماً">
   <div class="miqat-daily-sheet">
@@ -12409,13 +12808,16 @@ function renderPrayersList(timings) {
   const hmm = String(Math.floor((heroRemSec % 3600) / 60)).padStart(2, "0");
   const hss = String(heroRemSec % 60).padStart(2, "0");
   const nextHeroPrefix = lang === "fr" ? "Prochaine prière : " : (lang === "en" ? "Next Prayer: " : "الصلاة القادمة: ");
+  const homeHeroPrefix = lang === "fr" ? "Prochaine prière" : (lang === "en" ? "Next Prayer" : "الصلاة القادمة:");
   const nextHeroTimeLbl = lang === "fr" ? "Heure : " : (lang === "en" ? "Adhan time: " : "وقت الأذان: ");
-  const heroLabelFull = nextHeroPrefix + (heroPrayer[lang] || heroPrayer.ar);
+  const heroPrayerName = heroPrayer[lang] || heroPrayer.ar;
+  const heroLabelFull = nextHeroPrefix + heroPrayerName;
   const heroCountdownStr = `${hhh}:${hmm}:${hss}`;
   setText("nextHeroLabel", heroLabelFull);
   setText("nextHeroCountdown", heroCountdownStr);
   setText("nextHeroSub", `${nextHeroTimeLbl}${heroClock}`);
-  setText("homeNextLabel", heroLabelFull);
+  setText("homeNextPrefix", homeHeroPrefix);
+  setText("homeNextLabel", heroPrayerName);
   setText("homeNextCountdown", heroCountdownStr);
   setText("homeNextTimePill", heroClock);
 
@@ -14759,6 +15161,7 @@ function getMoreSectionTitle(sec) {
     khatmah: s.moreItemKhatmahTitle || s.p4TabKhatmah,
     names: s.moreItemNamesTitle || s.p4TabNames,
     zakat: s.moreItemZakatTitle || s.p4TabZakat,
+    widgets: (lang === "fr" ? "Choisir un widget" : (lang === "en" ? "Choose a Widget" : "اختيار الويجت")),
     advertise: s.moreItemAdsTitle
   };
   return map[sec] || s.p4Title;
@@ -14779,7 +15182,7 @@ function closeMoreSection() {
 
 function openMoreSection(secName) {
   if (secName === "qibla") { switchPage("adhkar"); switchP3Tab("qibla"); return; }
-  const allowed = ["adhkar", "events", "cal", "tasbih", "khatmah", "names", "zakat", "advertise"];
+  const allowed = ["adhkar", "events", "cal", "tasbih", "khatmah", "names", "zakat", "widgets", "advertise"];
   if (!allowed.includes(secName)) {
     closeMoreSection();
     return;
@@ -14797,7 +15200,7 @@ function openMoreSection(secName) {
   if (detV) detV.classList.add("open");
   setText("moreDetailTitle", getMoreSectionTitle(secName));
 
-  ["paneEvents", "paneCal", "paneKhatmah", "paneNames", "paneZakat", "paneAdvertise"].forEach((pid) => {
+  ["paneEvents", "paneCal", "paneKhatmah", "paneNames", "paneZakat", "paneWidgets", "paneAdvertise"].forEach((pid) => {
     if ($(pid)) $(pid).classList.remove("active");
   });
 
@@ -14826,6 +15229,9 @@ function openMoreSection(secName) {
   } else if (secName === "zakat") {
     if ($("paneZakat")) $("paneZakat").classList.add("active");
     calculateZakatUI();
+  } else if (secName === "widgets") {
+    if ($("paneWidgets")) $("paneWidgets").classList.add("active");
+    if (typeof window.renderWidgetPickerUI === "function") window.renderWidgetPickerUI();
   } else if (secName === "advertise") {
     if ($("paneAdvertise")) $("paneAdvertise").classList.add("active");
     syncAdsContactUI();
@@ -16186,7 +16592,12 @@ safeOn("homeDailyNextBtn", "click", () => {
 document.querySelectorAll(".more-menu-item").forEach((btn) => {
   btn.addEventListener("click", () => openMoreSection(btn.dataset.moreSec));
 });
-safeOn("moreDetailBackBtn", "click", () => closeMoreSection());
+safeOn("moreDetailBackBtn", "click", () => {
+  const goHome = Boolean(window.__mqWidgetsReturnHome && moreActiveSection === "widgets");
+  window.__mqWidgetsReturnHome = false;
+  closeMoreSection();
+  if (goHome && typeof switchPage === "function") switchPage("home");
+});
 safeOn("openSettingsBtnMoreDetail", "click", openSettingsDrawer);
 
 safeOn("calPrevMonthBtn", "click", () => {
@@ -17793,176 +18204,9 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     } catch (_) {}
   }
 
-  // 6) دليل الترحيب السريع العصري (3 بطاقات باللغات الثلاث حسب لغة التطبيق)
-  const ONBOARD_KEY = "miqat_onboarding_done_v1";
-  let obStep = 0;
-
-  const ONBOARD_CONTENT = {
-    ar: {
-      skip: "تخطي",
-      prev: "السابق",
-      next: "التالي",
-      start: "ابدأ الآن",
-      slides: [
-        {
-          icon: '<svg viewBox="0 0 24 24"><path d="M12 3c-2.5 2.5-5 4.5-5 8h10c0-3.5-2.5-5.5-5-8z"/><path d="M5 11v9h14v-9"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg>',
-          title: "أهلاً بك في ميقات",
-          desc: "مواقيت صلاة دقيقة حسب موقعك الجغرافي، مع عدّاد مباشر للصلاة القادمة وتنبيهات أذان مخصصة لكل صلاة.",
-          tags: ["تحديد تلقائي بالموقع", "عدّاد حيّ", "تنبيهات الأذان"]
-        },
-        {
-          icon: '<svg viewBox="0 0 24 24"><path d="M2 4h7a4 4 0 0 1 3 1.4A4 4 0 0 1 15 4h7v15h-7a3 3 0 0 0-3 2 3 3 0 0 0-3-2H2V4z"/><line x1="12" y1="5.4" x2="12" y2="21"/></svg>',
-          title: "المصحف، الأذكار والقبلة",
-          desc: "تصفّح المصحف الشريف بدون إنترنت، استمع للتلاوات في الخلفية، وتابع أذكارك والسبحة واتجاه القبلة التلقائي.",
-          tags: ["مصحف دون إنترنت", "تلاوة في الخلفية", "بوصلة قبلة تلقائية"]
-        },
-        {
-          icon: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></svg>',
-          title: "ويجت أنيق وتنبيهات يومية",
-          desc: "أضف ويجت ميقات الكلاسيكي أو الناعم لشاشتك الرئيسية، واسمح بالإشعارات والموقع ليضبط التطبيق أوقاتك ولغتك تلقائياً.",
-          tags: ["ويجت كلاسيكي وناعم", "آية ودعاء اليوم", "جاهز في ثوانٍ"]
-        }
-      ]
-    },
-    fr: {
-      skip: "Passer",
-      prev: "Précédent",
-      next: "Suivant",
-      start: "Commencer",
-      slides: [
-        {
-          icon: '<svg viewBox="0 0 24 24"><path d="M12 3c-2.5 2.5-5 4.5-5 8h10c0-3.5-2.5-5.5-5-8z"/><path d="M5 11v9h14v-9"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg>',
-          title: "Bienvenue sur Miqat",
-          desc: "Des horaires de prière précis selon votre position, avec un compte à rebours en direct et des alertes Adhan personnalisées.",
-          tags: ["Localisation GPS", "Compte à rebours", "Alertes Adhan"]
-        },
-        {
-          icon: '<svg viewBox="0 0 24 24"><path d="M2 4h7a4 4 0 0 1 3 1.4A4 4 0 0 1 15 4h7v15h-7a3 3 0 0 0-3 2 3 3 0 0 0-3-2H2V4z"/><line x1="12" y1="5.4" x2="12" y2="21"/></svg>',
-          title: "Coran, Adhkar & Qibla",
-          desc: "Lisez le Saint Coran hors ligne, écoutez les récitations en arrière-plan et utilisez le Tasbih et la boussole Qibla automatique.",
-          tags: ["Coran hors ligne", "Audio en arrière-plan", "Qibla automatique"]
-        },
-        {
-          icon: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></svg>',
-          title: "Widgets & Rappels quotidiens",
-          desc: "Ajoutez nos widgets Classique ou Doux sur votre écran d'accueil, et autorisez les notifications et le GPS pour une configuration automatique.",
-          tags: ["Widgets Classique & Doux", "Verset du jour", "Configuration auto"]
-        }
-      ]
-    },
-    en: {
-      skip: "Skip",
-      prev: "Back",
-      next: "Next",
-      start: "Get Started",
-      slides: [
-        {
-          icon: '<svg viewBox="0 0 24 24"><path d="M12 3c-2.5 2.5-5 4.5-5 8h10c0-3.5-2.5-5.5-5-8z"/><path d="M5 11v9h14v-9"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg>',
-          title: "Welcome to Miqat",
-          desc: "Accurate prayer times tailored to your location, featuring a live countdown and customizable Adhan notifications.",
-          tags: ["Auto GPS", "Live Countdown", "Adhan Alerts"]
-        },
-        {
-          icon: '<svg viewBox="0 0 24 24"><path d="M2 4h7a4 4 0 0 1 3 1.4A4 4 0 0 1 15 4h7v15h-7a3 3 0 0 0-3 2 3 3 0 0 0-3-2H2V4z"/><line x1="12" y1="5.4" x2="12" y2="21"/></svg>',
-          title: "Quran, Adhkar & Qibla",
-          desc: "Read the Holy Quran offline, listen to background recitations, and access daily Adhkar, Tasbih, and automatic Qibla.",
-          tags: ["Offline Quran", "Background Audio", "Auto Qibla Compass"]
-        },
-        {
-          icon: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></svg>',
-          title: "Widgets & Daily Reminders",
-          desc: "Add Classic or Soft widgets to your home screen, and allow Notifications & Location so Miqat configures your schedule automatically.",
-          tags: ["Classic & Soft Widgets", "Daily Verse & Dua", "Ready in Seconds"]
-        }
-      ]
-    }
-  };
-
-  function renderOnboardingSlide() {
-    const curLang = (typeof lang !== "undefined" && ONBOARD_CONTENT[lang]) ? lang : "ar";
-    const cfg = ONBOARD_CONTENT[curLang];
-    const slide = cfg.slides[obStep] || cfg.slides[0];
-    const overlay = document.getElementById("miqatOnboardingOverlay");
-    const contentEl = document.getElementById("mqObSlideContent");
-    const pillEl = document.getElementById("mqObStepPill");
-    const skipBtn = document.getElementById("mqObSkipBtn");
-    const prevBtn = document.getElementById("mqObPrevBtn");
-    const nextBtn = document.getElementById("mqObNextBtn");
-    const dotsEl = document.getElementById("mqObDots");
-
-    if (overlay) overlay.setAttribute("dir", curLang === "ar" ? "rtl" : "ltr");
-    if (pillEl) pillEl.textContent = `${obStep + 1} / ${cfg.slides.length}`;
-    if (skipBtn) skipBtn.textContent = cfg.skip;
-    if (prevBtn) {
-      prevBtn.textContent = cfg.prev;
-      prevBtn.classList.toggle("hidden", obStep === 0);
-    }
-    if (nextBtn) {
-      nextBtn.textContent = obStep >= cfg.slides.length - 1 ? cfg.start : cfg.next;
-    }
-    if (dotsEl) {
-      dotsEl.querySelectorAll(".mq-onboard-dot").forEach((d, idx) => {
-        d.classList.toggle("active", idx === obStep);
-      });
-    }
-    if (contentEl) {
-      const tagsHtml = slide.tags.map((t) => `<span class="mq-onboard-tag">${t}</span>`).join("");
-      contentEl.innerHTML = `
-        <div class="mq-onboard-icon-ring">${slide.icon}</div>
-        <div class="mq-onboard-title">${slide.title}</div>
-        <div class="mq-onboard-desc">${slide.desc}</div>
-        <div class="mq-onboard-features">${tagsHtml}</div>
-      `;
-    }
-  }
-
-  function openOnboarding(isManualReplay) {
-    const overlay = document.getElementById("miqatOnboardingOverlay");
-    if (!overlay) return;
-    obStep = 0;
-    overlay.dataset.manualReplay = isManualReplay ? "1" : "0";
-    renderOnboardingSlide();
-    overlay.classList.add("open");
-  }
-
-  function closeOnboardingAndProceed() {
-    const overlay = document.getElementById("miqatOnboardingOverlay");
-    const isReplay = overlay && overlay.dataset.manualReplay === "1";
-    if (overlay) overlay.classList.remove("open");
-    try { localStorage.setItem(ONBOARD_KEY, "1"); } catch (_) {}
-    if (!isReplay) {
-      runFirstLaunchPermissionSequence();
-    }
-  }
-
-  const obSkip = document.getElementById("mqObSkipBtn");
-  const obPrev = document.getElementById("mqObPrevBtn");
-  const obNext = document.getElementById("mqObNextBtn");
-  if (obSkip) obSkip.addEventListener("click", closeOnboardingAndProceed);
-  if (obPrev) obPrev.addEventListener("click", () => {
-    if (obStep > 0) { obStep--; renderOnboardingSlide(); }
-  });
-  if (obNext) obNext.addEventListener("click", () => {
-    if (obStep < 2) { obStep++; renderOnboardingSlide(); }
-    else closeOnboardingAndProceed();
-  });
-
-  const drawerGuideBtn = document.getElementById("openQuickGuideFromDrawerBtn");
-  if (drawerGuideBtn) {
-    drawerGuideBtn.addEventListener("click", () => {
-      if (typeof closeSettingsDrawer === "function") closeSettingsDrawer();
-      openOnboarding(true);
-    });
-  }
-
+  // 6) بعد شاشة البداية مباشرة: تشغيل تسلسل طلب الأذونات دون نافذة ترحيب إضافية
   window.__miqatOnSplashDone = function () {
-    let seen = false;
-    try { seen = localStorage.getItem(ONBOARD_KEY) === "1"; } catch (_) {}
-    if (!seen) {
-      openOnboarding(false);
-    } else {
-      runFirstLaunchPermissionSequence();
-    }
+    runFirstLaunchPermissionSequence();
   };
 
   if (window.__miqatSplashDismissed) {
@@ -18460,7 +18704,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       ar: { kicker: "واجهة ذكية وسهلة", title: "الويجت الذي على شاشتك", desc: "تابع الصلاة القادمة ومواقيت الصلاة مباشرة من شاشتك الرئيسية، بلمحة واحدة.", cta: "استكشف الويجت" },
       fr: { kicker: "Interface intelligente", title: "Le widget sur votre écran", desc: "Suivez la prochaine prière et les horaires directement depuis votre écran d'accueil, en un clin d'œil.", cta: "Explorer le widget" },
       en: { kicker: "Smart & Easy UI", title: "Widget on Your Screen", desc: "Track the next prayer and daily times right from your home screen at a single glance.", cta: "Explore Widget" },
-      action: () => { if (typeof switchPage === "function") switchPage("more"); }
+      action: () => { if (typeof window.openMiqatWidgetPicker === "function") window.openMiqatWidgetPicker(true); else if (typeof switchPage === "function") { switchPage("more"); if (typeof openMoreSection === "function") openMoreSection("widgets"); } }
     },
     {
       theme: "2",
@@ -19066,5 +19310,158 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 
 <script src="./miqat-native-bridge.js"></script>
 <script src="./miqat-v3-runtime.js"></script>
+
+<script id="miqatWidgetPickerScript">
+(function initMiqatWidgetPicker() {
+  if (window.__MIQAT_WIDGET_PICKER_READY__) return;
+  window.__MIQAT_WIDGET_PICKER_READY__ = true;
+
+  const WP_STR = {
+    ar: {
+      menuTitle: "اختيار الويجت",
+      menuSub: "استعرض أشكال ويجت الشاشة الرئيسية وأضفها بضغطة واحدة",
+      intro: "اختر شكل الويجت المفضّل لديك لإضافته مباشرة إلى شاشتك الرئيسية ومتابعة أوقات الصلاة بلمحة واحدة.",
+      classicTitle: "ميقات – كلاسيكي",
+      classicDesc: "تصميم إسلامي فخم بـ 4 خلفيات (زمردي، لازوردي، عنابي، كسوة) قابلة للتبديل بلمسة واحدة من الويجت.",
+      softTitle: "ميقات – لمسة ناعمة",
+      softDesc: "ألوان فاتحة هادئة (لؤلؤي، لافندر، وردي ناعم) تناسب الخلفيات المضيئة بوضوح مريح للعين.",
+      adaptiveTitle: "ميقات – الويجت الذكي",
+      adaptiveDesc: "يتكيّف تلقائياً مع الحجم الأفقي والعمودي، مع إمكانية اختيار الثيم وسمك الخط مباشرة.",
+      addBtn: "＋ إضافة للشاشة الرئيسية",
+      customBtn: "🎨 تخصيص الألوان",
+      hint: "💡 يمكنك أيضاً إضافة أي ويجت يدوياً بالضغط المطوّل على شاشتك الرئيسية ← «الأدوات / Widgets» ← «ميقات».",
+      toastRequested: "أكّد الإضافة من نافذة أندرويد لظهور الويجت على شاشتك الرئيسية.",
+      toastManual: "أضف الويجت بالضغط المطوّل على الشاشة الرئيسية ← الأدوات (Widgets) ← ميقات."
+    },
+    fr: {
+      menuTitle: "Choisir un widget",
+      menuSub: "Découvrez les widgets d'écran d'accueil et ajoutez-les en un clic",
+      intro: "Choisissez le style de widget que vous préférez pour l'ajouter directement sur votre écran d'accueil.",
+      classicTitle: "Miqat – Classique",
+      classicDesc: "Style islamique élégant avec 4 fonds (Émeraude, Lapis, Bordeaux, Kiswah) modifiables en un toucher.",
+      softTitle: "Miqat – Touche douce",
+      softDesc: "Teintes claires apaisantes (Perle, Lavande, Rose doux) idéales pour les fonds lumineux.",
+      adaptiveTitle: "Miqat – Widget intelligent",
+      adaptiveDesc: "S'adapte automatiquement en format horizontal ou vertical, avec thèmes et épaisseur de police au choix.",
+      addBtn: "＋ Ajouter à l'écran d'accueil",
+      customBtn: "🎨 Personnaliser",
+      hint: "💡 Vous pouvez aussi l'ajouter manuellement : appui long sur l'écran d'accueil → Widgets → Miqat.",
+      toastRequested: "Confirmez l'ajout dans la fenêtre Android pour placer le widget sur votre écran.",
+      toastManual: "Ajoutez le widget par appui long sur l'écran d'accueil → Widgets → Miqat."
+    },
+    en: {
+      menuTitle: "Choose a Widget",
+      menuSub: "Preview home-screen widgets and add them in one tap",
+      intro: "Pick your favorite widget style to add it straight to your home screen and track prayers at a glance.",
+      classicTitle: "Miqat – Classic",
+      classicDesc: "Rich Islamic design with 4 backgrounds (Emerald, Lapis, Burgundy, Kiswah) switchable with one tap.",
+      softTitle: "Miqat – Soft Touch",
+      softDesc: "Calm light tones (Pearl, Lavender, Soft Rose) tailored for bright wallpapers with clear legibility.",
+      adaptiveTitle: "Miqat – Smart Widget",
+      adaptiveDesc: "Automatically adapts to horizontal and vertical sizes with customizable color themes and font weight.",
+      addBtn: "＋ Add to Home Screen",
+      customBtn: "🎨 Customize Colors",
+      hint: "💡 You can also add any widget manually: long-press your home screen → Widgets → Miqat.",
+      toastRequested: "Confirm in the Android prompt to place the widget on your home screen.",
+      toastManual: "Long-press your home screen → Widgets → Miqat to place the widget."
+    }
+  };
+
+  function getStr() {
+    const l = (typeof lang !== "undefined" && WP_STR[lang]) ? lang : "ar";
+    return WP_STR[l];
+  }
+
+  function showNotice(msg) {
+    if (typeof showMiqatToast === "function") {
+      showMiqatToast(msg);
+      return;
+    }
+    const t = document.getElementById("miqatToastMsg");
+    if (t) {
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__mqWpToastTimer);
+      window.__mqWpToastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+  }
+
+  window.renderWidgetPickerUI = function () {
+    const t = getStr();
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set("moreItemWidgetsTitle", t.menuTitle);
+    set("moreItemWidgetsSub", t.menuSub);
+    set("mqWidgetsIntro", t.intro);
+    set("mqWClassicTitle", t.classicTitle);
+    set("mqWClassicDesc", t.classicDesc);
+    set("mqWClassicBtn", t.addBtn);
+    set("mqWSoftTitle", t.softTitle);
+    set("mqWSoftDesc", t.softDesc);
+    set("mqWSoftBtn", t.addBtn);
+    set("mqWAdaptiveTitle", t.adaptiveTitle);
+    set("mqWAdaptiveDesc", t.adaptiveDesc);
+    set("mqWAdaptiveBtn", t.addBtn);
+    set("mqWCustomizeBtn", t.customBtn);
+    set("mqWidgetsManualHint", t.hint);
+    if (typeof moreActiveSection !== "undefined" && moreActiveSection === "widgets") {
+      set("moreDetailTitle", t.menuTitle);
+    }
+  };
+
+  window.openMiqatWidgetPicker = function (fromHome) {
+    window.__mqWidgetsReturnHome = Boolean(fromHome);
+    if (typeof switchPage === "function") switchPage("more");
+    if (typeof openMoreSection === "function") openMoreSection("widgets");
+    window.renderWidgetPickerUI();
+  };
+
+  async function requestPinMiqatWidget(widgetType) {
+    const t = getStr();
+    try {
+      const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MiqatAdaptiveWidget;
+      if (plugin && typeof plugin.pinWidget === "function") {
+        const res = await plugin.pinWidget({ type: widgetType });
+        if (res && res.requested) {
+          showNotice(t.toastRequested);
+          return;
+        }
+      }
+    } catch (_) {}
+    showNotice(t.toastManual);
+  }
+
+  async function openNativeWidgetCustomizer() {
+    const t = getStr();
+    try {
+      const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MiqatAdaptiveWidget;
+      if (plugin && typeof plugin.openWidgetCustomizer === "function") {
+        const res = await plugin.openWidgetCustomizer({});
+        if (res && res.opened) return;
+      }
+    } catch (_) {}
+    showNotice(t.toastManual);
+  }
+
+  document.querySelectorAll("[data-pin-widget]").forEach((btn) => {
+    btn.addEventListener("click", () => requestPinMiqatWidget(btn.dataset.pinWidget || "adaptive"));
+  });
+
+  const custBtn = document.getElementById("mqWCustomizeBtn");
+  if (custBtn) custBtn.addEventListener("click", openNativeWidgetCustomizer);
+
+  if (typeof applyLanguageUI === "function" && !applyLanguageUI.__mqWpWrapped) {
+    const origApply = applyLanguageUI;
+    applyLanguageUI = function () {
+      const r = origApply.apply(this, arguments);
+      window.renderWidgetPickerUI();
+      return r;
+    };
+    applyLanguageUI.__mqWpWrapped = true;
+  }
+
+  window.renderWidgetPickerUI();
+})();
+</script>
+
 </body>
 </html>
