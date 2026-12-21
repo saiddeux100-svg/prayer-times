@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-21T00:00:00Z",
+  "goldUsdPerGram24k": 88.5,
+  "appsShowcase": [],
+  "countries": {
+    "DZ": { "currency": "DZD", "goldPrice24k": 15200, "officialNisab": 1292000, "nisabSourceAr": "وزارة الشؤون الدينية والأوقاف (الجزائر)", "method": "19", "hijriOffset": 0 },
+    "SA": { "currency": "SAR", "goldPrice24k": 332, "officialNisab": null, "nisabSourceAr": "سعر 85غ ذهب عيار 24", "method": "4", "hijriOffset": 0 },
+    "MA": { "currency": "MAD", "goldPrice24k": 890, "officialNisab": null, "nisabSourceAr": "المجلس العلمي الأعلى (المغرب)", "method": "21", "hijriOffset": 0 },
+    "TN": { "currency": "TND", "goldPrice24k": 278, "officialNisab": null, "nisabSourceAr": "ديوان الإفتاء (تونس)", "method": "18", "hijriOffset": 0 },
+    "EG": { "currency": "EGP", "goldPrice24k": 4380, "officialNisab": null, "nisabSourceAr": "دار الإفتاء المصرية", "method": "5", "hijriOffset": 0 },
+    "KW": { "currency": "KWD", "goldPrice24k": 27.2, "officialNisab": null, "method": "9", "hijriOffset": 0 },
+    "AE": { "currency": "AED", "goldPrice24k": 325, "officialNisab": null, "method": "16", "hijriOffset": 0 },
+    "QA": { "currency": "QAR", "goldPrice24k": 322, "officialNisab": null, "method": "10", "hijriOffset": 0 },
+    "JO": { "currency": "JOD", "goldPrice24k": 62.8, "officialNisab": null, "method": "23", "hijriOffset": 0 },
+    "TR": { "currency": "TRY", "goldPrice24k": 3100, "officialNisab": null, "method": "13", "hijriOffset": 0 },
+    "FR": { "currency": "EUR", "goldPrice24k": 84.5, "officialNisab": null, "method": "12", "hijriOffset": 0 },
+    "DE": { "currency": "EUR", "goldPrice24k": 84.5, "officialNisab": null, "method": "3", "hijriOffset": 0 },
+    "GB": { "currency": "GBP", "goldPrice24k": 70.0, "officialNisab": null, "method": "3", "hijriOffset": 0 },
+    "US": { "currency": "USD", "goldPrice24k": 88.5, "officialNisab": null, "method": "2", "hijriOffset": 0 },
+    "CA": { "currency": "CAD", "goldPrice24k": 126.0, "officialNisab": null, "method": "2", "hijriOffset": 0 },
+    "MY": { "currency": "MYR", "goldPrice24k": 395, "officialNisab": null, "method": "17", "hijriOffset": 0 },
+    "ID": { "currency": "IDR", "goldPrice24k": 1430000, "officialNisab": null, "method": "20", "hijriOffset": 0 },
+    "PK": { "currency": "PKR", "goldPrice24k": 24600, "officialNisab": null, "method": "1", "hijriOffset": 0 }
+  }
+}
