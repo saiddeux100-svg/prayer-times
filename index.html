@@ -7700,6 +7700,521 @@ body.theme-blue .mq-onboard-next {
 }
 </style>
 
+
+<style id="miqatV4UpgradesStyle">
+/* ===== 1. التوهّج المتناوب من اليمين إلى اليسار (دورة 6 ثوانٍ) ===== */
+#mainBottomNav {
+  overflow: hidden !important;
+}
+#mainBottomNav::before {
+  content: "";
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  width: 44%;
+  right: -52%;
+  pointer-events: none;
+  z-index: 3;
+  transform: skewX(-24deg);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 236, 179, 0) 0%,
+    rgba(243, 213, 130, 0.14) 36%,
+    rgba(255, 245, 204, 0.34) 50%,
+    rgba(243, 213, 130, 0.14) 64%,
+    rgba(255, 236, 179, 0) 100%
+  );
+  animation: miqatRtlSweepBottom 6s cubic-bezier(0.38, 0.04, 0.25, 1) infinite;
+  will-change: right, opacity;
+}
+body.theme-blue #mainBottomNav::before {
+  background: linear-gradient(
+    90deg,
+    rgba(56, 140, 235, 0) 0%,
+    rgba(116, 185, 255, 0.22) 36%,
+    rgba(255, 255, 255, 0.62) 50%,
+    rgba(116, 185, 255, 0.22) 64%,
+    rgba(56, 140, 235, 0) 100%
+  );
+}
+@keyframes miqatRtlSweepBottom {
+  0%   { right: -52%; opacity: 0; }
+  3%   { opacity: 1; }
+  20%  { opacity: 1; }
+  23%  { right: 118%; opacity: 0; }
+  100% { right: 118%; opacity: 0; }
+}
+
+#openSettingsBtnHome {
+  position: relative !important;
+  overflow: hidden !important;
+}
+#openSettingsBtnHome::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  width: 68%;
+  right: -85%;
+  pointer-events: none;
+  z-index: 2;
+  transform: skewX(-24deg);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 236, 179, 0) 0%,
+    rgba(243, 213, 130, 0.22) 35%,
+    rgba(255, 248, 214, 0.56) 50%,
+    rgba(243, 213, 130, 0.22) 65%,
+    rgba(255, 236, 179, 0) 100%
+  );
+  animation: miqatRtlSweepSettings 6s cubic-bezier(0.38, 0.04, 0.25, 1) infinite;
+  will-change: right, opacity;
+}
+body.theme-blue #openSettingsBtnHome::after {
+  background: linear-gradient(
+    90deg,
+    rgba(56, 140, 235, 0) 0%,
+    rgba(120, 190, 255, 0.28) 35%,
+    rgba(255, 255, 255, 0.78) 50%,
+    rgba(120, 190, 255, 0.28) 65%,
+    rgba(56, 140, 235, 0) 100%
+  );
+}
+@keyframes miqatRtlSweepSettings {
+  0%, 49% { right: -85%; opacity: 0; }
+  52%     { opacity: 1; }
+  69%     { opacity: 1; }
+  73%     { right: 135%; opacity: 0; }
+  100%    { right: 135%; opacity: 0; }
+}
+
+/* ===== 2. إعدادات اللغة في أعلى صفحة الإعدادات ===== */
+.drawer-lang-hero {
+  border: 1px solid var(--primary) !important;
+  background: linear-gradient(145deg, var(--primary-soft), var(--soft)) !important;
+  padding: 11px 10px !important;
+  border-radius: 14px !important;
+}
+.drawer-lang-hero .drawer-lbl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.drawer-lang-hero .drawer-lbl {
+  margin: 0 !important;
+  font-size: 0.8rem !important;
+  color: var(--txt) !important;
+  letter-spacing: 0.2px;
+}
+.drawer-lang-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.drawer-lang-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 4px;
+  border-radius: 11px;
+  border: 1px solid var(--divider);
+  background: var(--card);
+  color: var(--txt);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.drawer-lang-btn:active {
+  transform: scale(0.96);
+}
+.drawer-lang-btn .lang-code-pill {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--mut);
+  border: 1px solid var(--divider);
+}
+.drawer-lang-btn .lang-native-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.drawer-lang-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 1px var(--primary), 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+.drawer-lang-btn.active .lang-code-pill {
+  background: var(--primary);
+  color: #091d14;
+  border-color: transparent;
+}
+body.theme-blue .drawer-lang-btn.active .lang-code-pill {
+  color: #ffffff;
+}
+.drawer-lang-btn.active .lang-native-name {
+  color: var(--primary);
+}
+
+/* ===== 3. مساحة دليل الميزات / تطبيقاتنا / اللوحة اليومية في الصفحة الرئيسية ===== */
+.home-discovery-slot {
+  width: 100%;
+  margin: 2px 0;
+}
+.home-disc-carousel {
+  width: 100%;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--divider);
+  padding: 11px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.home-disc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  gap: 8px;
+}
+.home-disc-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--divider);
+  border-radius: 999px;
+  padding: 3px 10px;
+  line-height: 1.3;
+}
+.home-disc-counter {
+  font-size: 0.7rem;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+.home-disc-stage {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 126px;
+  direction: ltr;
+}
+.home-disc-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--divider);
+  background: var(--soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+}
+.home-disc-arrow:active {
+  transform: scale(0.9);
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+.home-disc-slide {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 4px;
+  animation: homeDiscFade 0.24s ease;
+}
+html[dir="rtl"] .home-disc-slide {
+  direction: rtl;
+  text-align: right;
+}
+html[dir="ltr"] .home-disc-slide {
+  direction: ltr;
+  text-align: left;
+}
+@keyframes homeDiscFade {
+  from { opacity: 0.35; transform: translateY(3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.home-disc-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--primary-soft);
+  border: 1px solid var(--divider);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.home-disc-icon-wrap svg {
+  width: 23px;
+  height: 23px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.home-disc-icon-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-disc-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.home-disc-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--txt);
+  line-height: 1.3;
+}
+.home-disc-desc {
+  font-size: 0.74rem;
+  color: var(--mut);
+  line-height: 1.48;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.home-disc-actions {
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+}
+.home-disc-cta {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.home-disc-cta:active {
+  transform: scale(0.96);
+}
+.home-disc-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding-top: 2px;
+}
+.home-disc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--divider);
+  transition: width 0.2s ease, background 0.2s ease;
+  cursor: pointer;
+}
+.home-disc-dot.active {
+  width: 18px;
+  background: var(--primary);
+}
+
+/* اللوحة اليومية السريعة (تظهر بعد 7 أيام إذا لم تُضف تطبيقات بعد) */
+.home-smart-hub {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.home-mini-prayers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--divider);
+}
+.home-mp-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 2px;
+  border-radius: 10px;
+  text-align: center;
+}
+.home-mp-cell.is-next {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary);
+}
+.home-mp-name {
+  font-size: 0.64rem;
+  color: var(--mut);
+  white-space: nowrap;
+}
+.home-mp-cell.is-next .home-mp-name {
+  color: var(--primary);
+}
+.home-mp-time {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--txt);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+.home-resume-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--divider);
+  color: var(--txt);
+  cursor: pointer;
+  text-align: start;
+}
+.home-resume-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.home-resume-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.home-resume-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--txt);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-resume-sub {
+  font-size: 0.7rem;
+  color: var(--mut);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-resume-go {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--divider);
+  background: var(--primary-soft);
+  flex-shrink: 0;
+}
+.home-quick-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.home-qpill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 9px 6px;
+  border-radius: 13px;
+  background: var(--card);
+  border: 1px solid var(--divider);
+  color: var(--txt);
+  cursor: pointer;
+}
+.home-qpill-ico {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.home-qpill-lbl {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--txt);
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* ===== 4. تحسينات حاسبة الزكاة والبلد ===== */
+.zakat-top-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.zakat-country-chip {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--divider);
+}
+.zakat-country-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.zakat-sync-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--divider);
+  background: var(--soft);
+  color: var(--primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.zakat-meta-banner {
+  font-size: 0.71rem;
+  line-height: 1.48;
+  color: var(--mut);
+  background: var(--soft);
+  border: 1px solid var(--divider);
+  border-radius: 10px;
+  padding: 7px 9px;
+}
+</style>
+
 </head>
 <body>
 <div id="miqatSplashOverlay" dir="rtl" aria-label="ميقات">
@@ -7834,70 +8349,65 @@ body.theme-blue .mq-onboard-next {
       </div>
     </div>
 
-    <!-- أزرار اختصارات الصفحات الأربع (فوق بعضها) -->
-    <div class="home-shortcuts-grid">
-      <button type="button" class="home-shortcut-card" data-home-go="prayers">
-        <span class="home-sc-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3c-2.5 2.5-5 4.5-5 8h10c0-3.5-2.5-5.5-5-8z"/>
-            <path d="M5 11v9h14v-9"/>
-            <path d="M9 20v-5a3 3 0 0 1 6 0v5"/>
-          </svg>
-        </span>
-        <span class="home-sc-body">
-          <span class="home-sc-title" id="homeScPrayersTitle">مواقيت الصلاة</span>
-        </span>
-        <span class="home-sc-arrow" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </span>
-      </button>
+    <!-- المساحة التفاعلية بالصفحة الرئيسية: دليل ميزات التطبيق (7 أيام) ثم تطبيقاتنا أو اللوحة اليومية الذكية -->
+    <div class="home-discovery-slot" id="homeDiscoverySlot">
+      <div class="home-disc-carousel" id="homeDiscCarousel" role="region" aria-label="ميزات تطبيق ميقات">
+        <div class="home-disc-head">
+          <span class="home-disc-badge" id="homeDiscBadge">✨ اكتشف ميزات ميقات</span>
+          <span class="home-disc-counter" id="homeDiscCounter" dir="ltr">1 / 6</span>
+        </div>
 
-      <button type="button" class="home-shortcut-card" data-home-go="quran">
-        <span class="home-sc-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M2 4h7a4 4 0 0 1 3 1.4A4 4 0 0 1 15 4h7v15h-7a3 3 0 0 0-3 2 3 3 0 0 0-3-2H2V4z"/>
-            <line x1="12" y1="5.4" x2="12" y2="21"/>
-          </svg>
-        </span>
-        <span class="home-sc-body">
-          <span class="home-sc-title" id="homeScQuranTitle">المصحف الشريف</span>
-        </span>
-        <span class="home-sc-arrow" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </span>
-      </button>
+        <div class="home-disc-stage" id="homeDiscStage">
+          <button type="button" class="home-disc-arrow home-disc-arrow-left" id="homeDiscLeftBtn" aria-label="السابق / التالي">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
 
-      <button type="button" class="home-shortcut-card" data-home-go="adhkar">
-        <span class="home-sc-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
-          </svg>
-        </span>
-        <span class="home-sc-body">
-          <span class="home-sc-title" id="homeScAdhkarTitle">الأذكار والقبلة</span>
-        </span>
-        <span class="home-sc-arrow" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </span>
-      </button>
+          <div class="home-disc-slide" id="homeDiscSlide">
+            <div class="home-disc-icon-wrap" id="homeDiscIcon"></div>
+            <div class="home-disc-text">
+              <div class="home-disc-title" id="homeDiscTitle"></div>
+              <div class="home-disc-desc" id="homeDiscDesc"></div>
+              <div class="home-disc-actions">
+                <button type="button" class="home-disc-cta" id="homeDiscCtaBtn"></button>
+              </div>
+            </div>
+          </div>
 
-      <button type="button" class="home-shortcut-card" data-home-go="more">
-        <span class="home-sc-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
-          </svg>
-        </span>
-        <span class="home-sc-body">
-          <span class="home-sc-title" id="homeScMoreTitle">المزيد والأدوات</span>
-        </span>
-        <span class="home-sc-arrow" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </span>
-      </button>
+          <button type="button" class="home-disc-arrow home-disc-arrow-right" id="homeDiscRightBtn" aria-label="التالي / السابق">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <div class="home-disc-dots" id="homeDiscDots" aria-hidden="true"></div>
+      </div>
+
+      <div class="home-smart-hub" id="homeSmartHub" style="display:none">
+        <div class="home-mini-prayers" id="homeMiniPrayers"></div>
+        <button type="button" class="home-resume-bar" id="homeResumeBar">
+          <span class="home-resume-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a4 4 0 0 1 3 1.4A4 4 0 0 1 15 4h7v15h-7a3 3 0 0 0-3 2 3 3 0 0 0-3-2H2V4z"/><line x1="12" y1="5.4" x2="12" y2="21"/></svg>
+          </span>
+          <span class="home-resume-txt">
+            <span class="home-resume-title" id="homeResumeTitle">متابعة القراءة</span>
+            <span class="home-resume-sub" id="homeResumeSub">افتح المصحف الشريف</span>
+          </span>
+          <span class="home-resume-go" id="homeResumeGoLbl">واصل</span>
+        </button>
+        <div class="home-quick-pills">
+          <button type="button" class="home-qpill" id="homeQpillAdhkar">
+            <span class="home-qpill-ico">🌙</span>
+            <span class="home-qpill-lbl" id="homeQpillAdhkarLbl">أذكار الصباح</span>
+          </button>
+          <button type="button" class="home-qpill" id="homeQpillTasbih">
+            <span class="home-qpill-ico">📿</span>
+            <span class="home-qpill-lbl" id="homeQpillTasbihLbl">السبحة</span>
+          </button>
+          <button type="button" class="home-qpill" id="homeQpillZakat">
+            <span class="home-qpill-ico">⚖️</span>
+            <span class="home-qpill-lbl" id="homeQpillZakatLbl">حاسبة الزكاة</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- الخانة السفلية الكبيرة: إشهار (عن بُعد عبر ads.json) أو آية ودعاء اليوم تلقائياً عند إيقاف الإشهار -->
@@ -8557,21 +9067,29 @@ body.theme-blue .mq-onboard-next {
       <!-- القسم الفرعي: حاسبة الزكاة -->
       <div class="p4-pane" id="paneZakat">
         <div class="p4-card">
-          <strong style="font-size:.94rem;color:var(--txt)" id="zakatTitleLbl">حاسبة الزكاة (2.5%)</strong>
+          <div class="zakat-top-head">
+            <strong style="font-size:.96rem;color:var(--txt)" id="zakatTitleLbl">حاسبة الزكاة (2.5%)</strong>
+            <span class="zakat-country-chip" id="zakatActiveCountryBadge">🇸🇦 السعودية</span>
+          </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:8px">
+          <div class="zakat-country-bar">
+            <div class="zakat-field" style="flex:1">
+              <label for="zakatCountrySel" id="zakatCountryLbl">البلد (حسب الموقع الجغرافي — قابل للتعديل)</label>
+              <select id="zakatCountrySel"></select>
+            </div>
+            <button type="button" class="zakat-sync-btn" id="zakatSyncLocBtn" title="مزامنة مع الموقع الحالي">📍</button>
+          </div>
+
+          <div id="zakatMetaBanner" class="zakat-meta-banner"></div>
+
+          <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:8px">
             <div class="zakat-field">
               <label for="zakatCurrencySel" id="zakatCurrLbl">العملة</label>
-              <select id="zakatCurrencySel">
-                <option value="DZD">دج (DZD)</option>
-                <option value="EUR">€ (EUR)</option>
-                <option value="USD">$ (USD)</option>
-                <option value="SAR">ر.س (SAR)</option>
-              </select>
+              <select id="zakatCurrencySel"></select>
             </div>
             <div class="zakat-field">
               <label for="zakatGoldPriceInp" id="zakatGoldPriceLbl">سعر غرام الذهب (عيار 24)</label>
-              <input type="number" id="zakatGoldPriceInp" min="0" step="any" value="15000" />
+              <input type="number" id="zakatGoldPriceInp" min="0" step="any" value="332" />
             </div>
           </div>
 
@@ -8599,6 +9117,9 @@ body.theme-blue .mq-onboard-next {
             <div class="zakat-row">
               <span id="zakatNisabLbl">النصاب (85 غ ذهب):</span>
               <span id="zakatNisabVal" style="direction:ltr">0</span>
+            </div>
+            <div class="zakat-row" id="zakatSourceRow" style="display:none;font-size:.7rem;opacity:.88">
+              <span id="zakatSourceLbl"></span>
             </div>
             <div class="zakat-row">
               <span id="zakatNetLbl">صافي المال الخاضع للزكاة:</span>
@@ -9010,24 +9531,38 @@ body.theme-blue .mq-onboard-next {
     <button type="button" id="closeSettingsBtn">✕</button>
   </div>
 
+  <div class="drawer-section drawer-lang-hero" id="drawerLangTopSection">
+    <div class="drawer-lbl-row" dir="ltr">
+      <span class="drawer-lbl drawer-lang-left" id="lblLangOptLeft">🌐 Langages</span>
+      <span class="drawer-lbl drawer-lang-right" id="lblLangOpt" dir="rtl">اللغة</span>
+    </div>
+    <div class="drawer-lang-grid" role="group" aria-label="Language">
+      <button type="button" class="drawer-lang-btn" data-lang-choice="ar" id="btnLangAr">
+        <span class="lang-code-pill">AR</span>
+        <span class="lang-native-name">العربية</span>
+      </button>
+      <button type="button" class="drawer-lang-btn" data-lang-choice="fr" id="btnLangFr">
+        <span class="lang-code-pill">FR</span>
+        <span class="lang-native-name">Français</span>
+      </button>
+      <button type="button" class="drawer-lang-btn" data-lang-choice="en" id="btnLangEn">
+        <span class="lang-code-pill">EN</span>
+        <span class="lang-native-name">English</span>
+      </button>
+    </div>
+    <select id="drawerLangSelect" style="display:none" aria-hidden="true">
+      <option value="ar">العربية</option>
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
   <div class="drawer-section" id="fontWeightDrawerSection">
     <span class="drawer-lbl" id="lblFontWeightOpt">سمك الخط</span>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
       <button type="button" class="theme-choice" data-fweight="thin" id="btnFontThin" style="font-weight:500">ترقيق الخط</button>
       <button type="button" class="theme-choice" data-fweight="bold" id="btnFontBold" style="font-weight:800">تغليظ الخط</button>
     </div>
-  </div>
-
-  <div class="drawer-section">
-    <div class="drawer-lbl-row" dir="ltr">
-      <span class="drawer-lbl" id="lblLangOptLeft">Langages</span>
-      <span class="drawer-lbl" id="lblLangOpt" dir="rtl">اللغة الافتراضية</span>
-    </div>
-    <select id="drawerLangSelect">
-      <option value="ar">العربية</option>
-      <option value="fr">Français</option>
-      <option value="en">English</option>
-    </select>
   </div>
 
   <div class="drawer-section">
@@ -9051,11 +9586,26 @@ body.theme-blue .mq-onboard-next {
   <div class="drawer-section">
     <span class="drawer-lbl" id="lblAuthorityOpt">...</span>
     <select id="authoritySelect">
-      <option value="19" id="optAuthDz">...</option>
-      <option value="3" id="optAuthMwl">...</option>
-      <option value="4" id="optAuthMakkah">...</option>
-      <option value="12" id="optAuthFr">...</option>
-      <option value="2" id="optAuthIsna">...</option>
+      <option value="19" id="optAuthDz">وزارة الشؤون الدينية والأوقاف (الجزائر)</option>
+      <option value="4" id="optAuthMakkah">أم القرى (السعودية)</option>
+      <option value="3" id="optAuthMwl">رابطة العالم الإسلامي</option>
+      <option value="5" id="optAuthEg">الهيئة المصرية العامة للمساحة</option>
+      <option value="21" id="optAuthMa">وزارة الأوقاف والشؤون الإسلامية (المغرب)</option>
+      <option value="18" id="optAuthTn">تونس</option>
+      <option value="9" id="optAuthKw">الكويت</option>
+      <option value="10" id="optAuthQa">قطر</option>
+      <option value="16" id="optAuthAe">دبي / الإمارات</option>
+      <option value="8" id="optAuthGulf">منطقة الخليج</option>
+      <option value="23" id="optAuthJo">وزارة الأوقاف (الأردن)</option>
+      <option value="12" id="optAuthFr">الاتحاد الإسلامي بفرنسا (UOIF)</option>
+      <option value="2" id="optAuthIsna">الجمعية الإسلامية لأمريكا الشمالية (ISNA)</option>
+      <option value="13" id="optAuthTr">رئاسة الشؤون الدينية التركية (Diyanet)</option>
+      <option value="1" id="optAuthPk">جامعة العلوم الإسلامية (كراتشي)</option>
+      <option value="17" id="optAuthMy">ماليزيا (JAKIM)</option>
+      <option value="20" id="optAuthId">إندونيسيا (KEMENAG)</option>
+      <option value="11" id="optAuthSg">سنغافورة (MUIS)</option>
+      <option value="14" id="optAuthRu">روسيا</option>
+      <option value="7" id="optAuthIr">طهران</option>
     </select>
   </div>
 
@@ -9166,7 +9716,8 @@ body.theme-blue .mq-onboard-next {
 <script>
 const LOCATIONS_DATA = [
   {
-    code: "SA", ar: "السعودية", fr: "Arabie saoudite", en: "Saudi Arabia", defaultMethod: "4",
+    code: "SA", flag: "🇸🇦", ar: "السعودية", fr: "Arabie saoudite", en: "Saudi Arabia",
+    defaultMethod: "4", currency: "SAR", goldPrice24k: 332, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
     states: [
       { lat: 21.4225, lon: 39.8262, ar: "مكة المكرمة", fr: "La Mecque", en: "Makkah" },
       { lat: 24.4672, lon: 39.6111, ar: "المدينة المنورة", fr: "Médine", en: "Madinah" },
@@ -9176,9 +9727,10 @@ const LOCATIONS_DATA = [
     ]
   },
   {
-    code: "DZ", ar: "الجزائر", fr: "Algérie", en: "Algeria", defaultMethod: "19",
+    code: "DZ", flag: "🇩🇿", ar: "الجزائر", fr: "Algérie", en: "Algeria",
+    defaultMethod: "19", currency: "DZD", goldPrice24k: 15200, officialNisab: 1292000, hijriOffset: 0, defaultLang: "ar",
     states: [
-      { lat: 36.0680, lon: 4.4830, ar: "المنصورة — برج بوعريريج", fr: "Mansourah — Bordj Bou Arréridj", en: "Mansourah — Bordj Bou Arréridj" },
+{ lat: 36.0680, lon: 4.4830, ar: "المنصورة — برج بوعريريج", fr: "Mansourah — Bordj Bou Arréridj", en: "Mansourah — Bordj Bou Arréridj" },
       { lat: 27.8742, lon: -0.2939, ar: "01 — أدرار", fr: "01 — Adrar", en: "01 — Adrar" },
       { lat: 36.1653, lon: 1.3345, ar: "02 — الشلف", fr: "02 — Chlef", en: "02 — Chlef" },
       { lat: 33.8000, lon: 2.8651, ar: "03 — الأغواط", fr: "03 — Laghouat", en: "03 — Laghouat" },
@@ -9240,27 +9792,572 @@ const LOCATIONS_DATA = [
     ]
   },
   {
-    code: "FR", ar: "فرنسا", fr: "France", en: "France", defaultMethod: "12",
+    code: "MA", flag: "🇲🇦", ar: "المغرب", fr: "Maroc", en: "Morocco",
+    defaultMethod: "21", currency: "MAD", goldPrice24k: 890, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
     states: [
-      { lat: 48.8566, lon: 2.3522, ar: "إيل دو فرانس — باريس", fr: "Île-de-France — Paris", en: "Île-de-France — Paris" },
-      { lat: 45.7640, lon: 4.8357, ar: "أوفرن رون ألب — ليون", fr: "Auvergne-Rhône-Alpes — Lyon", en: "Auvergne-Rhône-Alpes — Lyon" },
-      { lat: 43.2965, lon: 5.3698, ar: "بروفانس ألب كوت دازور — مرسيليا", fr: "PACA — Marseille", en: "PACA — Marseille" },
-      { lat: 43.6047, lon: 1.4442, ar: "أوكسيتانيا — تولوز", fr: "Occitanie — Toulouse", en: "Occitanie — Toulouse" }
+      { lat: 34.0209, lon: -6.8416, ar: "الرباط", fr: "Rabat", en: "Rabat" },
+      { lat: 33.5731, lon: -7.5898, ar: "الدار البيضاء", fr: "Casablanca", en: "Casablanca" },
+      { lat: 31.6295, lon: -7.9811, ar: "مراكش", fr: "Marrakech", en: "Marrakech" },
+      { lat: 34.0181, lon: -5.0078, ar: "فاس", fr: "Fès", en: "Fes" },
+      { lat: 35.7595, lon: -5.834, ar: "طنجة", fr: "Tanger", en: "Tangier" }
     ]
   },
   {
-    code: "US", ar: "الولايات المتحدة", fr: "États-Unis", en: "United States", defaultMethod: "2",
+    code: "TN", flag: "🇹🇳", ar: "تونس", fr: "Tunisie", en: "Tunisia",
+    defaultMethod: "18", currency: "TND", goldPrice24k: 278, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
     states: [
-      { lat: 40.7128, lon: -74.0060, ar: "نيويورك", fr: "New York", en: "New York" },
-      { lat: 34.0522, lon: -118.2437, ar: "كاليفورنيا — لوس أنجلوس", fr: "California — Los Angeles", en: "California — Los Angeles" },
-      { lat: 41.8781, lon: -87.6298, ar: "إلينوي — شيكاغو", fr: "Illinois — Chicago", en: "Illinois — Chicago" }
+      { lat: 36.8065, lon: 10.1815, ar: "تونس العاصمة", fr: "Tunis", en: "Tunis" },
+      { lat: 34.7406, lon: 10.7603, ar: "صفاقس", fr: "Sfax", en: "Sfax" },
+      { lat: 35.8256, lon: 10.6369, ar: "سوسة", fr: "Sousse", en: "Sousse" },
+      { lat: 35.6781, lon: 10.0963, ar: "القيروان", fr: "Kairouan", en: "Kairouan" }
     ]
   },
   {
-    code: "GB", ar: "المملكة المتحدة", fr: "Royaume-Uni", en: "United Kingdom", defaultMethod: "3",
+    code: "EG", flag: "🇪🇬", ar: "مصر", fr: "Égypte", en: "Egypt",
+    defaultMethod: "5", currency: "EGP", goldPrice24k: 4380, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
     states: [
-      { lat: 51.5074, lon: -0.1278, ar: "لندن الكبرى", fr: "Greater London", en: "Greater London" },
-      { lat: 53.4808, lon: -2.2426, ar: "مانشستر الكبرى", fr: "Greater Manchester", en: "Greater Manchester" }
+      { lat: 30.0444, lon: 31.2357, ar: "القاهرة", fr: "Le Caire", en: "Cairo" },
+      { lat: 31.2001, lon: 29.9187, ar: "الإسكندرية", fr: "Alexandrie", en: "Alexandria" },
+      { lat: 30.0131, lon: 31.2089, ar: "الجيزة", fr: "Gizeh", en: "Giza" },
+      { lat: 31.0409, lon: 31.3785, ar: "المنصورة", fr: "Mansourah", en: "Mansoura" }
+    ]
+  },
+  {
+    code: "LY", flag: "🇱🇾", ar: "ليبيا", fr: "Libye", en: "Libya",
+    defaultMethod: "5", currency: "LYD", goldPrice24k: 430, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 32.8872, lon: 13.1913, ar: "طرابلس", fr: "Tripoli", en: "Tripoli" },
+      { lat: 32.1194, lon: 20.0868, ar: "بنغازي", fr: "Benghazi", en: "Benghazi" },
+      { lat: 32.3754, lon: 15.0925, ar: "مصراتة", fr: "Misrata", en: "Misrata" }
+    ]
+  },
+  {
+    code: "MR", flag: "🇲🇷", ar: "موريتانيا", fr: "Mauritanie", en: "Mauritania",
+    defaultMethod: "3", currency: "MRU", goldPrice24k: 3520, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 18.0735, lon: -15.9582, ar: "نواكشوط", fr: "Nouakchott", en: "Nouakchott" },
+      { lat: 20.9319, lon: -17.0347, ar: "نواذيبو", fr: "Nouadhibou", en: "Nouadhibou" }
+    ]
+  },
+  {
+    code: "AE", flag: "🇦🇪", ar: "الإمارات", fr: "Émirats arabes unis", en: "United Arab Emirates",
+    defaultMethod: "16", currency: "AED", goldPrice24k: 325, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 24.4539, lon: 54.3773, ar: "أبو ظبي", fr: "Abou Dabi", en: "Abu Dhabi" },
+      { lat: 25.2048, lon: 55.2708, ar: "دبي", fr: "Dubaï", en: "Dubai" },
+      { lat: 25.3463, lon: 55.4209, ar: "الشارقة", fr: "Charjah", en: "Sharjah" }
+    ]
+  },
+  {
+    code: "KW", flag: "🇰🇼", ar: "الكويت", fr: "Koweït", en: "Kuwait",
+    defaultMethod: "9", currency: "KWD", goldPrice24k: 27.2, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 29.3759, lon: 47.9774, ar: "مدينة الكويت", fr: "Koweït", en: "Kuwait City" },
+      { lat: 29.3375, lon: 47.6581, ar: "الجهراء", fr: "Al Jahra", en: "Al Jahra" },
+      { lat: 29.3328, lon: 48.0286, ar: "حولي", fr: "Hawalli", en: "Hawalli" },
+      { lat: 29.0825, lon: 48.1303, ar: "الأحمدي", fr: "Al Ahmadi", en: "Al Ahmadi" }
+    ]
+  },
+  {
+    code: "QA", flag: "🇶🇦", ar: "قطر", fr: "Qatar", en: "Qatar",
+    defaultMethod: "10", currency: "QAR", goldPrice24k: 322, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 25.2854, lon: 51.531, ar: "الدوحة", fr: "Doha", en: "Doha" },
+      { lat: 25.2919, lon: 51.4244, ar: "الريان", fr: "Al Rayyan", en: "Al Rayyan" }
+    ]
+  },
+  {
+    code: "BH", flag: "🇧🇭", ar: "البحرين", fr: "Bahreïn", en: "Bahrain",
+    defaultMethod: "8", currency: "BHD", goldPrice24k: 33.4, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 26.2285, lon: 50.586, ar: "المنامة", fr: "Manama", en: "Manama" },
+      { lat: 26.2572, lon: 50.6119, ar: "المحرق", fr: "Muharraq", en: "Muharraq" }
+    ]
+  },
+  {
+    code: "OM", flag: "🇴🇲", ar: "سلطنة عُمان", fr: "Oman", en: "Oman",
+    defaultMethod: "8", currency: "OMR", goldPrice24k: 34.1, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 23.588, lon: 58.3829, ar: "مسقط", fr: "Mascate", en: "Muscat" },
+      { lat: 17.0151, lon: 54.0924, ar: "صلالة", fr: "Salalah", en: "Salalah" }
+    ]
+  },
+  {
+    code: "JO", flag: "🇯🇴", ar: "الأردن", fr: "Jordanie", en: "Jordan",
+    defaultMethod: "23", currency: "JOD", goldPrice24k: 62.8, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 31.9454, lon: 35.9284, ar: "عمّان", fr: "Amman", en: "Amman" },
+      { lat: 32.5568, lon: 35.8469, ar: "إربد", fr: "Irbid", en: "Irbid" },
+      { lat: 32.0728, lon: 36.088, ar: "الزرقاء", fr: "Zarqa", en: "Zarqa" }
+    ]
+  },
+  {
+    code: "PS", flag: "🇵🇸", ar: "فلسطين", fr: "Palestine", en: "Palestine",
+    defaultMethod: "23", currency: "ILS", goldPrice24k: 322, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 31.7683, lon: 35.2137, ar: "القدس", fr: "Jérusalem", en: "Jerusalem" },
+      { lat: 31.5017, lon: 34.4668, ar: "غزة", fr: "Gaza", en: "Gaza" },
+      { lat: 31.9038, lon: 35.2034, ar: "رام الله", fr: "Ramallah", en: "Ramallah" },
+      { lat: 31.5326, lon: 35.0998, ar: "الخليل", fr: "Hébron", en: "Hebron" }
+    ]
+  },
+  {
+    code: "LB", flag: "🇱🇧", ar: "لبنان", fr: "Liban", en: "Lebanon",
+    defaultMethod: "3", currency: "USD", goldPrice24k: 88.5, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 33.8938, lon: 35.5018, ar: "بيروت", fr: "Beyrouth", en: "Beirut" },
+      { lat: 34.4367, lon: 35.8497, ar: "طرابلس", fr: "Tripoli", en: "Tripoli" }
+    ]
+  },
+  {
+    code: "SY", flag: "🇸🇾", ar: "سوريا", fr: "Syrie", en: "Syria",
+    defaultMethod: "5", currency: "SYP", goldPrice24k: 1150000, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 33.5138, lon: 36.2765, ar: "دمشق", fr: "Damas", en: "Damascus" },
+      { lat: 36.2021, lon: 37.1343, ar: "حلب", fr: "Alep", en: "Aleppo" }
+    ]
+  },
+  {
+    code: "IQ", flag: "🇮🇶", ar: "العراق", fr: "Irak", en: "Iraq",
+    defaultMethod: "3", currency: "IQD", goldPrice24k: 116000, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 33.3152, lon: 44.3661, ar: "بغداد", fr: "Bagdad", en: "Baghdad" },
+      { lat: 30.5085, lon: 47.7804, ar: "البصرة", fr: "Bassorah", en: "Basra" },
+      { lat: 36.1901, lon: 44.0091, ar: "أربيل", fr: "Erbil", en: "Erbil" },
+      { lat: 36.3489, lon: 43.1577, ar: "الموصل", fr: "Mossoul", en: "Mosul" }
+    ]
+  },
+  {
+    code: "YE", flag: "🇾🇪", ar: "اليمن", fr: "Yémen", en: "Yemen",
+    defaultMethod: "4", currency: "YER", goldPrice24k: 22100, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 15.3694, lon: 44.191, ar: "صنعاء", fr: "Sanaa", en: "Sanaa" },
+      { lat: 12.7855, lon: 45.0187, ar: "عدن", fr: "Aden", en: "Aden" }
+    ]
+  },
+  {
+    code: "SD", flag: "🇸🇩", ar: "السودان", fr: "Soudan", en: "Sudan",
+    defaultMethod: "5", currency: "SDG", goldPrice24k: 53200, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 15.5007, lon: 32.5599, ar: "الخرطوم", fr: "Khartoum", en: "Khartoum" },
+      { lat: 19.6158, lon: 37.2164, ar: "بورتسودان", fr: "Port-Soudan", en: "Port Sudan" }
+    ]
+  },
+  {
+    code: "SO", flag: "🇸🇴", ar: "الصومال", fr: "Somalie", en: "Somalia",
+    defaultMethod: "3", currency: "USD", goldPrice24k: 88.5, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 2.0469, lon: 45.3182, ar: "مقديشو", fr: "Mogadiscio", en: "Mogadishu" },
+      { lat: 9.5624, lon: 44.077, ar: "هرجيسا", fr: "Hargeisa", en: "Hargeisa" }
+    ]
+  },
+  {
+    code: "DJ", flag: "🇩🇯", ar: "جيبوتي", fr: "Djibouti", en: "Djibouti",
+    defaultMethod: "3", currency: "DJF", goldPrice24k: 15750, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: 11.5721, lon: 43.1456, ar: "مدينة جيبوتي", fr: "Djibouti", en: "Djibouti City" }
+    ]
+  },
+  {
+    code: "KM", flag: "🇰🇲", ar: "جزر القمر", fr: "Comores", en: "Comoros",
+    defaultMethod: "3", currency: "KMF", goldPrice24k: 41600, officialNisab: null, hijriOffset: 0, defaultLang: "ar",
+    states: [
+      { lat: -11.7172, lon: 43.2473, ar: "موروني", fr: "Moroni", en: "Moroni" }
+    ]
+  },
+  {
+    code: "FR", flag: "🇫🇷", ar: "فرنسا", fr: "France", en: "France",
+    defaultMethod: "12", currency: "EUR", goldPrice24k: 84.5, officialNisab: null, hijriOffset: 0, defaultLang: "fr",
+    states: [
+      { lat: 48.8566, lon: 2.3522, ar: "باريس", fr: "Paris", en: "Paris" },
+      { lat: 45.764, lon: 4.8357, ar: "ليون", fr: "Lyon", en: "Lyon" },
+      { lat: 43.2965, lon: 5.3698, ar: "مرسيليا", fr: "Marseille", en: "Marseille" },
+      { lat: 50.6292, lon: 3.0573, ar: "ليل", fr: "Lille", en: "Lille" },
+      { lat: 43.6047, lon: 1.4442, ar: "تولوز", fr: "Toulouse", en: "Toulouse" },
+      { lat: 48.5734, lon: 7.7521, ar: "ستراسبورغ", fr: "Strasbourg", en: "Strasbourg" }
+    ]
+  },
+  {
+    code: "GB", flag: "🇬🇧", ar: "المملكة المتحدة", fr: "Royaume-Uni", en: "United Kingdom",
+    defaultMethod: "3", currency: "GBP", goldPrice24k: 70.0, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 51.5074, lon: -0.1278, ar: "لندن", fr: "Londres", en: "London" },
+      { lat: 52.4862, lon: -1.8904, ar: "برمنغهام", fr: "Birmingham", en: "Birmingham" },
+      { lat: 53.4808, lon: -2.2426, ar: "مانشستر", fr: "Manchester", en: "Manchester" },
+      { lat: 55.8642, lon: -4.2518, ar: "غلاسكو", fr: "Glasgow", en: "Glasgow" }
+    ]
+  },
+  {
+    code: "DE", flag: "🇩🇪", ar: "ألمانيا", fr: "Allemagne", en: "Germany",
+    defaultMethod: "3", currency: "EUR", goldPrice24k: 84.5, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 52.52, lon: 13.405, ar: "برلين", fr: "Berlin", en: "Berlin" },
+      { lat: 50.1109, lon: 8.6821, ar: "فرانكفورت", fr: "Francfort", en: "Frankfurt" },
+      { lat: 48.1351, lon: 11.582, ar: "ميونخ", fr: "Munich", en: "Munich" },
+      { lat: 50.9375, lon: 6.9603, ar: "كولونيا", fr: "Cologne", en: "Cologne" },
+      { lat: 53.5511, lon: 9.9937, ar: "هامبورغ", fr: "Hambourg", en: "Hamburg" }
+    ]
+  },
+  {
+    code: "BE", flag: "🇧🇪", ar: "بلجيكا", fr: "Belgique", en: "Belgium",
+    defaultMethod: "12", currency: "EUR", goldPrice24k: 84.5, officialNisab: null, hijriOffset: 0, defaultLang: "fr",
+    states: [
+      { lat: 50.8503, lon: 4.3517, ar: "بروكسل", fr: "Bruxelles", en: "Brussels" },
+      { lat: 51.2194, lon: 4.4025, ar: "أنتويرب", fr: "Anvers", en: "Antwerp" },
+      { lat: 50.6326, lon: 5.5797, ar: "لييج", fr: "Liège", en: "Liege" }
+    ]
+  },
+  {
+    code: "NL", flag: "🇳🇱", ar: "هولندا", fr: "Pays-Bas", en: "Netherlands",
+    defaultMethod: "3", currency: "EUR", goldPrice24k: 84.5, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 52.3676, lon: 4.9041, ar: "أمستردام", fr: "Amsterdam", en: "Amsterdam" },
+      { lat: 51.9244, lon: 4.4777, ar: "روتردام", fr: "Rotterdam", en: "Rotterdam" },
+      { lat: 52.0705, lon: 4.3007, ar: "لاهاي", fr: "La Haye", en: "The Hague" }
+    ]
+  },
+  {
+    code: "ES", flag: "🇪🇸", ar: "إسبانيا", fr: "Espagne", en: "Spain",
+    defaultMethod: "3", currency: "EUR", goldPrice24k: 84.5, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 40.4168, lon: -3.7038, ar: "مدريد", fr: "Madrid", en: "Madrid" },
+      { lat: 41.3874, lon: 2.1686, ar: "برشلونة", fr: "Barcelone", en: "Barcelona" },
+      { lat: 37.1773, lon: -3.5986, ar: "غرناطة", fr: "Grenade", en: "Granada" },
+      { lat: 39.4699, lon: -0.3763, ar: "فالنسيا", fr: "Valence", en: "Valencia" }
+    ]
+  },
+  {
+    code: "IT", flag: "🇮🇹", ar: "إيطاليا", fr: "Italie", en: "Italy",
+    defaultMethod: "3", currency: "EUR", goldPrice24k: 84.5, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 41.9028, lon: 12.4964, ar: "روما", fr: "Rome", en: "Rome" },
+      { lat: 45.4642, lon: 9.19, ar: "ميلانو", fr: "Milan", en: "Milan" },
+      { lat: 45.0703, lon: 7.6869, ar: "تورينو", fr: "Turin", en: "Turin" }
+    ]
+  },
+  {
+    code: "CH", flag: "🇨🇭", ar: "سويسرا", fr: "Suisse", en: "Switzerland",
+    defaultMethod: "3", currency: "CHF", goldPrice24k: 79.0, officialNisab: null, hijriOffset: 0, defaultLang: "fr",
+    states: [
+      { lat: 46.2044, lon: 6.1432, ar: "جنيف", fr: "Genève", en: "Geneva" },
+      { lat: 47.3769, lon: 8.5417, ar: "زيورخ", fr: "Zurich", en: "Zurich" },
+      { lat: 46.948, lon: 7.4474, ar: "برن", fr: "Berne", en: "Bern" }
+    ]
+  },
+  {
+    code: "AT", flag: "🇦🇹", ar: "النمسا", fr: "Autriche", en: "Austria",
+    defaultMethod: "3", currency: "EUR", goldPrice24k: 84.5, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 48.2082, lon: 16.3738, ar: "فيينا", fr: "Vienne", en: "Vienna" },
+      { lat: 47.0707, lon: 15.4395, ar: "غراتس", fr: "Graz", en: "Graz" }
+    ]
+  },
+  {
+    code: "SE", flag: "🇸🇪", ar: "السويد", fr: "Suède", en: "Sweden",
+    defaultMethod: "3", currency: "SEK", goldPrice24k: 965, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 59.3293, lon: 18.0686, ar: "ستوكهولم", fr: "Stockholm", en: "Stockholm" },
+      { lat: 55.605, lon: 13.0038, ar: "مالمو", fr: "Malmö", en: "Malmo" },
+      { lat: 57.7089, lon: 11.9746, ar: "غوتنبرغ", fr: "Göteborg", en: "Gothenburg" }
+    ]
+  },
+  {
+    code: "NO", flag: "🇳🇴", ar: "النرويج", fr: "Norvège", en: "Norway",
+    defaultMethod: "3", currency: "NOK", goldPrice24k: 990, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 59.9139, lon: 10.7522, ar: "أوسلو", fr: "Oslo", en: "Oslo" },
+      { lat: 60.3913, lon: 5.3221, ar: "برغن", fr: "Bergen", en: "Bergen" }
+    ]
+  },
+  {
+    code: "DK", flag: "🇩🇰", ar: "الدنمارك", fr: "Danemark", en: "Denmark",
+    defaultMethod: "3", currency: "DKK", goldPrice24k: 630, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 55.6761, lon: 12.5683, ar: "كوبنهاغن", fr: "Copenhague", en: "Copenhagen" },
+      { lat: 56.1629, lon: 10.2039, ar: "آرهوس", fr: "Aarhus", en: "Aarhus" }
+    ]
+  },
+  {
+    code: "FI", flag: "🇫🇮", ar: "فنلندا", fr: "Finlande", en: "Finland",
+    defaultMethod: "3", currency: "EUR", goldPrice24k: 84.5, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 60.1699, lon: 24.9384, ar: "هلسنكي", fr: "Helsinki", en: "Helsinki" }
+    ]
+  },
+  {
+    code: "LU", flag: "🇱🇺", ar: "لوكسمبورغ", fr: "Luxembourg", en: "Luxembourg",
+    defaultMethod: "12", currency: "EUR", goldPrice24k: 84.5, officialNisab: null, hijriOffset: 0, defaultLang: "fr",
+    states: [
+      { lat: 49.6116, lon: 6.1319, ar: "لوكسمبورغ", fr: "Luxembourg", en: "Luxembourg" }
+    ]
+  },
+  {
+    code: "IE", flag: "🇮🇪", ar: "أيرلندا", fr: "Irlande", en: "Ireland",
+    defaultMethod: "3", currency: "EUR", goldPrice24k: 84.5, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 53.3498, lon: -6.2603, ar: "دبلن", fr: "Dublin", en: "Dublin" }
+    ]
+  },
+  {
+    code: "PT", flag: "🇵🇹", ar: "البرتغال", fr: "Portugal", en: "Portugal",
+    defaultMethod: "3", currency: "EUR", goldPrice24k: 84.5, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 38.7223, lon: -9.1393, ar: "لشبونة", fr: "Lisbonne", en: "Lisbon" }
+    ]
+  },
+  {
+    code: "GR", flag: "🇬🇷", ar: "اليونان", fr: "Grèce", en: "Greece",
+    defaultMethod: "3", currency: "EUR", goldPrice24k: 84.5, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 37.9838, lon: 23.7275, ar: "أثينا", fr: "Athènes", en: "Athens" }
+    ]
+  },
+  {
+    code: "PL", flag: "🇵🇱", ar: "بولندا", fr: "Pologne", en: "Poland",
+    defaultMethod: "3", currency: "PLN", goldPrice24k: 360, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 52.2297, lon: 21.0122, ar: "وارسو", fr: "Varsovie", en: "Warsaw" }
+    ]
+  },
+  {
+    code: "BA", flag: "🇧🇦", ar: "البوسنة والهرسك", fr: "Bosnie-Herzégovine", en: "Bosnia & Herzegovina",
+    defaultMethod: "13", currency: "BAM", goldPrice24k: 165, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 43.8563, lon: 18.4131, ar: "سراييفو", fr: "Sarajevo", en: "Sarajevo" },
+      { lat: 43.3438, lon: 17.8078, ar: "موستار", fr: "Mostar", en: "Mostar" }
+    ]
+  },
+  {
+    code: "AL", flag: "🇦🇱", ar: "ألبانيا", fr: "Albanie", en: "Albania",
+    defaultMethod: "13", currency: "ALL", goldPrice24k: 8300, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 41.3275, lon: 19.8187, ar: "تيرانا", fr: "Tirana", en: "Tirana" }
+    ]
+  },
+  {
+    code: "RU", flag: "🇷🇺", ar: "روسيا", fr: "Russie", en: "Russia",
+    defaultMethod: "14", currency: "RUB", goldPrice24k: 8900, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 55.7558, lon: 37.6173, ar: "موسكو", fr: "Moscou", en: "Moscow" },
+      { lat: 55.7961, lon: 49.1064, ar: "قازان", fr: "Kazan", en: "Kazan" },
+      { lat: 43.3189, lon: 45.6981, ar: "غروزني", fr: "Grozny", en: "Grozny" }
+    ]
+  },
+  {
+    code: "TR", flag: "🇹🇷", ar: "تركيا", fr: "Turquie", en: "Turkey",
+    defaultMethod: "13", currency: "TRY", goldPrice24k: 3100, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 41.0082, lon: 28.9784, ar: "إسطنبول", fr: "Istanbul", en: "Istanbul" },
+      { lat: 39.9334, lon: 32.8597, ar: "أنقرة", fr: "Ankara", en: "Ankara" },
+      { lat: 38.4237, lon: 27.1428, ar: "إزمير", fr: "Izmir", en: "Izmir" },
+      { lat: 40.1885, lon: 29.061, ar: "بورصة", fr: "Bursa", en: "Bursa" }
+    ]
+  },
+  {
+    code: "ID", flag: "🇮🇩", ar: "إندونيسيا", fr: "Indonésie", en: "Indonesia",
+    defaultMethod: "20", currency: "IDR", goldPrice24k: 1430000, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: -6.2088, lon: 106.8456, ar: "جاكرتا", fr: "Jakarta", en: "Jakarta" },
+      { lat: -7.2575, lon: 112.7521, ar: "سورابايا", fr: "Surabaya", en: "Surabaya" },
+      { lat: -6.9175, lon: 107.6191, ar: "باندونغ", fr: "Bandung", en: "Bandung" }
+    ]
+  },
+  {
+    code: "MY", flag: "🇲🇾", ar: "ماليزيا", fr: "Malaisie", en: "Malaysia",
+    defaultMethod: "17", currency: "MYR", goldPrice24k: 395, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 3.139, lon: 101.6869, ar: "كوالالمبور", fr: "Kuala Lumpur", en: "Kuala Lumpur" },
+      { lat: 5.4164, lon: 100.3327, ar: "بينانغ", fr: "Penang", en: "Penang" }
+    ]
+  },
+  {
+    code: "SG", flag: "🇸🇬", ar: "سنغافورة", fr: "Singapour", en: "Singapore",
+    defaultMethod: "11", currency: "SGD", goldPrice24k: 120, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 1.3521, lon: 103.8198, ar: "سنغافورة", fr: "Singapour", en: "Singapore" }
+    ]
+  },
+  {
+    code: "BN", flag: "🇧🇳", ar: "بروناي", fr: "Brunei", en: "Brunei",
+    defaultMethod: "17", currency: "BND", goldPrice24k: 120, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 4.9031, lon: 114.9398, ar: "بندر سري بكاوان", fr: "Bandar Seri Begawan", en: "Bandar Seri Begawan" }
+    ]
+  },
+  {
+    code: "PK", flag: "🇵🇰", ar: "باكستان", fr: "Pakistan", en: "Pakistan",
+    defaultMethod: "1", currency: "PKR", goldPrice24k: 24600, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 33.6844, lon: 73.0479, ar: "إسلام آباد", fr: "Islamabad", en: "Islamabad" },
+      { lat: 24.8607, lon: 67.0011, ar: "كراتشي", fr: "Karachi", en: "Karachi" },
+      { lat: 31.5204, lon: 74.3587, ar: "لاهور", fr: "Lahore", en: "Lahore" }
+    ]
+  },
+  {
+    code: "BD", flag: "🇧🇩", ar: "بنغلاديش", fr: "Bangladesh", en: "Bangladesh",
+    defaultMethod: "1", currency: "BDT", goldPrice24k: 10600, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 23.8103, lon: 90.4125, ar: "دكا", fr: "Dacca", en: "Dhaka" },
+      { lat: 22.3569, lon: 91.7832, ar: "شيتاغونغ", fr: "Chittagong", en: "Chittagong" }
+    ]
+  },
+  {
+    code: "IN", flag: "🇮🇳", ar: "الهند", fr: "Inde", en: "India",
+    defaultMethod: "1", currency: "INR", goldPrice24k: 7500, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 28.6139, lon: 77.209, ar: "نيودلهي", fr: "New Delhi", en: "New Delhi" },
+      { lat: 19.076, lon: 72.8777, ar: "مومباي", fr: "Bombay", en: "Mumbai" },
+      { lat: 17.385, lon: 78.4867, ar: "حيدر آباد", fr: "Hyderabad", en: "Hyderabad" }
+    ]
+  },
+  {
+    code: "IR", flag: "🇮🇷", ar: "إيران", fr: "Iran", en: "Iran",
+    defaultMethod: "7", currency: "IRR", goldPrice24k: 3720000, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 35.6892, lon: 51.389, ar: "طهران", fr: "Téhéran", en: "Tehran" },
+      { lat: 36.2605, lon: 59.6168, ar: "مشهد", fr: "Machhad", en: "Mashhad" }
+    ]
+  },
+  {
+    code: "AF", flag: "🇦🇫", ar: "أفغانستان", fr: "Afghanistan", en: "Afghanistan",
+    defaultMethod: "1", currency: "AFN", goldPrice24k: 6200, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 34.5553, lon: 69.2075, ar: "كابل", fr: "Kaboul", en: "Kabul" }
+    ]
+  },
+  {
+    code: "AZ", flag: "🇦🇿", ar: "أذربيجان", fr: "Azerbaïdjan", en: "Azerbaijan",
+    defaultMethod: "13", currency: "AZN", goldPrice24k: 150, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 40.4093, lon: 49.8671, ar: "باكو", fr: "Bakou", en: "Baku" }
+    ]
+  },
+  {
+    code: "KZ", flag: "🇰🇿", ar: "كازاخستان", fr: "Kazakhstan", en: "Kazakhstan",
+    defaultMethod: "3", currency: "KZT", goldPrice24k: 44500, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 51.1694, lon: 71.4491, ar: "أستانا", fr: "Astana", en: "Astana" },
+      { lat: 43.222, lon: 76.8512, ar: "ألماتي", fr: "Almaty", en: "Almaty" }
+    ]
+  },
+  {
+    code: "UZ", flag: "🇺🇿", ar: "أوزبكستان", fr: "Ouzbékistan", en: "Uzbekistan",
+    defaultMethod: "3", currency: "UZS", goldPrice24k: 1135000, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 41.2995, lon: 69.2401, ar: "طشقند", fr: "Tachkent", en: "Tashkent" },
+      { lat: 39.6542, lon: 66.9597, ar: "سمرقند", fr: "Samarcande", en: "Samarkand" }
+    ]
+  },
+  {
+    code: "NG", flag: "🇳🇬", ar: "نيجيريا", fr: "Nigeria", en: "Nigeria",
+    defaultMethod: "3", currency: "NGN", goldPrice24k: 142000, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 9.0765, lon: 7.3986, ar: "أبوجا", fr: "Abuja", en: "Abuja" },
+      { lat: 6.5244, lon: 3.3792, ar: "لاغوس", fr: "Lagos", en: "Lagos" },
+      { lat: 12.0022, lon: 8.592, ar: "كانو", fr: "Kano", en: "Kano" }
+    ]
+  },
+  {
+    code: "SN", flag: "🇸🇳", ar: "السنغال", fr: "Sénégal", en: "Senegal",
+    defaultMethod: "3", currency: "XOF", goldPrice24k: 55400, officialNisab: null, hijriOffset: 0, defaultLang: "fr",
+    states: [
+      { lat: 14.7167, lon: -17.4677, ar: "داكار", fr: "Dakar", en: "Dakar" },
+      { lat: 14.85, lon: -15.8833, ar: "طوبى", fr: "Touba", en: "Touba" }
+    ]
+  },
+  {
+    code: "ML", flag: "🇲🇱", ar: "مالي", fr: "Mali", en: "Mali",
+    defaultMethod: "3", currency: "XOF", goldPrice24k: 55400, officialNisab: null, hijriOffset: 0, defaultLang: "fr",
+    states: [
+      { lat: 12.6392, lon: -8.0029, ar: "باماكو", fr: "Bamako", en: "Bamako" }
+    ]
+  },
+  {
+    code: "NE", flag: "🇳🇪", ar: "النيجر", fr: "Niger", en: "Niger",
+    defaultMethod: "3", currency: "XOF", goldPrice24k: 55400, officialNisab: null, hijriOffset: 0, defaultLang: "fr",
+    states: [
+      { lat: 13.5116, lon: 2.1254, ar: "نيامي", fr: "Niamey", en: "Niamey" }
+    ]
+  },
+  {
+    code: "TD", flag: "🇹🇩", ar: "تشاد", fr: "Tchad", en: "Chad",
+    defaultMethod: "3", currency: "XAF", goldPrice24k: 55400, officialNisab: null, hijriOffset: 0, defaultLang: "fr",
+    states: [
+      { lat: 12.1348, lon: 15.0557, ar: "نجامينا", fr: "N'Djaména", en: "N'Djamena" }
+    ]
+  },
+  {
+    code: "CI", flag: "🇨🇮", ar: "ساحل العاج", fr: "Côte d'Ivoire", en: "Ivory Coast",
+    defaultMethod: "3", currency: "XOF", goldPrice24k: 55400, officialNisab: null, hijriOffset: 0, defaultLang: "fr",
+    states: [
+      { lat: 5.36, lon: -4.0083, ar: "أبيدجان", fr: "Abidjan", en: "Abidjan" }
+    ]
+  },
+  {
+    code: "ZA", flag: "🇿🇦", ar: "جنوب أفريقيا", fr: "Afrique du Sud", en: "South Africa",
+    defaultMethod: "3", currency: "ZAR", goldPrice24k: 1620, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: -26.2041, lon: 28.0473, ar: "جوهانسبرغ", fr: "Johannesburg", en: "Johannesburg" },
+      { lat: -33.9249, lon: 18.4241, ar: "كيب تاون", fr: "Le Cap", en: "Cape Town" }
+    ]
+  },
+  {
+    code: "ET", flag: "🇪🇹", ar: "إثيوبيا", fr: "Éthiopie", en: "Ethiopia",
+    defaultMethod: "3", currency: "ETB", goldPrice24k: 11200, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 9.032, lon: 38.7469, ar: "أديس أبابا", fr: "Addis-Abeba", en: "Addis Ababa" }
+    ]
+  },
+  {
+    code: "KE", flag: "🇰🇪", ar: "كينيا", fr: "Kenya", en: "Kenya",
+    defaultMethod: "3", currency: "KES", goldPrice24k: 11450, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: -1.2921, lon: 36.8219, ar: "نيروبي", fr: "Nairobi", en: "Nairobi" },
+      { lat: -4.0435, lon: 39.6682, ar: "مومباسا", fr: "Mombasa", en: "Mombasa" }
+    ]
+  },
+  {
+    code: "US", flag: "🇺🇸", ar: "الولايات المتحدة", fr: "États-Unis", en: "United States",
+    defaultMethod: "2", currency: "USD", goldPrice24k: 88.5, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 40.7128, lon: -74.006, ar: "نيويورك", fr: "New York", en: "New York" },
+      { lat: 38.9072, lon: -77.0369, ar: "واشنطن", fr: "Washington D.C.", en: "Washington D.C." },
+      { lat: 34.0522, lon: -118.2437, ar: "لوس أنجلوس", fr: "Los Angeles", en: "Los Angeles" },
+      { lat: 41.8781, lon: -87.6298, ar: "شيكاغو", fr: "Chicago", en: "Chicago" },
+      { lat: 42.3223, lon: -83.1763, ar: "ديربورن — ميشيغان", fr: "Dearborn — Michigan", en: "Dearborn — Michigan" },
+      { lat: 29.7604, lon: -95.3698, ar: "هيوستن", fr: "Houston", en: "Houston" }
+    ]
+  },
+  {
+    code: "CA", flag: "🇨🇦", ar: "كندا", fr: "Canada", en: "Canada",
+    defaultMethod: "2", currency: "CAD", goldPrice24k: 126.0, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: 45.5017, lon: -73.5673, ar: "مونتريال", fr: "Montréal", en: "Montreal" },
+      { lat: 43.6532, lon: -79.3832, ar: "تورونتو", fr: "Toronto", en: "Toronto" },
+      { lat: 45.4215, lon: -75.6972, ar: "أوتاوا", fr: "Ottawa", en: "Ottawa" },
+      { lat: 49.2827, lon: -123.1207, ar: "فانكوفر", fr: "Vancouver", en: "Vancouver" }
+    ]
+  },
+  {
+    code: "AU", flag: "🇦🇺", ar: "أستراليا", fr: "Australie", en: "Australia",
+    defaultMethod: "3", currency: "AUD", goldPrice24k: 140.0, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: -33.8688, lon: 151.2093, ar: "سيدني", fr: "Sydney", en: "Sydney" },
+      { lat: -37.8136, lon: 144.9631, ar: "ملبورن", fr: "Melbourne", en: "Melbourne" }
+    ]
+  },
+  {
+    code: "NZ", flag: "🇳🇿", ar: "نيوزيلندا", fr: "Nouvelle-Zélande", en: "New Zealand",
+    defaultMethod: "3", currency: "NZD", goldPrice24k: 154.0, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: -36.8485, lon: 174.7633, ar: "أوكلاند", fr: "Auckland", en: "Auckland" }
+    ]
+  },
+  {
+    code: "BR", flag: "🇧🇷", ar: "البرازيل", fr: "Brésil", en: "Brazil",
+    defaultMethod: "3", currency: "BRL", goldPrice24k: 540.0, officialNisab: null, hijriOffset: 0, defaultLang: "en",
+    states: [
+      { lat: -23.5505, lon: -46.6333, ar: "ساو باولو", fr: "São Paulo", en: "Sao Paulo" }
     ]
   }
 ];
@@ -10702,7 +11799,7 @@ function getDefaultZakatByLang(l) {
 }
 let zakatCurrencyManual = Boolean(saved.zakatCurrencyManual);
 const __defZakat = getDefaultZakatByLang(lang);
-let zakatCurrency = (zakatCurrencyManual && ["DZD", "EUR", "USD", "SAR"].includes(saved.zakatCurrency)) ? saved.zakatCurrency : __defZakat.curr;
+let zakatCurrency = (zakatCurrencyManual && typeof saved.zakatCurrency === "string" && /^[A-Z]{3}$/.test(saved.zakatCurrency)) ? saved.zakatCurrency : __defZakat.curr;
 let zakatGoldPrice = (zakatCurrencyManual && Number(saved.zakatGoldPrice)) ? Number(saved.zakatGoldPrice) : __defZakat.price;
 let calViewYear = new Date().getFullYear();
 let calViewMonth = new Date().getMonth(); // 0-11
@@ -14375,8 +15472,9 @@ safeOn("drawerLangSelect", "change", (e) => {
   applyLanguageUI();
 });
 
-document.querySelectorAll(".theme-choice").forEach((btn) => {
+document.querySelectorAll(".theme-choice[data-theme]").forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (!btn.dataset.theme) return;
     themeMode = btn.dataset.theme;
     persistState();
     applyThemeMode();
@@ -14845,15 +15943,7 @@ safeOn("khatmahOpenQuranBtn", "click", () => {
 
 safeOn("namesSearchInput", "input", renderAllahNames);
 
-const DEFAULT_GOLD_PRICES = { DZD: 15000, EUR: 82, USD: 88, SAR: 330 };
-safeOn("zakatCurrencySel", "change", (e) => {
-  zakatCurrency = e.target.value;
-  zakatCurrencyManual = true;
-  zakatGoldPrice = DEFAULT_GOLD_PRICES[zakatCurrency] || 15000;
-  if ($("zakatGoldPriceInp")) $("zakatGoldPriceInp").value = String(zakatGoldPrice);
-  persistState();
-  calculateZakatUI();
-});
+const DEFAULT_GOLD_PRICES = { DZD: 15200, EUR: 84.5, USD: 88.5, SAR: 332 };
 
 ["zakatGoldPriceInp", "zakatCashInp", "zakatGoldValInp", "zakatTradeInp", "zakatDebtsInp"].forEach((id) => {
   safeOn(id, "input", () => {
@@ -16574,6 +17664,844 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   if (window.__miqatSplashDismissed) {
     setTimeout(window.__miqatOnSplashDone, 120);
   }
+})();
+
+
+
+/* ===================== MIQAT V4: COUNTRY SYNC + ZAKAT + TOP LANG + HOME DISCOVERY ===================== */
+(function initMiqatV4Upgrades() {
+  const REMOTE_COUNTRY_CONFIG_URL = "https://saiddeux100-svg.github.io/prayer-times/country-config.json";
+  const COUNTRY_CFG_CACHE_KEY = "miqat_country_config_cache_v1";
+  const INSTALL_TS_KEY = "miqat_install_ts_v1";
+  const ZAKAT_PREFS_KEY = "miqat_zakat_v4_prefs";
+  const HIJRI_MANUAL_KEY = "miqat_hijri_manual_v1";
+  const GUIDE_DAYS = 7;
+
+  const CURRENCY_META = {
+    DZD: { ar: "دج", fr: "DA", en: "DZD", nameAr: "دينار جزائري" },
+    SAR: { ar: "ر.س", fr: "SAR", en: "SAR", nameAr: "ريال سعودي" },
+    MAD: { ar: "د.م", fr: "DH", en: "MAD", nameAr: "درهم مغربي" },
+    TND: { ar: "د.ت", fr: "DT", en: "TND", nameAr: "دينار تونسي" },
+    EGP: { ar: "ج.م", fr: "EGP", en: "EGP", nameAr: "جنيه مصري" },
+    LYD: { ar: "د.ل", fr: "LYD", en: "LYD", nameAr: "دينار ليبي" },
+    MRU: { ar: "أوقية", fr: "MRU", en: "MRU", nameAr: "أوقية موريتانية" },
+    AED: { ar: "د.إ", fr: "AED", en: "AED", nameAr: "درهم إماراتي" },
+    KWD: { ar: "د.ك", fr: "KWD", en: "KWD", nameAr: "دينار كويتي" },
+    QAR: { ar: "ر.ق", fr: "QAR", en: "QAR", nameAr: "ريال قطري" },
+    BHD: { ar: "د.ب", fr: "BHD", en: "BHD", nameAr: "دينار بحريني" },
+    OMR: { ar: "ر.ع", fr: "OMR", en: "OMR", nameAr: "ريال عماني" },
+    JOD: { ar: "د.أ", fr: "JOD", en: "JOD", nameAr: "دينار أردني" },
+    ILS: { ar: "₪", fr: "ILS", en: "ILS", nameAr: "شيكل" },
+    SYP: { ar: "ل.س", fr: "SYP", en: "SYP", nameAr: "ليرة سورية" },
+    IQD: { ar: "د.ع", fr: "IQD", en: "IQD", nameAr: "دينار عراقي" },
+    YER: { ar: "ر.ي", fr: "YER", en: "YER", nameAr: "ريال يمني" },
+    SDG: { ar: "ج.س", fr: "SDG", en: "SDG", nameAr: "جنيه سوداني" },
+    DJF: { ar: "ف.ج", fr: "DJF", en: "DJF", nameAr: "فرنك جيبوتي" },
+    KMF: { ar: "ف.ق", fr: "KMF", en: "KMF", nameAr: "فرنك قمري" },
+    EUR: { ar: "€", fr: "€", en: "€", nameAr: "يورو" },
+    GBP: { ar: "£", fr: "£", en: "£", nameAr: "جنيه إسترليني" },
+    USD: { ar: "$", fr: "$", en: "$", nameAr: "دولار أمريكي" },
+    CAD: { ar: "د.كندي", fr: "CAD", en: "CAD", nameAr: "دولار كندي" },
+    CHF: { ar: "فرنك", fr: "CHF", en: "CHF", nameAr: "فرنك سويسري" },
+    SEK: { ar: "كرونة", fr: "SEK", en: "SEK", nameAr: "كرونة سويدية" },
+    NOK: { ar: "كرونة", fr: "NOK", en: "NOK", nameAr: "كرونة نرويجية" },
+    DKK: { ar: "كرونة", fr: "DKK", en: "DKK", nameAr: "كرونة دنماركية" },
+    PLN: { ar: "زلوتي", fr: "PLN", en: "PLN", nameAr: "زلوتي بولندي" },
+    BAM: { ar: "مارك", fr: "BAM", en: "BAM", nameAr: "مارك بوسني" },
+    ALL: { ar: "ليك", fr: "ALL", en: "ALL", nameAr: "ليك ألباني" },
+    RUB: { ar: "₽", fr: "RUB", en: "RUB", nameAr: "روبل روسي" },
+    TRY: { ar: "₺", fr: "TRY", en: "TRY", nameAr: "ليرة تركية" },
+    IDR: { ar: "روبية", fr: "IDR", en: "IDR", nameAr: "روبية إندونيسية" },
+    MYR: { ar: "رينغيت", fr: "MYR", en: "MYR", nameAr: "رينغيت ماليزي" },
+    SGD: { ar: "S$", fr: "SGD", en: "SGD", nameAr: "دولار سنغافوري" },
+    BND: { ar: "B$", fr: "BND", en: "BND", nameAr: "دولار بروناي" },
+    PKR: { ar: "روبية", fr: "PKR", en: "PKR", nameAr: "روبية باكستانية" },
+    BDT: { ar: "تاكا", fr: "BDT", en: "BDT", nameAr: "تاكا بنغلاديشية" },
+    INR: { ar: "₹", fr: "INR", en: "INR", nameAr: "روبية هندية" },
+    IRR: { ar: "ريال", fr: "IRR", en: "IRR", nameAr: "ريال إيراني" },
+    AFN: { ar: "أفغاني", fr: "AFN", en: "AFN", nameAr: "أفغاني" },
+    AZN: { ar: "مانات", fr: "AZN", en: "AZN", nameAr: "مانات أذربيجاني" },
+    KZT: { ar: "تنغي", fr: "KZT", en: "KZT", nameAr: "تنغي كازاخستاني" },
+    UZS: { ar: "سوم", fr: "UZS", en: "UZS", nameAr: "سوم أوزبكي" },
+    NGN: { ar: "₦", fr: "NGN", en: "NGN", nameAr: "نيرة نيجيرية" },
+    XOF: { ar: "CFA", fr: "FCFA", en: "XOF", nameAr: "فرنك غرب أفريقيا" },
+    XAF: { ar: "CFA", fr: "FCFA", en: "XAF", nameAr: "فرنك وسط أفريقيا" },
+    ZAR: { ar: "راند", fr: "ZAR", en: "ZAR", nameAr: "راند جنوب أفريقيا" },
+    ETB: { ar: "بير", fr: "ETB", en: "ETB", nameAr: "بير إثيوبي" },
+    KES: { ar: "شلن", fr: "KES", en: "KES", nameAr: "شلن كيني" },
+    AUD: { ar: "A$", fr: "AUD", en: "AUD", nameAr: "دولار أسترالي" },
+    NZD: { ar: "NZ$", fr: "NZD", en: "NZD", nameAr: "دولار نيوزيلندي" },
+    BRL: { ar: "R$", fr: "BRL", en: "BRL", nameAr: "ريال برازيلي" }
+  };
+
+  const AUTHORITY_LABELS = {
+    "19": { ar: "وزارة الشؤون الدينية والأوقاف (الجزائر)", fr: "Ministère des Affaires Religieuses (Algérie)", en: "Ministry of Religious Affairs (Algeria)" },
+    "4":  { ar: "أم القرى (السعودية)", fr: "Oumm al-Qoura (Arabie saoudite)", en: "Umm al-Qura (Saudi Arabia)" },
+    "3":  { ar: "رابطة العالم الإسلامي", fr: "Ligue Islamique Mondiale (MWL)", en: "Muslim World League (MWL)" },
+    "5":  { ar: "الهيئة المصرية العامة للمساحة", fr: "Autorité Générale d'Égypte", en: "Egyptian General Authority of Survey" },
+    "21": { ar: "وزارة الأوقاف والشؤون الإسلامية (المغرب)", fr: "Ministère des Habous (Maroc)", en: "Ministry of Endowments (Morocco)" },
+    "18": { ar: "تونس", fr: "Tunisie", en: "Tunisia" },
+    "9":  { ar: "الكويت", fr: "Koweït", en: "Kuwait" },
+    "10": { ar: "قطر", fr: "Qatar", en: "Qatar" },
+    "16": { ar: "دبي / الإمارات", fr: "Dubaï / Émirats arabes unis", en: "Dubai / UAE" },
+    "8":  { ar: "منطقة الخليج", fr: "Région du Golfe", en: "Gulf Region" },
+    "23": { ar: "وزارة الأوقاف (الأردن)", fr: "Ministère des Awqaf (Jordanie)", en: "Ministry of Awqaf (Jordan)" },
+    "12": { ar: "الاتحاد الإسلامي بفرنسا (UOIF)", fr: "UOIF (France)", en: "UOIF (France)" },
+    "2":  { ar: "الجمعية الإسلامية لأمريكا الشمالية (ISNA)", fr: "ISNA (Amérique du Nord)", en: "ISNA (North America)" },
+    "13": { ar: "رئاسة الشؤون الدينية التركية (Diyanet)", fr: "Diyanet (Turquie)", en: "Diyanet (Turkey)" },
+    "1":  { ar: "جامعة العلوم الإسلامية (كراتشي)", fr: "Université de Karachi", en: "University of Islamic Sciences, Karachi" },
+    "17": { ar: "ماليزيا (JAKIM)", fr: "JAKIM (Malaisie)", en: "JAKIM (Malaysia)" },
+    "20": { ar: "إندونيسيا (KEMENAG)", fr: "KEMENAG (Indonésie)", en: "KEMENAG (Indonesia)" },
+    "11": { ar: "سنغافورة (MUIS)", fr: "MUIS (Singapour)", en: "MUIS (Singapore)" },
+    "14": { ar: "روسيا", fr: "Russie", en: "Russia" },
+    "7":  { ar: "طهران", fr: "Téhéran", en: "Tehran" }
+  };
+
+  let remoteCountryConfig = null;
+  try {
+    const cached = localStorage.getItem(COUNTRY_CFG_CACHE_KEY);
+    if (cached) remoteCountryConfig = JSON.parse(cached);
+  } catch (_) {}
+
+  let zakatPrefs = { countryCode: "", manualCountry: false, manualGold: false, officialNisab: null, nisabSource: {} };
+  try {
+    const zp = localStorage.getItem(ZAKAT_PREFS_KEY);
+    if (zp) zakatPrefs = Object.assign(zakatPrefs, JSON.parse(zp));
+  } catch (_) {}
+  function saveZakatPrefs() {
+    try { localStorage.setItem(ZAKAT_PREFS_KEY, JSON.stringify(zakatPrefs)); } catch (_) {}
+  }
+
+  let hijriManualOverride = false;
+  try { hijriManualOverride = localStorage.getItem(HIJRI_MANUAL_KEY) === "1"; } catch (_) {}
+
+  function getCountryObj(code) {
+    if (typeof LOCATIONS_DATA === "undefined") return null;
+    const up = String(code || "").toUpperCase();
+    return LOCATIONS_DATA.find((c) => c.code === up) || LOCATIONS_DATA[0];
+  }
+
+  function getEffectiveCountryCfg(code) {
+    const base = getCountryObj(code) || {
+      code: "SA", flag: "🇸🇦", ar: "السعودية", fr: "Arabie saoudite", en: "Saudi Arabia",
+      defaultMethod: "4", currency: "SAR", goldPrice24k: 332, officialNisab: null, hijriOffset: 0, defaultLang: "ar"
+    };
+    const rMap = (remoteCountryConfig && remoteCountryConfig.countries) ? remoteCountryConfig.countries : {};
+    const ov = rMap[base.code] || null;
+    const currency = (ov && ov.currency) || base.currency || "USD";
+    const goldPrice24k = (ov && Number(ov.goldPrice24k) > 0) ? Number(ov.goldPrice24k) : (Number(base.goldPrice24k) || 88.5);
+    const officialNisab = (ov && ov.officialNisab !== undefined) ? (ov.officialNisab ? Number(ov.officialNisab) : null) : (base.officialNisab || null);
+    const method = (ov && ov.method) ? String(ov.method) : String(base.defaultMethod || "3");
+    const hijriOffset = (ov && ov.hijriOffset !== undefined && ov.hijriOffset !== null) ? Number(ov.hijriOffset) : Number(base.hijriOffset || 0);
+    const nisabSource = {
+      ar: (ov && ov.nisabSourceAr) || (base.code === "DZ" ? "وزارة الشؤون الدينية والأوقاف (الجزائر)" : ""),
+      fr: (ov && ov.nisabSourceFr) || (base.code === "DZ" ? "Ministère des Affaires Religieuses (Algérie)" : ""),
+      en: (ov && ov.nisabSourceEn) || (base.code === "DZ" ? "Ministry of Religious Affairs (Algeria)" : "")
+    };
+    return { base, code: base.code, flag: base.flag || "🌍", currency, goldPrice24k, officialNisab, method, hijriOffset, defaultLang: base.defaultLang || "en", nisabSource };
+  }
+
+  window.getCurrencySymbol = function (code) {
+    const m = CURRENCY_META[String(code || "").toUpperCase()];
+    const l = (typeof lang !== "undefined" && ["ar", "fr", "en"].includes(lang)) ? lang : "ar";
+    return m ? (m[l] || m.en || code) : (code || "");
+  };
+
+  function populateZakatSelectors() {
+    const cSel = document.getElementById("zakatCountrySel");
+    const curSel = document.getElementById("zakatCurrencySel");
+    const l = (typeof lang !== "undefined") ? lang : "ar";
+    if (cSel && typeof LOCATIONS_DATA !== "undefined") {
+      const activeCode = zakatPrefs.countryCode || (typeof selectedCountryCode !== "undefined" ? selectedCountryCode : "SA");
+      cSel.innerHTML = "";
+      LOCATIONS_DATA.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.code;
+        opt.textContent = `${c.flag || "🌍"} ${c[l] || c.ar} (${c.currency || "USD"})`;
+        if (c.code === activeCode) opt.selected = true;
+        cSel.appendChild(opt);
+      });
+    }
+    if (curSel) {
+      curSel.innerHTML = "";
+      Object.keys(CURRENCY_META).forEach((code) => {
+        const m = CURRENCY_META[code];
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.textContent = l === "ar" ? `${m.ar} — ${m.nameAr} (${code})` : `${m[l] || code} (${code})`;
+        if (typeof zakatCurrency !== "undefined" && zakatCurrency === code) opt.selected = true;
+        curSel.appendChild(opt);
+      });
+    }
+  }
+
+  function updateAuthoritySelectLabels() {
+    const sel = document.getElementById("authoritySelect");
+    if (!sel) return;
+    const l = (typeof lang !== "undefined") ? lang : "ar";
+    Array.from(sel.options).forEach((opt) => {
+      const lbl = AUTHORITY_LABELS[opt.value];
+      if (lbl) opt.textContent = lbl[l] || lbl.ar;
+    });
+    if (typeof authorityMethod !== "undefined") sel.value = String(authorityMethod);
+  }
+
+  function applyZakatCountry(code, isManualChange) {
+    const cfg = getEffectiveCountryCfg(code);
+    zakatPrefs.countryCode = cfg.code;
+    zakatPrefs.manualCountry = Boolean(isManualChange);
+    zakatPrefs.manualGold = false;
+    zakatPrefs.officialNisab = cfg.officialNisab;
+    zakatPrefs.nisabSource = cfg.nisabSource;
+    saveZakatPrefs();
+
+    if (typeof zakatCurrency !== "undefined") zakatCurrency = cfg.currency;
+    if (typeof zakatGoldPrice !== "undefined") zakatGoldPrice = cfg.goldPrice24k;
+    if (typeof zakatCurrencyManual !== "undefined") zakatCurrencyManual = Boolean(isManualChange);
+
+    const gInp = document.getElementById("zakatGoldPriceInp");
+    if (gInp) gInp.value = String(cfg.goldPrice24k);
+    populateZakatSelectors();
+    if (typeof persistState === "function") persistState();
+    renderZakatV4UI();
+  }
+
+  function renderZakatV4UI() {
+    const l = (typeof lang !== "undefined") ? lang : "ar";
+    const s = (typeof UI_STRINGS !== "undefined" && UI_STRINGS[l]) ? UI_STRINGS[l] : {};
+    const activeCode = zakatPrefs.countryCode || (typeof selectedCountryCode !== "undefined" ? selectedCountryCode : "SA");
+    const cfg = getEffectiveCountryCfg(activeCode);
+    const cName = cfg.base[l] || cfg.base.ar;
+
+    const badge = document.getElementById("zakatActiveCountryBadge");
+    if (badge) badge.textContent = `${cfg.flag} ${cName}`;
+
+    const cLbl = document.getElementById("zakatCountryLbl");
+    if (cLbl) {
+      cLbl.textContent = l === "fr"
+        ? "Pays (selon votre position — modifiable)"
+        : (l === "en" ? "Country (by location — editable)" : "البلد (حسب الموقع الجغرافي — قابل للتعديل)");
+    }
+
+    const syncBtn = document.getElementById("zakatSyncLocBtn");
+    if (syncBtn) {
+      syncBtn.title = l === "fr" ? "Synchroniser avec la position" : (l === "en" ? "Sync with current location" : "مزامنة مع الموقع الحالي");
+    }
+
+    const metaBanner = document.getElementById("zakatMetaBanner");
+    if (metaBanner) {
+      const updatedDate = (remoteCountryConfig && remoteCountryConfig.updatedAt) ? String(remoteCountryConfig.updatedAt).slice(0, 10) : "";
+      metaBanner.textContent = l === "fr"
+        ? `Devise et Nisab ajustés pour ${cName}${updatedDate ? " • Mis à jour le " + updatedDate : ""}`
+        : (l === "en"
+          ? `Currency & Nisab set for ${cName}${updatedDate ? " • Updated " + updatedDate : ""}`
+          : `العملة والنصاب مضبوطان تلقائياً لـ ${cName}${updatedDate ? " • آخر تحديث: " + updatedDate : ""}`);
+    }
+
+    const sym = window.getCurrencySymbol(typeof zakatCurrency !== "undefined" ? zakatCurrency : cfg.currency);
+    const goldG = Math.max(0, Number(document.getElementById("zakatGoldPriceInp") ? document.getElementById("zakatGoldPriceInp").value : zakatGoldPrice) || 0);
+    const cash = Math.max(0, Number(document.getElementById("zakatCashInp") ? document.getElementById("zakatCashInp").value : 0) || 0);
+    const goldVal = Math.max(0, Number(document.getElementById("zakatGoldValInp") ? document.getElementById("zakatGoldValInp").value : 0) || 0);
+    const trade = Math.max(0, Number(document.getElementById("zakatTradeInp") ? document.getElementById("zakatTradeInp").value : 0) || 0);
+    const debts = Math.max(0, Number(document.getElementById("zakatDebtsInp") ? document.getElementById("zakatDebtsInp").value : 0) || 0);
+
+    const useOfficialNisab = Boolean(!zakatPrefs.manualGold && zakatPrefs.officialNisab && zakatPrefs.officialNisab > 0 && zakatCurrency === cfg.currency);
+    const nisab = useOfficialNisab ? zakatPrefs.officialNisab : (goldG * 85);
+    const net = Math.max(0, cash + goldVal + trade - debts);
+    const isDue = nisab > 0 && net >= nisab;
+    const dueAmt = isDue ? (net * 0.025) : 0;
+
+    const fmt = (n) => (n >= 100 ? Math.round(n) : Number(n.toFixed(2))).toLocaleString();
+    const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setT("zakatNisabVal", `${fmt(nisab)} ${sym}`);
+    setT("zakatNetVal", `${fmt(net)} ${sym}`);
+    setT("zakatDueVal", `${fmt(dueAmt)} ${sym}`);
+    setT("zakatStatusNote", isDue ? (s.zakatStatusDue || "تجب عليك الزكاة") : (s.zakatStatusBelow || "لم يبلغ المال النصاب"));
+
+    const nisabLbl = document.getElementById("zakatNisabLbl");
+    if (nisabLbl) {
+      if (useOfficialNisab) {
+        nisabLbl.textContent = l === "fr" ? `Nisab officiel (${cName}) :` : (l === "en" ? `Official Nisab (${cName}):` : `النصاب الرسمي (${cName}):`);
+      } else {
+        nisabLbl.textContent = s.zakatNisabLbl || "النصاب (85 غ ذهب):";
+      }
+    }
+
+    const srcRow = document.getElementById("zakatSourceRow");
+    const srcLbl = document.getElementById("zakatSourceLbl");
+    const srcTxt = (cfg.nisabSource && cfg.nisabSource[l]) || (cfg.nisabSource && cfg.nisabSource.ar) || "";
+    if (srcRow && srcLbl) {
+      if (srcTxt && !zakatPrefs.manualGold) {
+        srcRow.style.display = "flex";
+        srcLbl.textContent = (l === "fr" ? "Source : " : (l === "en" ? "Source: " : "المرجع: ")) + srcTxt;
+      } else {
+        srcRow.style.display = "none";
+      }
+    }
+
+    const box = document.getElementById("zakatResultBox");
+    if (box) box.classList.toggle("due", isDue);
+  }
+
+  window.calculateZakatUI = renderZakatV4UI;
+
+  let lastSyncedCountryCode = "";
+  window.syncAllCountryLinkedSettings = function (countryCode, opts) {
+    const options = opts || {};
+    const cfg = getEffectiveCountryCfg(countryCode);
+    if (!cfg) return;
+    lastSyncedCountryCode = cfg.code;
+
+    if (options.source !== "remote" || !options.preserveMethod) {
+      if (typeof authorityMethod !== "undefined" && cfg.method) {
+        authorityMethod = cfg.method;
+        const aSel = document.getElementById("authoritySelect");
+        if (aSel) aSel.value = authorityMethod;
+      }
+    }
+
+    if (!hijriManualOverride || options.source === "gps" || options.source === "manualCountry") {
+      if (typeof hijriDayOffset !== "undefined" && Number.isFinite(cfg.hijriOffset)) {
+        hijriDayOffset = cfg.hijriOffset;
+        const hSel = document.getElementById("hijriCalSelect");
+        if (hSel) hSel.value = String(hijriDayOffset);
+      }
+    }
+
+    if (options.source === "gps" || options.source === "manualCountry" || !zakatPrefs.manualCountry) {
+      applyZakatCountry(cfg.code, false);
+    } else if (options.source === "remote" && !zakatPrefs.manualGold) {
+      applyZakatCountry(zakatPrefs.countryCode || cfg.code, zakatPrefs.manualCountry);
+    }
+
+    if (typeof langManual !== "undefined" && !langManual && cfg.defaultLang && ["ar", "fr", "en"].includes(cfg.defaultLang)) {
+      if (typeof lang !== "undefined" && lang !== cfg.defaultLang) {
+        lang = cfg.defaultLang;
+      }
+    }
+
+    if (typeof persistState === "function") persistState();
+  };
+
+  const zkCountrySel = document.getElementById("zakatCountrySel");
+  if (zkCountrySel) {
+    zkCountrySel.addEventListener("change", (e) => {
+      applyZakatCountry(e.target.value, true);
+    });
+  }
+  const zkSyncBtn = document.getElementById("zakatSyncLocBtn");
+  if (zkSyncBtn) {
+    zkSyncBtn.addEventListener("click", () => {
+      const code = (typeof selectedCountryCode !== "undefined" && selectedCountryCode) ? selectedCountryCode : "SA";
+      applyZakatCountry(code, false);
+      const l = typeof lang !== "undefined" ? lang : "ar";
+      if (typeof showTransientToast === "function") {
+        showTransientToast(l === "fr" ? "Synchronisé avec votre pays actuel" : (l === "en" ? "Synced with your current country" : "تمت المزامنة مع بلد موقعك الحالي"));
+      }
+    });
+  }
+  const zkCurrSel = document.getElementById("zakatCurrencySel");
+  if (zkCurrSel) {
+    zkCurrSel.addEventListener("change", (e) => {
+      zakatCurrency = e.target.value;
+      zakatCurrencyManual = true;
+      zakatPrefs.manualGold = true;
+      const matchCountry = (typeof LOCATIONS_DATA !== "undefined") ? LOCATIONS_DATA.find((c) => c.currency === zakatCurrency) : null;
+      if (matchCountry) {
+        const eff = getEffectiveCountryCfg(matchCountry.code);
+        zakatGoldPrice = eff.goldPrice24k;
+        const gInp = document.getElementById("zakatGoldPriceInp");
+        if (gInp) gInp.value = String(zakatGoldPrice);
+      }
+      saveZakatPrefs();
+      if (typeof persistState === "function") persistState();
+      renderZakatV4UI();
+    });
+  }
+  const zkGoldInp = document.getElementById("zakatGoldPriceInp");
+  if (zkGoldInp) {
+    zkGoldInp.addEventListener("input", () => {
+      zakatPrefs.manualGold = true;
+      saveZakatPrefs();
+      renderZakatV4UI();
+    });
+  }
+
+  const hSelEl = document.getElementById("hijriCalSelect");
+  if (hSelEl) {
+    hSelEl.addEventListener("change", () => {
+      hijriManualOverride = true;
+      try { localStorage.setItem(HIJRI_MANUAL_KEY, "1"); } catch (_) {}
+    });
+  }
+  const cSelEl = document.getElementById("countrySelect");
+  if (cSelEl) {
+    cSelEl.addEventListener("change", () => {
+      hijriManualOverride = false;
+      try { localStorage.removeItem(HIJRI_MANUAL_KEY); } catch (_) {}
+      setTimeout(() => {
+        if (typeof selectedCountryCode !== "undefined") {
+          window.syncAllCountryLinkedSettings(selectedCountryCode, { source: "manualCountry" });
+          if (typeof applyLanguageUI === "function") applyLanguageUI();
+          if (typeof fetchAndRenderTimings === "function") fetchAndRenderTimings();
+        }
+      }, 20);
+    });
+  }
+
+  async function reverseGeocodeAndSyncCountry(lat, lon) {
+    try {
+      const l = (typeof lang !== "undefined") ? lang : "ar";
+      const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=${l}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const code = String(data.countryCode || "").toUpperCase();
+      const city = (data.city || data.locality || data.principalSubdivision || "").trim();
+      if (code && typeof LOCATIONS_DATA !== "undefined") {
+        const cObj = LOCATIONS_DATA.find((c) => c.code === code);
+        if (cObj) {
+          selectedCountryCode = cObj.code;
+          if (city && typeof selectedLocation !== "undefined") {
+            selectedLocation = {
+              lat, lon,
+              ar: `${city}، ${cObj.ar}`,
+              fr: `${city}, ${cObj.fr}`,
+              en: `${city}, ${cObj.en}`
+            };
+          }
+          window.syncAllCountryLinkedSettings(cObj.code, { source: "gps" });
+          if (typeof applyLanguageUI === "function") applyLanguageUI();
+          if (typeof fetchAndRenderTimings === "function") fetchAndRenderTimings();
+        }
+      }
+    } catch (_) {}
+  }
+
+  if (typeof window.applyLanguageUI === "function") {
+    const _origApplyLang = window.applyLanguageUI;
+    window.applyLanguageUI = function () {
+      if (typeof selectedCountryCode !== "undefined" && selectedCountryCode && selectedCountryCode !== lastSyncedCountryCode) {
+        const wasEmpty = !lastSyncedCountryCode;
+        lastSyncedCountryCode = selectedCountryCode;
+        if (!wasEmpty) {
+          window.syncAllCountryLinkedSettings(selectedCountryCode, { source: "gps" });
+        }
+      }
+      _origApplyLang.apply(this, arguments);
+      syncTopLanguageButtonsUI();
+      updateAuthoritySelectLabels();
+      populateZakatSelectors();
+      renderZakatV4UI();
+      renderHomeDiscoveryUI();
+    };
+  }
+
+  async function fetchRemoteCountryConfig() {
+    try {
+      const sep = REMOTE_COUNTRY_CONFIG_URL.includes("?") ? "&" : "?";
+      const res = await fetch(`${REMOTE_COUNTRY_CONFIG_URL}${sep}t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && typeof data === "object") {
+        remoteCountryConfig = data;
+        try { localStorage.setItem(COUNTRY_CFG_CACHE_KEY, JSON.stringify(data)); } catch (_) {}
+        const curCode = (typeof selectedCountryCode !== "undefined" && selectedCountryCode) ? selectedCountryCode : "SA";
+        window.syncAllCountryLinkedSettings(curCode, { source: "remote", preserveMethod: true });
+        renderZakatV4UI();
+        renderHomeDiscoveryUI();
+      }
+    } catch (_) {}
+  }
+
+  function syncTopLanguageButtonsUI() {
+    const cur = (typeof lang !== "undefined") ? lang : "ar";
+    document.querySelectorAll(".drawer-lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.langChoice === cur);
+    });
+    const leftLbl = document.getElementById("lblLangOptLeft");
+    const rightLbl = document.getElementById("lblLangOpt");
+    if (leftLbl) leftLbl.textContent = cur === "en" ? "🌐 Languages" : "🌐 Langages";
+    if (rightLbl) rightLbl.textContent = cur === "fr" ? "Langue" : (cur === "en" ? "Language" : "اللغة");
+    const hiddenSel = document.getElementById("drawerLangSelect");
+    if (hiddenSel) hiddenSel.value = cur;
+  }
+
+  document.querySelectorAll(".drawer-lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextLang = btn.dataset.langChoice;
+      if (!["ar", "fr", "en"].includes(nextLang)) return;
+      lang = nextLang;
+      langManual = true;
+      if (typeof persistState === "function") persistState();
+      if (typeof applyLanguageUI === "function") applyLanguageUI();
+      syncTopLanguageButtonsUI();
+    });
+  });
+
+  // ===== 3) الصفحة الرئيسية: دليل الميزات (7 أيام) + السهمان + السحب + التحوّل المشروط =====
+  let installTs = Date.now();
+  try {
+    const rawTs = Number(localStorage.getItem(INSTALL_TS_KEY) || 0);
+    if (rawTs > 1700000000000) {
+      installTs = rawTs;
+    } else {
+      localStorage.setItem(INSTALL_TS_KEY, String(installTs));
+    }
+  } catch (_) {}
+
+  const GUIDE_SLIDES = [
+    {
+      icon: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></svg>',
+      ar: { title: "الويجت الذكي على شاشتك", desc: "أضف ويجت «ميقات كلاسيكي» أو «لمسة ناعمة» لشاشتك الرئيسية لمتابعة الصلاة القادمة بلمحة واحدة وتخصيص ألوانه وخطوطه.", cta: "استكشف الويجت" },
+      fr: { title: "Widget intelligent d'accueil", desc: "Ajoutez le widget Miqat Classique ou Doux sur votre écran d'accueil avec thèmes et polices personnalisables.", cta: "Voir le widget" },
+      en: { title: "Smart Home-Screen Widgets", desc: "Add Miqat Classic or Soft widgets to your home screen to track the next prayer at a glance with custom themes.", cta: "Explore Widget" },
+      action: () => { if (typeof switchPage === "function") switchPage("more"); }
+    },
+    {
+      icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+      ar: { title: "اتجاه القبلة والأذكار والسبحة", desc: "حدّد اتجاه الكعبة بدقة عبر بوصلة القبلة، وتصفّح أذكار الصباح والمساء وبعد الصلاة مع السبحة الإلكترونية.", cta: "جرّب القبلة الآن" },
+      fr: { title: "Qibla, Adhkar & Tasbih", desc: "Trouvez la direction exacte de la Qibla, récitez les invocations du matin et du soir et utilisez le Tasbih numérique.", cta: "Ouvrir la Qibla" },
+      en: { title: "Qibla, Adhkar & Tasbih", desc: "Find the exact Qibla direction with the compass, read daily Adhkar, and count effortlessly with digital Tasbih.", cta: "Open Qibla" },
+      action: () => { if (typeof switchPage === "function") switchPage("adhkar"); if (typeof switchP3Tab === "function") switchP3Tab("qibla"); }
+    },
+    {
+      icon: '<svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7l-3 7h6l-3-7z"/><path d="M17 7l-3 7h6l-3-7z"/></svg>',
+      ar: { title: "حاسبة الزكاة بعملة ونصاب بلدك", desc: "تُضبط تلقائياً بعملة بلدك وسعر الذهب والنصاب المعتمد، مع تحديث موسمي تلقائي وإمكانية التعديل اليدوي بحرية.", cta: "افتح حاسبة الزكاة" },
+      fr: { title: "Calculateur de Zakat local", desc: "Adapté automatiquement à la devise et au Nisab de votre pays, avec mise à jour périodique et édition libre.", cta: "Calculer la Zakat" },
+      en: { title: "Local Zakat Calculator", desc: "Automatically uses your country's currency, 24K gold price, and Nisab with periodic updates and manual editing.", cta: "Open Calculator" },
+      action: () => { if (typeof switchPage === "function") switchPage("more"); if (typeof openMoreSection === "function") openMoreSection("zakat"); }
+    },
+    {
+      icon: '<svg viewBox="0 0 24 24"><path d="M2 4h7a4 4 0 0 1 3 1.4A4 4 0 0 1 15 4h7v15h-7a3 3 0 0 0-3 2 3 3 0 0 0-3-2H2V4z"/><line x1="12" y1="5.4" x2="12" y2="21"/></svg>',
+      ar: { title: "المصحف الشريف دون إنترنت", desc: "اقرأ القرآن الكريم كاملاً أوفلاين، استمع لأشهر القراء، واحفظ موضع توقفك تلقائياً بخطوط وخلفيات مريحة للعين.", cta: "افتح المصحف" },
+      fr: { title: "Saint Coran hors ligne", desc: "Lisez le Coran complet sans connexion, écoutez des récitateurs célèbres et reprenez votre lecture automatiquement.", cta: "Lire le Coran" },
+      en: { title: "Offline Holy Quran & Audio", desc: "Read the full Quran offline, listen to renowned reciters, and save your reading spot with comfortable themes.", cta: "Open Quran" },
+      action: () => { if (typeof switchPage === "function") switchPage("quran"); }
+    },
+    {
+      icon: '<svg viewBox="0 0 24 24"><path d="M12 3c-2.5 2.5-5 4.5-5 8h10c0-3.5-2.5-5.5-5-8z"/><path d="M5 11v9h14v-9"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg>',
+      ar: { title: "مواقيت دقيقة وأذان في الوقت الفعلي", desc: "تحديد تلقائي لبلدك ومدينتك عبر GPS مع هيئة الحساب الرسمية لبلدك وتنبيهات أذان متعددة قابلة للتخصيص.", cta: "مواقيت الصلاة" },
+      fr: { title: "Horaires précis & Adhan", desc: "Détection GPS de votre ville avec la méthode officielle de votre pays et alertes d'Adhan personnalisables.", cta: "Voir les horaires" },
+      en: { title: "Accurate Prayer Times & Adhan", desc: "Auto GPS detection with your country's official calculation method and customizable real-time Adhan alerts.", cta: "Prayer Times" },
+      action: () => { if (typeof switchPage === "function") switchPage("prayers"); }
+    },
+    {
+      icon: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+      ar: { title: "التقويم الهجري، المناسبات والختمة", desc: "تابع التاريخ الهجري والمناسبات الدينية القادمة وخطط لختمة القرآن وأسماء الله الحسنى من مكان واحد.", cta: "المزيد والأدوات" },
+      fr: { title: "Calendrier Hégirien & Khatmah", desc: "Suivez les fêtes islamiques, le calendrier hégirien, votre suivi de Khatmah et les 99 Noms d'Allah.", cta: "Voir les outils" },
+      en: { title: "Hijri Calendar, Events & Khatmah", desc: "Track upcoming Islamic occasions, Hijri calendar, daily Quran Khatmah planner, and the 99 Names of Allah.", cta: "Explore Tools" },
+      action: () => { if (typeof switchPage === "function") switchPage("more"); if (typeof openMoreSection === "function") openMoreSection("events"); }
+    }
+  ];
+
+  let homeDiscIdx = 0;
+  let homeDiscManualLocked = false;
+  let homeDiscTimer = null;
+
+  function getValidRemoteApps() {
+    const arr = remoteCountryConfig && Array.isArray(remoteCountryConfig.appsShowcase) ? remoteCountryConfig.appsShowcase : [];
+    return arr.filter((a) => a && (a.titleAr || a.titleFr || a.titleEn || a.title));
+  }
+
+  function getHomeDiscoveryMode() {
+    const daysElapsed = (Date.now() - installTs) / 86400000;
+    if (daysElapsed < GUIDE_DAYS) return "guide";
+    if (getValidRemoteApps().length > 0) return "apps";
+    return "hub";
+  }
+
+  function stopHomeDiscAuto() {
+    if (homeDiscTimer) {
+      clearInterval(homeDiscTimer);
+      homeDiscTimer = null;
+    }
+  }
+
+  function lockHomeDiscManual() {
+    homeDiscManualLocked = true;
+    stopHomeDiscAuto();
+  }
+
+  function startHomeDiscAuto() {
+    stopHomeDiscAuto();
+    if (homeDiscManualLocked) return;
+    const mode = getHomeDiscoveryMode();
+    if (mode !== "guide" && mode !== "apps") return;
+    const total = mode === "guide" ? GUIDE_SLIDES.length : getValidRemoteApps().length;
+    if (total <= 1) return;
+    homeDiscTimer = setInterval(() => {
+      if (homeDiscManualLocked) { stopHomeDiscAuto(); return; }
+      homeDiscIdx = (homeDiscIdx + 1) % total;
+      renderHomeDiscoveryUI();
+    }, 5500);
+  }
+
+  function stepHomeDisc(delta, fromUser) {
+    if (fromUser) lockHomeDiscManual();
+    const mode = getHomeDiscoveryMode();
+    const total = mode === "guide" ? GUIDE_SLIDES.length : getValidRemoteApps().length;
+    if (total <= 0) return;
+    homeDiscIdx = (homeDiscIdx + delta + total) % total;
+    renderHomeDiscoveryUI();
+  }
+
+  function renderHomeSmartHub() {
+    const l = (typeof lang !== "undefined") ? lang : "ar";
+    const s = (typeof UI_STRINGS !== "undefined" && UI_STRINGS[l]) ? UI_STRINGS[l] : {};
+    const mpBox = document.getElementById("homeMiniPrayers");
+    if (mpBox && typeof baseTimings !== "undefined" && baseTimings) {
+      const keys = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      let nextKey = "Fajr";
+      for (const k of keys) {
+        const raw = String(baseTimings[k] || "").split(" ")[0];
+        const parts = raw.split(":");
+        if (parts.length === 2) {
+          const m = Number(parts[0]) * 60 + Number(parts[1]);
+          if (m > nowMin) { nextKey = k; break; }
+        }
+      }
+      const pNames = (s && s.prayers) ? s.prayers : { Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" };
+      mpBox.innerHTML = keys.map((k) => {
+        const t = String(baseTimings[k] || "--:--").split(" ")[0];
+        return `<div class="home-mp-cell ${k === nextKey ? "is-next" : ""}"><span class="home-mp-name">${pNames[k] || k}</span><span class="home-mp-time">${t}</span></div>`;
+      }).join("");
+    }
+
+    const rTitle = document.getElementById("homeResumeTitle");
+    const rSub = document.getElementById("homeResumeSub");
+    const rGo = document.getElementById("homeResumeGoLbl");
+    if (rTitle && rSub && rGo) {
+      rGo.textContent = l === "fr" ? "Continuer" : (l === "en" ? "Resume" : "واصل");
+      if (typeof lastRead !== "undefined" && lastRead && typeof SURAHS_114 !== "undefined") {
+        rTitle.textContent = l === "fr" ? "Reprendre la lecture" : (l === "en" ? "Continue Reading" : "متابعة القراءة");
+        const meta = lastRead.mode === "surah" ? SURAHS_114[(lastRead.id || 1) - 1] : null;
+        rSub.textContent = meta
+          ? (l === "ar" ? `سورة ${meta[1]}` : `Surah ${meta[2]}`)
+          : (l === "ar" ? "المصحف الشريف" : "Holy Quran");
+      } else {
+        rTitle.textContent = l === "fr" ? "Saint Coran" : (l === "en" ? "Holy Quran" : "المصحف الشريف");
+        rSub.textContent = l === "fr" ? "Commencer votre lecture quotidienne" : (l === "en" ? "Start your daily reading" : "ابدأ وردك اليومي من القرآن");
+      }
+    }
+
+    const hr = new Date().getHours();
+    const isMorning = hr >= 4 && hr < 15;
+    const adhLbl = document.getElementById("homeQpillAdhkarLbl");
+    if (adhLbl) {
+      adhLbl.textContent = isMorning
+        ? (l === "fr" ? "Adhkar du matin" : (l === "en" ? "Morning Adhkar" : "أذكار الصباح"))
+        : (l === "fr" ? "Adhkar du soir" : (l === "en" ? "Evening Adhkar" : "أذكار المساء"));
+    }
+    const tasLbl = document.getElementById("homeQpillTasbihLbl");
+    if (tasLbl) {
+      const cnt = (typeof tasbihTotal !== "undefined" && tasbihTotal > 0) ? ` (${tasbihTotal})` : "";
+      tasLbl.textContent = (l === "fr" ? "Tasbih" : (l === "en" ? "Tasbih" : "السبحة")) + cnt;
+    }
+    const zakLbl = document.getElementById("homeQpillZakatLbl");
+    if (zakLbl) {
+      zakLbl.textContent = l === "fr" ? "Zakat" : (l === "en" ? "Zakat" : "حاسبة الزكاة");
+    }
+  }
+
+  function renderHomeDiscoveryUI() {
+    const carEl = document.getElementById("homeDiscCarousel");
+    const hubEl = document.getElementById("homeSmartHub");
+    if (!carEl || !hubEl) return;
+    const l = (typeof lang !== "undefined" && ["ar", "fr", "en"].includes(lang)) ? lang : "ar";
+    const mode = getHomeDiscoveryMode();
+
+    if (mode === "hub") {
+      carEl.style.display = "none";
+      hubEl.style.display = "flex";
+      stopHomeDiscAuto();
+      renderHomeSmartHub();
+      return;
+    }
+
+    carEl.style.display = "flex";
+    hubEl.style.display = "none";
+
+    const items = mode === "guide" ? GUIDE_SLIDES : getValidRemoteApps();
+    if (!items.length) return;
+    homeDiscIdx = ((homeDiscIdx % items.length) + items.length) % items.length;
+
+    const badge = document.getElementById("homeDiscBadge");
+    const counter = document.getElementById("homeDiscCounter");
+    const iconBox = document.getElementById("homeDiscIcon");
+    const titleEl = document.getElementById("homeDiscTitle");
+    const descEl = document.getElementById("homeDiscDesc");
+    const ctaBtn = document.getElementById("homeDiscCtaBtn");
+    const dotsEl = document.getElementById("homeDiscDots");
+    const slideEl = document.getElementById("homeDiscSlide");
+
+    if (badge) {
+      if (mode === "guide") {
+        badge.textContent = l === "fr" ? "✨ Découvrir Miqat" : (l === "en" ? "✨ Discover Miqat" : "✨ اكتشف ميزات ميقات");
+      } else {
+        badge.textContent = l === "fr" ? "🚀 Nos applications" : (l === "en" ? "🚀 Our Apps" : "🚀 من تطبيقاتنا");
+      }
+    }
+    if (counter) counter.textContent = `${homeDiscIdx + 1} / ${items.length}`;
+
+    if (mode === "guide") {
+      const it = items[homeDiscIdx];
+      const txt = it[l] || it.ar;
+      if (iconBox) iconBox.innerHTML = it.icon;
+      if (titleEl) titleEl.textContent = txt.title;
+      if (descEl) descEl.textContent = txt.desc;
+      if (ctaBtn) {
+        ctaBtn.textContent = txt.cta;
+        ctaBtn.onclick = () => { if (typeof it.action === "function") it.action(); };
+      }
+    } else {
+      const app = items[homeDiscIdx];
+      const t = app["title" + l.charAt(0).toUpperCase() + l.slice(1)] || app.titleAr || app.title || "";
+      const d = app["desc" + l.charAt(0).toUpperCase() + l.slice(1)] || app.descAr || app.desc || "";
+      const c = app["cta" + l.charAt(0).toUpperCase() + l.slice(1)] || app.ctaAr || (l === "fr" ? "Découvrir ↗" : (l === "en" ? "Discover ↗" : "تحميل التطبيق ↗"));
+      if (iconBox) {
+        iconBox.innerHTML = app.image
+          ? `<img src="${app.image}" alt="" />`
+          : '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12h6M12 9v6"/></svg>';
+      }
+      if (titleEl) titleEl.textContent = t;
+      if (descEl) descEl.textContent = d;
+      if (ctaBtn) {
+        ctaBtn.textContent = c;
+        ctaBtn.onclick = () => { if (app.url) window.open(app.url, "_blank", "noopener,noreferrer"); };
+      }
+    }
+
+    if (slideEl) {
+      slideEl.style.animation = "none";
+      void slideEl.offsetWidth;
+      slideEl.style.animation = "homeDiscFade 0.24s ease";
+    }
+
+    if (dotsEl) {
+      dotsEl.innerHTML = "";
+      items.forEach((_, idx) => {
+        const dot = document.createElement("span");
+        dot.className = "home-disc-dot" + (idx === homeDiscIdx ? " active" : "");
+        dot.addEventListener("click", () => {
+          lockHomeDiscManual();
+          homeDiscIdx = idx;
+          renderHomeDiscoveryUI();
+        });
+        dotsEl.appendChild(dot);
+      });
+    }
+  }
+
+  const leftBtn = document.getElementById("homeDiscLeftBtn");
+  const rightBtn = document.getElementById("homeDiscRightBtn");
+  if (leftBtn) {
+    leftBtn.addEventListener("click", () => {
+      const isRtl = (document.documentElement.dir === "rtl");
+      stepHomeDisc(isRtl ? 1 : -1, true);
+    });
+  }
+  if (rightBtn) {
+    rightBtn.addEventListener("click", () => {
+      const isRtl = (document.documentElement.dir === "rtl");
+      stepHomeDisc(isRtl ? -1 : 1, true);
+    });
+  }
+
+  const stageEl = document.getElementById("homeDiscStage");
+  if (stageEl) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    stageEl.addEventListener("touchstart", (e) => {
+      if (!e.touches || !e.touches[0]) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    stageEl.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+        const isRtl = (document.documentElement.dir === "rtl");
+        if (dx < 0) stepHomeDisc(isRtl ? -1 : 1, true);
+        else stepHomeDisc(isRtl ? 1 : -1, true);
+      }
+    }, { passive: true });
+  }
+
+  const resBar = document.getElementById("homeResumeBar");
+  if (resBar) {
+    resBar.addEventListener("click", () => {
+      if (typeof switchPage === "function") switchPage("quran");
+      if (typeof lastRead !== "undefined" && lastRead && typeof openQuranSection === "function") {
+        openQuranSection(lastRead.mode || "surah", lastRead.id || 1, true);
+      }
+    });
+  }
+  const qpAdh = document.getElementById("homeQpillAdhkar");
+  if (qpAdh) {
+    qpAdh.addEventListener("click", () => {
+      if (typeof adhkarCat !== "undefined") {
+        const hr = new Date().getHours();
+        adhkarCat = (hr >= 4 && hr < 15) ? "morning" : "evening";
+      }
+      if (typeof switchPage === "function") switchPage("adhkar");
+      if (typeof switchP3Tab === "function") switchP3Tab("adhkar");
+    });
+  }
+  const qpTas = document.getElementById("homeQpillTasbih");
+  if (qpTas) {
+    qpTas.addEventListener("click", () => {
+      if (typeof switchPage === "function") switchPage("adhkar");
+      if (typeof switchP3Tab === "function") switchP3Tab("tasbih");
+    });
+  }
+  const qpZak = document.getElementById("homeQpillZakat");
+  if (qpZak) {
+    qpZak.addEventListener("click", () => {
+      if (typeof switchPage === "function") switchPage("more");
+      if (typeof openMoreSection === "function") openMoreSection("zakat");
+    });
+  }
+
+  if (typeof window.renderPrayersList === "function") {
+    const _origRenderPrayers = window.renderPrayersList;
+    window.renderPrayersList = function () {
+      _origRenderPrayers.apply(this, arguments);
+      if (getHomeDiscoveryMode() === "hub") renderHomeSmartHub();
+    };
+  }
+
+  if (typeof navigator !== "undefined" && navigator.geolocation && typeof navigator.geolocation.getCurrentPosition === "function") {
+    const _origGetPos = navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
+    navigator.geolocation.getCurrentPosition = function (succ, err, opts) {
+      return _origGetPos((pos) => {
+        if (typeof succ === "function") succ(pos);
+        if (pos && pos.coords) {
+          reverseGeocodeAndSyncCountry(pos.coords.latitude, pos.coords.longitude);
+        }
+      }, err, opts);
+    };
+  }
+
+  try {
+    const initCode = (typeof selectedCountryCode !== "undefined" && selectedCountryCode) ? selectedCountryCode : "SA";
+    lastSyncedCountryCode = initCode;
+    if (!zakatPrefs.countryCode) {
+      applyZakatCountry(initCode, false);
+    } else {
+      populateZakatSelectors();
+      renderZakatV4UI();
+    }
+    syncTopLanguageButtonsUI();
+    updateAuthoritySelectLabels();
+    renderHomeDiscoveryUI();
+    startHomeDiscAuto();
+    fetchRemoteCountryConfig();
+    window.addEventListener("online", fetchRemoteCountryConfig);
+    setInterval(fetchRemoteCountryConfig, 6 * 60 * 60 * 1000);
+  } catch (_) {}
 })();
 
 </script>

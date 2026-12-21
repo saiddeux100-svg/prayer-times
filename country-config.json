@@ -1,138 +1,533 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T13:18:12.694Z",
-  "goldUsdPerGram24k": 117.23,
+  "updatedAt": "2026-12-21T00:00:00Z",
+  "goldUsdPerGram24k": 88.5,
   "appsShowcase": [],
   "countries": {
-    "DZ": {
-      "currency": "DZD",
-      "goldPrice24k": 16447,
-      "officialNisab": 1292000,
-      "nisabSourceAr": "وزارة الشؤون الدينية والأوقاف (الجزائر)",
-      "method": "19",
-      "hijriOffset": 0
-    },
     "SA": {
       "currency": "SAR",
-      "goldPrice24k": 440,
+      "goldPrice24k": 332,
       "officialNisab": null,
-      "nisabSourceAr": "سعر 85غ ذهب عيار 24",
       "method": "4",
-      "hijriOffset": 0
+      "hijriOffset": 0,
+      "nisabSourceAr": "نصاب 85غ ذهب عيار 24 (السعودية)",
+      "nisabSourceFr": "Nisab 85g or 24K (Arabie saoudite)",
+      "nisabSourceEn": "85g 24K Gold Nisab (Saudi Arabia)"
+    },
+    "DZ": {
+      "currency": "DZD",
+      "goldPrice24k": 15200,
+      "officialNisab": 1292000,
+      "method": "19",
+      "hijriOffset": 0,
+      "nisabSourceAr": "وزارة الشؤون الدينية والأوقاف (الجزائر)",
+      "nisabSourceFr": "Ministère des Affaires Religieuses (Algérie)",
+      "nisabSourceEn": "Ministry of Religious Affairs (Algeria)"
     },
     "MA": {
       "currency": "MAD",
-      "goldPrice24k": 1213,
+      "goldPrice24k": 890,
       "officialNisab": null,
-      "nisabSourceAr": "المجلس العلمي الأعلى (المغرب)",
       "method": "21",
-      "hijriOffset": 0
+      "hijriOffset": 0,
+      "nisabSourceAr": "المجلس العلمي الأعلى (المغرب)",
+      "nisabSourceFr": "Conseil Supérieur des Oulémas (Maroc)",
+      "nisabSourceEn": "Supreme Council of Ulema (Morocco)"
     },
     "TN": {
       "currency": "TND",
-      "goldPrice24k": 366,
+      "goldPrice24k": 278,
       "officialNisab": null,
-      "nisabSourceAr": "ديوان الإفتاء (تونس)",
       "method": "18",
-      "hijriOffset": 0
+      "hijriOffset": 0,
+      "nisabSourceAr": "ديوان الإفتاء بالجمهورية التونسية",
+      "nisabSourceFr": "Diwan al-Ifta (Tunisie)",
+      "nisabSourceEn": "Diwan al-Ifta (Tunisia)"
     },
     "EG": {
       "currency": "EGP",
-      "goldPrice24k": 6341,
+      "goldPrice24k": 4380,
       "officialNisab": null,
+      "method": "5",
+      "hijriOffset": 0,
       "nisabSourceAr": "دار الإفتاء المصرية",
+      "nisabSourceFr": "Dar Al-Ifta (Égypte)",
+      "nisabSourceEn": "Dar Al-Ifta (Egypt)"
+    },
+    "LY": {
+      "currency": "LYD",
+      "goldPrice24k": 430,
+      "officialNisab": null,
       "method": "5",
       "hijriOffset": 0
     },
-    "KW": {
-      "currency": "KWD",
-      "goldPrice24k": 36.58,
-      "officialNisab": null,
-      "method": "9",
-      "hijriOffset": 0
-    },
-    "AE": {
-      "currency": "AED",
-      "goldPrice24k": 431,
-      "officialNisab": null,
-      "method": "16",
-      "hijriOffset": 0
-    },
-    "QA": {
-      "currency": "QAR",
-      "goldPrice24k": 427,
-      "officialNisab": null,
-      "method": "10",
-      "hijriOffset": 0
-    },
-    "JO": {
-      "currency": "JOD",
-      "goldPrice24k": 83.12,
-      "officialNisab": null,
-      "method": "23",
-      "hijriOffset": 0
-    },
-    "TR": {
-      "currency": "TRY",
-      "goldPrice24k": 6024,
-      "officialNisab": null,
-      "method": "13",
-      "hijriOffset": 0
-    },
-    "FR": {
-      "currency": "EUR",
-      "goldPrice24k": 110,
-      "officialNisab": null,
-      "method": "12",
-      "hijriOffset": 0
-    },
-    "DE": {
-      "currency": "EUR",
-      "goldPrice24k": 110,
+    "MR": {
+      "currency": "MRU",
+      "goldPrice24k": 3520,
       "officialNisab": null,
       "method": "3",
       "hijriOffset": 0
     },
+    "AE": {
+      "currency": "AED",
+      "goldPrice24k": 325,
+      "officialNisab": null,
+      "method": "16",
+      "hijriOffset": 0,
+      "nisabSourceAr": "الهيئة العامة للشؤون الإسلامية والأوقاف",
+      "nisabSourceFr": "Awqaf UAE",
+      "nisabSourceEn": "Awqaf UAE"
+    },
+    "KW": {
+      "currency": "KWD",
+      "goldPrice24k": 27.2,
+      "officialNisab": null,
+      "method": "9",
+      "hijriOffset": 0,
+      "nisabSourceAr": "بيت الزكاة الكويتي",
+      "nisabSourceFr": "Zakat House Kuwait",
+      "nisabSourceEn": "Zakat House Kuwait"
+    },
+    "QA": {
+      "currency": "QAR",
+      "goldPrice24k": 322,
+      "officialNisab": null,
+      "method": "10",
+      "hijriOffset": 0,
+      "nisabSourceAr": "صندوق الزكاة القطري",
+      "nisabSourceFr": "Zakat Fund Qatar",
+      "nisabSourceEn": "Zakat Fund Qatar"
+    },
+    "BH": {
+      "currency": "BHD",
+      "goldPrice24k": 33.4,
+      "officialNisab": null,
+      "method": "8",
+      "hijriOffset": 0
+    },
+    "OM": {
+      "currency": "OMR",
+      "goldPrice24k": 34.1,
+      "officialNisab": null,
+      "method": "8",
+      "hijriOffset": 0
+    },
+    "JO": {
+      "currency": "JOD",
+      "goldPrice24k": 62.8,
+      "officialNisab": null,
+      "method": "23",
+      "hijriOffset": 0,
+      "nisabSourceAr": "صندوق الزكاة الأردني",
+      "nisabSourceFr": "Zakat Fund Jordan",
+      "nisabSourceEn": "Zakat Fund Jordan"
+    },
+    "PS": {
+      "currency": "ILS",
+      "goldPrice24k": 322,
+      "officialNisab": null,
+      "method": "23",
+      "hijriOffset": 0
+    },
+    "LB": {
+      "currency": "USD",
+      "goldPrice24k": 88.5,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "SY": {
+      "currency": "SYP",
+      "goldPrice24k": 1150000,
+      "officialNisab": null,
+      "method": "5",
+      "hijriOffset": 0
+    },
+    "IQ": {
+      "currency": "IQD",
+      "goldPrice24k": 116000,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "YE": {
+      "currency": "YER",
+      "goldPrice24k": 22100,
+      "officialNisab": null,
+      "method": "4",
+      "hijriOffset": 0
+    },
+    "SD": {
+      "currency": "SDG",
+      "goldPrice24k": 53200,
+      "officialNisab": null,
+      "method": "5",
+      "hijriOffset": 0
+    },
+    "SO": {
+      "currency": "USD",
+      "goldPrice24k": 88.5,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "DJ": {
+      "currency": "DJF",
+      "goldPrice24k": 15750,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "KM": {
+      "currency": "KMF",
+      "goldPrice24k": 41600,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "FR": {
+      "currency": "EUR",
+      "goldPrice24k": 84.5,
+      "officialNisab": null,
+      "method": "12",
+      "hijriOffset": 0
+    },
     "GB": {
       "currency": "GBP",
-      "goldPrice24k": 91.71,
+      "goldPrice24k": 70.0,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "DE": {
+      "currency": "EUR",
+      "goldPrice24k": 84.5,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "BE": {
+      "currency": "EUR",
+      "goldPrice24k": 84.5,
+      "officialNisab": null,
+      "method": "12",
+      "hijriOffset": 0
+    },
+    "NL": {
+      "currency": "EUR",
+      "goldPrice24k": 84.5,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "ES": {
+      "currency": "EUR",
+      "goldPrice24k": 84.5,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "IT": {
+      "currency": "EUR",
+      "goldPrice24k": 84.5,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "CH": {
+      "currency": "CHF",
+      "goldPrice24k": 79.0,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "AT": {
+      "currency": "EUR",
+      "goldPrice24k": 84.5,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "SE": {
+      "currency": "SEK",
+      "goldPrice24k": 965,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "NO": {
+      "currency": "NOK",
+      "goldPrice24k": 990,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "DK": {
+      "currency": "DKK",
+      "goldPrice24k": 630,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "FI": {
+      "currency": "EUR",
+      "goldPrice24k": 84.5,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "LU": {
+      "currency": "EUR",
+      "goldPrice24k": 84.5,
+      "officialNisab": null,
+      "method": "12",
+      "hijriOffset": 0
+    },
+    "IE": {
+      "currency": "EUR",
+      "goldPrice24k": 84.5,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "PT": {
+      "currency": "EUR",
+      "goldPrice24k": 84.5,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "GR": {
+      "currency": "EUR",
+      "goldPrice24k": 84.5,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "PL": {
+      "currency": "PLN",
+      "goldPrice24k": 360,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "BA": {
+      "currency": "BAM",
+      "goldPrice24k": 165,
+      "officialNisab": null,
+      "method": "13",
+      "hijriOffset": 0
+    },
+    "AL": {
+      "currency": "ALL",
+      "goldPrice24k": 8300,
+      "officialNisab": null,
+      "method": "13",
+      "hijriOffset": 0
+    },
+    "RU": {
+      "currency": "RUB",
+      "goldPrice24k": 8900,
+      "officialNisab": null,
+      "method": "14",
+      "hijriOffset": 0
+    },
+    "TR": {
+      "currency": "TRY",
+      "goldPrice24k": 3100,
+      "officialNisab": null,
+      "method": "13",
+      "hijriOffset": 0,
+      "nisabSourceAr": "رئاسة الشؤون الدينية التركية (Diyanet)",
+      "nisabSourceFr": "Diyanet (Turquie)",
+      "nisabSourceEn": "Diyanet (Turkey)"
+    },
+    "ID": {
+      "currency": "IDR",
+      "goldPrice24k": 1430000,
+      "officialNisab": null,
+      "method": "20",
+      "hijriOffset": 0,
+      "nisabSourceAr": "هيئة الزكاة الوطنية (BAZNAS)",
+      "nisabSourceFr": "BAZNAS (Indonésie)",
+      "nisabSourceEn": "BAZNAS (Indonesia)"
+    },
+    "MY": {
+      "currency": "MYR",
+      "goldPrice24k": 395,
+      "officialNisab": null,
+      "method": "17",
+      "hijriOffset": 0,
+      "nisabSourceAr": "مجلس الزكاة الماليزي (JAKIM)",
+      "nisabSourceFr": "JAKIM (Malaisie)",
+      "nisabSourceEn": "JAKIM (Malaysia)"
+    },
+    "SG": {
+      "currency": "SGD",
+      "goldPrice24k": 120,
+      "officialNisab": null,
+      "method": "11",
+      "hijriOffset": 0
+    },
+    "BN": {
+      "currency": "BND",
+      "goldPrice24k": 120,
+      "officialNisab": null,
+      "method": "17",
+      "hijriOffset": 0
+    },
+    "PK": {
+      "currency": "PKR",
+      "goldPrice24k": 24600,
+      "officialNisab": null,
+      "method": "1",
+      "hijriOffset": 0
+    },
+    "BD": {
+      "currency": "BDT",
+      "goldPrice24k": 10600,
+      "officialNisab": null,
+      "method": "1",
+      "hijriOffset": 0
+    },
+    "IN": {
+      "currency": "INR",
+      "goldPrice24k": 7500,
+      "officialNisab": null,
+      "method": "1",
+      "hijriOffset": 0
+    },
+    "IR": {
+      "currency": "IRR",
+      "goldPrice24k": 3720000,
+      "officialNisab": null,
+      "method": "7",
+      "hijriOffset": 0
+    },
+    "AF": {
+      "currency": "AFN",
+      "goldPrice24k": 6200,
+      "officialNisab": null,
+      "method": "1",
+      "hijriOffset": 0
+    },
+    "AZ": {
+      "currency": "AZN",
+      "goldPrice24k": 150,
+      "officialNisab": null,
+      "method": "13",
+      "hijriOffset": 0
+    },
+    "KZ": {
+      "currency": "KZT",
+      "goldPrice24k": 44500,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "UZ": {
+      "currency": "UZS",
+      "goldPrice24k": 1135000,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "NG": {
+      "currency": "NGN",
+      "goldPrice24k": 142000,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "SN": {
+      "currency": "XOF",
+      "goldPrice24k": 55400,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "ML": {
+      "currency": "XOF",
+      "goldPrice24k": 55400,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "NE": {
+      "currency": "XOF",
+      "goldPrice24k": 55400,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "TD": {
+      "currency": "XAF",
+      "goldPrice24k": 55400,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "CI": {
+      "currency": "XOF",
+      "goldPrice24k": 55400,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "ZA": {
+      "currency": "ZAR",
+      "goldPrice24k": 1620,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "ET": {
+      "currency": "ETB",
+      "goldPrice24k": 11200,
+      "officialNisab": null,
+      "method": "3",
+      "hijriOffset": 0
+    },
+    "KE": {
+      "currency": "KES",
+      "goldPrice24k": 11450,
       "officialNisab": null,
       "method": "3",
       "hijriOffset": 0
     },
     "US": {
       "currency": "USD",
-      "goldPrice24k": 117,
+      "goldPrice24k": 88.5,
       "officialNisab": null,
       "method": "2",
       "hijriOffset": 0
     },
     "CA": {
       "currency": "CAD",
-      "goldPrice24k": 169,
+      "goldPrice24k": 126.0,
       "officialNisab": null,
       "method": "2",
       "hijriOffset": 0
     },
-    "MY": {
-      "currency": "MYR",
-      "goldPrice24k": 491,
+    "AU": {
+      "currency": "AUD",
+      "goldPrice24k": 140.0,
       "officialNisab": null,
-      "method": "17",
+      "method": "3",
       "hijriOffset": 0
     },
-    "ID": {
-      "currency": "IDR",
-      "goldPrice24k": 2160027,
+    "NZ": {
+      "currency": "NZD",
+      "goldPrice24k": 154.0,
       "officialNisab": null,
-      "method": "20",
+      "method": "3",
       "hijriOffset": 0
     },
-    "PK": {
-      "currency": "PKR",
-      "goldPrice24k": 32438,
+    "BR": {
+      "currency": "BRL",
+      "goldPrice24k": 540.0,
       "officialNisab": null,
-      "method": "1",
+      "method": "3",
       "hijriOffset": 0
     }
   }
