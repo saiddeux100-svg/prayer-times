@@ -669,6 +669,7 @@ button.gps-btn {
   font-weight: 400;
   color: #ffffff;
   direction: ltr;
+  unicode-bidi: isolate;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.4px;
 }
@@ -4688,6 +4689,7 @@ body.theme-blue .gps-modal-overlay {
   font-weight: 900;
   line-height: 1.1;
   direction: ltr;
+  unicode-bidi: isolate;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.6px;
   white-space: nowrap;
@@ -8611,13 +8613,61 @@ body.theme-blue #mainBottomNav .nav-item.active svg {
   opacity: 1;
 }
 
-/* 7. تكبير خانة معلومات التطبيق قليلاً في الارتفاع والسماح بـ 3 أسطر للوصف */
+/* 7. تصغير أيقونة البطاقة ورفعها لأعلى يسار الخانة وتكبير النصوص والزر قدر المستطاع */
 .mq-info-card {
-  aspect-ratio: 1593 / 950 !important;
-  min-height: 216px;
+  aspect-ratio: auto !important;
+  min-height: 252px !important;
+}
+.mq-info-deck {
+  min-height: 204px !important;
+}
+.mq-info-slide {
+  padding-block: clamp(10px, 2.8cqi, 14px) !important;
+  padding-inline: clamp(34px, 7.8cqi, 44px) !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+}
+.mq-info-symbol {
+  position: absolute !important;
+  top: clamp(8px, 2.2cqi, 12px) !important;
+  left: clamp(10px, 2.8cqi, 14px) !important;
+  right: auto !important;
+  width: clamp(32px, 9.2cqi, 40px) !important;
+  height: clamp(32px, 9.2cqi, 40px) !important;
+  border-radius: clamp(8px, 2.2cqi, 11px) !important;
+  z-index: 2 !important;
+}
+html[dir="ltr"] .mq-info-symbol {
+  left: auto !important;
+  right: clamp(10px, 2.8cqi, 14px) !important;
+}
+.mq-info-symbol svg {
+  width: 64% !important;
+  height: 64% !important;
+}
+.mq-info-copy {
+  width: 100% !important;
+  gap: clamp(6px, 1.8cqi, 9px) !important;
+}
+.mq-info-kicker {
+  max-width: calc(100% - 28px) !important;
+  padding: 1.1cqi 3.4cqi !important;
+  font-size: clamp(12px, 3.3cqi, 14.5px) !important;
+}
+.mq-info-copy h2 {
+  font-size: clamp(19px, 5.8cqi, 25px) !important;
+  line-height: 1.24 !important;
 }
 .mq-info-copy p {
+  font-size: clamp(14px, 3.95cqi, 17px) !important;
+  line-height: 1.48 !important;
   -webkit-line-clamp: 3 !important;
+}
+.mq-info-cta {
+  margin-top: clamp(2px, 1cqi, 6px) !important;
+  padding: 1.5cqi 4.4cqi !important;
+  font-size: clamp(13px, 3.5cqi, 15.5px) !important;
 }
 
 /* 8. إظهار اسم الصلاة القادمة كاملاً في الفرنسية والإنجليزية والعربية دون قصّ */
@@ -8835,7 +8885,7 @@ html[dir="ltr"] #pageHome .home-hero-label {
             <span id="homeDiscBadgeText">اكتشف ميزات تطبيق ميقات</span>
             <span class="mq-star" aria-hidden="true">✦</span>
           </div>
-          <div class="mq-info-counter" id="homeDiscCounter" aria-live="polite">1 / 6</div>
+          <div class="mq-info-counter" id="homeDiscCounter" aria-live="polite">1 / 8</div>
         </header>
 
         <div class="mq-info-divider" aria-hidden="true">
@@ -12567,8 +12617,9 @@ function renderPrayersList(timings) {
   const heroPrayerName = heroPrayer[lang] || heroPrayer.ar;
   const heroLabelFull = nextHeroPrefix + heroPrayerName;
   const heroCountdownStr = `${hhh}:${hmm}:${hss}`;
+  const heroCountdownSigned = `− ${heroCountdownStr}`;
   setText("nextHeroLabel", heroLabelFull);
-  setText("nextHeroCountdown", heroCountdownStr);
+  setText("nextHeroCountdown", heroCountdownSigned);
   setText("nextHeroSub", `${nextHeroTimeLbl}${heroClock}`);
   setText("homeNextPrefix", homeHeroPrefix);
   setText("homeNextLabel", heroPrayerName);
@@ -12620,12 +12671,12 @@ function renderPrayersList(timings) {
       const goldBadge = document.createElement("span");
       goldBadge.className = "next-countdown-gold";
       goldBadge.id = "nextHeroCountdown";
-      goldBadge.textContent = `${hhh}:${hmm}:${hss}`;
+      goldBadge.textContent = `− ${hhh}:${hmm}:${hss}`;
       left.appendChild(goldBadge);
 
       const tag = document.createElement("span");
       tag.className = "p-tag";
-      tag.innerHTML = `<span class="p-tag-lbl">${s.remPrefix.trim()}</span><span class="p-tag-num">${hhh}:${hmm}:${hss}</span>`;
+      tag.innerHTML = `<span class="p-tag-lbl">${s.remPrefix.trim()}</span><span class="p-tag-num">− ${hhh}:${hmm}:${hss}</span>`;
       left.appendChild(tag);
     }
 
@@ -17393,8 +17444,9 @@ function safeInitApp() {
         const heroNum = $("nextHeroCountdown");
         const homeNum = $("homeNextCountdown");
         if (tagNum && tagNum.textContent) {
-          if (heroNum) heroNum.textContent = tagNum.textContent;
-          if (homeNum) homeNum.textContent = tagNum.textContent;
+          const cleanCd = tagNum.textContent.replace(/^[−\-]\s*/, "");
+          if (heroNum) heroNum.textContent = `− ${cleanCd}`;
+          if (homeNum) homeNum.textContent = cleanCd;
         }
       } catch (_) {}
     }, 1000);
@@ -17910,18 +17962,26 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     } catch (_) {}
   };
 
-  // 5) تسلسل طلب الأذونات عند أول تشغيل: 1) الإشعارات -> 2) الموقع الجغرافي (GPS)
+  // 5) تسلسل طلب الأذونات عند أول تشغيل: 1) الإشعارات -> 2) تشغيل GPS وتحديد الموقع تلقائياً
   let permFlowStarted = false;
   async function runFirstLaunchPermissionSequence() {
     if (permFlowStarted) return;
     permFlowStarted = true;
-    const PERM_KEY = "miqat_initial_perms_done_v1";
+    const PERM_KEY = "miqat_initial_perms_done_v2";
     try {
       if (localStorage.getItem(PERM_KEY) === "1") return;
-      localStorage.setItem(PERM_KEY, "1");
     } catch (_) {}
 
-    // الخطوة 1: طلب إذن الإشعارات أولاً
+    // انتظار جهوزية جسر الأندرويد (miqat-v3-runtime.js) حتى 2.5 ثانية عند الحاجة
+    const isCapNative = Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    if (isCapNative && typeof window.__miqatRunNativeGps !== "function") {
+      for (let w = 0; w < 20; w++) {
+        await new Promise((r) => setTimeout(r, 125));
+        if (typeof window.__miqatRunNativeGps === "function") break;
+      }
+    }
+
+    // الخطوة 1: طلب إذن الإشعارات وانتظار رد المستخدم بالكامل قبل طلب GPS
     try {
       if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MiqatAdaptiveWidget &&
           typeof window.Capacitor.Plugins.MiqatAdaptiveWidget.requestNotificationPermission === "function") {
@@ -17931,27 +17991,37 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       }
     } catch (_) {}
 
-    await new Promise((r) => setTimeout(r, 650));
+    await new Promise((r) => setTimeout(r, 450));
 
-    // الخطوة 2: طلب إذن تحديد الموقع (GPS) لضبط المواقيت واللغة الافتراضية تلقائياً
+    // الخطوة 2: طلب إذن وتشغيل GPS لتحديد البلد والمدينة والمواقيت واللغة الافتراضية تلقائياً
     try {
       if (typeof window.__miqatRunNativeGps === "function" && window.MiqatNative && window.MiqatNative.isNative) {
-        await window.__miqatRunNativeGps("startup", true);
+        const gpsRes = await window.__miqatRunNativeGps("startup", true);
+        if (!gpsRes && typeof openGpsPromptModal === "function") {
+          openGpsPromptModal("location");
+        }
       } else if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            window.__miqatGpsAcquired = true;
-            if (typeof selectedLocation !== "undefined" && selectedLocation) {
-              selectedLocation.lat = pos.coords.latitude;
-              selectedLocation.lon = pos.coords.longitude;
-              if (typeof persistState === "function") persistState();
-              if (typeof fetchAndRenderTimings === "function") fetchAndRenderTimings();
-            }
-          },
-          () => {},
-          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
-        );
+        await new Promise((resolve) => {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              window.__miqatGpsAcquired = true;
+              if (typeof selectedLocation !== "undefined" && selectedLocation) {
+                selectedLocation.lat = pos.coords.latitude;
+                selectedLocation.lon = pos.coords.longitude;
+                if (typeof persistState === "function") persistState();
+                if (typeof fetchAndRenderTimings === "function") fetchAndRenderTimings();
+              }
+              resolve(true);
+            },
+            () => resolve(false),
+            { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+          );
+        });
       }
+    } catch (_) {}
+
+    try {
+      localStorage.setItem(PERM_KEY, "1");
     } catch (_) {}
   }
 
@@ -18080,7 +18150,11 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 
   function openOnboarding(isManualReplay) {
     const overlay = document.getElementById("miqatOnboardingOverlay");
-    if (!overlay) return;
+    if (!overlay) {
+      try { localStorage.setItem(ONBOARD_KEY, "1"); } catch (_) {}
+      if (!isManualReplay) runFirstLaunchPermissionSequence();
+      return;
+    }
     obStep = 0;
     overlay.dataset.manualReplay = isManualReplay ? "1" : "0";
     renderOnboardingSlide();
@@ -18118,9 +18192,10 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   }
 
   window.__miqatOnSplashDone = function () {
+    const overlay = document.getElementById("miqatOnboardingOverlay");
     let seen = false;
     try { seen = localStorage.getItem(ONBOARD_KEY) === "1"; } catch (_) {}
-    if (!seen) {
+    if (overlay && !seen) {
       openOnboarding(false);
     } else {
       runFirstLaunchPermissionSequence();
@@ -18622,6 +18697,22 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       ar: { kicker: "واجهة ذكية وسهلة", title: "الويجت الذي على شاشتك", desc: "تابع الصلاة القادمة ومواقيت الصلاة مباشرة من شاشتك الرئيسية، بلمحة واحدة.", cta: "استكشف الويجت" },
       fr: { kicker: "Interface intelligente", title: "Le widget sur votre écran", desc: "Suivez la prochaine prière et les horaires directement depuis votre écran d'accueil, en un clin d'œil.", cta: "Explorer le widget" },
       en: { kicker: "Smart & Easy UI", title: "Widget on Your Screen", desc: "Track the next prayer and daily times right from your home screen at a single glance.", cta: "Explore Widget" },
+      action: () => { if (typeof window.openMiqatWidgetPicker === "function") window.openMiqatWidgetPicker(); }
+    },
+    {
+      theme: "2",
+      icon: '<svg viewBox="0 0 64 64" fill="none"><path class="mqi-sw-3" d="M32 10c-12.2 0-22 9.4-22 21 0 10.6 8.6 19 19.2 19h2.3c2.5 0 4.5-2 4.5-4.5 0-1.2-.5-2.3-1.2-3.1-.7-.8-1.1-1.8-1.1-2.9 0-2.5 2-4.5 4.5-4.5H43c6.1 0 11-4.9 11-11C54 16.2 44.1 10 32 10Z" stroke="var(--mqi-accent-2)" stroke-width="3" stroke-linejoin="round"/><circle cx="21" cy="27" r="3" fill="var(--mqi-accent-1)"/><circle cx="28" cy="19" r="3" fill="var(--mqi-accent-3)"/><circle cx="39" cy="20" r="3" fill="var(--mqi-accent-1)"/><circle cx="44" cy="28" r="3" fill="var(--mqi-accent-2)"/></svg>',
+      ar: { kicker: "تصميم قابل للتخصيص", title: "أناقة وشفافية تناسب ذوقك", desc: "تتميز بتصميم أنيق وشفاف مع خلفيات وألوان متعددة قابلة للتغيير لتنسجم مع ذوقك ومظهر هاتفك.", cta: "استكشف الويجت" },
+      fr: { kicker: "Design personnalisable", title: "Élégance et transparence à votre goût", desc: "Un design élégant et transparent avec plusieurs fonds et couleurs personnalisables selon votre goût et l'apparence de votre téléphone.", cta: "Explorer le widget" },
+      en: { kicker: "Customizable Design", title: "Elegance & Transparency to Suit You", desc: "Features a sleek transparent design with multiple customizable backgrounds and colors to match your taste and phone look.", cta: "Explore Widget" },
+      action: () => { if (typeof window.openMiqatWidgetPicker === "function") window.openMiqatWidgetPicker(); }
+    },
+    {
+      theme: "3",
+      icon: '<svg viewBox="0 0 64 64" fill="none"><rect class="mqi-sw-3" x="10" y="14" width="22" height="36" rx="5" stroke="var(--mqi-accent-1)" stroke-width="3"/><rect class="mqi-sw-3" x="36" y="24" width="18" height="26" rx="5" stroke="var(--mqi-accent-2)" stroke-width="3"/><path class="mqi-sw-28" d="M38 14h14M47 9l5 5-5 5" stroke="var(--mqi-accent-3)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      ar: { kicker: "مرونة كاملة في العرض", title: "أفقي أو عمودي بالحجم الذي تريده", desc: "تحكّم بحجم وشكل الويجت بحرية عمودياً أو أفقياً بما يناسب ذوقك وترتيب شاشتك الرئيسية.", cta: "استكشف الويجت" },
+      fr: { kicker: "Affichage flexible", title: "Horizontal ou vertical selon vos envies", desc: "Ajustez librement la taille et la forme du widget, en vertical ou horizontal, selon votre goût et votre écran d'accueil.", cta: "Explorer le widget" },
+      en: { kicker: "Flexible Layout", title: "Horizontal or Vertical at Any Size", desc: "Freely adjust the widget size and shape, vertically or horizontally, to fit your taste and home screen layout.", cta: "Explore Widget" },
       action: () => { if (typeof window.openMiqatWidgetPicker === "function") window.openMiqatWidgetPicker(); }
     },
     {
