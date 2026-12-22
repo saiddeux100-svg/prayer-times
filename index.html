@@ -8752,6 +8752,426 @@ html[dir="ltr"] #pageHome .home-hero-label {
 }
 </style>
 
+
+<style id="miqatSkyWarmIvoryV1">
+/* ==========================================================================
+   تحديث ألوان الثيم السماوي (body.theme-blue) إلى اللوحة الرملية العاجية الصلبة
+   - إلغاء التوهج الخارجي (Outer Glow)
+   - استبدال الظلال بحدود واضحة ودقيقة (#D6CEC0)
+   - إيقاف التأثير الزجاجي الضبابي (Blur / Glassmorphism) واستخدام ألوان صلبة نقية
+   - دون تغيير أي أشكال أو ترتيب أو وظائف أو ميزات
+   ========================================================================== */
+body.theme-blue {
+  --app-bg: #EFECE6 !important;
+  --bg: #EFECE6 !important;
+  --bg-grad: none !important;
+  --panel-bg: #EFECE6 !important;
+  --card: #FCFBF8 !important;
+  --soft: #FCFBF8 !important;
+  --select-bg: #FCFBF8 !important;
+  --active-row-bg: #FCFBF8 !important;
+  --bdr: #D6CEC0 !important;
+  --divider: #D6CEC0 !important;
+
+  --txt: #2C251D !important;
+  --text-main: #2C251D !important;
+  --mut: #6E6559 !important;
+  --text-muted: #6E6559 !important;
+  --chevron-color: #2C251D !important;
+  --brand-color: #2C251D !important;
+
+  --primary: #16803C !important;
+  --primary-soft: #E6F4EA !important;
+  --primary-txt: #FFFFFF !important;
+  --accent: #B8860B !important;
+  --silver: #B8860B !important;
+  --acc: #16803C !important;
+  --acc-txt: #FFFFFF !important;
+  --prayer-icon: #16803C !important;
+  --next-bdr: #B8860B !important;
+  --next-dot: #B8860B !important;
+
+  --nav-bg: #F6F4EF !important;
+  --nav-active-txt: #16803C !important;
+  --nav-active-bg: #E6F4EA !important;
+  --nav-active-bdr: #D6CEC0 !important;
+
+  --badge-bg: #E6F4EA !important;
+  --badge-text: #16803C !important;
+  --track-bg: #D6CEC0 !important;
+  --done-bg: #E6F4EA !important;
+  --zakat-ok: #16803C !important;
+
+  --royal-gold-bg: #B8860B !important;
+  --royal-gold-border: #B8860B !important;
+  --royal-gold-shadow: none !important;
+  --royal-gold-text: #FFFFFF !important;
+  --royal-gold-sub: #FFFFFF !important;
+  --royal-gold-track: #D6CEC0 !important;
+  --royal-gold-fill: #16803C !important;
+
+  --note-bg: #FCFBF8 !important;
+  --note-border: #D6CEC0 !important;
+  --note-red: #E04F44 !important;
+  --pattern-opacity: 0 !important;
+}
+
+/* خلفية الشاشة الأساسية الصلبة */
+body.theme-blue:not(.reader-active),
+body.theme-blue .bg-canvas {
+  background: #EFECE6 !important;
+  background-image: none !important;
+}
+
+/* إيقاف التأثير الزجاجي الضبابي والظلال الضبابية عن كافة البطاقات والأزرار والخانات (مع الحفاظ على أشكالها) */
+body.theme-blue .meteor-ad-wrap,
+body.theme-blue #miqatAdBanner.home-ad-box,
+body.theme-blue .home-daily-card,
+body.theme-blue .home-top-action-btn,
+body.theme-blue .home-city-pill,
+body.theme-blue .top-action.mosque-framed-btn,
+body.theme-blue .theme-btn,
+body.theme-blue .miqat-bell-btn,
+body.theme-blue .loc-select,
+body.theme-blue .gear-btn,
+body.theme-blue .nearest-mosque-btn,
+body.theme-blue .q-icon-btn,
+body.theme-blue .adhkar-cat-btn,
+body.theme-blue .adhkar-prayer-btn,
+body.theme-blue .adhkar-toolbar,
+body.theme-blue .adhkar-card,
+body.theme-blue .tasbih-box,
+body.theme-blue .qibla-box,
+body.theme-blue .p4-card,
+body.theme-blue .name-card,
+body.theme-blue .more-menu-item,
+body.theme-blue .more-detail-bar,
+body.theme-blue .event-list-card,
+body.theme-blue .drawer-section,
+body.theme-blue .theme-choice,
+body.theme-blue .adhan-note-box,
+body.theme-blue .edit-times-btn,
+body.theme-blue #pagePrayers .miqat-edit-btn-polished,
+body.theme-blue .mq-offset-btn,
+body.theme-blue .mq-adhan-note-card,
+body.theme-blue .mq-pm-btn,
+body.theme-blue .mq-val-box,
+body.theme-blue .settings-drawer,
+body.theme-blue .modal-panel,
+body.theme-blue .gps-modal-card,
+body.theme-blue .miqat-daily-sheet,
+body.theme-blue .mq-onboard-card {
+  background-color: #FCFBF8 !important;
+  background-image: none !important;
+  border-color: #D6CEC0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* النوافذ والأدراج: خلفية الشاشة الأساسية #EFECE6 وبحد واضح بدون ظل أو ضبابية */
+body.theme-blue .settings-drawer,
+body.theme-blue .modal-panel,
+body.theme-blue .gps-modal-card,
+body.theme-blue .miqat-daily-sheet,
+body.theme-blue .mq-onboard-card {
+  background: #EFECE6 !important;
+  border-color: #D6CEC0 !important;
+  color: #2C251D !important;
+}
+body.theme-blue .gps-modal-overlay,
+body.theme-blue .miqat-daily-modal,
+body.theme-blue .mq-onboard-overlay,
+body.theme-blue .side-backdrop,
+body.theme-blue .modal-overlay {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(44, 37, 29, 0.45) !important;
+}
+
+/* صف الصلاة النشطة في صفحة الصلاة: خانة عاجية صلبة #FCFBF8 بحد رفيع واضح #D6CEC0 دون ظل أو ضبابية */
+body.theme-blue #pagePrayers .prayer-card,
+body.theme-blue #pagePrayers .prayer-card.sunrise-row {
+  border-bottom-color: #D6CEC0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.theme-blue #pagePrayers .prayer-card.active-now {
+  background: #FCFBF8 !important;
+  border: 1px solid #D6CEC0 !important;
+  box-shadow: none !important;
+}
+body.theme-blue #pagePrayers .prayer-card .p-circle,
+body.theme-blue #pagePrayers .prayer-card.active-now .p-circle,
+body.theme-blue .status-dot {
+  box-shadow: none !important;
+}
+body.theme-blue #pagePrayers .prayer-card .baf-btn:not(.silent),
+body.theme-blue #pagePrayers .prayer-card.active-now .baf-btn:not(.silent) {
+  color: #16803C !important;
+}
+body.theme-blue #pagePrayers .prayer-card .baf-btn.silent {
+  color: #6E6559 !important;
+}
+
+/* النصوص الأساسية (#2C251D) والفرعية (#6E6559) */
+body.theme-blue .p-title,
+body.theme-blue .p-clock,
+body.theme-blue .hijri-date,
+body.theme-blue .home-hijri-txt,
+body.theme-blue .home-hero-time-pill,
+body.theme-blue .home-hero-prefix,
+body.theme-blue .home-sc-title,
+body.theme-blue .s-main-name,
+body.theme-blue .more-item-title,
+body.theme-blue .adhkar-ar,
+body.theme-blue .top-action,
+body.theme-blue .theme-btn,
+body.theme-blue .loc-select,
+body.theme-blue .edit-times-btn,
+body.theme-blue #pagePrayers .miqat-edit-btn-polished,
+body.theme-blue .mq-offset-btn {
+  color: #2C251D !important;
+}
+body.theme-blue .greg-date,
+body.theme-blue .home-greg-row,
+body.theme-blue .home-sc-sub,
+body.theme-blue .more-item-sub,
+body.theme-blue .p-sub,
+body.theme-blue .adhkar-note,
+body.theme-blue .mq-adhan-note-card {
+  color: #6E6559 !important;
+}
+
+/* شريط العد التنازلي وزر GPS: ذهبي برونزي صلب #B8860B + نص أبيض #FFFFFF + إلغاء التوهج الخارجي واللمعة */
+body.theme-blue button.gps-btn,
+body.theme-blue #pagePrayers .location-controls button.gps-btn,
+body.theme-blue #pagePrayers .prayer-card .next-countdown-gold,
+body.theme-blue #pageHome .home-hero-countdown-box {
+  background: #B8860B !important;
+  background-image: none !important;
+  border: 1px solid #B8860B !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+body.theme-blue #pagePrayers .prayer-card .next-countdown-gold::before,
+body.theme-blue #pageHome .home-hero-countdown-box::before {
+  display: none !important;
+}
+body.theme-blue button.gps-btn svg,
+body.theme-blue #pagePrayers .location-controls button.gps-btn svg {
+  stroke: #FFFFFF !important;
+}
+body.theme-blue #pageHome .home-hero-countdown,
+body.theme-blue #pageHome .home-countdown-minus,
+body.theme-blue #pagePrayers .prayer-card .next-countdown-gold,
+body.theme-blue #pagePrayers .prayer-card .next-countdown-gold * {
+  color: #FFFFFF !important;
+  text-shadow: none !important;
+}
+
+/* إلغاء التوهج والظلال عن الشعار والسهم السفلي وأيقونات الترويسة */
+body.theme-blue .emblem-wrap,
+body.theme-blue #pagePrayers .emblem-wrap,
+body.theme-blue #pagePrayers .royal-top-grid .emblem-wrap,
+body.theme-blue .home-emblem-wrap {
+  box-shadow: none !important;
+}
+body.theme-blue #pagePrayers #scrollHintBtn {
+  color: #B8860B !important;
+}
+body.theme-blue #pagePrayers #scrollHintBtn svg,
+body.theme-blue .scroll-hint-btn svg {
+  filter: none !important;
+}
+body.theme-blue .theme-dot-indicator {
+  background: #B8860B !important;
+  box-shadow: none !important;
+}
+body.theme-blue .top-action svg,
+body.theme-blue .home-top-action-btn svg,
+body.theme-blue .select-arrow {
+  stroke: #16803C !important;
+  color: #16803C !important;
+}
+body.theme-blue .miqat-bell-btn {
+  background: #FCFBF8 !important;
+  border-color: #D6CEC0 !important;
+  color: #2C251D !important;
+}
+body.theme-blue .miqat-bell-btn svg {
+  stroke: #16803C !important;
+  color: #16803C !important;
+}
+
+/* شارة الإشعارات (رقم 15): أحمر مرجاني صلب #E04F44 مع نص أبيض #FFFFFF بدون ظل أو توهج */
+body.theme-blue .miqat-bell-badge {
+  background: #E04F44 !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #FCFBF8 !important;
+  box-shadow: none !important;
+}
+body.theme-blue .miqat-daily-status::before {
+  background: #E04F44 !important;
+  box-shadow: none !important;
+}
+
+/* الشريط السفلي: عاجي دافئ صلب #F6F4EF + أيقونات #16803C + تبويب نشط #E6F4EA + نصوص غير نشطة #6E6559 */
+body.theme-blue #mainBottomNav,
+body.theme-blue .bottom-nav {
+  background: #F6F4EF !important;
+  border-top: 1px solid #D6CEC0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.theme-blue #mainBottomNav::before,
+body.theme-blue #openSettingsBtnHome::after {
+  display: none !important;
+}
+body.theme-blue #mainBottomNav .nav-item {
+  color: #6E6559 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body.theme-blue #mainBottomNav .nav-item svg {
+  color: #16803C !important;
+  stroke: #16803C !important;
+  opacity: 0.92 !important;
+}
+body.theme-blue #mainBottomNav .nav-item.active {
+  background: #E6F4EA !important;
+  color: #16803C !important;
+  border-color: #D6CEC0 !important;
+  box-shadow: none !important;
+}
+body.theme-blue #mainBottomNav .nav-item.active svg {
+  color: #16803C !important;
+  stroke: #16803C !important;
+  opacity: 1 !important;
+}
+
+/* أزرار التعديل (حفظ / إلغاء) والشارات النشطة في المصحف والأذكار والمزيد بدون ظلال أو توهج */
+body.theme-blue .mq-offset-btn.save {
+  background: #E6F4EA !important;
+  border-color: #16803C !important;
+  color: #16803C !important;
+}
+body.theme-blue .mq-offset-btn.cancel {
+  background: #FCFBF8 !important;
+  border-color: #E04F44 !important;
+  color: #E04F44 !important;
+}
+body.theme-blue .p3-tab-btn.active,
+body.theme-blue .p4-tab-btn.active,
+body.theme-blue .adhkar-prayer-btn.active,
+body.theme-blue .khatmah-preset-btn.active,
+body.theme-blue .drawer-lang-btn.active,
+body.theme-blue .theme-choice.active {
+  background: #E6F4EA !important;
+  color: #16803C !important;
+  border-color: #16803C !important;
+  box-shadow: none !important;
+}
+body.theme-blue .drawer-lang-btn.active .lang-code-pill {
+  background: #16803C !important;
+  color: #FFFFFF !important;
+}
+body.theme-blue .tasbih-ring-btn,
+body.theme-blue .qibla-compass-ring,
+body.theme-blue .qibla-compass-ring.aligned,
+body.theme-blue .more-item-num,
+body.theme-blue .miqat-toast,
+body.theme-blue .mq-onboard-icon-ring,
+body.theme-blue .mq-onboard-next,
+body.theme-blue .cal-day-cell.white-day::after {
+  box-shadow: none !important;
+}
+body.theme-blue .qibla-compass-ring {
+  background: #FCFBF8 !important;
+  border-color: #D6CEC0 !important;
+}
+body.theme-blue .qibla-compass-ring.aligned {
+  border-color: #16803C !important;
+}
+body.theme-blue .qibla-dial-svg circle {
+  stroke: #D6CEC0 !important;
+}
+body.theme-blue .qibla-dial-svg text:not(#qDirN) {
+  fill: #2C251D !important;
+}
+body.theme-blue .event-hero {
+  background: #FCFBF8 !important;
+  border-color: #D6CEC0 !important;
+}
+body.theme-blue .mq-onboard-icon-ring {
+  background: #E6F4EA !important;
+  border-color: #D6CEC0 !important;
+  color: #16803C !important;
+}
+body.theme-blue .mq-onboard-next {
+  background: #B8860B !important;
+  border-color: #B8860B !important;
+  color: #FFFFFF !important;
+}
+
+/* بطاقة معلومات التطبيق في الرئيسية بدون ظلال أو تدرجات زجاجية */
+body.theme-blue .mq-info-card {
+  --mqi-bg: #FCFBF8;
+  --mqi-bdr: #D6CEC0;
+  --mqi-shadow: none;
+  --mqi-head-bg: #F6F4EF;
+  --mqi-div: #D6CEC0;
+  --mqi-prog-rtl: #16803C;
+  --mqi-prog-ltr: #16803C;
+  --mqi-prog-glow: transparent;
+  --mqi-gold-bg: #B8860B;
+  --mqi-gold-bdr: #B8860B;
+  --mqi-gold-txt: #FFFFFF;
+  --mqi-gold-star: #FFFFFF;
+  --mqi-counter-bg: #EFECE6;
+  --mqi-counter-bdr: #D6CEC0;
+  --mqi-counter-txt: #2C251D;
+  --mqi-kicker-bg: #E6F4EA;
+  --mqi-kicker-bdr: #D6CEC0;
+  --mqi-kicker-txt: #16803C;
+  --mqi-title: #2C251D;
+  --mqi-desc: #6E6559;
+  --mqi-cta-bg: #E6F4EA;
+  --mqi-cta-bdr: #16803C;
+  --mqi-cta-txt: #16803C;
+  --mqi-cta-hover: #E6F4EA;
+  --mqi-sym-bg: #E6F4EA;
+  --mqi-sym-bdr: #D6CEC0;
+  --mqi-sym-shadow: none;
+  --mqi-arrow-bg: #FCFBF8;
+  --mqi-arrow-bdr: #D6CEC0;
+  --mqi-arrow-txt: #2C251D;
+  --mqi-arrow-hover: #F6F4EF;
+  --mqi-accent-1: #16803C;
+  --mqi-accent-2: #B8860B;
+  --mqi-accent-3: #2C251D;
+  box-shadow: none !important;
+}
+body.theme-blue .mq-info-gold-badge,
+body.theme-blue .mq-info-progress,
+body.theme-blue .mq-info-symbol,
+body.theme-blue .mq-info-arrow {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* لون دائرة معاينة الثيم داخل الإعدادات */
+.swatch-blue {
+  background: linear-gradient(135deg, #EFECE6 0%, #FCFBF8 56%, #B8860B 56%, #16803C 100%) !important;
+  border-color: #D6CEC0 !important;
+}
+</style>
+
 </head>
 <body>
 <div id="miqatSplashOverlay" dir="rtl" aria-label="ميقات">
@@ -12364,7 +12784,7 @@ function updateBrowserThemeColor(inReader) {
   if (inReader) {
     meta.setAttribute("content", QURAN_THEME_HEX[quranBg] || "#f3ebd5");
   } else {
-    const col = themeMode === "blue" ? "#f5f9fc" : (themeMode === "slate" ? "#0f1926" : "#04241a");
+    const col = themeMode === "blue" ? "#EFECE6" : (themeMode === "slate" ? "#0f1926" : "#04241a");
     meta.setAttribute("content", col);
     document.documentElement.style.backgroundColor = col;
   }
