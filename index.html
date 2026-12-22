@@ -9452,6 +9452,39 @@ body.theme-blue .mq-wfont-btn.active {
   gap: 7px;
   margin-top: 4px;
 }
+.mq-w-btn-stack {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+.mq-w-stack-tip {
+  font-size: 0.70rem;
+  line-height: 1.5;
+  color: var(--mut);
+  text-align: center;
+  padding: 2px 4px;
+}
+.mq-pws-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 0;
+  font-size: 0.62rem;
+  opacity: 0.90;
+  direction: ltr;
+}
+.mq-pws-pager i {
+  font-style: normal;
+  font-size: 0.76rem;
+  font-weight: 900;
+  padding: 0 5px;
+}
+.mq-phone-widget-zone {
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
 </style>
 
 </head>
@@ -10486,6 +10519,8 @@ body.theme-blue .mq-wfont-btn.active {
           <!-- أزرار الحفظ والإضافة للشاشة الرئيسية -->
           <div class="mq-wcta-stack">
             <button type="button" class="mq-w-btn mq-w-btn-primary" id="mqWPinSelectedBtn">＋ حفظ الألوان وإضافة للشاشة الرئيسية</button>
+            <button type="button" class="mq-w-btn mq-w-btn-stack" id="mqWStackPinBtn" style="display:none">📚 إضافة لمكدّس السحب يمين/يسار (1 / 3)</button>
+            <div class="mq-w-stack-tip" id="mqWStackTip" style="display:none">للسحب بالإصبع يميناً ويساراً مثل مكدّس سامسونج: أضف كل لون ثم اسحبه فوق الآخر على شاشتك الرئيسية.</div>
             <div class="mq-w-actions" id="mqWSecondaryActions">
               <button type="button" class="mq-w-btn mq-w-btn-ghost" id="mqWSaveOnlyBtn">💾 تطبيق الألوان على المثبّت</button>
               <button type="button" class="mq-w-btn mq-w-btn-ghost" id="mqWCustomizeBtn">🎨 تخصيص متقدم</button>
@@ -20123,6 +20158,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   let activeShapeMode = "auto"; // auto | tall | square | wide
   let demoStep = 0;
   let demoTimer = null;
+  let stackPinCursor = 0;
 
   function savePrefsLocal() {
     try { localStorage.setItem(PREFS_KEY, JSON.stringify(wpPrefs)); } catch (_) {}
@@ -20244,11 +20280,12 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
         mount.innerHTML = `
           <div class="mq-pw-smart ${fwCls}" style="background:${themeObj.bg};color:${themeObj.txt}">
             <div class="mq-pws-hdr">
-              <span class="mq-pws-left" style="color:${themeObj.accent}">⚙ ${selIds.length > 1 ? "🎨 " : ""}${live.cd}</span>
+              <span class="mq-pws-left" style="color:${themeObj.accent}">⚙ ${live.cd}</span>
               <span class="mq-pws-city">${live.shortCity}</span>
               ${logoImg}
             </div>
             <div class="mq-pws-hgrid">${colsHtml}</div>
+            ${selIds.length > 1 ? `<div class="mq-pws-pager" style="color:${themeObj.accent}"><i>‹</i><span>${selIds.map((_, d) => d === activeSelIdx ? "●" : "○").join(" ")}</span><i>›</i></div>` : ""}
           </div>`;
       } else {
         const rowsHtml = live.names.map((nm, idx) => {
@@ -20262,11 +20299,12 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
         mount.innerHTML = `
           <div class="mq-pw-smart ${fwCls}" style="background:${themeObj.bg};color:${themeObj.txt}">
             <div class="mq-pws-hdr">
-              <span class="mq-pws-left" style="color:${themeObj.accent}">⚙ ${selIds.length > 1 ? "🎨 " : ""}${live.cd}</span>
-              <span class="mq-pws-city">${shape === "tall" ? "" : live.shortCity}</span>
+              <span class="mq-pws-left" style="color:${themeObj.accent}">⚙ ${live.cd}</span>
+              <span class="mq-pws-city">${live.shortCity}</span>
               ${logoImg}
             </div>
             <div class="mq-pws-rows">${rowsHtml}</div>
+            ${selIds.length > 1 ? `<div class="mq-pws-pager" style="color:${themeObj.accent}"><i>‹</i><span>${selIds.map((_, d) => d === activeSelIdx ? "●" : "○").join(" ")}</span><i>›</i></div>` : ""}
           </div>`;
       }
     } else {
@@ -20345,6 +20383,30 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 
     if (countEl) {
       countEl.textContent = selected.length === 1 ? s.countOne : s.countMany(selected.length);
+    }
+
+    const stackBtn = document.getElementById("mqWStackPinBtn");
+    const stackTip = document.getElementById("mqWStackTip");
+    if (stackBtn && stackTip) {
+      const showStack = activeWTab === "adaptive" && selected.length > 1;
+      stackBtn.style.display = showStack ? "" : "none";
+      stackTip.style.display = showStack ? "" : "none";
+      if (showStack) {
+        if (stackPinCursor >= selected.length) stackPinCursor = 0;
+        const curThemeId = selected[stackPinCursor];
+        const curObj = catalog.find((c) => c.id === curThemeId) || catalog[0];
+        const cName = curObj[l] || curObj.ar;
+        stackBtn.textContent = l === "fr"
+          ? `📚 Ajouter pour pile glissable (${stackPinCursor + 1}/${selected.length} : ${cName})`
+          : (l === "en"
+            ? `📚 Add for Swipe Stack (${stackPinCursor + 1}/${selected.length}: ${cName})`
+            : `📚 إضافة لمكدّس السحب يمين/يسار (${stackPinCursor + 1}/${selected.length}: ${cName})`);
+        stackTip.textContent = l === "fr"
+          ? "Pour glisser à gauche/droite (Samsung Stack) : ajoutez chaque couleur puis superposez-les sur l'écran d'accueil."
+          : (l === "en"
+            ? "For left/right finger-swipe (Samsung Stack): pin each color then drag them on top of each other on your home screen."
+            : "للسحب بالإصبع يميناً ويساراً (مكدّس سامسونج): أضف كل لون ثم اسحبه فوق الآخر على شاشتك الرئيسية.");
+      }
     }
   }
 
@@ -20502,6 +20564,54 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 
   const pinBtn = document.getElementById("mqWPinSelectedBtn");
   if (pinBtn) pinBtn.addEventListener("click", pinActiveWidget);
+
+  const stackPinBtn = document.getElementById("mqWStackPinBtn");
+  if (stackPinBtn) {
+    stackPinBtn.addEventListener("click", async () => {
+      const selected = wpPrefs.adaptive || ["gold"];
+      if (!selected.length) return;
+      if (stackPinCursor >= selected.length) stackPinCursor = 0;
+      const themeToPin = selected[stackPinCursor];
+      try {
+        const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MiqatAdaptiveWidget;
+        if (plugin && typeof plugin.pinWidget === "function") {
+          const res = await plugin.pinWidget({ type: "adaptive", fixedTheme: themeToPin });
+          if (res && res.requested) {
+            stackPinCursor = (stackPinCursor + 1) % selected.length;
+            demoStep = stackPinCursor;
+            renderColorsGrid();
+            renderLivePhoneWidget(true);
+            showNotice(getStr().toastRequested);
+            return;
+          }
+        }
+      } catch (_) {}
+      showNotice(getStr().toastManual);
+    });
+  }
+
+  // سحب بالإصبع يميناً ويساراً مباشرة فوق معاينة الهاتف في صفحة الويجت
+  const phoneZone = document.getElementById("mqPhoneWidgetZone");
+  if (phoneZone) {
+    let pzStartX = 0;
+    let pzDown = false;
+    phoneZone.addEventListener("pointerdown", (e) => {
+      pzDown = true;
+      pzStartX = e.clientX;
+    });
+    const pzEnd = (e) => {
+      if (!pzDown) return;
+      pzDown = false;
+      const dx = e.clientX - pzStartX;
+      const selLen = (wpPrefs[activeWTab] || []).length;
+      if (selLen > 1 && Math.abs(dx) > 28) {
+        demoStep = (demoStep + (dx < 0 ? 1 : -1) + selLen) % selLen;
+        renderLivePhoneWidget(true);
+      }
+    };
+    phoneZone.addEventListener("pointerup", pzEnd);
+    phoneZone.addEventListener("pointercancel", () => { pzDown = false; });
+  }
 
   const saveOnlyBtn = document.getElementById("mqWSaveOnlyBtn");
   if (saveOnlyBtn) {
