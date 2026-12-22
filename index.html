@@ -8613,34 +8613,48 @@ body.theme-blue #mainBottomNav .nav-item.active svg {
   opacity: 1;
 }
 
-/* 7. تصغير أيقونة البطاقة ورفعها لأعلى يسار الخانة وتكبير النصوص والزر قدر المستطاع */
+/* 7. تصغير أيقونة البطاقة ورفعها لأعلى يسار الخانة وتكبير النصوص والزر قدر المستطاع (مع تثبيت ارتفاع المسار لمنع انكماشه) */
 .mq-info-card {
   aspect-ratio: auto !important;
-  min-height: 252px !important;
+  height: auto !important;
+  min-height: 274px !important;
 }
 .mq-info-deck {
-  min-height: 204px !important;
+  position: relative !important;
+  flex: 1 0 auto !important;
+  height: 226px !important;
+  min-height: 226px !important;
+}
+.mq-info-track {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 .mq-info-slide {
-  padding-block: clamp(10px, 2.8cqi, 14px) !important;
-  padding-inline: clamp(34px, 7.8cqi, 44px) !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding-block: 12px !important;
+  padding-inline: clamp(36px, 8.2cqi, 46px) !important;
   align-items: center !important;
   justify-content: flex-start !important;
   gap: 0 !important;
 }
 .mq-info-symbol {
   position: absolute !important;
-  top: clamp(8px, 2.2cqi, 12px) !important;
-  left: clamp(10px, 2.8cqi, 14px) !important;
+  top: 9px !important;
+  left: 10px !important;
   right: auto !important;
-  width: clamp(32px, 9.2cqi, 40px) !important;
-  height: clamp(32px, 9.2cqi, 40px) !important;
-  border-radius: clamp(8px, 2.2cqi, 11px) !important;
-  z-index: 2 !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+  z-index: 3 !important;
 }
 html[dir="ltr"] .mq-info-symbol {
   left: auto !important;
-  right: clamp(10px, 2.8cqi, 14px) !important;
+  right: 10px !important;
 }
 .mq-info-symbol svg {
   width: 64% !important;
@@ -8648,26 +8662,28 @@ html[dir="ltr"] .mq-info-symbol {
 }
 .mq-info-copy {
   width: 100% !important;
-  gap: clamp(6px, 1.8cqi, 9px) !important;
+  gap: 6px !important;
+  padding-top: 2px !important;
 }
 .mq-info-kicker {
-  max-width: calc(100% - 28px) !important;
-  padding: 1.1cqi 3.4cqi !important;
-  font-size: clamp(12px, 3.3cqi, 14.5px) !important;
+  margin-inline-end: 14px !important;
+  max-width: calc(100% - 16px) !important;
+  padding: 3px 11px !important;
+  font-size: clamp(11.5px, 3.2cqi, 13.5px) !important;
 }
 .mq-info-copy h2 {
-  font-size: clamp(19px, 5.8cqi, 25px) !important;
+  font-size: clamp(18px, 5.4cqi, 23px) !important;
   line-height: 1.24 !important;
 }
 .mq-info-copy p {
-  font-size: clamp(14px, 3.95cqi, 17px) !important;
-  line-height: 1.48 !important;
+  font-size: clamp(13.5px, 3.85cqi, 16px) !important;
+  line-height: 1.46 !important;
   -webkit-line-clamp: 3 !important;
 }
 .mq-info-cta {
-  margin-top: clamp(2px, 1cqi, 6px) !important;
-  padding: 1.5cqi 4.4cqi !important;
-  font-size: clamp(13px, 3.5cqi, 15.5px) !important;
+  margin-top: 3px !important;
+  padding: 5px 15px !important;
+  font-size: clamp(12.5px, 3.4cqi, 14.5px) !important;
 }
 
 /* 8. إظهار اسم الصلاة القادمة كاملاً في الفرنسية والإنجليزية والعربية دون قصّ */
