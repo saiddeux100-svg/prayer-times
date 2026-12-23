@@ -8561,6 +8561,7 @@ body.fw-thin .mq-info-cta svg { stroke-width: 2.4 !important; }
 .home-quick-pills {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
   gap: 6px;
 }
 .home-qpill {
@@ -8568,8 +8569,11 @@ body.fw-thin .mq-info-cta svg { stroke-width: 2.4 !important; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 9px 6px;
+  gap: 5px;
+  min-height: 76px;
+  height: 100%;
+  margin: 0 !important;
+  padding: 10px 6px;
   border-radius: 13px;
   background: var(--card);
   border: 1px solid var(--divider);
@@ -13459,7 +13463,9 @@ const PRO_QURAN_THEMES = ["gray", "beige", "parchment", "crinkled"];
 const QURAN_THEME_HEX = { white: "#ffffff", dark: "#0f1215", gray: "#e2e5ea", beige: "#f3ebd5", parchment: "#ebd4a3", crinkled: "#ede0c2" };
 let isMiqatProUser = Boolean(saved.isPro || window.__MIQAT_PRO__);
 const MQ_INSTALL_TS_KEY = "miqat_web_first_install_at_v1";
+const MQ_SERVER_MAX_TS_KEY = "miqat_web_server_max_ts_v1";
 let mqFirstInstallTs = 0;
+let mqServerMaxTs = 0;
 try {
   const rawTs = Number(localStorage.getItem(MQ_INSTALL_TS_KEY) || "0");
   if (rawTs > 0) mqFirstInstallTs = rawTs;
@@ -13467,13 +13473,37 @@ try {
     mqFirstInstallTs = Date.now();
     localStorage.setItem(MQ_INSTALL_TS_KEY, String(mqFirstInstallTs));
   }
+  const rawSrv = Number(localStorage.getItem(MQ_SERVER_MAX_TS_KEY) || "0");
+  if (rawSrv > 1700000000000) mqServerMaxTs = rawSrv;
 } catch (_) {
   mqFirstInstallTs = Date.now();
 }
 
+window.__miqatRecordServerTime = function (serverMs) {
+  const ts = Number(serverMs);
+  if (!Number.isFinite(ts) || ts < 1700000000000) return;
+  if (ts > mqServerMaxTs) {
+    mqServerMaxTs = ts;
+    try { localStorage.setItem(MQ_SERVER_MAX_TS_KEY, String(mqServerMaxTs)); } catch (_) {}
+  }
+  if (mqFirstInstallTs > ts + 86400000) {
+    mqFirstInstallTs = ts;
+    try { localStorage.setItem(MQ_INSTALL_TS_KEY, String(mqFirstInstallTs)); } catch (_) {}
+  }
+  try {
+    const plug = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MiqatAdaptiveWidget;
+    if (plug && typeof plug.syncProConfig === "function") {
+      plug.syncProConfig({ serverNowMs: Math.round(ts) }).then(() => {
+        if (typeof syncProStatusFromNative === "function") syncProStatusFromNative();
+      }).catch(() => {});
+    }
+  } catch (_) {}
+};
+
 window.__miqatProState = {
   isProSubscriber: isMiqatProUser,
-  proLockEnabled: false,
+  proLockEnabled: true,
+  fullLockEnabled: true,
   trialDays: 60,
   remainingTrialDays: 60,
   lockStage: 0,
@@ -13494,7 +13524,8 @@ function getMiqatRemainingTrialDays() {
   }
   const totalDays = (typeof st.trialDays === "number" && st.trialDays >= 0) ? st.trialDays : 60;
   if (totalDays <= 0) return 0;
-  const elapsedMs = Math.max(0, Date.now() - mqFirstInstallTs);
+  const effectiveNow = Math.max(Date.now(), mqServerMaxTs);
+  const elapsedMs = Math.max(0, effectiveNow - mqFirstInstallTs);
   const totalMs = totalDays * 24 * 3600 * 1000;
   if (elapsedMs >= totalMs) return 0;
   return Math.ceil((totalMs - elapsedMs) / (24 * 3600 * 1000));
@@ -14005,6 +14036,13 @@ async function fetchAndRenderTimings() {
   try {
     const res = await fetch(`https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${selectedLocation.lat}&longitude=${selectedLocation.lon}&method=${authorityMethod}`);
     if (!res.ok) return;
+    try {
+      const hdrDate = res.headers && res.headers.get("date");
+      if (hdrDate && typeof window.__miqatRecordServerTime === "function") {
+        const parsedSrv = Date.parse(hdrDate);
+        if (!Number.isNaN(parsedSrv)) window.__miqatRecordServerTime(parsedSrv);
+      }
+    } catch (_) {}
     const json = await res.json();
     if (json.data && json.data.date && json.data.date.hijri) {
       const h = json.data.date.hijri;
@@ -17180,6 +17218,13 @@ async function fetchRemoteAds() {
     const sep = REMOTE_ADS_URL.includes("?") ? "&" : "?";
     const res = await fetch(`${REMOTE_ADS_URL}${sep}t=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) return;
+    try {
+      const hdrDate = res.headers && res.headers.get("date");
+      if (hdrDate && typeof window.__miqatRecordServerTime === "function") {
+        const parsedSrv = Date.parse(hdrDate);
+        if (!Number.isNaN(parsedSrv)) window.__miqatRecordServerTime(parsedSrv);
+      }
+    } catch (_) {}
     const data = await res.json();
     const rawArr = Array.isArray(data) ? data : (data && Array.isArray(data.ads) ? data.ads : null);
     if (data && typeof data === "object" && typeof window.updateMiqatAdsContactInfo === "function") {
