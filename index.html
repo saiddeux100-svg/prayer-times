@@ -9887,6 +9887,428 @@ body.theme-blue .mq-support-note-body {
 }
 </style>
 
+
+<style id="miqatMushafSheetUpgradeV17">
+/* ==========================================================================
+   ترقية نافذة إعدادات المصحف وشريط الخلفيات اللانهائي السلس (V17):
+   1. لون خلفية الإعدادات وعناصرها حسب لون الثيم المفعّل
+   2. دائرة علامة الصح أنيقة باللون الأخضر المطابق لزر «الواجهة»
+   3. منع تشابك النص وتجاوزه حدود البطاقة
+   4. تصحيح اتجاه السهمين بأسهم SVG ثابتة غير معكوسة
+   5. تلاشي وضبابية ناعمة على طرفي الشريط من اليمين واليسار
+   6. انتقال سلس ولا نهائي للبطاقات
+   7. بطاقات خلفيات مستطيلة أكبر قليلاً في الارتفاع
+   ========================================================================== */
+:root,
+body.theme-emerald {
+  --qs-sheet-bg: #07261c;
+  --qs-surface: #0d3a2c;
+  --qs-card: #0a3124;
+  --qs-txt: #f4fbf8;
+  --qs-mut: #9ec8b8;
+  --qs-bdr: rgba(154, 212, 188, 0.24);
+  --qs-green: #0f8a5f;
+  --qs-green-txt: #4ade80;
+  --qs-green-soft: rgba(15, 138, 95, 0.22);
+  --qs-nav-bg: rgba(7, 38, 28, 0.88);
+  --qs-nav-bdr: rgba(154, 212, 188, 0.36);
+  --qs-nav-txt: #e6f7f0;
+  --qs-dot: rgba(158, 200, 184, 0.34);
+  --qs-stop-bg: rgba(220, 38, 38, 0.16);
+  --qs-stop-bdr: rgba(248, 113, 113, 0.38);
+  --qs-stop-txt: #fecaca;
+}
+
+body.theme-slate {
+  --qs-sheet-bg: #101b29;
+  --qs-surface: #18273a;
+  --qs-card: #142131;
+  --qs-txt: #f0f4f8;
+  --qs-mut: #97a9bc;
+  --qs-bdr: rgba(255, 255, 255, 0.13);
+  --qs-green: #0f8a5f;
+  --qs-green-txt: #34d399;
+  --qs-green-soft: rgba(15, 138, 95, 0.22);
+  --qs-nav-bg: rgba(16, 27, 41, 0.88);
+  --qs-nav-bdr: rgba(255, 255, 255, 0.24);
+  --qs-nav-txt: #f0f4f8;
+  --qs-dot: rgba(151, 169, 188, 0.34);
+  --qs-stop-bg: rgba(220, 38, 38, 0.16);
+  --qs-stop-bdr: rgba(248, 113, 113, 0.38);
+  --qs-stop-txt: #fecaca;
+}
+
+body.theme-blue {
+  --qs-sheet-bg: #EFECE6;
+  --qs-surface: #FCFBF8;
+  --qs-card: #FCFBF8;
+  --qs-txt: #072E21;
+  --qs-mut: #3C6B5B;
+  --qs-bdr: #8CC6B1;
+  --qs-green: #0E7A56;
+  --qs-green-txt: #0E7A56;
+  --qs-green-soft: #E6F4EE;
+  --qs-nav-bg: rgba(252, 251, 248, 0.94);
+  --qs-nav-bdr: #0E7A56;
+  --qs-nav-txt: #0E7A56;
+  --qs-dot: rgba(60, 107, 91, 0.28);
+  --qs-stop-bg: #FEE2E2;
+  --qs-stop-bdr: #FCA5A5;
+  --qs-stop-txt: #991B1B;
+}
+
+/* خلفية نافذة إعدادات المصحف وعناصرها حسب الثيم */
+#mushafSettingsModal .q-sheet {
+  background: var(--qs-sheet-bg) !important;
+  color: var(--qs-txt) !important;
+  border-top: 1.5px solid var(--qs-bdr) !important;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+#mushafSettingsModal .q-sheet-title {
+  color: var(--qs-txt) !important;
+}
+
+#mushafSettingsModal .q-sheet-close {
+  background: var(--qs-surface) !important;
+  color: var(--qs-txt) !important;
+  border: 1px solid var(--qs-bdr) !important;
+}
+
+#mushafSettingsModal .q-sheet-tab {
+  background: var(--qs-surface) !important;
+  color: var(--qs-txt) !important;
+  border: 1px solid var(--qs-bdr) !important;
+}
+
+#mushafSettingsModal .q-sheet-tab.active {
+  background: var(--qs-green) !important;
+  color: #ffffff !important;
+  border-color: var(--qs-green) !important;
+}
+
+#mushafSettingsModal .qs-sec-lbl {
+  color: var(--qs-txt) !important;
+  opacity: 0.92;
+}
+
+#mushafSettingsModal .mq-qs-quick-btn {
+  background: var(--qs-surface) !important;
+  color: var(--qs-txt) !important;
+  border: 1.4px solid var(--qs-bdr) !important;
+}
+
+#mushafSettingsModal .mq-qs-quick-btn.is-active {
+  background: var(--qs-green-soft) !important;
+  border-color: var(--qs-green) !important;
+}
+
+#mushafSettingsModal .mq-qs-quick-lbl {
+  color: var(--qs-txt) !important;
+}
+
+#mushafSettingsModal .mq-qs-quick-sub {
+  color: var(--qs-mut) !important;
+}
+
+#mushafSettingsModal .qs-slider-box {
+  background: var(--qs-surface) !important;
+  border: 1px solid var(--qs-bdr) !important;
+}
+
+#mushafSettingsModal .qs-slider-box input[type="range"] {
+  accent-color: var(--qs-green);
+}
+
+#mushafSettingsModal .qs-slider-a-sm {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--qs-mut);
+}
+
+#mushafSettingsModal .qs-slider-a-lg {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--qs-txt);
+}
+
+#mushafSettingsModal .qs-mode-card,
+#mushafSettingsModal .qs-script-card {
+  background: var(--qs-card) !important;
+  border: 1.5px solid var(--qs-bdr) !important;
+  color: var(--qs-txt) !important;
+}
+
+#mushafSettingsModal .qs-mode-card.active,
+#mushafSettingsModal .qs-script-card.active {
+  border-color: var(--qs-green) !important;
+  background: var(--qs-green-soft) !important;
+  color: var(--qs-green-txt) !important;
+}
+
+#mushafSettingsModal .qs-script-card.active {
+  color: var(--qs-txt) !important;
+}
+
+#mushafSettingsModal .qs-toggle-card,
+#mushafSettingsModal .qs-select-card {
+  background: var(--qs-surface) !important;
+  border: 1px solid var(--qs-bdr) !important;
+  color: var(--qs-txt) !important;
+}
+
+#mushafSettingsModal .qs-select-card label,
+#mushafSettingsModal .qs-info-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--qs-txt) !important;
+}
+
+#mushafSettingsModal .qs-info-val {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--qs-mut) !important;
+}
+
+#mushafSettingsModal .qs-select-card select {
+  background: var(--qs-card) !important;
+  color: var(--qs-txt) !important;
+  border: 1px solid var(--qs-bdr) !important;
+}
+
+#mushafSettingsModal .qs-stop-btn {
+  background: var(--qs-stop-bg) !important;
+  color: var(--qs-stop-txt) !important;
+  border: 1px solid var(--qs-stop-bdr) !important;
+}
+
+/* ===== شريط الخلفيات اللانهائي السلس بضبابية جانبية ناعمة وأسهم صحيحة ===== */
+#mushafSettingsModal .qs-themes-carousel-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  direction: ltr;
+}
+
+#mushafSettingsModal .qs-themes-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+#mushafSettingsModal .qs-themes-blur-left,
+#mushafSettingsModal .qs-themes-blur-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 13%;
+  pointer-events: none;
+  z-index: 7;
+  backdrop-filter: blur(2.2px);
+  -webkit-backdrop-filter: blur(2.2px);
+}
+
+#mushafSettingsModal .qs-themes-blur-left {
+  left: 0;
+  background: linear-gradient(to right, var(--qs-sheet-bg) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 100%);
+}
+
+#mushafSettingsModal .qs-themes-blur-right {
+  right: 0;
+  background: linear-gradient(to left, var(--qs-sheet-bg) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 100%);
+}
+
+#mushafSettingsModal .qs-themes-grid,
+#mushafSettingsModal .qs-themes-grid.qs-themes-carousel {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  direction: ltr;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+  gap: 12px;
+  padding: 15px 0 10px;
+  scrollbar-width: none;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.42) 5%, #000 13%, #000 87%, rgba(0, 0, 0, 0.42) 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.42) 5%, #000 13%, #000 87%, rgba(0, 0, 0, 0.42) 95%, transparent 100%);
+  cursor: grab;
+}
+
+#mushafSettingsModal .qs-themes-grid.is-dragging {
+  cursor: grabbing;
+}
+
+#mushafSettingsModal .qs-themes-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.3px solid var(--qs-nav-bdr) !important;
+  background: var(--qs-nav-bg) !important;
+  color: var(--qs-nav-txt) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.2s ease;
+}
+
+body.theme-blue #mushafSettingsModal .qs-themes-nav-btn {
+  box-shadow: none !important;
+}
+
+#mushafSettingsModal .qs-themes-nav-btn:active {
+  transform: translateY(-50%) scale(0.91);
+}
+
+#mushafSettingsModal .qs-themes-nav-btn.qs-themes-nav-right {
+  right: 4px;
+  left: auto;
+}
+
+#mushafSettingsModal .qs-themes-nav-btn.qs-themes-nav-left {
+  left: 4px;
+  right: auto;
+}
+
+#mushafSettingsModal .qs-themes-nav-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2.6 !important;
+  display: block;
+  pointer-events: none;
+}
+
+/* بطاقات الخلفيات: مستطيلة أكبر قليلاً في الارتفاع مع منع كامل لتشابك الخط */
+#mushafSettingsModal .qs-theme-card {
+  position: relative;
+  flex: 0 0 68%;
+  min-width: 68%;
+  max-width: 268px;
+  height: 114px !important;
+  min-height: 114px !important;
+  border-radius: 16px;
+  padding: 14px 12px 18px;
+  border: 1.5px solid rgba(148, 163, 184, 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  direction: rtl;
+  box-sizing: border-box;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  transform: scale(0.95);
+  opacity: 0.80;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, border-color 0.22s ease;
+  will-change: transform, opacity;
+}
+
+#mushafSettingsModal .qs-theme-card.is-centered {
+  transform: scale(1);
+  opacity: 1;
+}
+
+#mushafSettingsModal .qs-theme-card.active {
+  border: 2px solid var(--qs-green, #0f8a5f) !important;
+  box-shadow: none !important;
+  opacity: 1;
+}
+
+/* دائرة علامة الصح الأنيقة باللون الأخضر المطابق لزر «الواجهة» */
+#mushafSettingsModal .qs-theme-card.active::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  right: -7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--qs-green, #0f8a5f);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 13px 13px;
+  border: 2px solid var(--qs-sheet-bg, #ffffff);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  z-index: 9;
+  pointer-events: none;
+}
+
+body.theme-blue #mushafSettingsModal .qs-theme-card.active::before {
+  box-shadow: none !important;
+}
+
+/* تقييد البسملة واسم الخلفية داخل حدود البطاقة لمنع أي تشابك أو خروج للنص */
+#mushafSettingsModal .qs-theme-sample {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: "Amiri", serif;
+  font-size: clamp(0.84rem, 3.55vw, 1.02rem);
+  font-weight: 700;
+  line-height: 1.48;
+  direction: rtl;
+  padding-inline: 2px;
+}
+
+#mushafSettingsModal .qs-theme-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.80rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+#mushafSettingsModal .qs-theme-card .qs-pro-badge,
+body.theme-blue #mushafSettingsModal .qs-theme-card .qs-pro-badge {
+  bottom: 8px !important;
+  left: 9px !important;
+}
+
+/* نقاط المؤشر السفلية بلون متناسق مع الثيم */
+#mushafSettingsModal .qs-themes-dots {
+  margin-top: 6px;
+}
+
+#mushafSettingsModal .qs-themes-dot {
+  background: var(--qs-dot) !important;
+}
+
+#mushafSettingsModal .qs-themes-dot.current {
+  width: 18px;
+  background: var(--qs-green) !important;
+}
+
+#mushafSettingsModal .qs-themes-dot.is-selected:not(.current) {
+  background: var(--qs-green) !important;
+  opacity: 0.52;
+}
+</style>
+
 </head>
 <body>
 <div id="miqatSplashOverlay" dir="rtl" aria-label="ميقات">
@@ -11009,9 +11431,11 @@ body.theme-blue .mq-support-note-body {
     <div class="q-sheet-pane active" id="qsPaneDisplay">
       <div>
         <span class="qs-sec-lbl" id="qsLblThemes">الخلفيات</span>
-        <div class="qs-themes-carousel-wrap">
-          <button type="button" class="qs-themes-nav-btn" id="qsThemesPrevBtn" aria-label="الخلفية السابقة">›</button>
-          <div class="qs-themes-grid qs-themes-carousel" id="qsThemesCarousel">
+        <div class="qs-themes-carousel-wrap" dir="ltr">
+          <div class="qs-themes-viewport">
+            <div class="qs-themes-blur-left" aria-hidden="true"></div>
+            <div class="qs-themes-blur-right" aria-hidden="true"></div>
+            <div class="qs-themes-grid qs-themes-carousel" id="qsThemesCarousel" dir="ltr">
             <div class="qs-theme-card qs-preview-white" data-qbg="white" id="qsBgWhite">
               <span class="qs-theme-sample">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
               <span class="qs-theme-name" id="qsBgWhiteLbl">أبيض</span>
@@ -11040,8 +11464,10 @@ body.theme-blue .mq-support-note-body {
               <span class="qs-theme-sample">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
               <span class="qs-theme-name" id="qsBgCrinkledLbl">ورق عتيق</span>
             </div>
+            </div>
           </div>
-          <button type="button" class="qs-themes-nav-btn" id="qsThemesNextBtn" aria-label="الخلفية التالية">‹</button>
+          <button type="button" class="qs-themes-nav-btn qs-themes-nav-right" id="qsThemesPrevBtn" aria-label="الخلفية التالية"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button>
+          <button type="button" class="qs-themes-nav-btn qs-themes-nav-left" id="qsThemesNextBtn" aria-label="الخلفية السابقة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg></button>
         </div>
         <div class="qs-themes-dots" id="qsThemesDots" aria-hidden="true">
           <button type="button" class="qs-themes-dot" data-idx="0"></button>
@@ -11056,9 +11482,9 @@ body.theme-blue .mq-support-note-body {
       <div>
         <span class="qs-sec-lbl" id="qsLblFontSize">حجم النص</span>
         <div class="qs-slider-box">
-          <span style="font-size:.82rem;color:#64748b;font-weight:800">A</span>
+          <span class="qs-slider-a-sm">A</span>
           <input type="range" id="qsFontSizeSlider" min="18" max="40" step="1" value="24" />
-          <span style="font-size:1.18rem;color:#111827;font-weight:800">A</span>
+          <span class="qs-slider-a-lg">A</span>
         </div>
       </div>
 
@@ -11193,8 +11619,8 @@ body.theme-blue .mq-support-note-body {
             </label>
           </div>
           <div class="qs-select-card">
-            <span style="font-size:.8rem;font-weight:800;color:#111827" id="qsLblTransVoiceInfo">قارئ الترجمة المختار</span>
-            <span style="font-size:.78rem;color:#475569;font-weight:700" id="qsTransVoiceVal">...</span>
+            <span class="qs-info-title" id="qsLblTransVoiceInfo">قارئ الترجمة المختار</span>
+            <span class="qs-info-val" id="qsTransVoiceVal">...</span>
           </div>
         </div>
       </div>
@@ -17426,6 +17852,7 @@ function applyLanguageUI() {
   setText("qsBgBeigeLbl", s.bgBeige);
   setText("qsBgParchmentLbl", s.bgParchment);
   setText("qsBgCrinkledLbl", s.bgCrinkled);
+  if (typeof syncQuranThemeCloneLabels === "function") syncQuranThemeCloneLabels();
   setText("qsLblFontSize", s.qsLblFontSize);
   setText("qsLblReadMode", s.qsLblReadMode);
   setText("qsModePageLbl", s.modePage);
@@ -18537,9 +18964,33 @@ function flashProOvalOnCard(card) {
   }, 350);
 }
 
+function syncQuranThemeCloneLabels() {
+  const track = $("qsThemesCarousel");
+  if (!track) return;
+  const s = (typeof UI_STRINGS !== "undefined" && UI_STRINGS[lang]) ? UI_STRINGS[lang] : (typeof UI_STRINGS !== "undefined" ? UI_STRINGS.ar : null);
+  const labelMap = s ? {
+    white: s.bgWhite,
+    dark: s.bgDark,
+    gray: s.bgGray,
+    beige: s.bgBeige,
+    parchment: s.bgParchment,
+    crinkled: s.bgCrinkled
+  } : {};
+  track.querySelectorAll(".qs-theme-card").forEach((c) => {
+    const bg = c.dataset.qbg;
+    const nameEl = c.querySelector(".qs-theme-name");
+    if (nameEl && labelMap[bg]) nameEl.textContent = labelMap[bg];
+  });
+}
+
 function flashVisibleProOvalBadges() {
   const track = $("qsThemesCarousel");
   if (!track) return;
+  const centered = getCenteredQuranThemeCard();
+  if (centered && centered.classList.contains("pro-trial")) {
+    flashProOvalOnCard(centered);
+    return;
+  }
   const trackRect = track.getBoundingClientRect();
   track.querySelectorAll(".qs-theme-card.pro-trial").forEach((c) => {
     const r = c.getBoundingClientRect();
@@ -18571,115 +19022,267 @@ function getCenteredQuranThemeCard() {
 function syncQuranThemeCarouselIndicators(centeredCard) {
   const track = $("qsThemesCarousel");
   if (!track) return;
-  const cards = Array.from(track.querySelectorAll(".qs-theme-card"));
-  const target = centeredCard || getCenteredQuranThemeCard() || track.querySelector(".qs-theme-card.active") || cards[0];
-  const idx = Math.max(0, cards.indexOf(target));
-  cards.forEach((c, i) => c.classList.toggle("is-centered", i === idx));
+  const allCards = Array.from(track.querySelectorAll(".qs-theme-card"));
+  const baseCount = track.__mqBaseCount || 6;
+  const target = centeredCard || getCenteredQuranThemeCard() || track.querySelector(`.qs-theme-card[data-set-idx="2"][data-qbg="${quranBg}"]`) || allCards[0];
+  const baseIdx = target && target.dataset.baseIdx != null ? Number(target.dataset.baseIdx) : Math.max(0, allCards.indexOf(target) % baseCount);
+  allCards.forEach((c) => c.classList.toggle("is-centered", c === target));
+  const bgOrder = track.__mqBgOrder || ["white", "dark", "gray", "beige", "parchment", "crinkled"];
   document.querySelectorAll("#qsThemesDots .qs-themes-dot").forEach((d, i) => {
-    d.classList.toggle("current", i === idx);
-    d.classList.toggle("is-selected", Boolean(cards[i] && cards[i].dataset.qbg === quranBg));
+    d.classList.toggle("current", i === baseIdx);
+    d.classList.toggle("is-selected", Boolean(bgOrder[i] && bgOrder[i] === quranBg));
   });
-  const isRtl = document.documentElement.dir === "rtl" || getComputedStyle(track).direction === "rtl";
   const prevBtn = $("qsThemesPrevBtn");
   const nextBtn = $("qsThemesNextBtn");
-  if (prevBtn) {
-    prevBtn.textContent = isRtl ? "›" : "‹";
-    prevBtn.disabled = idx <= 0;
+  if (prevBtn) prevBtn.disabled = false;
+  if (nextBtn) nextBtn.disabled = false;
+}
+
+function getQuranCarouselMetrics() {
+  const track = $("qsThemesCarousel");
+  if (!track) return null;
+  const all = Array.from(track.querySelectorAll(".qs-theme-card"));
+  const baseCount = track.__mqBaseCount || 6;
+  if (all.length < baseCount * 2) return null;
+  const stepSpan = all[1].offsetLeft - all[0].offsetLeft;
+  const setSpan = all[baseCount].offsetLeft - all[0].offsetLeft;
+  if (stepSpan <= 0 || setSpan <= 0) return null;
+  return { track, all, baseCount, stepSpan, setSpan };
+}
+
+function getCardCenterScrollLeft(track, card) {
+  return card.offsetLeft + (card.offsetWidth / 2) - (track.clientWidth / 2);
+}
+
+function normalizeQuranCarouselInfinite(forceHomeSet) {
+  const m = getQuranCarouselMetrics();
+  if (!m) return;
+  const { track, all, baseCount, setSpan } = m;
+  const homeSet = track.__mqHomeSet || 2;
+  const homeStart = getCardCenterScrollLeft(track, all[homeSet * baseCount]);
+  const homeEnd = getCardCenterScrollLeft(track, all[(homeSet + 1) * baseCount - 1]);
+  let sl = track.scrollLeft;
+
+  if (forceHomeSet) {
+    while (sl < homeStart - m.stepSpan * 0.5) sl += setSpan;
+    while (sl > homeEnd + m.stepSpan * 0.5) sl -= setSpan;
+  } else {
+    const lowBound = setSpan * 0.85;
+    const highBound = setSpan * 3.15;
+    if (sl < lowBound) {
+      while (sl < lowBound) sl += setSpan;
+    } else if (sl > highBound) {
+      while (sl > highBound) sl -= setSpan;
+    }
   }
-  if (nextBtn) {
-    nextBtn.textContent = isRtl ? "‹" : "›";
-    nextBtn.disabled = idx >= cards.length - 1;
+
+  if (Math.abs(sl - track.scrollLeft) > 0.5) {
+    track.__mqSilentJump = true;
+    track.scrollLeft = sl;
+    requestAnimationFrame(() => { track.__mqSilentJump = false; });
   }
+}
+
+function cancelQuranCarouselAnim() {
+  const track = $("qsThemesCarousel");
+  if (track && track.__mqAnimRaf) {
+    cancelAnimationFrame(track.__mqAnimRaf);
+    track.__mqAnimRaf = 0;
+  }
+}
+
+function animateQuranCarouselTo(targetLeft, durationMs, onDone) {
+  const track = $("qsThemesCarousel");
+  if (!track) return;
+  cancelQuranCarouselAnim();
+  const startLeft = track.scrollLeft;
+  const diff = targetLeft - startLeft;
+  if (!durationMs || Math.abs(diff) < 1) {
+    track.scrollLeft = targetLeft;
+    normalizeQuranCarouselInfinite(true);
+    syncQuranThemeCarouselIndicators();
+    if (typeof onDone === "function") onDone();
+    return;
+  }
+  const startTime = performance.now();
+  const step = (now) => {
+    const p = Math.min(1, (now - startTime) / durationMs);
+    const eased = 1 - Math.pow(1 - p, 3);
+    track.scrollLeft = startLeft + diff * eased;
+    syncQuranThemeCarouselIndicators();
+    if (p < 1) {
+      track.__mqAnimRaf = requestAnimationFrame(step);
+    } else {
+      track.__mqAnimRaf = 0;
+      normalizeQuranCarouselInfinite(true);
+      const centered = getCenteredQuranThemeCard();
+      syncQuranThemeCarouselIndicators(centered);
+      if (typeof onDone === "function") onDone(centered);
+    }
+  };
+  track.__mqAnimRaf = requestAnimationFrame(step);
 }
 
 function scrollQuranThemeCardToCenter(card, smooth) {
   const track = $("qsThemesCarousel");
   if (!track || !card) return;
-  const tRect = track.getBoundingClientRect();
-  const cRect = card.getBoundingClientRect();
-  if (tRect.width <= 0) {
-    card.scrollIntoView({ inline: "center", block: "nearest", behavior: smooth ? "smooth" : "auto" });
-    return;
+  if (track.clientWidth <= 0) return;
+  const targetLeft = getCardCenterScrollLeft(track, card);
+  if (smooth) {
+    animateQuranCarouselTo(targetLeft, 360);
+  } else {
+    cancelQuranCarouselAnim();
+    track.scrollLeft = targetLeft;
+    syncQuranThemeCarouselIndicators(card);
   }
-  const delta = (cRect.left + cRect.width / 2) - (tRect.left + tRect.width / 2);
-  track.scrollBy({ left: delta, behavior: smooth ? "smooth" : "auto" });
 }
 
 function centerActiveQuranThemeCard(smooth) {
   const track = $("qsThemesCarousel");
   if (!track) return;
-  const activeCard = track.querySelector(`.qs-theme-card[data-qbg="${quranBg}"]`) || track.querySelector(".qs-theme-card");
+  const homeSet = track.__mqHomeSet != null ? track.__mqHomeSet : 2;
+  const activeCard =
+    track.querySelector(`.qs-theme-card[data-set-idx="${homeSet}"][data-qbg="${quranBg}"]`) ||
+    track.querySelector(`.qs-theme-card[data-qbg="${quranBg}"]`) ||
+    track.querySelector(".qs-theme-card");
   if (activeCard) {
     scrollQuranThemeCardToCenter(activeCard, smooth);
-    syncQuranThemeCarouselIndicators(activeCard);
   }
 }
 
 function initQuranThemeCarousel() {
   hydrateQuranProOvalImages();
   const track = $("qsThemesCarousel");
-  if (!track || track.__mqCarouselInit) {
+  if (!track) return;
+  if (track.__mqCarouselInit) {
+    syncQuranThemeCloneLabels();
     syncQuranThemeCarouselIndicators();
     return;
   }
   track.__mqCarouselInit = true;
-  const cards = Array.from(track.querySelectorAll(".qs-theme-card"));
+
+  const originals = Array.from(track.querySelectorAll(".qs-theme-card"));
+  const BASE_COUNT = originals.length;
+  const HOME_SET = 2;
+  track.__mqBaseCount = BASE_COUNT;
+  track.__mqHomeSet = HOME_SET;
+  track.__mqBgOrder = originals.map((c) => c.dataset.qbg);
+
+  originals.forEach((c, idx) => {
+    c.dataset.baseIdx = String(idx);
+    c.dataset.setIdx = String(HOME_SET);
+  });
+
+  const makeCloneSet = (setIdx) => {
+    const frag = document.createDocumentFragment();
+    originals.forEach((orig, idx) => {
+      const clone = orig.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      clone.dataset.clone = "1";
+      clone.dataset.baseIdx = String(idx);
+      clone.dataset.setIdx = String(setIdx);
+      frag.appendChild(clone);
+    });
+    return frag;
+  };
+
+  // 5 مجموعات متطابقة (مجموعتان قبل الأصل + الأصل في المنتصف + مجموعتان بعده) لانتقال لا نهائي فائق السلاسة
+  const firstOrig = originals[0];
+  track.insertBefore(makeCloneSet(0), firstOrig);
+  track.insertBefore(makeCloneSet(1), firstOrig);
+  track.appendChild(makeCloneSet(3));
+  track.appendChild(makeCloneSet(4));
+
+  hydrateQuranProOvalImages();
+  syncQuranThemeCloneLabels();
+
   let snapTimer = null;
+  let scrollRaf = 0;
+  let isTouching = false;
+  let isMouseDragging = false;
+  let dragStartX = 0;
+  let dragStartLeft = 0;
+  let didDragMove = false;
   let lastCenteredBg = quranBg;
 
-  const stepBy = (dir) => {
-    const cur = getCenteredQuranThemeCard() || cards[0];
-    const idx = Math.max(0, cards.indexOf(cur));
-    const nextIdx = Math.max(0, Math.min(cards.length - 1, idx + dir));
-    if (cards[nextIdx]) {
-      scrollQuranThemeCardToCenter(cards[nextIdx], true);
-      syncQuranThemeCarouselIndicators(cards[nextIdx]);
-      const bg = cards[nextIdx].dataset.qbg;
-      if (bg && bg !== lastCenteredBg) {
-        lastCenteredBg = bg;
-        flashProOvalOnCard(cards[nextIdx]);
-      }
+  const notifyCenteredFlash = (card) => {
+    if (!card) return;
+    const bg = card.dataset.qbg;
+    if (bg && bg !== lastCenteredBg) {
+      lastCenteredBg = bg;
+      flashProOvalOnCard(card);
     }
   };
 
-  safeOn("qsThemesPrevBtn", "click", () => stepBy(-1));
-  safeOn("qsThemesNextBtn", "click", () => stepBy(1));
+  const settleSnap = () => {
+    if (isTouching || isMouseDragging || track.__mqAnimRaf) return;
+    normalizeQuranCarouselInfinite(true);
+    const centered = getCenteredQuranThemeCard();
+    if (!centered) return;
+    const targetLeft = getCardCenterScrollLeft(track, centered);
+    if (Math.abs(targetLeft - track.scrollLeft) > 1.5) {
+      animateQuranCarouselTo(targetLeft, 220, (finalCard) => {
+        notifyCenteredFlash(finalCard || centered);
+      });
+    } else {
+      syncQuranThemeCarouselIndicators(centered);
+      notifyCenteredFlash(centered);
+    }
+  };
+
+  // السهم الأيمن (>) يجلب البطاقة التي على اليمين، والسهم الأيسر (<) يجلب البطاقة التي على اليسار بلا نهاية
+  const stepVisual = (delta) => {
+    clearTimeout(snapTimer);
+    normalizeQuranCarouselInfinite(true);
+    const m = getQuranCarouselMetrics();
+    if (!m) return;
+    const cur = getCenteredQuranThemeCard();
+    const curAllIdx = cur ? m.all.indexOf(cur) : (HOME_SET * BASE_COUNT);
+    const targetCard = m.all[curAllIdx + delta];
+    if (!targetCard) return;
+    const targetLeft = getCardCenterScrollLeft(track, targetCard);
+    animateQuranCarouselTo(targetLeft, 360, (finalCard) => {
+      notifyCenteredFlash(finalCard || targetCard);
+    });
+  };
+
+  safeOn("qsThemesPrevBtn", "click", () => stepVisual(1));
+  safeOn("qsThemesNextBtn", "click", () => stepVisual(-1));
+
   document.querySelectorAll("#qsThemesDots .qs-themes-dot").forEach((dot) => {
     dot.addEventListener("click", () => {
-      const idx = Number(dot.dataset.idx);
-      if (cards[idx]) {
-        scrollQuranThemeCardToCenter(cards[idx], true);
-        syncQuranThemeCarouselIndicators(cards[idx]);
-        const bg = cards[idx].dataset.qbg;
-        if (bg && bg !== lastCenteredBg) {
-          lastCenteredBg = bg;
-          flashProOvalOnCard(cards[idx]);
+      const targetBaseIdx = Number(dot.dataset.idx);
+      clearTimeout(snapTimer);
+      normalizeQuranCarouselInfinite(true);
+      const candidates = Array.from(track.querySelectorAll(`.qs-theme-card[data-base-idx="${targetBaseIdx}"]`));
+      if (!candidates.length) return;
+      let bestCard = candidates[0];
+      let bestDist = Infinity;
+      candidates.forEach((c) => {
+        const d = Math.abs(getCardCenterScrollLeft(track, c) - track.scrollLeft);
+        if (d < bestDist) {
+          bestDist = d;
+          bestCard = c;
         }
-      }
+      });
+      animateQuranCarouselTo(getCardCenterScrollLeft(track, bestCard), 380, (finalCard) => {
+        notifyCenteredFlash(finalCard || bestCard);
+      });
     });
   });
 
-  track.addEventListener("scroll", () => {
-    clearTimeout(snapTimer);
-    snapTimer = setTimeout(() => {
-      const centered = getCenteredQuranThemeCard();
-      if (!centered) return;
-      syncQuranThemeCarouselIndicators(centered);
-      const bg = centered.dataset.qbg;
-      if (bg && bg !== lastCenteredBg) {
-        lastCenteredBg = bg;
-        flashProOvalOnCard(centered);
-      }
-    }, 110);
-  }, { passive: true });
-
-  syncQuranThemeCarouselIndicators();
-}
-
-document.querySelectorAll(".qs-theme-card").forEach((card) => {
-  card.addEventListener("click", () => {
+  // تفويض النقر على جميع البطاقات (الأصلية والمكررة) مع منع النقر العرضي بعد السحب
+  track.addEventListener("click", (e) => {
+    if (didDragMove) {
+      didDragMove = false;
+      return;
+    }
+    const card = e.target.closest(".qs-theme-card");
+    if (!card || !track.contains(card)) return;
     const nextBg = card.dataset.qbg;
-    scrollQuranThemeCardToCenter(card, true);
+    clearTimeout(snapTimer);
+    animateQuranCarouselTo(getCardCenterScrollLeft(track, card), 340);
     if (PRO_QURAN_THEMES.includes(nextBg) && isMiqatProLocked()) {
       const nameSpan = card.querySelector(".qs-theme-name");
       openMiqatProModal(nameSpan ? nameSpan.textContent.trim() : "");
@@ -18692,7 +19295,74 @@ document.querySelectorAll(".qs-theme-card").forEach((card) => {
     syncQuranThemeCarouselIndicators(card);
     if (card.classList.contains("pro-trial")) flashProOvalOnCard(card);
   });
-});
+
+  track.addEventListener("touchstart", () => {
+    isTouching = true;
+    didDragMove = false;
+    cancelQuranCarouselAnim();
+    clearTimeout(snapTimer);
+  }, { passive: true });
+
+  track.addEventListener("touchend", () => {
+    isTouching = false;
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(settleSnap, 120);
+  }, { passive: true });
+
+  track.addEventListener("touchcancel", () => {
+    isTouching = false;
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(settleSnap, 120);
+  }, { passive: true });
+
+  // دعم السحب السلس بالفأرة على الحاسوب أيضاً
+  track.addEventListener("mousedown", (e) => {
+    if (e.button !== 0) return;
+    isMouseDragging = true;
+    didDragMove = false;
+    dragStartX = e.clientX;
+    dragStartLeft = track.scrollLeft;
+    cancelQuranCarouselAnim();
+    clearTimeout(snapTimer);
+    track.classList.add("is-dragging");
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!isMouseDragging) return;
+    const dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 5) didDragMove = true;
+    track.scrollLeft = dragStartLeft - dx;
+  });
+
+  window.addEventListener("mouseup", () => {
+    if (!isMouseDragging) return;
+    isMouseDragging = false;
+    track.classList.remove("is-dragging");
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(settleSnap, 90);
+    setTimeout(() => { didDragMove = false; }, 60);
+  });
+
+  track.addEventListener("scroll", () => {
+    if (track.__mqSilentJump) return;
+    if (!scrollRaf) {
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        if (!track.__mqAnimRaf) {
+          normalizeQuranCarouselInfinite(false);
+        }
+        syncQuranThemeCarouselIndicators();
+      });
+    }
+    if (!isTouching && !isMouseDragging && !track.__mqAnimRaf) {
+      clearTimeout(snapTimer);
+      snapTimer = setTimeout(settleSnap, 130);
+    }
+  }, { passive: true });
+
+  centerActiveQuranThemeCard(false);
+}
+
 hydrateQuranProOvalImages();
 initQuranThemeCarousel();
 
