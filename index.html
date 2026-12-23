@@ -1867,21 +1867,22 @@ html[dir="ltr"] .back-arrow-glyph {
 /* بطاقات اختيار الخلفية (أبيض / مظلم / ورقي / مخطوطة) */
 .qs-themes-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
 }
 
 .qs-theme-card {
-  border-radius: 15px;
-  padding: 11px 8px;
-  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 5px 4px 12px;
+  border: 1.6px solid #e5e7eb;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 2px;
   cursor: pointer;
-  min-height: 78px;
+  min-height: 56px;
+  height: 56px;
   background-size: cover;
   background-position: center;
 }
@@ -9367,19 +9368,80 @@ body.theme-blue .mq-pro-modal-pill {
 .qs-theme-card .qs-pro-badge,
 body.theme-blue .qs-theme-card .qs-pro-badge {
   position: absolute !important;
-  top: 5px !important;
-  left: 5px !important;
+  bottom: 4px !important;
+  left: 4px !important;
   right: auto !important;
+  top: auto !important;
   z-index: 3;
-  padding: 1.5px 6.5px !important;
-  font-size: 0.55rem !important;
-  letter-spacing: 0.06em !important;
-  line-height: 1.2 !important;
-  border: none !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18) !important;
+  padding: 1px 4px !important;
+  border-radius: 4px !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+  font-size: 0.44rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.055em !important;
+  line-height: 1.15 !important;
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: 0.8px solid rgba(71, 85, 105, 0.40) !important;
+  color: rgba(71, 85, 105, 0.72) !important;
+  box-shadow: none !important;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* شعاع البريق القطري من اليمين إلى اليسار (1.35s حركة + 3.5s استراحة = 4.85s) */
+/* تنسيق هادئ (المصباح المطفأ) خلال الـ 60 يوماً الأولى لكل خلفية */
+.qs-theme-card.qs-preview-gray.pro-trial .qs-pro-badge {
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(71, 85, 105, 0.38) !important;
+  color: rgba(71, 85, 105, 0.70) !important;
+}
+.qs-theme-card.qs-preview-beige.pro-trial .qs-pro-badge {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(112, 82, 38, 0.36) !important;
+  color: rgba(112, 82, 38, 0.68) !important;
+}
+.qs-theme-card.qs-preview-parchment.pro-trial .qs-pro-badge {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(96, 58, 24, 0.40) !important;
+  color: rgba(96, 58, 24, 0.70) !important;
+}
+.qs-theme-card.qs-preview-crinkled.pro-trial .qs-pro-badge {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(90, 68, 42, 0.38) !important;
+  color: rgba(90, 68, 42, 0.68) !important;
+}
+
+/* حالة المصباح المطفأ لعناصر القائمة (مثل عنصر الويجت) خلال الـ 60 يوماً الأولى */
+.more-menu-item.pro-trial .mq-pro-badge,
+body.theme-blue .more-menu-item.pro-trial .mq-pro-badge {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 0.9px solid rgba(212, 189, 130, 0.42) !important;
+  color: rgba(226, 203, 138, 0.72) !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+body.theme-blue .more-menu-item.pro-trial .mq-pro-badge {
+  background: rgba(14, 122, 86, 0.06) !important;
+  border-color: rgba(138, 108, 40, 0.38) !important;
+  color: rgba(120, 90, 26, 0.72) !important;
+}
+
+/* إيقاف البريق أثناء حالة التجربة (المصباح المطفأ) */
+.pro-trial .mq-pro-badge::after,
+.pro-trial .qs-pro-badge::after {
+  display: none !important;
+  animation: none !important;
+}
+
+/* حالة المصباح المشتعل بالذهبي الكهرماني الواضح بعد انتهاء الـ 60 يوماً */
+.qs-theme-card.pro-locked .qs-pro-badge,
+body.theme-blue .qs-theme-card.pro-locked .qs-pro-badge {
+  background: rgba(251, 191, 36, 0.28) !important;
+  border: 1px solid #D97706 !important;
+  color: #92400E !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.52), inset 0 0 3px rgba(254, 243, 199, 0.65) !important;
+}
+
+/* شعاع البريق القطري من اليمين إلى اليسار (يعمل فقط عندما يشتعل المصباح أو داخل نافذة PRO) */
 .mq-pro-badge::after,
 .qs-pro-badge::after,
 .mq-pro-modal-pill::after {
@@ -9392,9 +9454,9 @@ body.theme-blue .qs-theme-card .qs-pro-badge {
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(209, 250, 229, 0.30) 28%,
-    rgba(255, 255, 255, 0.82) 50%,
-    rgba(209, 250, 229, 0.30) 72%,
+    rgba(254, 243, 199, 0.35) 28%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(254, 243, 199, 0.35) 72%,
     rgba(255, 255, 255, 0) 100%
   );
   transform: rotate(18deg);
@@ -9417,77 +9479,239 @@ body.theme-blue .qs-theme-card .qs-pro-badge {
   display: none !important;
 }
 
-.qs-theme-card.pro-locked {
+.qs-theme-card.pro-locked,
+.qs-theme-card.pro-trial {
   border-color: #e5e7eb;
 }
 
-/* نافذة تنبيه ميزة PRO الأنيقة */
+.qs-theme-card.pro-trial.active {
+  border-color: #0f8a5f;
+}
+
+/* نافذة PRO المنبثقة: عصرية، خفيفة، ومريحة للعين في جميع الثيمات */
 .mq-pro-modal-overlay {
   position: fixed;
   inset: 0;
   z-index: 160;
-  background: rgba(2, 12, 8, 0.72);
+  background: rgba(3, 19, 14, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 18px;
+  padding: 20px;
+}
+
+body.theme-blue .mq-pro-modal-overlay {
+  background: rgba(7, 46, 33, 0.36);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .mq-pro-modal-overlay.open {
   display: flex;
+  animation: mqProOverlayFade 0.22s ease both;
+}
+
+@keyframes mqProOverlayFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes mqProCardLift {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .mq-pro-modal-card {
+  position: relative;
   width: 100%;
-  max-width: 350px;
-  background: #ffffff;
-  color: #111827;
-  border-radius: 22px;
-  border: 1.5px solid #e4b640;
+  max-width: 344px;
+  background: #082b20;
+  color: #f3faf7;
+  border-radius: 24px;
+  border: 1px solid rgba(228, 182, 64, 0.34);
   padding: 20px 18px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 10px;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+  animation: mqProCardLift 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.theme-slate .mq-pro-modal-card {
+  background: #122030;
+  color: #f0f4f8;
+  border-color: rgba(228, 182, 64, 0.30);
+}
+
+body.theme-blue .mq-pro-modal-card {
+  background: #FCFBF8;
+  color: #072E21;
+  border: 1.2px solid #8CC6B1;
+  box-shadow: 0 12px 28px rgba(7, 46, 33, 0.14);
+}
+
+.mq-pro-modal-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 2px;
+}
+
+.mq-pro-modal-x {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--mut);
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+body.theme-blue .mq-pro-modal-x {
+  background: #EFECE6;
+  color: #3C6B5B;
 }
 
 .mq-pro-modal-title {
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   font-weight: 800;
-  color: #072E21;
+  color: #f9fafb;
   line-height: 1.4;
 }
 
+body.theme-blue .mq-pro-modal-title {
+  color: #072E21;
+}
+
 .mq-pro-modal-desc {
-  font-size: 0.84rem;
-  line-height: 1.65;
-  color: #374151;
+  font-size: 0.80rem;
+  line-height: 1.68;
+  color: #bfe0d4;
+  padding: 0 4px;
+}
+
+body.theme-slate .mq-pro-modal-desc {
+  color: #b4c4d6;
+}
+
+body.theme-blue .mq-pro-modal-desc {
+  color: #3C6B5B;
 }
 
 .mq-pro-modal-note {
-  font-size: 0.76rem;
-  color: #0E7A56;
-  background: #E6F4EE;
-  border: 1px solid #8CC6B1;
-  border-radius: 11px;
-  padding: 7px 10px;
   width: 100%;
+  font-size: 0.77rem;
+  line-height: 1.72;
+  color: #e6f4ee;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 189, 130, 0.24);
+  border-radius: 15px;
+  padding: 11px 12px;
+  text-align: center;
+}
+
+body.theme-slate .mq-pro-modal-note {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(212, 189, 130, 0.22);
+  color: #dce6f0;
+}
+
+body.theme-blue .mq-pro-modal-note {
+  background: #E6F4EE;
+  border: 1px solid #B7DEC9;
+  color: #072E21;
+}
+
+.mq-pro-modal-free-hint {
+  font-size: 0.72rem;
   line-height: 1.5;
+  color: #9dc8b8;
+  opacity: 0.92;
+}
+
+body.theme-slate .mq-pro-modal-free-hint {
+  color: #97a9bc;
+}
+
+body.theme-blue .mq-pro-modal-free-hint {
+  color: #0E7A56;
 }
 
 .mq-pro-modal-close {
   width: 100%;
   margin-top: 4px;
-  padding: 10px 14px;
-  border-radius: 13px;
+  padding: 11px 14px;
+  border-radius: 14px;
   border: none;
-  background: #0E7A56;
-  color: #ffffff;
-  font-size: 0.86rem;
+  background: linear-gradient(135deg, #f3d266 0%, #d4a024 100%);
+  color: #140e02;
+  font-size: 0.85rem;
   font-weight: 800;
   cursor: pointer;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.mq-pro-modal-close:active {
+  transform: scale(0.98);
+  opacity: 0.92;
+}
+
+body.theme-blue .mq-pro-modal-close {
+  background: #0E7A56;
+  color: #FFFFFF;
+}
+
+/* بطاقة رسالة الفريق الشفافة أسفل قائمة الإعدادات (خفيفة ومريحة للعين) */
+.mq-support-note-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--divider);
+  border-radius: 15px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+body.theme-blue .mq-support-note-card {
+  background: #FCFBF8 !important;
+  border: 1px solid #B7DEC9 !important;
+  box-shadow: none !important;
+}
+
+.mq-support-note-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--primary);
+  line-height: 1.3;
+}
+
+.mq-support-note-body {
+  font-size: 0.74rem;
+  line-height: 1.72;
+  color: var(--mut);
+  text-align: start;
+}
+
+body.theme-blue .mq-support-note-body {
+  color: #2F574A !important;
 }
 </style>
 
@@ -10175,7 +10399,7 @@ body.theme-blue .qs-theme-card .qs-pro-badge {
         </button>
 
         <!-- 8: اختيار وإضافة الويجت -->
-        <button type="button" class="more-menu-item pro-locked" data-more-sec="widgets" data-pro="1">
+        <button type="button" class="more-menu-item pro-trial" data-more-sec="widgets" data-pro="1">
           <span class="more-item-icon">
             <span class="more-item-num">8</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><path d="M17.5 14v7M14 17.5h7"/></svg>
@@ -10618,22 +10842,22 @@ body.theme-blue .qs-theme-card .qs-pro-badge {
             <span class="qs-theme-sample">بِسْمِ اللَّهِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
             <span class="qs-theme-name" id="qsBgDarkLbl">أسود (ليلي)</span>
           </div>
-          <div class="qs-theme-card qs-preview-gray pro-locked" data-qbg="gray" data-pro="1" id="qsBgGray">
+          <div class="qs-theme-card qs-preview-gray pro-trial" data-qbg="gray" data-pro="1" id="qsBgGray">
             <span class="qs-pro-badge" aria-label="PRO">PRO</span>
             <span class="qs-theme-sample">بِسْمِ اللَّهِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
             <span class="qs-theme-name" id="qsBgGrayLbl">رمادي</span>
           </div>
-          <div class="qs-theme-card qs-preview-beige pro-locked" data-qbg="beige" data-pro="1" id="qsBgBeige">
+          <div class="qs-theme-card qs-preview-beige pro-trial" data-qbg="beige" data-pro="1" id="qsBgBeige">
             <span class="qs-pro-badge" aria-label="PRO">PRO</span>
             <span class="qs-theme-sample">بِسْمِ اللَّهِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
             <span class="qs-theme-name" id="qsBgBeigeLbl">كريمي</span>
           </div>
-          <div class="qs-theme-card qs-preview-parchment pro-locked" data-qbg="parchment" data-pro="1" id="qsBgParchment">
+          <div class="qs-theme-card qs-preview-parchment pro-trial" data-qbg="parchment" data-pro="1" id="qsBgParchment">
             <span class="qs-pro-badge" aria-label="PRO">PRO</span>
             <span class="qs-theme-sample">بِسْمِ اللَّهِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
             <span class="qs-theme-name" id="qsBgParchmentLbl">مخطوطة</span>
           </div>
-          <div class="qs-theme-card qs-preview-crinkled pro-locked" data-qbg="crinkled" data-pro="1" id="qsBgCrinkled">
+          <div class="qs-theme-card qs-preview-crinkled pro-trial" data-qbg="crinkled" data-pro="1" id="qsBgCrinkled">
             <span class="qs-pro-badge" aria-label="PRO">PRO</span>
             <span class="qs-theme-sample">بِسْمِ اللَّهِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
             <span class="qs-theme-name" id="qsBgCrinkledLbl">ورق عتيق</span>
@@ -10916,6 +11140,14 @@ body.theme-blue .qs-theme-card .qs-pro-badge {
     <span class="drawer-lbl" id="lblPwaInstall">تثبيت التطبيق على الهاتف</span>
     <button type="button" class="gps-btn" id="pwaInstallBtn" style="width:100%;padding:10px">📲 تثبيت التطبيق الآن</button>
   </div>
+
+  <div class="mq-support-note-card" id="drawerSupportNoteCard">
+    <div class="mq-support-note-head">
+      <span aria-hidden="true">✦</span>
+      <span id="drawerSupportNoteTitle">حول التطبيق واستمراريته</span>
+    </div>
+    <div class="mq-support-note-body" id="drawerSupportNoteText">تتم مراجعة وتطوير هذا العمل بجهد مستمر لنقدم لكم الأفضل؛ لذا أبقينا الأساسيات مجانية للجميع، والميزات الإضافية باشتراك رمزي يضمن استمرارنا في خدمتكم وتطوير التطبيق.</div>
+  </div>
 </aside>
 
 <!-- نافذة أصوات الأذان (الصفحة الأولى) -->
@@ -10941,10 +11173,14 @@ body.theme-blue .qs-theme-card .qs-pro-badge {
 
 <div class="mq-pro-modal-overlay" id="mqProModal" role="dialog" aria-modal="true" aria-labelledby="mqProModalTitle">
   <div class="mq-pro-modal-card">
-    <span class="mq-pro-modal-pill">PRO</span>
-    <div class="mq-pro-modal-title" id="mqProModalTitle">خلفيات المصحف الاحترافية</div>
-    <div class="mq-pro-modal-desc" id="mqProModalDesc">الخلفيات الأربع (رمادي، كريمي، مخطوطة، ورق عتيق) ضمن ميزات Miqat Pro.</div>
-    <div class="mq-pro-modal-note" id="mqProModalNote">الخلفيتان البيضاء والسوداء (الوضع الليلي) مجانيتان بالكامل.</div>
+    <div class="mq-pro-modal-top">
+      <span class="mq-pro-modal-pill">PRO</span>
+      <button type="button" class="mq-pro-modal-x" id="mqProModalXBtn" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="mq-pro-modal-title" id="mqProModalTitle">خلفيات المصحف الإضافية</div>
+    <div class="mq-pro-modal-desc" id="mqProModalDesc">هذه الخلفية ضمن الميزات الإضافية في ميقات.</div>
+    <div class="mq-pro-modal-note" id="mqProModalNote">تتم مراجعة وتطوير هذا العمل بجهد مستمر لنقدم لكم الأفضل؛ لذا أبقينا الأساسيات مجانية للجميع، والميزات الإضافية باشتراك رمزي يضمن استمرارنا في خدمتكم وتطوير التطبيق.</div>
+    <div class="mq-pro-modal-free-hint" id="mqProModalFreeHint">الخلفيتان البيضاء والليلية مجانيتان بالكامل للجميع.</div>
     <button type="button" class="mq-pro-modal-close" id="mqProModalCloseBtn">حسناً</button>
   </div>
 </div>
@@ -13035,11 +13271,58 @@ const QURAN_THEMES = ["white", "dark", "gray", "beige", "parchment", "crinkled"]
 const PRO_QURAN_THEMES = ["gray", "beige", "parchment", "crinkled"];
 const QURAN_THEME_HEX = { white: "#ffffff", dark: "#0f1215", gray: "#e2e5ea", beige: "#f3ebd5", parchment: "#ebd4a3", crinkled: "#ede0c2" };
 let isMiqatProUser = Boolean(saved.isPro || window.__MIQAT_PRO__);
-function isMiqatPro() {
-  return Boolean(isMiqatProUser || window.__MIQAT_PRO__);
+const MQ_INSTALL_TS_KEY = "miqat_web_first_install_at_v1";
+let mqFirstInstallTs = 0;
+try {
+  const rawTs = Number(localStorage.getItem(MQ_INSTALL_TS_KEY) || "0");
+  if (rawTs > 0) mqFirstInstallTs = rawTs;
+  else {
+    mqFirstInstallTs = Date.now();
+    localStorage.setItem(MQ_INSTALL_TS_KEY, String(mqFirstInstallTs));
+  }
+} catch (_) {
+  mqFirstInstallTs = Date.now();
 }
+
+window.__miqatProState = {
+  isProSubscriber: isMiqatProUser,
+  proLockEnabled: false,
+  trialDays: 60,
+  remainingTrialDays: 60,
+  lockStage: 0,
+  testLockStage: 0,
+  freeLocked: false,
+  webDevLock: false,
+  nativeLoaded: false
+};
+
+function isMiqatPro() {
+  return Boolean(isMiqatProUser || window.__MIQAT_PRO__ || (window.__miqatProState && window.__miqatProState.isProSubscriber));
+}
+
+function getMiqatRemainingTrialDays() {
+  const st = window.__miqatProState || {};
+  if (st.nativeLoaded && typeof st.remainingTrialDays === "number") {
+    return Math.max(0, Math.round(st.remainingTrialDays));
+  }
+  const totalDays = (typeof st.trialDays === "number" && st.trialDays >= 0) ? st.trialDays : 60;
+  if (totalDays <= 0) return 0;
+  const elapsedMs = Math.max(0, Date.now() - mqFirstInstallTs);
+  const totalMs = totalDays * 24 * 3600 * 1000;
+  if (elapsedMs >= totalMs) return 0;
+  return Math.ceil((totalMs - elapsedMs) / (24 * 3600 * 1000));
+}
+
+function isMiqatProLocked() {
+  if (isMiqatPro()) return false;
+  const st = window.__miqatProState || {};
+  if (st.testLockStage >= 1 || st.webDevLock) return true;
+  if (st.nativeLoaded) return Boolean(st.freeLocked || st.lockStage >= 1);
+  return Boolean(st.proLockEnabled && getMiqatRemainingTrialDays() <= 0);
+}
+
 let quranBg = QURAN_THEMES.includes(saved.quranBg) ? saved.quranBg : "white";
-if (!isMiqatPro() && PRO_QURAN_THEMES.includes(quranBg)) {
+if (isMiqatProLocked() && PRO_QURAN_THEMES.includes(quranBg)) {
   quranBg = "white";
 }
 let quranFontSize = Number(saved.quranFontSize) || 25;
@@ -13877,7 +14160,8 @@ function populateReaderJumpSelect() {
 
 function syncMushafSettingsUI() {
   const proActive = isMiqatPro();
-  if (!proActive && PRO_QURAN_THEMES.includes(quranBg)) {
+  const proLocked = isMiqatProLocked();
+  if (proLocked && PRO_QURAN_THEMES.includes(quranBg)) {
     quranBg = "white";
   }
   const themeClasses = QURAN_THEMES.map((t) => "qtheme-" + t);
@@ -13893,8 +14177,9 @@ function syncMushafSettingsUI() {
 
   document.querySelectorAll(".qs-theme-card").forEach((c) => {
     const isProCard = PRO_QURAN_THEMES.includes(c.dataset.qbg);
-    c.classList.toggle("pro-locked", isProCard && !proActive);
     c.classList.toggle("pro-unlocked", isProCard && proActive);
+    c.classList.toggle("pro-locked", isProCard && !proActive && proLocked);
+    c.classList.toggle("pro-trial", isProCard && !proActive && !proLocked);
     c.classList.toggle("active", c.dataset.qbg === quranBg);
   });
   if (typeof syncAllProBadges === "function") syncAllProBadges();
@@ -15640,6 +15925,7 @@ function closeQuranReader() {
 }
 
 function openMushafSettingsSheet(tabName) {
+  if (typeof syncProStatusFromNative === "function") syncProStatusFromNative();
   syncMushafSettingsUI();
   if (tabName) switchMushafSettingsTab(tabName);
   if (!$("mushafSettingsModal").classList.contains("open")) {
@@ -16942,6 +17228,7 @@ function applyLanguageUI() {
     populateReaderJumpSelect();
     if (readerState.ayahs.length) renderReaderAyahs();
   }
+  if (typeof syncSupportNoteTexts === "function") syncSupportNoteTexts();
   syncPlayButtonsUI();
 }
 
@@ -17771,6 +18058,10 @@ window.addEventListener("popstate", () => {
     skipNextPopstate = false;
     return;
   }
+  if ($("mqProModal") && $("mqProModal").classList.contains("open")) {
+    closeMiqatProModal();
+    return;
+  }
   if ($("mushafSettingsModal").classList.contains("open")) {
     closeMushafSettingsSheet(true);
     return;
@@ -17781,47 +18072,86 @@ document.querySelectorAll(".q-sheet-tab").forEach((btn) => {
   btn.addEventListener("click", () => switchMushafSettingsTab(btn.dataset.qstab));
 });
 
+function getMiqatSupportCopy(curLang) {
+  if (curLang === "fr") {
+    return {
+      drawerTitle: "Continuité et développement",
+      statement: "Ce travail est continuellement révisé et amélioré pour vous offrir le meilleur ; c'est pourquoi les fonctions essentielles restent gratuites pour tous, et les options supplémentaires sont proposées via un abonnement symbolique afin d'assurer notre continuité à votre service.",
+      modalTitle: "Arrière-plans supplémentaires du Mushaf",
+      modalFree: "Les thèmes Blanc et Noir (Nuit) restent entièrement gratuits pour tous.",
+      closeLbl: "D'accord"
+    };
+  }
+  if (curLang === "en") {
+    return {
+      drawerTitle: "About & Ongoing Development",
+      statement: "This work is continuously reviewed and improved to bring you the best; therefore, all core features remain free for everyone, while extra features are offered through a symbolic subscription to ensure our continued service and development.",
+      modalTitle: "Extra Mushaf Backgrounds",
+      modalFree: "White and Black (Night) backgrounds remain completely free for everyone.",
+      closeLbl: "Got it"
+    };
+  }
+  return {
+    drawerTitle: "حول التطبيق واستمراريته",
+    statement: "تتم مراجعة وتطوير هذا العمل بجهد مستمر لنقدم لكم الأفضل؛ لذا أبقينا الأساسيات مجانية للجميع، والميزات الإضافية باشتراك رمزي يضمن استمرارنا في خدمتكم وتطوير التطبيق.",
+    modalTitle: "خلفيات المصحف الإضافية",
+    modalFree: "الخلفيتان البيضاء والسوداء (الوضع الليلي) مجانيتان بالكامل للجميع.",
+    closeLbl: "حسناً"
+  };
+}
+
+function syncSupportNoteTexts() {
+  const curLang = (typeof lang === "string") ? lang : "ar";
+  const copy = getMiqatSupportCopy(curLang);
+  const dt = $("drawerSupportNoteTitle");
+  const dx = $("drawerSupportNoteText");
+  if (dt) dt.textContent = copy.drawerTitle;
+  if (dx) dx.textContent = copy.statement;
+}
+
 function openMiqatProModal(themeLabel) {
   const modal = $("mqProModal");
   const titleEl = $("mqProModalTitle");
   const descEl = $("mqProModalDesc");
   const noteEl = $("mqProModalNote");
+  const freeEl = $("mqProModalFreeHint");
   const closeEl = $("mqProModalCloseBtn");
   const curLang = (typeof lang === "string") ? lang : "ar";
+  const copy = getMiqatSupportCopy(curLang);
+  if (titleEl) titleEl.textContent = copy.modalTitle;
   if (curLang === "fr") {
-    if (titleEl) titleEl.textContent = "Thèmes du Mushaf — Miqat Pro";
-    if (descEl) descEl.textContent = (themeLabel ? `« ${themeLabel} » ` : "Ce thème ") + "fait partie des 4 arrière-plans exclusifs Miqat Pro (Gris, Crème, Manuscrit, Papier ancien).";
-    if (noteEl) noteEl.textContent = "Les thèmes Blanc et Noir (Nuit) restent entièrement gratuits.";
-    if (closeEl) closeEl.textContent = "D'accord";
+    if (descEl) descEl.textContent = (themeLabel ? `Le thème « ${themeLabel} » ` : "Ce thème ") + "fait partie des arrière-plans supplémentaires de Miqat.";
   } else if (curLang === "en") {
-    if (titleEl) titleEl.textContent = "Mushaf Themes — Miqat Pro";
-    if (descEl) descEl.textContent = (themeLabel ? `"${themeLabel}" ` : "This theme ") + "is part of the 4 exclusive Miqat Pro backgrounds (Gray, Cream, Parchment, Vintage Paper).";
-    if (noteEl) noteEl.textContent = "White and Black (Night) backgrounds remain completely free.";
-    if (closeEl) closeEl.textContent = "OK";
+    if (descEl) descEl.textContent = (themeLabel ? `"${themeLabel}" ` : "This theme ") + "is part of the additional Mushaf backgrounds in Miqat.";
   } else {
-    if (titleEl) titleEl.textContent = "خلفيات المصحف الاحترافية (Pro)";
-    if (descEl) descEl.textContent = (themeLabel ? `خلفية «${themeLabel}» ` : "هذه الخلفية ") + "ضمن خلفيات المصحف الأربع الحصرية في باقة Miqat Pro (رمادي، كريمي، مخطوطة، ورق عتيق).";
-    if (noteEl) noteEl.textContent = "الخلفيتان البيضاء والسوداء (الوضع الليلي) مجانيتان بالكامل.";
-    if (closeEl) closeEl.textContent = "حسناً";
+    if (descEl) descEl.textContent = (themeLabel ? `خلفية «${themeLabel}» ` : "هذه الخلفية ") + "ضمن خلفيات المصحف الإضافية في ميقات.";
   }
+  if (noteEl) noteEl.textContent = copy.statement;
+  if (freeEl) freeEl.textContent = copy.modalFree;
+  if (closeEl) closeEl.textContent = copy.closeLbl;
   if (modal) modal.classList.add("open");
 }
 
-safeOn("mqProModalCloseBtn", "click", () => {
+function closeMiqatProModal() {
   const modal = $("mqProModal");
   if (modal) modal.classList.remove("open");
-});
+}
+
+safeOn("mqProModalCloseBtn", "click", closeMiqatProModal);
+safeOn("mqProModalXBtn", "click", closeMiqatProModal);
 safeOn("mqProModal", "click", (e) => {
   if (e.target && e.target.id === "mqProModal") {
-    e.target.classList.remove("open");
+    closeMiqatProModal();
   }
 });
 
 function syncAllProBadges() {
   const proActive = isMiqatPro();
+  const proLocked = isMiqatProLocked();
   document.querySelectorAll('[data-pro="1"]').forEach((el) => {
-    el.classList.toggle("pro-locked", !proActive);
     el.classList.toggle("pro-unlocked", proActive);
+    el.classList.toggle("pro-locked", !proActive && proLocked);
+    el.classList.toggle("pro-trial", !proActive && !proLocked);
     if (!el.querySelector(".qs-pro-badge, .mq-pro-badge")) {
       const b = document.createElement("span");
       b.className = el.classList.contains("qs-theme-card") ? "qs-pro-badge" : "mq-pro-badge";
@@ -17834,19 +18164,87 @@ function syncAllProBadges() {
   });
 }
 
+function applyProStatusPayload(res) {
+  if (!res || typeof res !== "object") return;
+  const st = window.__miqatProState;
+  st.nativeLoaded = true;
+  if (typeof res.isProSubscriber === "boolean") {
+    st.isProSubscriber = res.isProSubscriber;
+    if (res.isProSubscriber) isMiqatProUser = true;
+  }
+  if (typeof res.proLockEnabled === "boolean") st.proLockEnabled = res.proLockEnabled;
+  if (typeof res.trialDays === "number" && res.trialDays >= 0) st.trialDays = Math.round(res.trialDays);
+  if (typeof res.remainingTrialDays === "number") st.remainingTrialDays = Math.max(0, Math.round(res.remainingTrialDays));
+  if (typeof res.lockStage === "number") st.lockStage = res.lockStage;
+  if (typeof res.testLockStage === "number") st.testLockStage = res.testLockStage;
+  if (typeof res.freeLocked === "boolean") st.freeLocked = res.freeLocked;
+  if (typeof syncMushafSettingsUI === "function") syncMushafSettingsUI();
+  syncAllProBadges();
+}
+
+function syncProStatusFromNative() {
+  try {
+    const plug = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MiqatAdaptiveWidget;
+    if (plug && typeof plug.getProStatus === "function") {
+      plug.getProStatus().then(applyProStatusPayload).catch(() => {});
+    }
+  } catch (_) {}
+}
+
+window.__miqatApplyRemoteProState = function (cfg) {
+  if (!cfg || typeof cfg !== "object") return;
+  const st = window.__miqatProState;
+  if (typeof cfg.proLockEnabled === "boolean") st.proLockEnabled = cfg.proLockEnabled;
+  if (typeof cfg.trialDays === "number" && cfg.trialDays >= 0) st.trialDays = Math.round(cfg.trialDays);
+  if (typeof syncMushafSettingsUI === "function") syncMushafSettingsUI();
+  syncAllProBadges();
+  syncProStatusFromNative();
+};
+
 window.setMiqatPro = function (enabled) {
   isMiqatProUser = Boolean(enabled);
+  window.__miqatProState.isProSubscriber = Boolean(enabled);
   persistState();
   syncMushafSettingsUI();
   syncAllProBadges();
 };
+
+// 5 نقرات خفية على عنوان «الخلفيات والمظهر» لمعاينة حالة المصباح المطفأ/المشتعل ونافذة PRO أثناء التجربة
+(function bindMushafProPreviewTap() {
+  let taps = 0;
+  let lastTap = 0;
+  const lbl = $("qsLblThemes");
+  if (!lbl) return;
+  lbl.addEventListener("click", () => {
+    const now = Date.now();
+    if (now - lastTap > 2000) taps = 0;
+    lastTap = now;
+    taps++;
+    if (taps >= 5) {
+      taps = 0;
+      const st = window.__miqatProState;
+      if (isMiqatPro() || st.testLockStage >= 1 || (st.nativeLoaded && st.freeLocked)) return;
+      st.webDevLock = !st.webDevLock;
+      syncMushafSettingsUI();
+      syncAllProBadges();
+    }
+  });
+})();
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) syncProStatusFromNative();
+});
+window.addEventListener("focus", () => syncProStatusFromNative());
+
+syncSupportNoteTexts();
 syncAllProBadges();
+syncProStatusFromNative();
 
 // التبويب 1: الواجهة
 document.querySelectorAll(".qs-theme-card").forEach((card) => {
   card.addEventListener("click", () => {
     const nextBg = card.dataset.qbg;
-    if (PRO_QURAN_THEMES.includes(nextBg) && !isMiqatPro()) {
+    if (PRO_QURAN_THEMES.includes(nextBg) && isMiqatProLocked()) {
       const nameSpan = card.querySelector(".qs-theme-name");
       openMiqatProModal(nameSpan ? nameSpan.textContent.trim() : "");
       return;
