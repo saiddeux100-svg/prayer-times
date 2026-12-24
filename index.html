@@ -1021,7 +1021,7 @@ button.gps-btn {
   border: none;
   border-bottom: 1px solid rgba(128, 128, 128, 0.24);
   border-radius: 0;
-  margin: 0 -22px 8px;
+  margin: 0 -18px 8px -13px;
   padding: 10px 14px;
   display: flex;
   align-items: center;
@@ -1317,7 +1317,7 @@ html[dir="ltr"] .back-arrow-glyph {
   border-radius: 0;
   border: none;
   box-shadow: none;
-  padding: 0 22px 88px;
+  padding: 0 18px 94px 13px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -10404,256 +10404,655 @@ body.theme-blue #mushafSettingsModal .qs-theme-card .qs-pro-badge {
 
 <style id="miqatProTextColorFabV1">
 /* ==========================================================================
-   الدائرة العائمة لتغيير لون خط الآيات في الخلفيات الداكنة PRO + خانة الإرشاد لأول استعمال
+   1. جودة عالية للنصوص والصور والأيقونات والخانات في كامل التطبيق (HD / Retina)
    ========================================================================== */
-.q-txtcolor-fab-wrap {
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+}
+svg {
+  shape-rendering: geometricPrecision;
+}
+.ayah-ar,
+.mushaf-page-flow,
+.basmalah-line,
+.s-callig {
+  font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   2. موضع الشارتين أسفل يمين كل آية بمسافة مريحة + الشارة الخضراء الكبيرة خلف النص (90%)
+   ========================================================================== */
+.ayah-item {
+  position: relative;
+  padding: 13px 4px 14px 2px;
+  min-height: 68px;
+  overflow: visible;
+}
+.ayah-item > .ayah-ar,
+.ayah-item > .ayah-trans,
+.ayah-item > .ayah-translit {
+  position: relative;
+  z-index: 2;
+}
+.mq-ayah-big-ribbon {
+  position: absolute;
+  top: 4px;
+  left: -10px;
+  width: 46px;
+  height: 106px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-6px) scaleY(0.92);
+  transform-origin: top center;
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ayah-item.has-stop-bm > .mq-ayah-big-ribbon {
+  opacity: 0.90;
+  transform: translateY(0) scaleY(1);
+}
+.mq-ayah-side-tools {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  direction: rtl;
+  gap: 11px;
+  margin-top: 18px;
+  padding: 2px 0 4px;
+}
+
+/* ==========================================================================
+   3. الشريط السفلي الذكي للمصحف (مخفي في وضع القراءة ويظهر عند سحب الصفحة)
+   ========================================================================== */
+.reader-bottom-bar {
   position: fixed;
-  top: calc(70px + env(safe-area-inset-top, 0px));
-  left: 12px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 84;
   display: none;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  direction: ltr;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.16);
+  transform: translateY(115%);
+  opacity: 0;
   pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
 }
-
-.q-txtcolor-fab-wrap.show {
-  display: flex;
+.reader-bottom-bar.in-reader {
+  display: block;
 }
-
-.q-txtcolor-top-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  pointer-events: none;
-}
-
-.q-txtcolor-fab-btn {
+.reader-bottom-bar.in-reader.is-visible {
+  transform: translateY(0);
+  opacity: 1;
   pointer-events: auto;
-  position: relative;
-  width: 32px;
-  height: 32px;
+}
+body.q-player-open .reader-bottom-bar {
+  transform: translateY(115%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* مطابقة لون الشريط السفلي تماماً مع لون خلفية المصحف والشريط العلوي */
+body.qbody-white .reader-bottom-bar {
+  background: #ffffff;
+  border-top-color: #e2e8f0;
+}
+body.qbody-dark .reader-bottom-bar {
+  background: #0f1215;
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+body.qbody-ivory .reader-bottom-bar {
+  background: #eee7d6;
+  border-top-color: rgba(120, 82, 34, 0.22);
+}
+body.qbody-parchment .reader-bottom-bar {
+  background: #d6c2a0;
+  border-top-color: rgba(120, 82, 34, 0.34);
+}
+body.qbody-emerald .reader-bottom-bar {
+  background: #0c221d;
+  border-top-color: rgba(212, 189, 130, 0.24);
+}
+body.qbody-navy .reader-bottom-bar {
+  background: #101d2e;
+  border-top-color: rgba(212, 189, 130, 0.24);
+}
+body.qbody-charcoal .reader-bottom-bar {
+  background: #1f2226;
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.reader-bottom-inner {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 9px 18px calc(9px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  direction: rtl;
+  gap: 8px;
+}
+
+/* زر التشغيل الأخضر وزر الإعدادات الأخضر داخل الشريط السفلي بنفس الشكل واللون والحجم */
+.reader-bottom-bar .reader-play-fab-btn,
+.reader-bottom-bar .reader-fab-btn {
+  position: static !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  display: inline-flex !important;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  padding: 0;
-  border: 1.5px solid rgba(228, 182, 64, 0.80);
-  background: rgba(10, 28, 23, 0.92);
-  color: #f8fafc;
-  display: inline-flex;
+  background: #0f8a5f;
+  color: #ffffff;
+  border: 1.7px solid rgba(255, 255, 255, 0.92);
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.30);
-  transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+  padding: 0;
   flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.18s ease;
 }
-
-.q-txtcolor-fab-btn:active {
+.reader-bottom-bar .reader-play-fab-btn:active,
+.reader-bottom-bar .reader-fab-btn:active {
   transform: scale(0.90);
 }
 
-.q-txtcolor-core-dot {
-  width: 18px;
-  height: 18px;
+/* الأزرار الثلاثة الوسطى (لون النص، لون الخلفية، حجم النص Aa) بإطار ذهبي أنيق */
+.qbar-gold-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: var(--qtc-dot-bg, #ffffff);
-  border: 1.2px solid rgba(15, 23, 42, 0.24);
-  display: block;
-  transition: transform 0.18s ease, opacity 0.16s ease;
-}
-
-.q-txtcolor-close-x {
-  display: none;
-  font-size: 0.78rem;
-  font-weight: 800;
-  line-height: 1;
-  color: inherit;
-}
-
-.q-txtcolor-fab-wrap.is-open .q-txtcolor-core-dot {
-  display: none;
-}
-
-.q-txtcolor-fab-wrap.is-open .q-txtcolor-close-x {
+  padding: 0;
+  flex-shrink: 0;
+  background: rgba(11, 24, 38, 0.88);
+  border: 1.6px solid rgba(228, 182, 64, 0.86);
+  color: #f5d776;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-/* خانة الإرشاد الأنيقة في أول استعمال للمصحف */
-.q-txtcolor-hint {
-  pointer-events: auto;
-  position: relative;
-  display: none;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 11px;
-  border-radius: 11px;
-  background: #082b20;
-  color: #f8fafc;
-  border: 1.3px solid #e4b640;
-  font-size: 0.76rem;
-  font-weight: 700;
-  line-height: 1.35;
-  white-space: nowrap;
-  max-width: calc(100vw - 66px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
   cursor: pointer;
-  direction: rtl;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
+  transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
-
-html[dir="ltr"] .q-txtcolor-hint {
+.qbar-gold-btn:active {
+  transform: scale(0.90);
+}
+.qbar-gold-btn.is-active {
+  border-color: #ffe380;
+  box-shadow: 0 0 0 2.5px rgba(245, 200, 66, 0.28), 0 4px 12px rgba(0, 0, 0, 0.34);
+}
+.qbar-aa-txt {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #f5d776;
   direction: ltr;
 }
-
-.q-txtcolor-hint.show {
-  display: inline-flex;
-  animation: qtcHintAppear 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+.qbar-split-svg {
+  width: 24px;
+  height: 24px;
+  display: block;
 }
 
-/* سهم الإشارة المتصل بالخانة ويشير مباشرة إلى الدائرة */
-.q-txtcolor-hint::before {
-  content: "";
-  position: absolute;
-  left: -7px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0;
-  height: 0;
-  border-top: 6px solid transparent;
-  border-bottom: 6px solid transparent;
-  border-right: 7px solid #e4b640;
+/* تكييف الأزرار الثلاثة الوسطى بأناقة مع الخلفيات الفاتحة */
+body.qbody-white .qbar-gold-btn,
+body.qbody-ivory .qbar-gold-btn,
+body.qbody-parchment .qbar-gold-btn {
+  background: rgba(250, 246, 236, 0.96);
+  border-color: rgba(176, 126, 24, 0.78);
+  color: #8a5a08;
+  box-shadow: 0 2px 8px rgba(60, 38, 12, 0.14);
+}
+body.qbody-white .qbar-aa-txt,
+body.qbody-ivory .qbar-aa-txt,
+body.qbody-parchment .qbar-aa-txt {
+  color: #7c4f06;
+}
+body.qbody-white .reader-bottom-bar .reader-play-fab-btn,
+body.qbody-white .reader-bottom-bar .reader-fab-btn,
+body.qbody-ivory .reader-bottom-bar .reader-play-fab-btn,
+body.qbody-ivory .reader-bottom-bar .reader-fab-btn,
+body.qbody-parchment .reader-bottom-bar .reader-play-fab-btn,
+body.qbody-parchment .reader-bottom-bar .reader-fab-btn {
+  border-color: rgba(15, 138, 95, 0.22);
 }
 
-.q-txtcolor-hint::after {
-  content: "";
-  position: absolute;
-  left: -5px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0;
-  height: 0;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-right: 6px solid #082b20;
+/* رقم الصفحة في وضع الصفحات فوق الشريط السفلي بسلاسة */
+body.reader-bar-shown .reader-page-circle.show {
+  bottom: calc(70px + env(safe-area-inset-bottom, 0px));
 }
 
-.q-txtcolor-hint-txt {
-  overflow: hidden;
-  text-overflow: ellipsis;
+/* ==========================================================================
+   4. القوائم السريعة المنبثقة فوق الشريط السفلي (لون النص / الخلفية / حجم الخط)
+   ========================================================================== */
+.qbar-popover {
+  position: fixed;
+  left: 50%;
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(10px) scale(0.96);
+  z-index: 88;
+  max-width: calc(100vw - 24px);
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(12, 29, 44, 0.96);
   color: #f8fafc;
-}
-
-.q-txtcolor-hint-dismiss {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: none;
-  padding: 0;
-  background: rgba(255, 255, 255, 0.14);
-  color: #e4cf96;
-  font-size: 0.66rem;
-  font-weight: 800;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-@keyframes qtcHintAppear {
-  0% { opacity: 0; transform: translateX(-8px) scale(0.96); }
-  100% { opacity: 1; transform: translateX(0) scale(1); }
-}
-
-/* الدوائر الأربع المنبثقة (الأبيض، الرمادي، الرملي، الذهبي الملكي) */
-.q-txtcolor-palette {
-  display: flex;
+  border: 1.3px solid rgba(228, 182, 64, 0.56);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.44);
+  display: none;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding-inline-start: 2px;
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-.q-txtcolor-fab-wrap.is-open .q-txtcolor-palette {
+.qbar-popover.open {
+  display: flex;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
   pointer-events: auto;
 }
+body.qbody-white .qbar-popover,
+body.qbody-ivory .qbar-popover,
+body.qbody-parchment .qbar-popover {
+  background: rgba(252, 249, 242, 0.98);
+  color: #1f2937;
+  border-color: rgba(176, 126, 24, 0.52);
+  box-shadow: 0 10px 26px rgba(45, 30, 10, 0.18);
+}
+body.qbody-emerald .qbar-popover {
+  background: rgba(10, 34, 28, 0.97);
+}
+body.qbody-charcoal .qbar-popover,
+body.qbody-dark .qbar-popover {
+  background: rgba(24, 28, 32, 0.97);
+}
+.qbar-pop-title {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #f3d274;
+  line-height: 1.2;
+}
+body.qbody-white .qbar-pop-title,
+body.qbody-ivory .qbar-pop-title,
+body.qbody-parchment .qbar-pop-title {
+  color: #7c4f06;
+}
 
+.qbar-swatches-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 .q-txtcolor-swatch {
   position: relative;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   padding: 0;
-  border: 1.8px solid rgba(255, 255, 255, 0.84);
+  border: 2px solid rgba(255, 255, 255, 0.85);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.32);
-  opacity: 0;
-  transform: translateY(-10px) scale(0.32);
-  pointer-events: none;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.30);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
-
-.q-txtcolor-fab-wrap.is-open .q-txtcolor-swatch {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
-}
-
-.q-txtcolor-fab-wrap.is-open .q-txtcolor-swatch:nth-child(1) { transition-delay: 0ms; }
-.q-txtcolor-fab-wrap.is-open .q-txtcolor-swatch:nth-child(2) { transition-delay: 35ms; }
-.q-txtcolor-fab-wrap.is-open .q-txtcolor-swatch:nth-child(3) { transition-delay: 70ms; }
-.q-txtcolor-fab-wrap.is-open .q-txtcolor-swatch:nth-child(4) { transition-delay: 105ms; }
-
 .q-txtcolor-swatch:active {
-  transform: scale(0.88) !important;
+  transform: scale(0.88);
 }
-
 .q-txtcolor-swatch.active {
-  box-shadow: 0 0 0 2px #0f8a5f, 0 3px 10px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 0 0 2.5px #10b981, 0 3px 10px rgba(0, 0, 0, 0.34);
 }
-
 .q-txtcolor-swatch.active::after {
   content: "✓";
   font-family: system-ui, -apple-system, sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 900 !important;
   line-height: 1;
   color: #14191f;
 }
+/* ألوان النص في الخلفيات الداكنة */
+.q-txtcolor-swatch[data-qtc="white"] { background: #ffffff; }
+.q-txtcolor-swatch[data-qtc="gray"]  { background: #c2cad4; }
+.q-txtcolor-swatch[data-qtc="sand"]  { background: #dfc498; }
+.q-txtcolor-swatch[data-qtc="gold"]  { background: linear-gradient(135deg, #f9d977 0%, #f5c842 52%, #d4a024 100%); }
 
-/* ألوان الدوائر الأربع في الخلفيات الداكنة PRO (زمردي ملكي، أزرق ليلي، فحمي هادئ) */
-.q-txtcolor-swatch[data-qtc="white"] {
-  background: #ffffff;
+/* ألوان النص المتباينة للخلفيات الفاتحة */
+body.qbody-white .q-txtcolor-swatch,
+body.qbody-ivory .q-txtcolor-swatch,
+body.qbody-parchment .q-txtcolor-swatch {
+  border-color: rgba(60, 38, 12, 0.38);
 }
-.q-txtcolor-swatch[data-qtc="gray"] {
-  background: #c2cad4;
-}
-.q-txtcolor-swatch[data-qtc="sand"] {
-  background: #dfc498;
-}
-.q-txtcolor-swatch[data-qtc="gold"] {
-  background: linear-gradient(135deg, #f9d977 0%, #f5c842 52%, #d4a024 100%);
-}
-
-/* تطبيق لون النص المختار على آيات المصحف في الخلفيات الداكنة PRO فقط */
-.mushaf-surface.qtc-white #quranAyahsBox {
+body.qbody-white .q-txtcolor-swatch[data-qtc="white"],
+body.qbody-ivory .q-txtcolor-swatch[data-qtc="white"],
+body.qbody-parchment .q-txtcolor-swatch[data-qtc="white"] { background: #111827; }
+body.qbody-white .q-txtcolor-swatch[data-qtc="gray"],
+body.qbody-ivory .q-txtcolor-swatch[data-qtc="gray"],
+body.qbody-parchment .q-txtcolor-swatch[data-qtc="gray"] { background: #4b5563; }
+body.qbody-white .q-txtcolor-swatch[data-qtc="sand"],
+body.qbody-ivory .q-txtcolor-swatch[data-qtc="sand"],
+body.qbody-parchment .q-txtcolor-swatch[data-qtc="sand"] { background: #7c5628; }
+body.qbody-white .q-txtcolor-swatch[data-qtc="gold"],
+body.qbody-ivory .q-txtcolor-swatch[data-qtc="gold"],
+body.qbody-parchment .q-txtcolor-swatch[data-qtc="gold"] { background: linear-gradient(135deg, #b88316 0%, #8f620a 100%); }
+body.qbody-white .q-txtcolor-swatch.active::after,
+body.qbody-ivory .q-txtcolor-swatch.active::after,
+body.qbody-parchment .q-txtcolor-swatch.active::after {
   color: #ffffff;
 }
-.mushaf-surface.qtc-gray #quranAyahsBox {
-  color: #c2cad4;
+
+/* تطبيق لون النص المختار على آيات المصحف دون المساس بالتجويد وزخرفة الأرقام */
+.mushaf-surface.qtc-white #quranAyahsBox { color: #ffffff; }
+.mushaf-surface.qtc-gray #quranAyahsBox  { color: #c2cad4; }
+.mushaf-surface.qtc-sand #quranAyahsBox  { color: #dfc498; }
+.mushaf-surface.qtc-gold #quranAyahsBox  { color: #f5c842; }
+
+.mushaf-surface.qtheme-white.qtc-white #quranAyahsBox,
+.mushaf-surface.qtheme-ivory.qtc-white #quranAyahsBox,
+.mushaf-surface.qtheme-parchment.qtc-white #quranAyahsBox { color: #111827; }
+.mushaf-surface.qtheme-white.qtc-gray #quranAyahsBox,
+.mushaf-surface.qtheme-ivory.qtc-gray #quranAyahsBox,
+.mushaf-surface.qtheme-parchment.qtc-gray #quranAyahsBox { color: #4b5563; }
+.mushaf-surface.qtheme-white.qtc-sand #quranAyahsBox,
+.mushaf-surface.qtheme-ivory.qtc-sand #quranAyahsBox,
+.mushaf-surface.qtheme-parchment.qtc-sand #quranAyahsBox { color: #7c5628; }
+.mushaf-surface.qtheme-white.qtc-gold #quranAyahsBox,
+.mushaf-surface.qtheme-ivory.qtc-gold #quranAyahsBox,
+.mushaf-surface.qtheme-parchment.qtc-gold #quranAyahsBox { color: #9a6700; }
+
+/* دوائر خلفيات المصحف السريعة */
+.qbar-bg-swatch {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.30);
+  transition: transform 0.15s ease, box-shadow 0.16s ease;
 }
-.mushaf-surface.qtc-sand #quranAyahsBox {
-  color: #dfc498;
+body.qbody-white .qbar-bg-swatch,
+body.qbody-ivory .qbar-bg-swatch,
+body.qbody-parchment .qbar-bg-swatch {
+  border-color: rgba(60, 38, 12, 0.35);
 }
-.mushaf-surface.qtc-gold #quranAyahsBox {
-  color: #f5c842;
+.qbar-bg-swatch:active { transform: scale(0.88); }
+.qbar-bg-swatch.active {
+  box-shadow: 0 0 0 2.5px #10b981, 0 3px 10px rgba(0, 0, 0, 0.36);
+}
+.qbar-bg-swatch.active::after {
+  content: "✓";
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.80rem;
+  font-weight: 900 !important;
+  line-height: 1;
+  color: #ffffff;
+}
+.qbar-bg-swatch[data-qbg-quick="white"]     { background: #ffffff; }
+.qbar-bg-swatch[data-qbg-quick="dark"]      { background: #0f1215; }
+.qbar-bg-swatch[data-qbg-quick="ivory"]     { background: #f6f2e7; }
+.qbar-bg-swatch[data-qbg-quick="parchment"] { background: #deceb2; }
+.qbar-bg-swatch[data-qbg-quick="emerald"]   { background: #122e27; }
+.qbar-bg-swatch[data-qbg-quick="navy"]      { background: #17273b; }
+.qbar-bg-swatch[data-qbg-quick="charcoal"]  { background: #282c30; }
+.qbar-bg-swatch[data-qbg-quick="white"].active::after,
+.qbar-bg-swatch[data-qbg-quick="ivory"].active::after,
+.qbar-bg-swatch[data-qbg-quick="parchment"].active::after {
+  color: #0f7653;
+}
+.qbar-bg-swatch.is-locked::before {
+  content: "PRO";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #f5c842;
+  color: #14191f;
+  font-size: 0.48rem;
+  font-weight: 900 !important;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+}
+
+/* تحكم حجم الخط السريع */
+.qbar-font-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(84vw, 310px);
+  direction: ltr;
+}
+.qbar-font-step {
+  width: 34px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1.2px solid rgba(228, 182, 64, 0.56);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 0.84rem;
+  font-weight: 800 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+body.qbody-white .qbar-font-step,
+body.qbody-ivory .qbar-font-step,
+body.qbody-parchment .qbar-font-step {
+  background: rgba(15, 138, 95, 0.08);
+  border-color: rgba(15, 138, 95, 0.35);
+}
+.qbar-font-step:active { transform: scale(0.92); }
+.qbar-font-slider {
+  flex: 1;
+  accent-color: #10b981;
+  background: transparent;
+  border: none;
+  padding: 0;
+  height: 6px;
+}
+.qbar-font-val {
+  min-width: 36px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   5. دليل التوضيح التفاعلي الدائري (Material Spotlight Coachmark — مطابق للفيديو)
+      بلون الثيم المفعّل + انتقال تلقائي كل 5 ثوانٍ أو يدوي بالنقر على الدائرة الملونة
+   ========================================================================== */
+:root,
+body.theme-emerald {
+  --mq-coach-fill: #0a5f42;
+  --mq-coach-ring: rgba(245, 200, 66, 0.62);
+  --mq-coach-bar: #f5c842;
+}
+body.theme-blue {
+  --mq-coach-fill: #0E7A56;
+  --mq-coach-ring: rgba(255, 255, 255, 0.72);
+  --mq-coach-bar: #ffffff;
+}
+body.theme-slate {
+  --mq-coach-fill: #1b365d;
+  --mq-coach-ring: rgba(245, 200, 66, 0.65);
+  --mq-coach-bar: #f5c842;
+}
+
+.mq-coach-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: none;
+  pointer-events: auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mq-coach-overlay.open {
+  display: block;
+  animation: mqCoachFadeIn 0.28s ease both;
+}
+@keyframes mqCoachFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.mq-coach-svg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+}
+#mqCoachDisc {
+  fill: var(--mq-coach-fill);
+  fill-opacity: 0.94;
+  transition: cx 0.36s cubic-bezier(0.22, 1, 0.36, 1), cy 0.36s cubic-bezier(0.22, 1, 0.36, 1), r 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#mqCoachCutout,
+#mqCoachRim,
+#mqCoachPulse {
+  transition: cx 0.36s cubic-bezier(0.22, 1, 0.36, 1), cy 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#mqCoachRim {
+  fill: none;
+  stroke: var(--mq-coach-ring);
+  stroke-width: 2.2;
+}
+#mqCoachPulse {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 14;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mqCoachRipple 1.85s ease-out infinite;
+}
+@keyframes mqCoachRipple {
+  0%   { opacity: 0.62; stroke-width: 4; }
+  65%  { opacity: 0.24; stroke-width: 22; }
+  100% { opacity: 0; stroke-width: 28; }
+}
+
+.mq-coach-content {
+  position: fixed;
+  z-index: 262;
+  width: min(74vw, 290px);
+  color: #ffffff;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: start;
+  transition: left 0.34s cubic-bezier(0.22, 1, 0.36, 1), top 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mq-coach-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mq-coach-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.mq-coach-skip {
+  border: none;
+  background: rgba(0, 0, 0, 0.20);
+  color: rgba(255, 255, 255, 0.90);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 0.76rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+.mq-coach-title {
+  font-size: 1.06rem;
+  font-weight: 800 !important;
+  line-height: 1.38;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.24);
+}
+.mq-coach-desc {
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.92);
+}
+.mq-coach-prog-track {
+  width: 100%;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  margin-top: 3px;
+}
+.mq-coach-prog-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--mq-coach-bar);
+}
+.mq-coach-prog-fill.running {
+  animation: mqCoachTimerBar 5s linear forwards;
+}
+@keyframes mqCoachTimerBar {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+.mq-coach-hint {
+  font-size: 0.70rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 1px;
 }
 </style>
 
@@ -11612,19 +12011,10 @@ html[dir="ltr"] .q-txtcolor-hint {
   </section>
 </div>
 
-<!-- الدائرة العائمة لتغيير لون النص في الخلفيات PRO أعلى اليسار تحت الشريط الثابت -->
-<div class="q-txtcolor-fab-wrap" id="quranTextColorWrap" aria-label="تغيير لون النص">
-  <div class="q-txtcolor-top-row">
-    <button type="button" class="q-txtcolor-fab-btn" id="quranTextColorBtn" aria-label="تغيير لون النص" aria-expanded="false">
-      <span class="q-txtcolor-core-dot" id="quranTextColorDot" aria-hidden="true"></span>
-      <span class="q-txtcolor-close-x" aria-hidden="true">✕</span>
-    </button>
-    <div class="q-txtcolor-hint" id="quranTextColorHint" role="tooltip">
-      <span class="q-txtcolor-hint-txt" id="quranTextColorHintTxt">اضغط هنا لتغيير لون النص</span>
-      <button type="button" class="q-txtcolor-hint-dismiss" id="quranTextColorHintClose" aria-label="إغلاق">✕</button>
-    </div>
-  </div>
-  <div class="q-txtcolor-palette" id="quranTextColorPalette" role="group" aria-label="ألوان النص">
+<!-- القوائم السريعة المنبثقة فوق الشريط السفلي للمصحف -->
+<div class="qbar-popover" id="qBarPopText" role="dialog" aria-label="تغيير لون النص">
+  <div class="qbar-pop-title" id="qBarPopTextTitle">لون النص</div>
+  <div class="qbar-swatches-row" role="group" aria-label="ألوان النص">
     <button type="button" class="q-txtcolor-swatch" data-qtc="white" id="qtcSwatchWhite" aria-label="أبيض"></button>
     <button type="button" class="q-txtcolor-swatch" data-qtc="gray" id="qtcSwatchGray" aria-label="رمادي"></button>
     <button type="button" class="q-txtcolor-swatch" data-qtc="sand" id="qtcSwatchSand" aria-label="رملي"></button>
@@ -11632,20 +12022,95 @@ html[dir="ltr"] .q-txtcolor-hint {
   </div>
 </div>
 
-<!-- أيقونة الإعدادات العائمة أسفل اليسار -->
-<button type="button" class="reader-fab-btn" id="readerFabBtn" aria-label="إعدادات المصحف">
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-    <circle cx="12" cy="12" r="3"/>
-    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-  </svg>
-</button>
+<div class="qbar-popover" id="qBarPopBg" role="dialog" aria-label="تغيير لون الخلفية">
+  <div class="qbar-pop-title" id="qBarPopBgTitle">لون الخلفية</div>
+  <div class="qbar-swatches-row" role="group" aria-label="خلفيات المصحف">
+    <button type="button" class="qbar-bg-swatch" data-qbg-quick="white" aria-label="أبيض"></button>
+    <button type="button" class="qbar-bg-swatch" data-qbg-quick="dark" aria-label="أسود ليلي"></button>
+    <button type="button" class="qbar-bg-swatch" data-qbg-quick="ivory" aria-label="ورق عاجي"></button>
+    <button type="button" class="qbar-bg-swatch" data-qbg-quick="parchment" aria-label="مخطوطة تراثية"></button>
+    <button type="button" class="qbar-bg-swatch" data-qbg-quick="emerald" aria-label="زمردي ملكي"></button>
+    <button type="button" class="qbar-bg-swatch" data-qbg-quick="navy" aria-label="أزرق ليلي"></button>
+    <button type="button" class="qbar-bg-swatch" data-qbg-quick="charcoal" aria-label="فحمي هادئ"></button>
+  </div>
+</div>
 
-<!-- زر اختصار تشغيل قارئ الأوديو العائم أسفل اليمين -->
-<button type="button" class="reader-play-fab-btn" id="readerPlayFabBtn" aria-label="قارئ الأوديو">
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M8 5.5v13l11-6.5-11-6.5z"/>
+<div class="qbar-popover" id="qBarPopFont" role="dialog" aria-label="التحكم في حجم النص">
+  <div class="qbar-pop-title" id="qBarPopFontTitle">حجم النص</div>
+  <div class="qbar-font-row">
+    <button type="button" class="qbar-font-step" id="qBarFontDecBtn" aria-label="تصغير الخط">A−</button>
+    <input type="range" class="qbar-font-slider" id="qBarFontSlider" min="18" max="40" step="1" value="25" aria-label="حجم النص" />
+    <span class="qbar-font-val" id="qBarFontVal">25</span>
+    <button type="button" class="qbar-font-step" id="qBarFontIncBtn" aria-label="تكبير الخط">A+</button>
+  </div>
+</div>
+
+<!-- الشريط السفلي الثابت لصفحات المصحف (بنفس لون الخلفية — مخفي أثناء القراءة ويظهر عند السحب) -->
+<div class="reader-bottom-bar" id="readerBottomBar" role="toolbar" aria-label="أدوات المصحف">
+  <div class="reader-bottom-inner">
+    <!-- 1. أقصى اليمين: زر التشغيل الأخضر كما هو -->
+    <button type="button" class="reader-play-fab-btn" id="readerPlayFabBtn" aria-label="قارئ الأوديو">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.5v13l11-6.5-11-6.5z"/>
+      </svg>
+    </button>
+
+    <!-- 2. زر تغيير لون النص (دائرة مقسومة — الامتلاء أعلى اليسار عكس زر الخلفية) -->
+    <button type="button" class="qbar-gold-btn" id="qBarTextColorBtn" aria-label="تغيير لون النص" aria-expanded="false">
+      <svg class="qbar-split-svg" viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="14" cy="14" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M21.42 6.58 A10.5 10.5 0 0 0 6.58 21.42 Z" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <!-- 3. الوسط: زر تغيير لون الخلفية (دائرة مقسومة مطابقة — الامتلاء أسفل اليمين) -->
+    <button type="button" class="qbar-gold-btn" id="qBarBgColorBtn" aria-label="تغيير لون الخلفية" aria-expanded="false">
+      <svg class="qbar-split-svg" viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="14" cy="14" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M21.42 6.58 A10.5 10.5 0 0 1 6.58 21.42 Z" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <!-- 4. زر التحكم في حجم النص (Aa) -->
+    <button type="button" class="qbar-gold-btn" id="qBarFontSizeBtn" aria-label="حجم النص" aria-expanded="false">
+      <span class="qbar-aa-txt" aria-hidden="true">Aa</span>
+    </button>
+
+    <!-- 5. أقصى اليسار: زر الإعدادات الأخضر كما هو -->
+    <button type="button" class="reader-fab-btn" id="readerFabBtn" aria-label="إعدادات المصحف">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- الدليل التفاعلي الدائري المضيء لشرح أزرار المصحف (مطابق للفيديو: تلقائي كل 5 ثوانٍ أو بالنقر على الدائرة الملونة) -->
+<div class="mq-coach-overlay" id="mqReaderCoachOverlay" role="dialog" aria-modal="true" aria-label="شرح أزرار المصحف">
+  <svg class="mq-coach-svg" id="mqCoachSvg" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <mask id="mqCoachMask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white"/>
+        <circle id="mqCoachCutout" cx="0" cy="0" r="30" fill="black"/>
+      </mask>
+    </defs>
+    <rect x="0" y="0" width="100%" height="100%" fill="rgba(0, 0, 0, 0.34)" mask="url(#mqCoachMask)"/>
+    <circle id="mqCoachDisc" cx="0" cy="0" r="240" mask="url(#mqCoachMask)"/>
+    <circle id="mqCoachPulse" cx="0" cy="0" r="30"/>
+    <circle id="mqCoachRim" cx="0" cy="0" r="30"/>
   </svg>
-</button>
+  <div class="mq-coach-content" id="mqCoachContent">
+    <div class="mq-coach-top-meta">
+      <span class="mq-coach-step-badge" id="mqCoachStepBadge">1 / 5</span>
+      <button type="button" class="mq-coach-skip" id="mqCoachSkipBtn" aria-label="تخطي">✕</button>
+    </div>
+    <div class="mq-coach-title" id="mqCoachTitle"></div>
+    <div class="mq-coach-desc" id="mqCoachDesc"></div>
+    <div class="mq-coach-prog-track"><div class="mq-coach-prog-fill" id="mqCoachProgFill"></div></div>
+    <div class="mq-coach-hint" id="mqCoachHint"></div>
+  </div>
+</div>
 
 <!-- رقم الصفحة في وسط الأسفل داخل إطار دائري -->
 <div class="reader-page-circle" id="readerPageCircle" aria-label="رقم الصفحة">1</div>
@@ -14485,8 +14950,16 @@ function syncReaderFloatingControls() {
   document.body.classList.toggle("reader-active", inReader);
   syncReaderBodyTheme(inReader);
 
-  if ($("readerFabBtn")) $("readerFabBtn").classList.toggle("show", inReader);
-  if ($("readerPlayFabBtn")) $("readerPlayFabBtn").classList.toggle("show", inReader);
+  const rBar = $("readerBottomBar");
+  if (rBar) {
+    rBar.classList.toggle("in-reader", inReader);
+    if (!inReader) {
+      rBar.classList.remove("is-visible");
+      document.body.classList.remove("reader-bar-shown");
+      if (typeof closeReaderBarPopovers === "function") closeReaderBarPopovers();
+      if (typeof closeReaderCoachTour === "function") closeReaderCoachTour(false);
+    }
+  }
 const showPageCircle = inReader && quranReadMode === "pages" && readerState.pages.length > 0;
   const circle = $("readerPageCircle");
   if (circle) {
@@ -16933,6 +17406,7 @@ async function openQuranSection(mode, id, scrollToNumInSurah, opts) {
   $("quranIndexView").style.display = "none";
   $("quranReaderView").classList.add("open");
   $("mainBottomNav").classList.add("hidden");
+  if (typeof setReaderBarVisible === "function") setReaderBarVisible(false);
   syncReaderFloatingControls();
 
   populateReaderJumpSelect();
@@ -17025,9 +17499,13 @@ function closeMushafSettingsSheet(fromPopstate) {
 }
 
 window.__miqatHandleHardwareBack = function () {
-  // 0) إغلاق دوائر اختيار لون خط المصحف إن كانت مفتوحة
-  if (qtcPaletteOpen) {
-    closeQuranTextColorPalette();
+  // 0) إغلاق الدليل التفاعلي أو قوائم الشريط السفلي للمصحف إن كانت مفتوحة
+  if (typeof mqCoachActive !== "undefined" && mqCoachActive) {
+    closeReaderCoachTour(true);
+    return true;
+  }
+  if (typeof qBarActivePopover !== "undefined" && qBarActivePopover) {
+    closeReaderBarPopovers();
     return true;
   }
   // 1) إغلاق نافذة إعدادات المصحف
@@ -19786,16 +20264,15 @@ function initQuranThemeCarousel() {
 hydrateQuranProOvalImages();
 initQuranThemeCarousel();
 
-function getQuranProSwatchPreview(colorKey) {
-  if (colorKey === "white") return "#ffffff";
-  if (colorKey === "gray") return "#c2cad4";
-  if (colorKey === "sand") return "#dfc498";
-  if (colorKey === "gold") return "linear-gradient(135deg, #f9d977 0%, #f5c842 52%, #d4a024 100%)";
-  return "#ffffff";
-}
+const READER_COACH_SEEN_KEY = "miqat_reader_spotlight_coach_v1";
+let qBarActivePopover = "";
+let qBarVisible = false;
+let mqCoachActive = false;
+let mqCoachIdx = 0;
+let mqCoachTimer = null;
+let mqCoachStartTimer = null;
 
 function getActiveQuranProTextColor() {
-  if (!DARK_PRO_QURAN_THEMES.includes(quranBg)) return "";
   const val = quranProTextColors && quranProTextColors[quranBg];
   return QURAN_PRO_TEXT_COLORS.includes(val) ? val : "";
 }
@@ -19811,116 +20288,346 @@ function applyQuranProTextColorClass() {
   }
 }
 
-function positionQuranTextColorFab() {
-  const wrap = $("quranTextColorWrap");
-  if (!wrap || !wrap.classList.contains("show")) return;
-  const bar = document.querySelector("#mushafSurface .reader-top-bar");
-  if (bar) {
-    const h = Math.round(bar.offsetHeight || bar.getBoundingClientRect().height || 0);
-    if (h > 20) {
-      wrap.style.top = (h + 8) + "px";
+function closeReaderBarPopovers() {
+  qBarActivePopover = "";
+  qtcPaletteOpen = false;
+  ["qBarPopText", "qBarPopBg", "qBarPopFont"].forEach((id) => {
+    const el = $(id);
+    if (el) el.classList.remove("open");
+  });
+  ["qBarTextColorBtn", "qBarBgColorBtn", "qBarFontSizeBtn"].forEach((id) => {
+    const btn = $(id);
+    if (btn) {
+      btn.classList.remove("is-active");
+      btn.setAttribute("aria-expanded", "false");
     }
-  }
-}
-
-function isQtcHintSeen() {
-  try { return localStorage.getItem(QTC_HINT_SEEN_KEY) === "1"; } catch (_) { return false; }
-}
-
-function markQtcHintSeen() {
-  try { localStorage.setItem(QTC_HINT_SEEN_KEY, "1"); } catch (_) {}
-  clearTimeout(qtcHintTimer);
-  const hint = $("quranTextColorHint");
-  if (hint) hint.classList.remove("show");
+  });
 }
 
 function closeQuranTextColorPalette() {
-  qtcPaletteOpen = false;
-  const wrap = $("quranTextColorWrap");
-  const btn = $("quranTextColorBtn");
-  if (wrap) wrap.classList.remove("is-open");
-  if (btn) btn.setAttribute("aria-expanded", "false");
+  closeReaderBarPopovers();
 }
 
-function toggleQuranTextColorPalette(forceState) {
-  markQtcHintSeen();
-  const next = typeof forceState === "boolean" ? forceState : !qtcPaletteOpen;
-  qtcPaletteOpen = next;
-  const wrap = $("quranTextColorWrap");
-  const btn = $("quranTextColorBtn");
-  if (wrap) wrap.classList.toggle("is-open", qtcPaletteOpen);
-  if (btn) btn.setAttribute("aria-expanded", qtcPaletteOpen ? "true" : "false");
-}
-
-function syncQuranTextColorFab() {
-  const wrap = $("quranTextColorWrap");
-  if (!wrap) return;
+function setReaderBarVisible(show) {
+  const bar = $("readerBottomBar");
+  if (!bar) return;
   const inReader = readerState.open && activePage === "quran";
-  const showFab = inReader && DARK_PRO_QURAN_THEMES.includes(quranBg);
-  wrap.classList.toggle("show", showFab);
-
-  if (!showFab) {
-    closeQuranTextColorPalette();
-    clearTimeout(qtcHintTimer);
-    const hint = $("quranTextColorHint");
-    if (hint) hint.classList.remove("show");
+  if (!inReader || quranPlayerBarOpen) {
+    qBarVisible = false;
+    bar.classList.remove("is-visible");
+    document.body.classList.remove("reader-bar-shown");
+    closeReaderBarPopovers();
     return;
   }
+  qBarVisible = Boolean(show);
+  bar.classList.toggle("is-visible", qBarVisible);
+  document.body.classList.toggle("reader-bar-shown", qBarVisible);
+  if (!qBarVisible) {
+    closeReaderBarPopovers();
+  }
+}
+
+function toggleReaderBarPopover(kind) {
+  if (!readerState.open || activePage !== "quran") return;
+  setReaderBarVisible(true);
+  if (qBarActivePopover === kind) {
+    closeReaderBarPopovers();
+    return;
+  }
+  closeReaderBarPopovers();
+  qBarActivePopover = kind;
+  qtcPaletteOpen = (kind === "text");
+  const popMap = { text: "qBarPopText", bg: "qBarPopBg", font: "qBarPopFont" };
+  const btnMap = { text: "qBarTextColorBtn", bg: "qBarBgColorBtn", font: "qBarFontSizeBtn" };
+  const popEl = $(popMap[kind]);
+  const btnEl = $(btnMap[kind]);
+  if (popEl) popEl.classList.add("open");
+  if (btnEl) {
+    btnEl.classList.add("is-active");
+    btnEl.setAttribute("aria-expanded", "true");
+  }
+  syncQuranTextColorFab();
+}
+
+function getReaderBarCoachSteps() {
+  if (lang === "fr") {
+    return [
+      {
+        targetId: "readerPlayFabBtn",
+        title: "Lecture audio de la sourate",
+        desc: "Appuyez ici pour lancer la récitation audio, choisir le récitateur et régler la minuterie."
+      },
+      {
+        targetId: "qBarTextColorBtn",
+        title: "Changer la couleur du texte",
+        desc: "Appuyez ici pour choisir entre blanc, gris, sable ou or royal pour un confort optimal."
+      },
+      {
+        targetId: "qBarBgColorBtn",
+        title: "Changer la couleur d'arrière-plan",
+        desc: "Appuyez ici pour basculer instantanément entre les thèmes clairs et sombres du Moushaf."
+      },
+      {
+        targetId: "qBarFontSizeBtn",
+        title: "Ajuster la taille du texte",
+        desc: "Appuyez ici pour agrandir ou réduire la taille des versets en direct."
+      },
+      {
+        targetId: "readerFabBtn",
+        title: "Paramètres complets du Moushaf",
+        desc: "Appuyez ici pour accéder au tajwid, à la traduction, au mode d'affichage et aux options audio."
+      }
+    ];
+  }
+  if (lang === "en") {
+    return [
+      {
+        targetId: "readerPlayFabBtn",
+        title: "Audio Recitation",
+        desc: "Tap here to play the full surah recitation, switch reciters, and set a sleep timer."
+      },
+      {
+        targetId: "qBarTextColorBtn",
+        title: "Change Text Color",
+        desc: "Tap here to pick between White, Gray, Sand, or Royal Gold verse colors."
+      },
+      {
+        targetId: "qBarBgColorBtn",
+        title: "Change Background Theme",
+        desc: "Tap here to instantly switch between light and dark Mushaf backgrounds."
+      },
+      {
+        targetId: "qBarFontSizeBtn",
+        title: "Adjust Text Size",
+        desc: "Tap here to smoothly increase or decrease the Quran font size."
+      },
+      {
+        targetId: "readerFabBtn",
+        title: "Full Mushaf Settings",
+        desc: "Tap here for Tajweed, translations, reading modes, script styles, and audio settings."
+      }
+    ];
+  }
+  return [
+    {
+      targetId: "readerPlayFabBtn",
+      title: "تشغيل التلاوة الصوتية",
+      desc: "اضغط هنا لتشغيل تلاوة السورة كاملة واختيار القارئ وضبط مؤقت الإيقاف التلقائي."
+    },
+    {
+      targetId: "qBarTextColorBtn",
+      title: "تغيير لون النص",
+      desc: "اضغط هنا لاختيار لون خط الآيات (الأبيض، الرمادي، الرملي، أو الذهبي الملكي) لراحتك."
+    },
+    {
+      targetId: "qBarBgColorBtn",
+      title: "تغيير لون الخلفية",
+      desc: "اضغط هنا للتبديل السريع بين خلفيات المصحف الفاتحة والداكنة بلمسة واحدة."
+    },
+    {
+      targetId: "qBarFontSizeBtn",
+      title: "التحكم في حجم الخط",
+      desc: "اضغط هنا لتكبير أو تصغير خط القرآن الكريم فوراً بما يناسب عينك."
+    },
+    {
+      targetId: "readerFabBtn",
+      title: "إعدادات المصحف الكاملة",
+      desc: "اضغط هنا لفتح جميع إعدادات الواجهة، التجويد، الترجمة، نوع الخط، وخيارات الصوت."
+    }
+  ];
+}
+
+function getReaderCoachHintLabel() {
+  if (lang === "fr") return "Touchez la zone colorée pour continuer • Auto toutes les 5 s";
+  if (lang === "en") return "Tap the colored circle for next • Auto every 5s";
+  return "انقر على الدائرة الملونة للتالي • انتقال تلقائي كل 5 ثوانٍ";
+}
+
+function isReaderCoachSeen() {
+  try { return localStorage.getItem(READER_COACH_SEEN_KEY) === "1"; } catch (_) { return false; }
+}
+
+function markReaderCoachSeen() {
+  try { localStorage.setItem(READER_COACH_SEEN_KEY, "1"); } catch (_) {}
+}
+
+function positionReaderCoachForStep(stepObj) {
+  const target = stepObj ? $(stepObj.targetId) : null;
+  const svg = $("mqCoachSvg");
+  const disc = $("mqCoachDisc");
+  const cutout = $("mqCoachCutout");
+  const rim = $("mqCoachRim");
+  const pulse = $("mqCoachPulse");
+  const content = $("mqCoachContent");
+  if (!target || !svg || !disc || !cutout || !content) return;
+
+  const vw = window.innerWidth || document.documentElement.clientWidth || 360;
+  const vh = window.innerHeight || document.documentElement.clientHeight || 720;
+  const r = target.getBoundingClientRect();
+  const tx = r.left + r.width / 2;
+  const ty = r.top + r.height / 2;
+  const holeR = Math.max(27, Math.round(Math.max(r.width, r.height) / 2) + 8);
+
+  const discR = Math.min(Math.round(vw * 0.64), 268);
+  const discCx = Math.max(discR * 0.56, Math.min(vw - discR * 0.56, tx * 0.55 + (vw * 0.5) * 0.45));
+  const discCy = ty - Math.round(discR * 0.34);
+
+  svg.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
+  cutout.setAttribute("cx", String(tx));
+  cutout.setAttribute("cy", String(ty));
+  cutout.setAttribute("r", String(holeR));
+  if (rim) {
+    rim.setAttribute("cx", String(tx));
+    rim.setAttribute("cy", String(ty));
+    rim.setAttribute("r", String(holeR));
+  }
+  if (pulse) {
+    pulse.setAttribute("cx", String(tx));
+    pulse.setAttribute("cy", String(ty));
+    pulse.setAttribute("r", String(holeR + 2));
+  }
+  disc.setAttribute("cx", String(discCx));
+  disc.setAttribute("cy", String(discCy));
+  disc.setAttribute("r", String(discR));
+
+  const boxW = Math.min(Math.round(vw * 0.72), 282);
+  let left = Math.round(discCx - boxW / 2);
+  left = Math.max(20, Math.min(vw - boxW - 20, left));
+  const boxH = content.offsetHeight || 136;
+  let top = Math.round(ty - holeR - boxH - 28);
+  top = Math.max(Math.round(discCy - discR + 28), Math.min(vh - boxH - 96, top));
+
+  content.style.width = boxW + "px";
+  content.style.left = left + "px";
+  content.style.top = top + "px";
+}
+
+function renderReaderCoachStep(idx) {
+  const steps = getReaderBarCoachSteps();
+  if (idx >= steps.length) {
+    closeReaderCoachTour(true);
+    return;
+  }
+  mqCoachIdx = idx;
+  const step = steps[idx];
+  const overlay = $("mqReaderCoachOverlay");
+  if (!overlay) return;
+
+  setText("mqCoachStepBadge", `${idx + 1} / ${steps.length}`);
+  setText("mqCoachTitle", step.title);
+  setText("mqCoachDesc", step.desc);
+  setText("mqCoachHint", getReaderCoachHintLabel());
+
+  const prog = $("mqCoachProgFill");
+  if (prog) {
+    prog.classList.remove("running");
+    void prog.offsetWidth;
+    prog.classList.add("running");
+  }
+
+  positionReaderCoachForStep(step);
+  requestAnimationFrame(() => positionReaderCoachForStep(step));
+
+  clearTimeout(mqCoachTimer);
+  mqCoachTimer = setTimeout(() => {
+    if (mqCoachActive) renderReaderCoachStep(mqCoachIdx + 1);
+  }, 5000);
+}
+
+function startReaderCoachTour(forceReplay) {
+  if (!readerState.open || activePage !== "quran" || quranPlayerBarOpen) return;
+  if (!forceReplay && isReaderCoachSeen()) return;
+  const overlay = $("mqReaderCoachOverlay");
+  if (!overlay) return;
+
+  closeReaderBarPopovers();
+  setReaderBarVisible(true);
+  mqCoachActive = true;
+  overlay.classList.add("open");
+  setTimeout(() => {
+    if (mqCoachActive) renderReaderCoachStep(0);
+  }, 180);
+}
+
+function closeReaderCoachTour(markSeen) {
+  clearTimeout(mqCoachTimer);
+  clearTimeout(mqCoachStartTimer);
+  if (markSeen) markReaderCoachSeen();
+  const wasActive = mqCoachActive;
+  mqCoachActive = false;
+  const overlay = $("mqReaderCoachOverlay");
+  if (overlay) overlay.classList.remove("open");
+  const prog = $("mqCoachProgFill");
+  if (prog) prog.classList.remove("running");
+  if (wasActive && markSeen && readerState.open && !qBarActivePopover) {
+    setTimeout(() => {
+      if (readerState.open && !mqCoachActive && !qBarActivePopover) {
+        setReaderBarVisible(false);
+      }
+    }, 900);
+  }
+}
+
+window.__miqatReplayReaderTour = function () {
+  startReaderCoachTour(true);
+};
+
+function syncQuranTextColorFab() {
+  const s = UI_STRINGS[lang] || UI_STRINGS.ar;
+  setText("qBarPopTextTitle", lang === "fr" ? "Couleur du texte" : (lang === "en" ? "Text Color" : "لون النص"));
+  setText("qBarPopBgTitle", s.qsLblThemes || (lang === "fr" ? "Arrière-plan" : (lang === "en" ? "Background" : "لون الخلفية")));
+  setText("qBarPopFontTitle", s.qsLblFontSize || (lang === "fr" ? "Taille du texte" : (lang === "en" ? "Text Size" : "حجم النص")));
 
   const activeColor = getActiveQuranProTextColor();
-  const dot = $("quranTextColorDot");
-  if (dot) {
-    dot.style.background = getQuranProSwatchPreview(activeColor);
-  }
-  wrap.querySelectorAll(".q-txtcolor-swatch").forEach((sw) => {
+  document.querySelectorAll("#qBarPopText .q-txtcolor-swatch").forEach((sw) => {
     sw.classList.toggle("active", sw.dataset.qtc === activeColor);
   });
 
-  requestAnimationFrame(positionQuranTextColorFab);
+  const proLocked = isMiqatProLocked();
+  document.querySelectorAll("#qBarPopBg .qbar-bg-swatch").forEach((sw) => {
+    const bg = sw.dataset.qbgQuick;
+    sw.classList.toggle("active", bg === quranBg);
+    sw.classList.toggle("is-locked", proLocked && PRO_QURAN_THEMES.includes(bg));
+  });
 
-  if (!isQtcHintSeen() && !qtcPaletteOpen) {
-    clearTimeout(qtcHintTimer);
-    qtcHintTimer = setTimeout(() => {
-      if (readerState.open && activePage === "quran" && DARK_PRO_QURAN_THEMES.includes(quranBg) && !isQtcHintSeen() && !qtcPaletteOpen) {
-        const hint = $("quranTextColorHint");
-        if (hint) hint.classList.add("show");
+  const fSlider = $("qBarFontSlider");
+  const fVal = $("qBarFontVal");
+  if (fSlider) fSlider.value = String(quranFontSize);
+  if (fVal) fVal.textContent = String(quranFontSize);
+
+  const inReader = readerState.open && activePage === "quran";
+  if (inReader && !isReaderCoachSeen() && !mqCoachActive && !quranPlayerBarOpen) {
+    clearTimeout(mqCoachStartTimer);
+    mqCoachStartTimer = setTimeout(() => {
+      if (readerState.open && activePage === "quran" && !isReaderCoachSeen() && !mqCoachActive && !quranPlayerBarOpen) {
+        startReaderCoachTour(false);
       }
-    }, 340);
+    }, 520);
   }
 }
 
-(function initQuranTextColorFab() {
-  const wrap = $("quranTextColorWrap");
-  const btn = $("quranTextColorBtn");
-  const hint = $("quranTextColorHint");
-  const hintClose = $("quranTextColorHintClose");
-  if (!wrap || !btn) return;
+(function initQuranReaderBottomBar() {
+  const bar = $("readerBottomBar");
+  if (!bar) return;
 
-  btn.addEventListener("click", (e) => {
+  safeOn("qBarTextColorBtn", "click", (e) => {
     e.stopPropagation();
-    toggleQuranTextColorPalette();
+    toggleReaderBarPopover("text");
+  });
+  safeOn("qBarBgColorBtn", "click", (e) => {
+    e.stopPropagation();
+    toggleReaderBarPopover("bg");
+  });
+  safeOn("qBarFontSizeBtn", "click", (e) => {
+    e.stopPropagation();
+    toggleReaderBarPopover("font");
   });
 
-  if (hintClose) {
-    hintClose.addEventListener("click", (e) => {
-      e.stopPropagation();
-      markQtcHintSeen();
-    });
-  }
-
-  if (hint) {
-    hint.addEventListener("click", (e) => {
-      e.stopPropagation();
-      toggleQuranTextColorPalette(true);
-    });
-  }
-
-  wrap.querySelectorAll(".q-txtcolor-swatch").forEach((sw) => {
+  document.querySelectorAll("#qBarPopText .q-txtcolor-swatch").forEach((sw) => {
     sw.addEventListener("click", (e) => {
       e.stopPropagation();
       const chosen = sw.dataset.qtc;
-      if (!QURAN_PRO_TEXT_COLORS.includes(chosen) || !DARK_PRO_QURAN_THEMES.includes(quranBg)) return;
-      markQtcHintSeen();
+      if (!QURAN_PRO_TEXT_COLORS.includes(chosen)) return;
       if (quranProTextColors[quranBg] === chosen) {
         delete quranProTextColors[quranBg];
       } else {
@@ -19929,18 +20636,114 @@ function syncQuranTextColorFab() {
       applyQuranProTextColorClass();
       persistState();
       syncQuranTextColorFab();
-      setTimeout(() => closeQuranTextColorPalette(), 140);
     });
   });
 
+  document.querySelectorAll("#qBarPopBg .qbar-bg-swatch").forEach((sw) => {
+    sw.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const nextBg = sw.dataset.qbgQuick;
+      if (!QURAN_THEMES.includes(nextBg)) return;
+      if (PRO_QURAN_THEMES.includes(nextBg) && isMiqatProLocked()) {
+        closeReaderBarPopovers();
+        openMiqatProModal(sw.getAttribute("aria-label") || "");
+        return;
+      }
+      quranBg = nextBg;
+      persistState();
+      syncMushafSettingsUI();
+      syncQuranTextColorFab();
+    });
+  });
+
+  function applyQuickFontSize(nextVal) {
+    quranFontSize = Math.max(18, Math.min(40, Math.round(Number(nextVal) || 25)));
+    persistState();
+    syncMushafSettingsUI();
+    syncQuranTextColorFab();
+  }
+  safeOn("qBarFontSlider", "input", (e) => applyQuickFontSize(e.target.value));
+  safeOn("qBarFontDecBtn", "click", (e) => {
+    e.stopPropagation();
+    applyQuickFontSize(quranFontSize - 2);
+  });
+  safeOn("qBarFontIncBtn", "click", (e) => {
+    e.stopPropagation();
+    applyQuickFontSize(quranFontSize + 2);
+  });
+
   document.addEventListener("click", (e) => {
-    if (qtcPaletteOpen && !wrap.contains(e.target)) {
-      closeQuranTextColorPalette();
+    if (!qBarActivePopover) return;
+    const pops = [$("qBarPopText"), $("qBarPopBg"), $("qBarPopFont")];
+    const insidePop = pops.some((p) => p && p.contains(e.target));
+    if (!insidePop && !bar.contains(e.target)) {
+      closeReaderBarPopovers();
     }
   });
 
+  safeOn("mqCoachSkipBtn", "click", (e) => {
+    e.stopPropagation();
+    closeReaderCoachTour(true);
+  });
+  safeOn("mqCoachSvg", "click", (e) => {
+    e.stopPropagation();
+    if (mqCoachActive) renderReaderCoachStep(mqCoachIdx + 1);
+  });
+  safeOn("mqCoachContent", "click", (e) => {
+    e.stopPropagation();
+    if (mqCoachActive) renderReaderCoachStep(mqCoachIdx + 1);
+  });
+
+  let lastScrollY = window.scrollY || 0;
+  let touchStartY = 0;
+  let touchStartX = 0;
+
+  window.addEventListener("scroll", () => {
+    if (!readerState.open || activePage !== "quran" || mqCoachActive || quranPlayerBarOpen) {
+      lastScrollY = window.scrollY || 0;
+      return;
+    }
+    const curY = window.scrollY || 0;
+    const dy = curY - lastScrollY;
+    if (dy > 14) {
+      if (qBarVisible) setReaderBarVisible(false);
+      lastScrollY = curY;
+    } else if (dy < -12) {
+      if (!qBarVisible) setReaderBarVisible(true);
+      lastScrollY = curY;
+    }
+  }, { passive: true });
+
+  document.addEventListener("touchstart", (e) => {
+    if (!readerState.open || activePage !== "quran" || !e.touches || !e.touches[0]) return;
+    touchStartY = e.touches[0].clientY;
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+
+  document.addEventListener("touchmove", (e) => {
+    if (!readerState.open || activePage !== "quran" || mqCoachActive || quranPlayerBarOpen || !e.touches || !e.touches[0]) return;
+    if (bar.contains(e.target)) return;
+    const pops = [$("qBarPopText"), $("qBarPopBg"), $("qBarPopFont")];
+    if (pops.some((p) => p && p.contains(e.target))) return;
+
+    const dy = e.touches[0].clientY - touchStartY;
+    const dx = Math.abs(e.touches[0].clientX - touchStartX);
+    if (dx > Math.abs(dy)) return;
+
+    if (dy > 30) {
+      if (!qBarVisible) setReaderBarVisible(true);
+      touchStartY = e.touches[0].clientY;
+    } else if (dy < -30) {
+      if (qBarVisible) setReaderBarVisible(false);
+      touchStartY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
   window.addEventListener("resize", () => {
-    if (wrap.classList.contains("show")) positionQuranTextColorFab();
+    if (mqCoachActive) {
+      const steps = getReaderBarCoachSteps();
+      positionReaderCoachForStep(steps[mqCoachIdx]);
+    }
   }, { passive: true });
 })();
 
