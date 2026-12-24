@@ -10178,14 +10178,16 @@ body.theme-blue {
   border: 1px solid var(--qs-stop-bdr) !important;
 }
 
-#mushafSettingsModal .qs-themes-carousel-wrap {
+#mushafSettingsModal .qs-themes-carousel-wrap,
+#qBarPopBg .qs-themes-carousel-wrap {
   position: relative;
   display: block;
   width: 100%;
   direction: ltr;
 }
 
-#mushafSettingsModal .qs-themes-viewport {
+#mushafSettingsModal .qs-themes-viewport,
+#qBarPopBg .qs-themes-viewport {
   position: relative;
   width: 100%;
   overflow: hidden;
@@ -10193,33 +10195,39 @@ body.theme-blue {
 }
 
 #mushafSettingsModal .qs-themes-blur-left,
-#mushafSettingsModal .qs-themes-blur-right {
+#mushafSettingsModal .qs-themes-blur-right,
+#qBarPopBg .qs-themes-blur-left,
+#qBarPopBg .qs-themes-blur-right {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 13%;
+  width: 7.5%;
   pointer-events: none;
   z-index: 7;
-  backdrop-filter: blur(2.2px);
-  -webkit-backdrop-filter: blur(2.2px);
+  backdrop-filter: blur(1.4px);
+  -webkit-backdrop-filter: blur(1.4px);
 }
 
-#mushafSettingsModal .qs-themes-blur-left {
+#mushafSettingsModal .qs-themes-blur-left,
+#qBarPopBg .qs-themes-blur-left {
   left: 0;
-  background: linear-gradient(to right, var(--qs-sheet-bg) 0%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 100%);
+  background: linear-gradient(to right, var(--qs-carousel-fade, var(--qs-sheet-bg)) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
 }
 
-#mushafSettingsModal .qs-themes-blur-right {
+#mushafSettingsModal .qs-themes-blur-right,
+#qBarPopBg .qs-themes-blur-right {
   right: 0;
-  background: linear-gradient(to left, var(--qs-sheet-bg) 0%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 100%);
-  mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 100%);
+  background: linear-gradient(to left, var(--qs-carousel-fade, var(--qs-sheet-bg)) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
 }
 
 #mushafSettingsModal .qs-themes-grid,
-#mushafSettingsModal .qs-themes-grid.qs-themes-carousel {
+#mushafSettingsModal .qs-themes-grid.qs-themes-carousel,
+#qBarPopBg .qs-themes-grid,
+#qBarPopBg .qs-themes-grid.qs-themes-carousel {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -10229,26 +10237,28 @@ body.theme-blue {
   scroll-snap-type: none;
   scroll-behavior: auto;
   -webkit-overflow-scrolling: touch;
-  gap: 12px;
+  gap: 10px;
   padding: 15px 0 10px;
   scrollbar-width: none;
   width: 100%;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.42) 5%, #000 13%, #000 87%, rgba(0, 0, 0, 0.42) 95%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.42) 5%, #000 13%, #000 87%, rgba(0, 0, 0, 0.42) 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.65) 4%, #000 9%, #000 91%, rgba(0, 0, 0, 0.65) 96%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.65) 4%, #000 9%, #000 91%, rgba(0, 0, 0, 0.65) 96%, transparent 100%);
   cursor: grab;
 }
 
-#mushafSettingsModal .qs-themes-grid.is-dragging {
+#mushafSettingsModal .qs-themes-grid.is-dragging,
+#qBarPopBg .qs-themes-grid.is-dragging {
   cursor: grabbing;
 }
 
-#mushafSettingsModal .qs-themes-nav-btn {
+#mushafSettingsModal .qs-themes-nav-btn,
+#qBarPopBg .qs-themes-nav-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   z-index: 12;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: 1.3px solid var(--qs-nav-bdr) !important;
   background: var(--qs-nav-bg) !important;
@@ -10258,146 +10268,195 @@ body.theme-blue {
   justify-content: center;
   padding: 0;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
   transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.2s ease;
 }
 
-body.theme-blue #mushafSettingsModal .qs-themes-nav-btn {
+body.theme-blue #mushafSettingsModal .qs-themes-nav-btn,
+body.theme-blue #qBarPopBg .qs-themes-nav-btn {
   box-shadow: none !important;
 }
 
-#mushafSettingsModal .qs-themes-nav-btn:active {
+#mushafSettingsModal .qs-themes-nav-btn:active,
+#qBarPopBg .qs-themes-nav-btn:active {
   transform: translateY(-50%) scale(0.91);
 }
 
-#mushafSettingsModal .qs-themes-nav-btn.qs-themes-nav-right {
+#mushafSettingsModal .qs-themes-nav-btn.qs-themes-nav-right,
+#qBarPopBg .qs-themes-nav-btn.qs-themes-nav-right {
   right: 4px;
   left: auto;
 }
 
-#mushafSettingsModal .qs-themes-nav-btn.qs-themes-nav-left {
+#mushafSettingsModal .qs-themes-nav-btn.qs-themes-nav-left,
+#qBarPopBg .qs-themes-nav-btn.qs-themes-nav-left {
   left: 4px;
   right: auto;
 }
 
 body.fw-thin #mushafSettingsModal .qs-themes-nav-btn svg,
-#mushafSettingsModal .qs-themes-nav-btn svg {
-  width: 16px;
-  height: 16px;
+#mushafSettingsModal .qs-themes-nav-btn svg,
+body.fw-thin #qBarPopBg .qs-themes-nav-btn svg,
+#qBarPopBg .qs-themes-nav-btn svg {
+  width: 15px;
+  height: 15px;
   stroke: currentColor;
   stroke-width: 2.6 !important;
   display: block;
   pointer-events: none;
 }
 
-#mushafSettingsModal .qs-theme-card {
+/* عرض البطاقة 47.5% بحيث تظهر البطاقة المختارة في الوسط وحوالي 50% من الخانتين على الجانبين */
+#mushafSettingsModal .qs-theme-card,
+#qBarPopBg .qs-theme-card {
   position: relative;
-  flex: 0 0 68%;
-  min-width: 68%;
-  max-width: 268px;
-  height: 114px !important;
-  min-height: 114px !important;
-  border-radius: 16px;
-  padding: 14px 12px 18px;
+  flex: 0 0 47.5%;
+  min-width: 47.5%;
+  max-width: 196px;
+  height: 110px !important;
+  min-height: 110px !important;
+  border-radius: 15px;
+  padding: 12px 8px 16px;
   border: 1.5px solid rgba(148, 163, 184, 0.42);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   direction: rtl;
   box-sizing: border-box;
   overflow: visible;
   user-select: none;
   -webkit-user-select: none;
-  transform: scale(0.95);
-  opacity: 0.80;
+  transform: scale(0.94);
+  opacity: 0.84;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, border-color 0.22s ease;
   will-change: transform, opacity;
 }
 
-#mushafSettingsModal .qs-theme-card.is-centered {
+#qBarPopBg .qs-theme-card {
+  height: 104px !important;
+  min-height: 104px !important;
+}
+
+#mushafSettingsModal .qs-theme-card.is-centered,
+#qBarPopBg .qs-theme-card.is-centered {
   transform: scale(1);
   opacity: 1;
 }
 
-#mushafSettingsModal .qs-theme-card.active {
+#mushafSettingsModal .qs-theme-card.active,
+#qBarPopBg .qs-theme-card.active {
   border: 2px solid var(--qs-green, #0f8a5f) !important;
   box-shadow: none !important;
   opacity: 1;
 }
 
-#mushafSettingsModal .qs-theme-card.active::before {
+#mushafSettingsModal .qs-theme-card.active::before,
+#qBarPopBg .qs-theme-card.active::before {
   content: "";
   position: absolute;
   top: -9px;
   right: -7px;
-  width: 24px;
-  height: 24px;
+  width: 23px;
+  height: 23px;
   border-radius: 50%;
   background-color: var(--qs-green, #0f8a5f);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: center;
   background-size: 13px 13px;
-  border: 2px solid var(--qs-sheet-bg, #ffffff);
+  border: 2px solid var(--qs-carousel-fade, var(--qs-sheet-bg, #ffffff));
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
   z-index: 9;
   pointer-events: none;
 }
 
-body.theme-blue #mushafSettingsModal .qs-theme-card.active::before {
+body.theme-blue #mushafSettingsModal .qs-theme-card.active::before,
+body.theme-blue #qBarPopBg .qs-theme-card.active::before {
   box-shadow: none !important;
 }
 
-#mushafSettingsModal .qs-theme-sample {
+#mushafSettingsModal .qs-theme-sample,
+#qBarPopBg .qs-theme-sample {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   max-width: 100%;
   overflow: hidden;
   white-space: nowrap;
   font-family: "Amiri", serif;
-  font-size: clamp(0.84rem, 3.55vw, 1.02rem);
+  font-size: clamp(0.72rem, 2.95vw, 0.88rem);
   font-weight: 700;
-  line-height: 1.48;
+  line-height: 1.44;
   direction: rtl;
   padding-inline: 2px;
 }
 
-#mushafSettingsModal .qs-theme-name {
+#mushafSettingsModal .qs-theme-name,
+#qBarPopBg .qs-theme-name {
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.80rem;
+  font-size: 0.76rem;
   font-weight: 800;
   line-height: 1.25;
 }
 
 #mushafSettingsModal .qs-theme-card .qs-pro-badge,
-body.theme-blue #mushafSettingsModal .qs-theme-card .qs-pro-badge {
-  bottom: 8px !important;
-  left: 9px !important;
+body.theme-blue #mushafSettingsModal .qs-theme-card .qs-pro-badge,
+#qBarPopBg .qs-theme-card .qs-pro-badge,
+body.theme-blue #qBarPopBg .qs-theme-card .qs-pro-badge {
+  bottom: 7px !important;
+  left: 7px !important;
 }
 
-#mushafSettingsModal .qs-themes-dots {
-  margin-top: 6px;
+#mushafSettingsModal .qs-themes-dots,
+#qBarPopBg .qs-themes-dots {
+  margin-top: 4px;
 }
 
-#mushafSettingsModal .qs-themes-dot {
+#mushafSettingsModal .qs-themes-dot,
+#qBarPopBg .qs-themes-dot {
   background: var(--qs-dot) !important;
 }
 
-#mushafSettingsModal .qs-themes-dot.current {
+#mushafSettingsModal .qs-themes-dot.current,
+#qBarPopBg .qs-themes-dot.current {
   width: 18px;
   background: var(--qs-green) !important;
 }
 
-#mushafSettingsModal .qs-themes-dot.is-selected:not(.current) {
+#mushafSettingsModal .qs-themes-dot.is-selected:not(.current),
+#qBarPopBg .qs-themes-dot.is-selected:not(.current) {
   background: var(--qs-green) !important;
   opacity: 0.52;
+}
+
+/* توسيع خانة اختيار الخلفيات السريعة في الشريط السفلي لتطابق إعدادات المصحف تماماً */
+#qBarPopBg {
+  width: min(calc(100vw - 20px), 424px);
+  padding: 11px 10px 10px;
+  gap: 6px;
+  --qs-carousel-fade: #0c1d2c;
+}
+body.qbody-white #qBarPopBg,
+body.qbody-ivory #qBarPopBg,
+body.qbody-parchment #qBarPopBg {
+  --qs-carousel-fade: #fcf9f2;
+  --qs-nav-bg: rgba(252, 249, 242, 0.94);
+  --qs-nav-bdr: rgba(15, 138, 95, 0.45);
+  --qs-nav-txt: #0f7653;
+  --qs-dot: rgba(124, 79, 6, 0.28);
+}
+body.qbody-emerald #qBarPopBg {
+  --qs-carousel-fade: #0a221c;
+}
+body.qbody-charcoal #qBarPopBg,
+body.qbody-dark #qBarPopBg {
+  --qs-carousel-fade: #181c20;
 }
 </style>
 
@@ -10896,18 +10955,18 @@ body.qbody-parchment .qbar-font-step {
 :root,
 body.theme-emerald {
   --mq-coach-fill: #0a5f42;
-  --mq-coach-ring: rgba(245, 200, 66, 0.62);
-  --mq-coach-bar: #f5c842;
+  --mq-coach-ring: rgba(74, 222, 128, 0.72);
+  --mq-coach-bar: linear-gradient(90deg, #16a34a 0%, #4ade80 100%);
 }
 body.theme-blue {
   --mq-coach-fill: #0E7A56;
-  --mq-coach-ring: rgba(255, 255, 255, 0.72);
-  --mq-coach-bar: #ffffff;
+  --mq-coach-ring: rgba(134, 239, 172, 0.85);
+  --mq-coach-bar: linear-gradient(90deg, #22c55e 0%, #86efac 100%);
 }
 body.theme-slate {
   --mq-coach-fill: #1b365d;
-  --mq-coach-ring: rgba(245, 200, 66, 0.65);
-  --mq-coach-bar: #f5c842;
+  --mq-coach-ring: rgba(74, 222, 128, 0.72);
+  --mq-coach-bar: linear-gradient(90deg, #16a34a 0%, #4ade80 100%);
 }
 
 .mq-coach-overlay {
@@ -11040,6 +11099,7 @@ body.theme-slate {
   width: 0%;
   border-radius: 999px;
   background: var(--mq-coach-bar);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.52);
 }
 .mq-coach-prog-fill.running {
   animation: mqCoachTimerBar 5s linear forwards;
@@ -12816,15 +12876,58 @@ body.fw-thin .mq-dock-auto-chip {
 </div>
 
 <div class="qbar-popover" id="qBarPopBg" role="dialog" aria-label="تغيير لون الخلفية">
-  <div class="qbar-pop-title" id="qBarPopBgTitle">لون الخلفية</div>
-  <div class="qbar-swatches-row" role="group" aria-label="خلفيات المصحف">
-    <button type="button" class="qbar-bg-swatch" data-qbg-quick="white" aria-label="أبيض"></button>
-    <button type="button" class="qbar-bg-swatch" data-qbg-quick="dark" aria-label="أسود ليلي"></button>
-    <button type="button" class="qbar-bg-swatch" data-qbg-quick="ivory" aria-label="ورق عاجي"></button>
-    <button type="button" class="qbar-bg-swatch" data-qbg-quick="parchment" aria-label="مخطوطة تراثية"></button>
-    <button type="button" class="qbar-bg-swatch" data-qbg-quick="emerald" aria-label="زمردي ملكي"></button>
-    <button type="button" class="qbar-bg-swatch" data-qbg-quick="navy" aria-label="أزرق ليلي"></button>
-    <button type="button" class="qbar-bg-swatch" data-qbg-quick="charcoal" aria-label="فحمي هادئ"></button>
+  <div class="qbar-pop-title" id="qBarPopBgTitle">الخلفيات والمظهر</div>
+  <div class="qs-themes-carousel-wrap" dir="ltr">
+    <div class="qs-themes-viewport">
+      <div class="qs-themes-blur-left" aria-hidden="true"></div>
+      <div class="qs-themes-blur-right" aria-hidden="true"></div>
+      <div class="qs-themes-grid qs-themes-carousel" id="qBarBgCarousel" dir="ltr">
+        <div class="qs-theme-card qs-preview-white" data-qbg="white">
+          <span class="qs-theme-sample">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
+          <span class="qs-theme-name">أبيض</span>
+        </div>
+        <div class="qs-theme-card qs-preview-dark" data-qbg="dark">
+          <span class="qs-theme-sample">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
+          <span class="qs-theme-name">أسود (ليلي)</span>
+        </div>
+        <div class="qs-theme-card qs-preview-ivory pro-trial" data-qbg="ivory" data-pro="1">
+          <span class="qs-pro-badge" aria-label="PRO"><img class="qs-pro-oval-img qs-pro-oval-dim" alt="" aria-hidden="true" /><img class="qs-pro-oval-img qs-pro-oval-lit" alt="PRO" /></span>
+          <span class="qs-theme-sample">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
+          <span class="qs-theme-name">ورق عاجي</span>
+        </div>
+        <div class="qs-theme-card qs-preview-parchment pro-trial" data-qbg="parchment" data-pro="1">
+          <span class="qs-pro-badge" aria-label="PRO"><img class="qs-pro-oval-img qs-pro-oval-dim" alt="" aria-hidden="true" /><img class="qs-pro-oval-img qs-pro-oval-lit" alt="PRO" /></span>
+          <span class="qs-theme-sample">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
+          <span class="qs-theme-name">مخطوطة تراثية</span>
+        </div>
+        <div class="qs-theme-card qs-preview-emerald pro-trial" data-qbg="emerald" data-pro="1">
+          <span class="qs-pro-badge" aria-label="PRO"><img class="qs-pro-oval-img qs-pro-oval-dim" alt="" aria-hidden="true" /><img class="qs-pro-oval-img qs-pro-oval-lit" alt="PRO" /></span>
+          <span class="qs-theme-sample">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
+          <span class="qs-theme-name">زمردي ملكي</span>
+        </div>
+        <div class="qs-theme-card qs-preview-navy pro-trial" data-qbg="navy" data-pro="1">
+          <span class="qs-pro-badge" aria-label="PRO"><img class="qs-pro-oval-img qs-pro-oval-dim" alt="" aria-hidden="true" /><img class="qs-pro-oval-img qs-pro-oval-lit" alt="PRO" /></span>
+          <span class="qs-theme-sample">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
+          <span class="qs-theme-name">أزرق ليلي</span>
+        </div>
+        <div class="qs-theme-card qs-preview-charcoal pro-trial" data-qbg="charcoal" data-pro="1">
+          <span class="qs-pro-badge" aria-label="PRO"><img class="qs-pro-oval-img qs-pro-oval-dim" alt="" aria-hidden="true" /><img class="qs-pro-oval-img qs-pro-oval-lit" alt="PRO" /></span>
+          <span class="qs-theme-sample">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num-mark"><svg viewBox="0 0 100 132" aria-hidden="true"><use href="#ayahMedallion"></use></svg><span class="ayah-num-val">1</span></span></span>
+          <span class="qs-theme-name">فحمي هادئ</span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="qs-themes-nav-btn qs-themes-nav-right" id="qBarBgPrevBtn" aria-label="الخلفية التالية"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button>
+    <button type="button" class="qs-themes-nav-btn qs-themes-nav-left" id="qBarBgNextBtn" aria-label="الخلفية السابقة"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg></button>
+  </div>
+  <div class="qs-themes-dots" id="qBarBgDots" dir="ltr" aria-hidden="true">
+    <button type="button" class="qs-themes-dot" data-idx="0"></button>
+    <button type="button" class="qs-themes-dot" data-idx="1"></button>
+    <button type="button" class="qs-themes-dot" data-idx="2"></button>
+    <button type="button" class="qs-themes-dot" data-idx="3"></button>
+    <button type="button" class="qs-themes-dot" data-idx="4"></button>
+    <button type="button" class="qs-themes-dot" data-idx="5"></button>
+    <button type="button" class="qs-themes-dot" data-idx="6"></button>
   </div>
 </div>
 
@@ -12895,7 +12998,7 @@ body.fw-thin .mq-dock-auto-chip {
   </svg>
   <div class="mq-coach-content" id="mqCoachContent">
     <div class="mq-coach-top-meta">
-      <span class="mq-coach-step-badge" id="mqCoachStepBadge">1 / 5</span>
+      <span class="mq-coach-step-badge" id="mqCoachStepBadge">1 / 6</span>
       <button type="button" class="mq-coach-skip" id="mqCoachSkipBtn" aria-label="تخطي">✕</button>
     </div>
     <div class="mq-coach-title" id="mqCoachTitle"></div>
@@ -21006,9 +21109,17 @@ function flashProOvalOnCard(card) {
   }, 350);
 }
 
+const MQ_QURAN_THEME_CAROUSEL_CFGS = [
+  { trackId: "qsThemesCarousel", dotsSelector: "#qsThemesDots .qs-themes-dot", prevBtnId: "qsThemesPrevBtn", nextBtnId: "qsThemesNextBtn", closePopOnProLock: false },
+  { trackId: "qBarBgCarousel", dotsSelector: "#qBarBgDots .qs-themes-dot", prevBtnId: "qBarBgPrevBtn", nextBtnId: "qBarBgNextBtn", closePopOnProLock: true }
+];
+
+function getQuranThemeCarouselCfg(trackOrId) {
+  const id = typeof trackOrId === "string" ? trackOrId : (trackOrId && trackOrId.id ? trackOrId.id : "qsThemesCarousel");
+  return MQ_QURAN_THEME_CAROUSEL_CFGS.find((cfg) => cfg.trackId === id) || MQ_QURAN_THEME_CAROUSEL_CFGS[0];
+}
+
 function syncQuranThemeCloneLabels() {
-  const track = $("qsThemesCarousel");
-  if (!track) return;
   const s = (typeof UI_STRINGS !== "undefined" && UI_STRINGS[lang]) ? UI_STRINGS[lang] : (typeof UI_STRINGS !== "undefined" ? UI_STRINGS.ar : null);
   const labelMap = s ? {
     white: s.bgWhite,
@@ -21019,32 +21130,19 @@ function syncQuranThemeCloneLabels() {
     navy: s.bgNavy,
     charcoal: s.bgCharcoal
   } : {};
-  track.querySelectorAll(".qs-theme-card").forEach((c) => {
-    const bg = c.dataset.qbg;
-    const nameEl = c.querySelector(".qs-theme-name");
-    if (nameEl && labelMap[bg]) nameEl.textContent = labelMap[bg];
+  MQ_QURAN_THEME_CAROUSEL_CFGS.forEach((cfg) => {
+    const track = $(cfg.trackId);
+    if (!track) return;
+    track.querySelectorAll(".qs-theme-card").forEach((c) => {
+      const bg = c.dataset.qbg;
+      const nameEl = c.querySelector(".qs-theme-name");
+      if (nameEl && labelMap[bg]) nameEl.textContent = labelMap[bg];
+    });
   });
 }
 
-function flashVisibleProOvalBadges() {
-  const track = $("qsThemesCarousel");
-  if (!track) return;
-  const centered = getCenteredQuranThemeCard();
-  if (centered && centered.classList.contains("pro-trial")) {
-    flashProOvalOnCard(centered);
-    return;
-  }
-  const trackRect = track.getBoundingClientRect();
-  track.querySelectorAll(".qs-theme-card.pro-trial").forEach((c) => {
-    const r = c.getBoundingClientRect();
-    if (trackRect.width <= 0 || (r.right > trackRect.left + 8 && r.left < trackRect.right - 8)) {
-      flashProOvalOnCard(c);
-    }
-  });
-}
-
-function getCenteredQuranThemeCard() {
-  const track = $("qsThemesCarousel");
+function getCenteredQuranThemeCard(trackId) {
+  const track = $(trackId || "qsThemesCarousel");
   if (!track) return null;
   const rect = track.getBoundingClientRect();
   if (rect.width <= 0) return null;
@@ -21062,27 +21160,56 @@ function getCenteredQuranThemeCard() {
   return best;
 }
 
-function syncQuranThemeCarouselIndicators(centeredCard) {
-  const track = $("qsThemesCarousel");
+function flashVisibleProOvalBadges(trackId) {
+  const track = $(trackId || "qsThemesCarousel");
+  if (!track) return;
+  const centered = getCenteredQuranThemeCard(track.id);
+  if (centered && centered.classList.contains("pro-trial")) {
+    flashProOvalOnCard(centered);
+    return;
+  }
+  const trackRect = track.getBoundingClientRect();
+  track.querySelectorAll(".qs-theme-card.pro-trial").forEach((c) => {
+    const r = c.getBoundingClientRect();
+    if (trackRect.width <= 0 || (r.right > trackRect.left + 8 && r.left < trackRect.right - 8)) {
+      flashProOvalOnCard(c);
+    }
+  });
+}
+
+function syncQuranThemeCarouselIndicatorsFor(trackId, centeredCard) {
+  const cfg = getQuranThemeCarouselCfg(trackId);
+  const track = $(cfg.trackId);
   if (!track) return;
   const allCards = Array.from(track.querySelectorAll(".qs-theme-card"));
   const baseCount = track.__mqBaseCount || QURAN_THEMES.length;
-  const target = centeredCard || getCenteredQuranThemeCard() || track.querySelector(`.qs-theme-card[data-set-idx="2"][data-qbg="${quranBg}"]`) || allCards[0];
+  const target = centeredCard || getCenteredQuranThemeCard(cfg.trackId) || track.querySelector(`.qs-theme-card[data-set-idx="2"][data-qbg="${quranBg}"]`) || allCards[0];
   const baseIdx = target && target.dataset.baseIdx != null ? Number(target.dataset.baseIdx) : Math.max(0, allCards.indexOf(target) % baseCount);
   allCards.forEach((c) => c.classList.toggle("is-centered", c === target));
   const bgOrder = track.__mqBgOrder || QURAN_THEMES;
-  document.querySelectorAll("#qsThemesDots .qs-themes-dot").forEach((d, i) => {
+  document.querySelectorAll(cfg.dotsSelector).forEach((d, i) => {
     d.classList.toggle("current", i === baseIdx);
     d.classList.toggle("is-selected", Boolean(bgOrder[i] && bgOrder[i] === quranBg));
   });
-  const prevBtn = $("qsThemesPrevBtn");
-  const nextBtn = $("qsThemesNextBtn");
+  const prevBtn = $(cfg.prevBtnId);
+  const nextBtn = $(cfg.nextBtnId);
   if (prevBtn) prevBtn.disabled = false;
   if (nextBtn) nextBtn.disabled = false;
 }
 
-function getQuranCarouselMetrics() {
-  const track = $("qsThemesCarousel");
+function syncQuranThemeCarouselIndicators(centeredCard, trackId) {
+  if (trackId) {
+    syncQuranThemeCarouselIndicatorsFor(trackId, centeredCard);
+    return;
+  }
+  MQ_QURAN_THEME_CAROUSEL_CFGS.forEach((cfg) => {
+    const useCard = centeredCard && $(cfg.trackId) && $(cfg.trackId).contains(centeredCard) ? centeredCard : null;
+    syncQuranThemeCarouselIndicatorsFor(cfg.trackId, useCard);
+  });
+}
+
+function getQuranCarouselMetrics(trackId) {
+  const track = $(trackId || "qsThemesCarousel");
   if (!track) return null;
   const all = Array.from(track.querySelectorAll(".qs-theme-card"));
   const baseCount = track.__mqBaseCount || QURAN_THEMES.length;
@@ -21097,8 +21224,8 @@ function getCardCenterScrollLeft(track, card) {
   return card.offsetLeft + (card.offsetWidth / 2) - (track.clientWidth / 2);
 }
 
-function normalizeQuranCarouselInfinite(forceHomeSet) {
-  const m = getQuranCarouselMetrics();
+function normalizeQuranCarouselInfinite(forceHomeSet, trackId) {
+  const m = getQuranCarouselMetrics(trackId);
   if (!m) return;
   const { track, all, baseCount, setSpan } = m;
   const homeSet = track.__mqHomeSet || 2;
@@ -21126,24 +21253,25 @@ function normalizeQuranCarouselInfinite(forceHomeSet) {
   }
 }
 
-function cancelQuranCarouselAnim() {
-  const track = $("qsThemesCarousel");
+function cancelQuranCarouselAnim(trackId) {
+  const track = $(trackId || "qsThemesCarousel");
   if (track && track.__mqAnimRaf) {
     cancelAnimationFrame(track.__mqAnimRaf);
     track.__mqAnimRaf = 0;
   }
 }
 
-function animateQuranCarouselTo(targetLeft, durationMs, onDone) {
-  const track = $("qsThemesCarousel");
+function animateQuranCarouselTo(targetLeft, durationMs, onDone, trackId) {
+  const tId = trackId || "qsThemesCarousel";
+  const track = $(tId);
   if (!track) return;
-  cancelQuranCarouselAnim();
+  cancelQuranCarouselAnim(tId);
   const startLeft = track.scrollLeft;
   const diff = targetLeft - startLeft;
   if (!durationMs || Math.abs(diff) < 1) {
     track.scrollLeft = targetLeft;
-    normalizeQuranCarouselInfinite(true);
-    syncQuranThemeCarouselIndicators();
+    normalizeQuranCarouselInfinite(true, tId);
+    syncQuranThemeCarouselIndicatorsFor(tId);
     if (typeof onDone === "function") onDone();
     return;
   }
@@ -21152,54 +21280,58 @@ function animateQuranCarouselTo(targetLeft, durationMs, onDone) {
     const p = Math.min(1, (now - startTime) / durationMs);
     const eased = 1 - Math.pow(1 - p, 3);
     track.scrollLeft = startLeft + diff * eased;
-    syncQuranThemeCarouselIndicators();
+    syncQuranThemeCarouselIndicatorsFor(tId);
     if (p < 1) {
       track.__mqAnimRaf = requestAnimationFrame(step);
     } else {
       track.__mqAnimRaf = 0;
-      normalizeQuranCarouselInfinite(true);
-      const centered = getCenteredQuranThemeCard();
-      syncQuranThemeCarouselIndicators(centered);
+      normalizeQuranCarouselInfinite(true, tId);
+      const centered = getCenteredQuranThemeCard(tId);
+      syncQuranThemeCarouselIndicatorsFor(tId, centered);
       if (typeof onDone === "function") onDone(centered);
     }
   };
   track.__mqAnimRaf = requestAnimationFrame(step);
 }
 
-function scrollQuranThemeCardToCenter(card, smooth) {
-  const track = $("qsThemesCarousel");
+function scrollQuranThemeCardToCenter(card, smooth, trackId) {
+  const tId = trackId || (card && card.closest(".qs-themes-carousel") ? card.closest(".qs-themes-carousel").id : "qsThemesCarousel");
+  const track = $(tId);
   if (!track || !card) return;
   if (track.clientWidth <= 0) return;
   const targetLeft = getCardCenterScrollLeft(track, card);
   if (smooth) {
-    animateQuranCarouselTo(targetLeft, 360);
+    animateQuranCarouselTo(targetLeft, 360, null, tId);
   } else {
-    cancelQuranCarouselAnim();
+    cancelQuranCarouselAnim(tId);
     track.scrollLeft = targetLeft;
-    syncQuranThemeCarouselIndicators(card);
+    syncQuranThemeCarouselIndicatorsFor(tId, card);
   }
 }
 
-function centerActiveQuranThemeCard(smooth) {
-  const track = $("qsThemesCarousel");
-  if (!track) return;
-  const homeSet = track.__mqHomeSet != null ? track.__mqHomeSet : 2;
-  const activeCard =
-    track.querySelector(`.qs-theme-card[data-set-idx="${homeSet}"][data-qbg="${quranBg}"]`) ||
-    track.querySelector(`.qs-theme-card[data-qbg="${quranBg}"]`) ||
-    track.querySelector(".qs-theme-card");
-  if (activeCard) {
-    scrollQuranThemeCardToCenter(activeCard, smooth);
-  }
+function centerActiveQuranThemeCard(smooth, trackId) {
+  const targets = trackId ? [trackId] : MQ_QURAN_THEME_CAROUSEL_CFGS.map((c) => c.trackId);
+  targets.forEach((tId) => {
+    const track = $(tId);
+    if (!track || track.clientWidth <= 0) return;
+    const homeSet = track.__mqHomeSet != null ? track.__mqHomeSet : 2;
+    const activeCard =
+      track.querySelector(`.qs-theme-card[data-set-idx="${homeSet}"][data-qbg="${quranBg}"]`) ||
+      track.querySelector(`.qs-theme-card[data-qbg="${quranBg}"]`) ||
+      track.querySelector(".qs-theme-card");
+    if (activeCard) {
+      scrollQuranThemeCardToCenter(activeCard, smooth, tId);
+    }
+  });
 }
 
-function initQuranThemeCarousel() {
-  hydrateQuranProOvalImages();
-  const track = $("qsThemesCarousel");
+function initSingleQuranThemeCarousel(cfg) {
+  const tId = cfg.trackId;
+  const track = $(tId);
   if (!track) return;
   if (track.__mqCarouselInit) {
     syncQuranThemeCloneLabels();
-    syncQuranThemeCarouselIndicators();
+    syncQuranThemeCarouselIndicatorsFor(tId);
     return;
   }
   track.__mqCarouselInit = true;
@@ -21259,43 +21391,50 @@ function initQuranThemeCarousel() {
 
   const settleSnap = () => {
     if (isTouching || isMouseDragging || track.__mqAnimRaf) return;
-    normalizeQuranCarouselInfinite(true);
-    const centered = getCenteredQuranThemeCard();
+    normalizeQuranCarouselInfinite(true, tId);
+    const centered = getCenteredQuranThemeCard(tId);
     if (!centered) return;
     const targetLeft = getCardCenterScrollLeft(track, centered);
     if (Math.abs(targetLeft - track.scrollLeft) > 1.5) {
       animateQuranCarouselTo(targetLeft, 220, (finalCard) => {
         notifyCenteredFlash(finalCard || centered);
-      });
+      }, tId);
     } else {
-      syncQuranThemeCarouselIndicators(centered);
+      syncQuranThemeCarouselIndicatorsFor(tId, centered);
       notifyCenteredFlash(centered);
     }
   };
 
   const stepVisual = (delta) => {
     clearTimeout(snapTimer);
-    normalizeQuranCarouselInfinite(true);
-    const m = getQuranCarouselMetrics();
+    normalizeQuranCarouselInfinite(true, tId);
+    const m = getQuranCarouselMetrics(tId);
     if (!m) return;
-    const cur = getCenteredQuranThemeCard();
+    const cur = getCenteredQuranThemeCard(tId);
     const curAllIdx = cur ? m.all.indexOf(cur) : (HOME_SET * BASE_COUNT);
     const targetCard = m.all[curAllIdx + delta];
     if (!targetCard) return;
     const targetLeft = getCardCenterScrollLeft(track, targetCard);
     animateQuranCarouselTo(targetLeft, 360, (finalCard) => {
       notifyCenteredFlash(finalCard || targetCard);
-    });
+    }, tId);
   };
 
-  safeOn("qsThemesPrevBtn", "click", () => stepVisual(1));
-  safeOn("qsThemesNextBtn", "click", () => stepVisual(-1));
+  safeOn(cfg.prevBtnId, "click", (e) => {
+    e.stopPropagation();
+    stepVisual(1);
+  });
+  safeOn(cfg.nextBtnId, "click", (e) => {
+    e.stopPropagation();
+    stepVisual(-1);
+  });
 
-  document.querySelectorAll("#qsThemesDots .qs-themes-dot").forEach((dot) => {
-    dot.addEventListener("click", () => {
+  document.querySelectorAll(cfg.dotsSelector).forEach((dot) => {
+    dot.addEventListener("click", (e) => {
+      e.stopPropagation();
       const targetBaseIdx = Number(dot.dataset.idx);
       clearTimeout(snapTimer);
-      normalizeQuranCarouselInfinite(true);
+      normalizeQuranCarouselInfinite(true, tId);
       const candidates = Array.from(track.querySelectorAll(`.qs-theme-card[data-base-idx="${targetBaseIdx}"]`));
       if (!candidates.length) return;
       let bestCard = candidates[0];
@@ -21309,11 +21448,12 @@ function initQuranThemeCarousel() {
       });
       animateQuranCarouselTo(getCardCenterScrollLeft(track, bestCard), 380, (finalCard) => {
         notifyCenteredFlash(finalCard || bestCard);
-      });
+      }, tId);
     });
   });
 
   track.addEventListener("click", (e) => {
+    e.stopPropagation();
     if (didDragMove) {
       didDragMove = false;
       return;
@@ -21322,24 +21462,25 @@ function initQuranThemeCarousel() {
     if (!card || !track.contains(card)) return;
     const nextBg = card.dataset.qbg;
     clearTimeout(snapTimer);
-    animateQuranCarouselTo(getCardCenterScrollLeft(track, card), 340);
+    animateQuranCarouselTo(getCardCenterScrollLeft(track, card), 340, null, tId);
     if (PRO_QURAN_THEMES.includes(nextBg) && isMiqatProLocked()) {
       const nameSpan = card.querySelector(".qs-theme-name");
+      if (cfg.closePopOnProLock) closeReaderBarPopovers();
       openMiqatProModal(nameSpan ? nameSpan.textContent.trim() : "");
-      syncQuranThemeCarouselIndicators(card);
+      syncQuranThemeCarouselIndicatorsFor(tId, card);
       return;
     }
     quranBg = nextBg;
     persistState();
     syncMushafSettingsUI();
-    syncQuranThemeCarouselIndicators(card);
+    syncQuranThemeCarouselIndicators(card, tId);
     if (card.classList.contains("pro-trial")) flashProOvalOnCard(card);
   });
 
   track.addEventListener("touchstart", () => {
     isTouching = true;
     didDragMove = false;
-    cancelQuranCarouselAnim();
+    cancelQuranCarouselAnim(tId);
     clearTimeout(snapTimer);
   }, { passive: true });
 
@@ -21361,7 +21502,7 @@ function initQuranThemeCarousel() {
     didDragMove = false;
     dragStartX = e.clientX;
     dragStartLeft = track.scrollLeft;
-    cancelQuranCarouselAnim();
+    cancelQuranCarouselAnim(tId);
     clearTimeout(snapTimer);
     track.classList.add("is-dragging");
   });
@@ -21388,9 +21529,9 @@ function initQuranThemeCarousel() {
       scrollRaf = requestAnimationFrame(() => {
         scrollRaf = 0;
         if (!track.__mqAnimRaf) {
-          normalizeQuranCarouselInfinite(false);
+          normalizeQuranCarouselInfinite(false, tId);
         }
-        syncQuranThemeCarouselIndicators();
+        syncQuranThemeCarouselIndicatorsFor(tId);
       });
     }
     if (!isTouching && !isMouseDragging && !track.__mqAnimRaf) {
@@ -21399,13 +21540,18 @@ function initQuranThemeCarousel() {
     }
   }, { passive: true });
 
-  centerActiveQuranThemeCard(false);
+  centerActiveQuranThemeCard(false, tId);
+}
+
+function initQuranThemeCarousel() {
+  hydrateQuranProOvalImages();
+  MQ_QURAN_THEME_CAROUSEL_CFGS.forEach((cfg) => initSingleQuranThemeCarousel(cfg));
 }
 
 hydrateQuranProOvalImages();
 initQuranThemeCarousel();
 
-const READER_COACH_SEEN_KEY = "miqat_reader_spotlight_coach_v1";
+const READER_COACH_SEEN_KEY = "miqat_reader_spotlight_coach_v2";
 let qBarActivePopover = "";
 let qBarVisible = false;
 let mqCoachActive = false;
@@ -21488,6 +21634,17 @@ function toggleReaderBarPopover(kind) {
     btnEl.setAttribute("aria-expanded", "true");
   }
   syncQuranTextColorFab();
+  if (kind === "bg") {
+    hydrateQuranProOvalImages();
+    syncQuranThemeCloneLabels();
+    requestAnimationFrame(() => {
+      centerActiveQuranThemeCard(false, "qBarBgCarousel");
+      requestAnimationFrame(() => {
+        centerActiveQuranThemeCard(false, "qBarBgCarousel");
+        flashVisibleProOvalBadges("qBarBgCarousel");
+      });
+    });
+  }
 }
 
 function getReaderBarCoachSteps() {
@@ -21517,6 +21674,11 @@ function getReaderBarCoachSteps() {
         targetId: "readerFabBtn",
         title: "Paramètres complets du Moushaf",
         desc: "Appuyez ici pour accéder au tajwid, à la traduction, au mode d'affichage et aux options audio."
+      },
+      {
+        targetId: "mqSideGradBtn",
+        title: "Dégradé latéral du fond",
+        desc: "Appuyez ici pour retirer ou rétablir le dégradé sur les côtés des fonds du Moushaf."
       }
     ];
   }
@@ -21546,6 +21708,11 @@ function getReaderBarCoachSteps() {
         targetId: "readerFabBtn",
         title: "Full Mushaf Settings",
         desc: "Tap here for Tajweed, translations, reading modes, script styles, and audio settings."
+      },
+      {
+        targetId: "mqSideGradBtn",
+        title: "Side Background Gradient",
+        desc: "Tap here to remove or restore the side gradient on Mushaf page backgrounds."
       }
     ];
   }
@@ -21574,6 +21741,11 @@ function getReaderBarCoachSteps() {
       targetId: "readerFabBtn",
       title: "إعدادات المصحف الكاملة",
       desc: "اضغط هنا لفتح جميع إعدادات الواجهة، التجويد، الترجمة، نوع الخط، وخيارات الصوت."
+    },
+    {
+      targetId: "mqSideGradBtn",
+      title: "التدرج الجانبي للخلفية",
+      desc: "اضغط هنا لنزع التدرج الجانبي من خلفيات المصحف أو إعادته للحصول على خلفية صافية ومريحة."
     }
   ];
 }
@@ -21607,11 +21779,16 @@ function positionReaderCoachForStep(stepObj) {
   const r = target.getBoundingClientRect();
   const tx = r.left + r.width / 2;
   const ty = r.top + r.height / 2;
-  const holeR = Math.max(27, Math.round(Math.max(r.width, r.height) / 2) + 8);
+  const isTopTarget = ty < vh * 0.45;
+  const holeR = isTopTarget
+    ? Math.max(34, Math.round(Math.hypot(r.width, r.height) / 2) + 4)
+    : Math.max(27, Math.round(Math.max(r.width, r.height) / 2) + 8);
 
-  const discR = Math.min(Math.round(vw * 0.64), 268);
-  const discCx = Math.max(discR * 0.56, Math.min(vw - discR * 0.56, tx * 0.55 + (vw * 0.5) * 0.45));
-  const discCy = ty - Math.round(discR * 0.34);
+  const discR = Math.min(Math.round(vw * (isTopTarget ? 0.68 : 0.64)), isTopTarget ? 286 : 268);
+  const discCx = Math.max(discR * 0.46, Math.min(vw - discR * 0.46, tx * 0.5 + (vw * 0.5) * 0.5));
+  const discCy = isTopTarget
+    ? ty + Math.round(discR * 0.44)
+    : ty - Math.round(discR * 0.34);
 
   svg.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
   cutout.setAttribute("cx", String(tx));
@@ -21635,8 +21812,14 @@ function positionReaderCoachForStep(stepObj) {
   let left = Math.round(discCx - boxW / 2);
   left = Math.max(20, Math.min(vw - boxW - 20, left));
   const boxH = content.offsetHeight || 136;
-  let top = Math.round(ty - holeR - boxH - 28);
-  top = Math.max(Math.round(discCy - discR + 28), Math.min(vh - boxH - 96, top));
+  let top;
+  if (isTopTarget) {
+    top = Math.round(ty + holeR + 20);
+    top = Math.max(Math.round(ty + holeR + 12), Math.min(Math.round(discCy + discR - boxH - 22), vh - boxH - 28));
+  } else {
+    top = Math.round(ty - holeR - boxH - 28);
+    top = Math.max(Math.round(discCy - discR + 28), Math.min(vh - boxH - 96, top));
+  }
 
   content.style.width = boxW + "px";
   content.style.left = left + "px";
@@ -21724,12 +21907,9 @@ function syncQuranTextColorFab() {
     sw.classList.toggle("active", sw.dataset.qtc === activeColor);
   });
 
-  const proLocked = isMiqatProLocked();
-  document.querySelectorAll("#qBarPopBg .qbar-bg-swatch").forEach((sw) => {
-    const bg = sw.dataset.qbgQuick;
-    sw.classList.toggle("active", bg === quranBg);
-    sw.classList.toggle("is-locked", proLocked && PRO_QURAN_THEMES.includes(bg));
-  });
+  if (typeof syncQuranThemeCarouselIndicatorsFor === "function") {
+    syncQuranThemeCarouselIndicatorsFor("qBarBgCarousel");
+  }
 
   const fSlider = $("qBarFontSlider");
   const fVal = $("qBarFontVal");
