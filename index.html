@@ -11348,9 +11348,20 @@ body.theme-slate.tone-darker .mq-info-card {
 </style>
 
 <style id="miqatSideDockBrightnessV1">
+/* ===== منع التمدّد المطاطي للشاشة عند الحواف (يمنع أي اهتزاز للعناصر الثابتة) ===== */
+html, body {
+  overscroll-behavior-y: none;
+}
+
+/* ===== إخفاء أزرار درجة الإضاءة المتكررة (مع إبقاء زر الجرس في مكانه) ===== */
+#homeTonePill,
+#themeToneDrawerSection {
+  display: none !important;
+}
+
 /* ===== غشاء تعديل الإضاءة السلس (لا يكسر position: fixed أبداً) ===== */
 #miqatBrightnessVeil {
-  position: fixed;
+  position: fixed !important;
   inset: 0;
   z-index: 9990;
   pointer-events: none;
@@ -11358,71 +11369,107 @@ body.theme-slate.tone-darker .mq-info-card {
   transition: background-color 0.16s linear;
 }
 
-/* ===== الزر الجانبي العائم القابل للطيّ (الجرس + القبلة + الإضاءة) ===== */
-.mq-side-dock {
-  position: fixed;
-  top: 50%;
+/* ===== مسار التثبيت الكامل بارتفاع الشاشة الديناميكي (يثبّت المنتصف تماماً دون حركة عند إخفاء/إظهار أشرطة المتصفح) ===== */
+.mq-fixed-rail {
+  position: fixed !important;
+  top: 0;
   left: 0;
-  transform: translateY(-50%);
-  z-index: 88;
+  right: auto;
+  width: 0;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  gap: 7px;
+  justify-content: flex-start;
   pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
+  z-index: 90;
+  margin: 0;
+  padding: 0;
+  direction: ltr;
+  will-change: height, top;
 }
-html[dir="ltr"] .mq-side-dock {
+html[dir="ltr"] .mq-fixed-rail {
   left: auto;
   right: 0;
-  flex-direction: row-reverse;
+  justify-content: flex-end;
 }
-body.reader-active .mq-side-dock,
-body.reader-active .mq-bright-hud {
+.mq-fixed-rail.mq-hud-rail {
+  z-index: 9995;
+}
+body.reader-active .mq-fixed-rail {
   display: none !important;
 }
 
-/* مقبض الطيّ الرقيق الملتصق بحافة الشاشة */
+/* ===== الزر الجانبي العائم القابل للطيّ — داخل المسار المتمركز تماماً ===== */
+.mq-side-dock {
+  position: relative;
+  width: 22px;
+  height: 54px;
+  margin: 0;
+  padding: 0;
+  direction: ltr;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  flex-shrink: 0;
+}
+
+/* مقبض الطيّ الرقيق الملتصق بحافة الشاشة (يدعم السحب والنقر مع مساحة لمس مريحة) */
 .mq-dock-handle {
   pointer-events: auto;
   position: relative;
-  width: 24px;
-  height: 56px;
+  width: 22px;
+  height: 54px;
   padding: 0;
   margin: 0;
-  border-radius: 0 15px 15px 0;
-  border: 1px solid rgba(212, 189, 130, 0.42);
+  border-radius: 0 14px 14px 0;
+  border: 1px solid rgba(212, 189, 130, 0.44);
   border-left: none;
-  background: rgba(6, 36, 26, 0.78);
+  background: rgba(6, 36, 26, 0.82);
   color: #f3d274;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 2px 4px 14px rgba(0, 0, 0, 0.30);
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  transition: width 0.2s ease, background 0.2s ease, transform 0.16s ease, opacity 0.2s ease;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+/* توسيع مساحة اللمس والسحب غير المرئية لتسهيل الفتح بالإبهام دون تفعيل إيماءة الرجوع */
+.mq-dock-handle::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  left: 0;
+  right: -16px;
 }
 html[dir="ltr"] .mq-dock-handle {
-  border-radius: 15px 0 0 15px;
-  border-left: 1px solid rgba(212, 189, 130, 0.42);
+  border-radius: 14px 0 0 14px;
+  border-left: 1px solid rgba(212, 189, 130, 0.44);
   border-right: none;
   box-shadow: -2px 4px 14px rgba(0, 0, 0, 0.30);
 }
+html[dir="ltr"] .mq-dock-handle::after {
+  left: -16px;
+  right: 0;
+}
 .mq-dock-handle:active {
-  transform: scale(0.94);
+  cursor: grabbing;
+  opacity: 0.88;
 }
 .mq-dock-handle svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   stroke: currentColor;
   fill: none;
-  stroke-width: 2.3;
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 html[dir="ltr"] .mq-dock-handle svg {
   transform: rotate(180deg);
@@ -11438,18 +11485,18 @@ html[dir="ltr"] .mq-side-dock.open .mq-dock-handle svg {
 .mq-dock-handle-dot {
   position: absolute;
   top: 7px;
-  right: 5px;
+  right: 4px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #ef4444;
-  box-shadow: 0 0 6px rgba(239, 68, 68, 0.8);
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.85);
   display: none;
   pointer-events: none;
 }
 html[dir="ltr"] .mq-dock-handle-dot {
   right: auto;
-  left: 5px;
+  left: 4px;
 }
 .mq-dock-handle-dot.show {
   display: block;
@@ -11458,31 +11505,43 @@ html[dir="ltr"] .mq-dock-handle-dot {
   display: none !important;
 }
 
-/* لوحة الأزرار الثلاثة المنبثقة */
+/* لوحة الأزرار الثلاثة المنبثقة: مطلقة بجانب المقبض حتى لا تزيحه أبداً عن حافة الشاشة */
 .mq-dock-panel {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  right: auto;
   pointer-events: none;
+  visibility: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
   padding: 9px 7px;
   border-radius: 24px;
-  background: rgba(7, 40, 29, 0.90);
-  border: 1px solid rgba(212, 189, 130, 0.40);
+  background: rgba(7, 40, 29, 0.92);
+  border: 1px solid rgba(212, 189, 130, 0.42);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
   opacity: 0;
-  transform: translateX(-18px) scale(0.92);
-  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  touch-action: pan-y;
+  transform: translate3d(-14px, -50%, 0) scale(0.92);
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+}
+.mq-dock-panel.is-dragging {
+  transition: none !important;
 }
 html[dir="ltr"] .mq-dock-panel {
-  transform: translateX(18px) scale(0.92);
+  left: auto;
+  right: calc(100% + 8px);
+  transform: translate3d(14px, -50%, 0) scale(0.92);
 }
 .mq-side-dock.open .mq-dock-panel {
   pointer-events: auto;
+  visibility: visible;
   opacity: 1;
-  transform: translateX(0) scale(1);
+  transform: translate3d(0, -50%, 0) scale(1);
 }
 
 .mq-dock-btn {
@@ -11519,12 +11578,13 @@ html[dir="ltr"] .mq-dock-panel {
 }
 .mq-dock-btn .miqat-bell-badge {
   top: -4px;
-  inset-inline-end: -4px;
+  right: -4px;
+  left: auto;
 }
 .mq-dock-auto-chip {
   position: absolute;
   bottom: -3px;
-  inset-inline-end: -3px;
+  right: -3px;
   width: 15px;
   height: 15px;
   border-radius: 50%;
@@ -11543,13 +11603,16 @@ html[dir="ltr"] .mq-dock-panel {
   display: inline-flex;
 }
 
-/* ===== مقياس الإضاءة العائم الأنيق (بأسلوب مقياس الصوت) ===== */
+/* ===== مقياس الإضاءة العائم الأنيق (بأسلوب مقياس الصوت — داخل نفس المسار المتمركز) ===== */
 .mq-bright-hud {
-  position: fixed;
-  top: 50%;
-  left: 12px;
-  transform: translateY(-50%) translateX(-22px) scale(0.94);
-  z-index: 9995;
+  position: relative;
+  margin-left: 10px;
+  margin-right: 0;
+  direction: ltr;
+  transform: translate3d(-22px, 0, 0) scale(0.94);
+  -webkit-transform: translate3d(-22px, 0, 0) scale(0.94);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   width: 58px;
   padding: 11px 8px 10px;
   border-radius: 30px;
@@ -11563,20 +11626,25 @@ html[dir="ltr"] .mq-dock-panel {
   align-items: center;
   gap: 9px;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
-  transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+  transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
 }
 html[dir="ltr"] .mq-bright-hud {
-  left: auto;
-  right: 12px;
-  transform: translateY(-50%) translateX(22px) scale(0.94);
+  margin-left: 0;
+  margin-right: 10px;
+  transform: translate3d(22px, 0, 0) scale(0.94);
+  -webkit-transform: translate3d(22px, 0, 0) scale(0.94);
 }
 .mq-bright-hud.open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
-  transform: translateY(-50%) translateX(0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
+  -webkit-transform: translate3d(0, 0, 0) scale(1);
 }
 
 .mq-bright-pct {
@@ -11678,7 +11746,7 @@ html[dir="ltr"] .mq-bright-hud {
 
 /* ---- تكيّف مع الثيم الليلي (theme-slate) ---- */
 body.theme-slate .mq-dock-handle {
-  background: rgba(16, 27, 41, 0.84);
+  background: rgba(16, 27, 41, 0.86);
   border-color: rgba(212, 189, 130, 0.36);
 }
 body.theme-slate .mq-dock-panel,
@@ -23168,6 +23236,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   }
 
   window.syncMiqatDailyBellUI = syncBellUI;
+  window.openMiqatDailyModal = openDailyModal;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", syncBellUI);
@@ -24726,54 +24795,58 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 <!-- غشاء الإضاءة المتدرجة السلسة -->
 <div id="miqatBrightnessVeil" aria-hidden="true"></div>
 
-<!-- الزر الجانبي العائم القابل للطيّ (3 أزرار: الجرس + القبلة + درجة الإضاءة) -->
-<div class="mq-side-dock" id="miqatSideDock" aria-label="أدوات الوصول السريع">
-  <button type="button" class="mq-dock-handle" id="mqDockToggleBtn" aria-expanded="false" aria-label="فتح الأدوات السريعة" title="الأدوات السريعة">
-    <span class="mq-dock-handle-dot" id="mqDockUnreadDot" aria-hidden="true"></span>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-  </button>
-
-  <div class="mq-dock-panel" id="mqDockPanel" role="toolbar" aria-label="الأدوات السريعة">
-    <button type="button" class="mq-dock-btn" id="mqDockBellBtn" data-miqat-bell="1" aria-label="آية ودعاء اليوم" title="آية ودعاء اليوم">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-      <span class="miqat-bell-badge is-empty" data-miqat-bell-badge="1"></span>
+<!-- الزر الجانبي العائم القابل للطيّ داخل مسار متمركز عمودياً (3 أزرار: الجرس + القبلة + درجة الإضاءة) -->
+<div class="mq-fixed-rail" id="mqDockRail">
+  <div class="mq-side-dock" id="miqatSideDock" aria-label="أدوات الوصول السريع">
+    <button type="button" class="mq-dock-handle" id="mqDockToggleBtn" aria-expanded="false" aria-label="فتح الأدوات السريعة" title="الأدوات السريعة">
+      <span class="mq-dock-handle-dot" id="mqDockUnreadDot" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
     </button>
 
-    <button type="button" class="mq-dock-btn" id="mqDockQiblaBtn" aria-label="اتجاه القبلة" title="اتجاه القبلة">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="9.2"/>
-        <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" fill="currentColor" stroke="none" opacity="0.92"/>
-        <circle cx="12" cy="12" r="1.2" fill="var(--panel-bg, #07261c)" stroke="none"/>
-      </svg>
-    </button>
+    <div class="mq-dock-panel" id="mqDockPanel" role="toolbar" aria-label="الأدوات السريعة">
+      <button type="button" class="mq-dock-btn" id="mqDockBellBtn" data-miqat-bell="1" aria-label="آية ودعاء اليوم" title="آية ودعاء اليوم">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="miqat-bell-badge is-empty" data-miqat-bell-badge="1"></span>
+      </button>
 
-    <button type="button" class="mq-dock-btn is-accent" id="mqDockBrightBtn" aria-label="درجة الإضاءة" title="درجة الإضاءة">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/>
-      </svg>
-      <span class="mq-dock-auto-chip" id="mqDockAutoChip" aria-hidden="true">A</span>
-    </button>
+      <button type="button" class="mq-dock-btn" id="mqDockQiblaBtn" aria-label="اتجاه القبلة" title="اتجاه القبلة">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.2"/>
+          <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" fill="currentColor" stroke="none" opacity="0.92"/>
+          <circle cx="12" cy="12" r="1.2" fill="var(--panel-bg, #07261c)" stroke="none"/>
+        </svg>
+      </button>
+
+      <button type="button" class="mq-dock-btn is-accent" id="mqDockBrightBtn" aria-label="درجة الإضاءة" title="درجة الإضاءة">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/>
+        </svg>
+        <span class="mq-dock-auto-chip" id="mqDockAutoChip" aria-hidden="true">A</span>
+      </button>
+    </div>
   </div>
 </div>
 
-<!-- مقياس الإضاءة العائم الأنيق (بأسلوب مقياس الصوت + زر الاختيار الأوتوماتيكي + إخفاء تلقائي بعد 3.5 ثوانٍ) -->
-<div class="mq-bright-hud" id="mqBrightHud" role="dialog" aria-label="مقياس درجة الإضاءة" aria-hidden="true">
-  <span class="mq-bright-pct" id="mqBrightPct">50%</span>
-  <div class="mq-bright-track" id="mqBrightTrack" role="slider" tabindex="0" aria-valuemin="10" aria-valuemax="100" aria-valuenow="50" aria-label="درجة الإضاءة">
-    <div class="mq-bright-fill" id="mqBrightFill"></div>
-    <svg class="mq-bright-sun-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="4"/>
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-    </svg>
+<!-- مقياس الإضاءة العائم الأنيق داخل مسار متمركز عمودياً (بأسلوب مقياس الصوت + زر الاختيار الأوتوماتيكي + إخفاء تلقائي بعد 3.5 ثوانٍ) -->
+<div class="mq-fixed-rail mq-hud-rail" id="mqHudRail">
+  <div class="mq-bright-hud" id="mqBrightHud" role="dialog" aria-label="مقياس درجة الإضاءة" aria-hidden="true">
+    <span class="mq-bright-pct" id="mqBrightPct">50%</span>
+    <div class="mq-bright-track" id="mqBrightTrack" role="slider" tabindex="0" aria-valuemin="10" aria-valuemax="100" aria-valuenow="50" aria-label="درجة الإضاءة">
+      <div class="mq-bright-fill" id="mqBrightFill"></div>
+      <svg class="mq-bright-sun-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+    </div>
+    <button type="button" class="mq-bright-auto-btn" id="mqBrightAutoBtn" aria-pressed="false" aria-label="الإضاءة الأوتوماتيكية" title="الإضاءة الأوتوماتيكية">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2.2v1.8M12 20v1.8M4.6 4.6l1.3 1.3M18.1 18.1l1.3 1.3M2.2 12H4M20 12h1.8M4.6 19.4l1.3-1.3M18.1 5.9l1.3-1.3" opacity="0.82"/>
+        <path d="M8.6 16.2L12 7.6l3.4 8.6" stroke-width="2.2"/>
+        <path d="M9.8 13.7h4.4" stroke-width="2.0"/>
+      </svg>
+    </button>
   </div>
-  <button type="button" class="mq-bright-auto-btn" id="mqBrightAutoBtn" aria-pressed="false" aria-label="الإضاءة الأوتوماتيكية" title="الإضاءة الأوتوماتيكية">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 2.2v1.8M12 20v1.8M4.6 4.6l1.3 1.3M18.1 18.1l1.3 1.3M2.2 12H4M20 12h1.8M4.6 19.4l1.3-1.3M18.1 5.9l1.3-1.3" opacity="0.82"/>
-      <path d="M8.6 16.2L12 7.6l3.4 8.6" stroke-width="2.2"/>
-      <path d="M9.8 13.7h4.4" stroke-width="2.0"/>
-    </svg>
-  </button>
 </div>
 
 <script id="miqatSideDockBrightnessScript">
@@ -25051,20 +25124,172 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     hudEl.setAttribute("aria-hidden", "true");
   }
 
-  // طيّ/فتح الزر الجانبي
+  const panelEl = document.getElementById("mqDockPanel");
+
+  // مزامنة ارتفاع مسار التثبيت بالزمن الحقيقي مع visualViewport ليبقى منتصف الزر والمقياس ثابتاً في نفس النقطة الفيزيائية (0px إزاحة) حتى عند اختفاء وظهور أشرطة المتصفح
+  const dockRailEl = document.getElementById("mqDockRail");
+  const hudRailEl = document.getElementById("mqHudRail");
+  let railRaf = 0;
+
+  function syncRailToVisualViewport() {
+    railRaf = 0;
+    const vv = window.visualViewport;
+    if (vv && vv.height > 100) {
+      const hPx = vv.height.toFixed(1) + "px";
+      const tPx = vv.offsetTop.toFixed(1) + "px";
+      if (dockRailEl) {
+        dockRailEl.style.height = hPx;
+        dockRailEl.style.top = tPx;
+      }
+      if (hudRailEl) {
+        hudRailEl.style.height = hPx;
+        hudRailEl.style.top = tPx;
+      }
+    }
+  }
+
+  function scheduleRailSync() {
+    if (railRaf) return;
+    railRaf = requestAnimationFrame(syncRailToVisualViewport);
+  }
+
+  syncRailToVisualViewport();
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", scheduleRailSync, { passive: true });
+    window.visualViewport.addEventListener("scroll", scheduleRailSync, { passive: true });
+  }
+  window.addEventListener("resize", scheduleRailSync, { passive: true });
+  window.addEventListener("scroll", scheduleRailSync, { passive: true });
+  window.addEventListener("orientationchange", () => setTimeout(syncRailToVisualViewport, 180));
+
+  // طيّ/فتح الزر الجانبي بالسحب (اليمين/اليسار) أو بالنقر
+  let handleDrag = null;
+  let suppressHandleClickUntil = 0;
+
+  function clearPanelPreview() {
+    if (!panelEl) return;
+    panelEl.classList.remove("is-dragging");
+    panelEl.style.opacity = "";
+    panelEl.style.transform = "";
+    panelEl.style.visibility = "";
+  }
+
+  handleBtn.addEventListener("pointerdown", (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    e.stopPropagation();
+    if (hudEl.classList.contains("open")) {
+      closeBrightnessHud();
+    }
+    handleDrag = {
+      id: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      wasOpen: dockEl.classList.contains("open"),
+      swiping: false,
+      lastInward: 0
+    };
+    try { handleBtn.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+
+  handleBtn.addEventListener("pointermove", (e) => {
+    if (!handleDrag || e.pointerId !== handleDrag.id) return;
+    const dx = e.clientX - handleDrag.startX;
+    const dy = e.clientY - handleDrag.startY;
+    const isLtr = document.documentElement.dir === "ltr";
+    const inward = isLtr ? -dx : dx;
+    handleDrag.lastInward = inward;
+
+    if (!handleDrag.swiping && Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy) * 0.75) {
+      handleDrag.swiping = true;
+      if (panelEl) panelEl.classList.add("is-dragging");
+    }
+
+    if (handleDrag.swiping && panelEl) {
+      e.preventDefault();
+      const progress = handleDrag.wasOpen
+        ? Math.max(0, Math.min(1, 1 + inward / 54))
+        : Math.max(0, Math.min(1, inward / 54));
+      const shiftX = (isLtr ? 1 : -1) * (1 - progress) * 16;
+      const scaleVal = 0.92 + 0.08 * progress;
+      panelEl.style.visibility = "visible";
+      panelEl.style.opacity = String(progress.toFixed(3));
+      panelEl.style.transform = `translate3d(${shiftX.toFixed(1)}px, -50%, 0) scale(${scaleVal.toFixed(3)})`;
+    }
+  });
+
+  function finishHandleGesture(e, cancelled) {
+    if (!handleDrag || (e && e.pointerId !== handleDrag.id)) return;
+    const st = handleDrag;
+    handleDrag = null;
+    try { if (e && e.pointerId !== undefined) handleBtn.releasePointerCapture(e.pointerId); } catch (_) {}
+    clearPanelPreview();
+
+    if (cancelled) return;
+
+    const dx = e ? (e.clientX - st.startX) : 0;
+    const dy = e ? (e.clientY - st.startY) : 0;
+    const isLtr = document.documentElement.dir === "ltr";
+    const inward = isLtr ? -dx : dx;
+
+    if (st.swiping) {
+      suppressHandleClickUntil = Date.now() + 360;
+      if (st.wasOpen) {
+        setDockOpen(!(inward <= -14));
+      } else {
+        setDockOpen(inward >= 14);
+      }
+    } else if (Math.abs(dx) < 14 && Math.abs(dy) < 14) {
+      suppressHandleClickUntil = Date.now() + 360;
+      setDockOpen(!st.wasOpen);
+    }
+  }
+
+  handleBtn.addEventListener("pointerup", (e) => finishHandleGesture(e, false));
+  handleBtn.addEventListener("pointercancel", (e) => finishHandleGesture(e, true));
+
+  // دعم النقر التقليدي ولوحة المفاتيح كاحتياط
   handleBtn.addEventListener("click", (e) => {
     e.stopPropagation();
+    if (Date.now() < suppressHandleClickUntil) return;
     if (hudEl.classList.contains("open")) {
       closeBrightnessHud();
     }
     setDockOpen(!dockEl.classList.contains("open"));
   });
 
-  // 1) زر الجرس: إغلاق الطيّ ثم فتح نافذة آية ودعاء اليوم
+  // السماح بطيّ اللوحة أيضاً بسحبها نحو حافة الشاشة
+  if (panelEl) {
+    let pSwipe = null;
+    panelEl.addEventListener("pointerdown", (e) => {
+      if (!dockEl.classList.contains("open")) return;
+      pSwipe = { id: e.pointerId, startX: e.clientX, startY: e.clientY };
+    });
+    panelEl.addEventListener("pointerup", (e) => {
+      if (!pSwipe || e.pointerId !== pSwipe.id) return;
+      const dx = e.clientX - pSwipe.startX;
+      const dy = e.clientY - pSwipe.startY;
+      pSwipe = null;
+      const isLtr = document.documentElement.dir === "ltr";
+      const inward = isLtr ? -dx : dx;
+      if (inward <= -22 && Math.abs(dx) > Math.abs(dy)) {
+        setDockOpen(false);
+      }
+    });
+    panelEl.addEventListener("pointercancel", () => { pSwipe = null; });
+  }
+
+  // 1) زر الجرس: إغلاق الطيّ ثم فتح نافذة آية ودعاء اليوم مباشرة
   if (dockBellBtn) {
-    dockBellBtn.addEventListener("click", () => {
+    dockBellBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       setDockOpen(false);
       closeBrightnessHud();
+      if (typeof window.openMiqatDailyModal === "function") {
+        window.openMiqatDailyModal();
+      } else {
+        const fallbackBell = document.querySelector(".home-date-bell[data-miqat-bell]");
+        if (fallbackBell) fallbackBell.click();
+      }
     });
   }
 
@@ -25249,6 +25474,15 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       return r;
     };
     applyThemeMode.__mqDockWrapped = true;
+  }
+  if (typeof applyThemeTone === "function" && !applyThemeTone.__mqDockWrapped) {
+    const origTone = applyThemeTone;
+    applyThemeTone = function () {
+      const r = origTone.apply(this, arguments);
+      applyBrightnessVisuals(bState.level, false);
+      return r;
+    };
+    applyThemeTone.__mqDockWrapped = true;
   }
 
   // إعادة فحص الإضاءة الأوتوماتيكية كل 10 دقائق
