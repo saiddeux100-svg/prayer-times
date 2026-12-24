@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>ميقات - أذان، قرآن وأذكار</title>
 <meta name="description" content="تطبيق شامل لمواقيت الصلاة، المصحف الشريف، الأذكار والسبحة والقبلة، التقويم الهجري، الختمة، أسماء الله الحسنى وحاسبة الزكاة" />
 <meta name="theme-color" id="metaThemeColor" content="#061a14" />
@@ -11346,6 +11346,419 @@ body.theme-slate.tone-darker .mq-info-card {
   --mqi-bdr: #183447 !important;
 }
 </style>
+
+<style id="miqatSideDockBrightnessV1">
+/* ===== غشاء تعديل الإضاءة السلس (لا يكسر position: fixed أبداً) ===== */
+#miqatBrightnessVeil {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  background-color: rgba(0, 0, 0, 0);
+  transition: background-color 0.16s linear;
+}
+
+/* ===== الزر الجانبي العائم القابل للطيّ (الجرس + القبلة + الإضاءة) ===== */
+.mq-side-dock {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  z-index: 88;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html[dir="ltr"] .mq-side-dock {
+  left: auto;
+  right: 0;
+  flex-direction: row-reverse;
+}
+body.reader-active .mq-side-dock,
+body.reader-active .mq-bright-hud {
+  display: none !important;
+}
+
+/* مقبض الطيّ الرقيق الملتصق بحافة الشاشة */
+.mq-dock-handle {
+  pointer-events: auto;
+  position: relative;
+  width: 24px;
+  height: 56px;
+  padding: 0;
+  margin: 0;
+  border-radius: 0 15px 15px 0;
+  border: 1px solid rgba(212, 189, 130, 0.42);
+  border-left: none;
+  background: rgba(6, 36, 26, 0.78);
+  color: #f3d274;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 2px 4px 14px rgba(0, 0, 0, 0.30);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease, transform 0.16s ease, opacity 0.2s ease;
+}
+html[dir="ltr"] .mq-dock-handle {
+  border-radius: 15px 0 0 15px;
+  border-left: 1px solid rgba(212, 189, 130, 0.42);
+  border-right: none;
+  box-shadow: -2px 4px 14px rgba(0, 0, 0, 0.30);
+}
+.mq-dock-handle:active {
+  transform: scale(0.94);
+}
+.mq-dock-handle svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[dir="ltr"] .mq-dock-handle svg {
+  transform: rotate(180deg);
+}
+.mq-side-dock.open .mq-dock-handle svg {
+  transform: rotate(180deg);
+}
+html[dir="ltr"] .mq-side-dock.open .mq-dock-handle svg {
+  transform: rotate(0deg);
+}
+
+/* نقطة حمراء صغيرة على المقبض المطويّ عند وجود إشعارات آية ودعاء غير مقروءة */
+.mq-dock-handle-dot {
+  position: absolute;
+  top: 7px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.8);
+  display: none;
+  pointer-events: none;
+}
+html[dir="ltr"] .mq-dock-handle-dot {
+  right: auto;
+  left: 5px;
+}
+.mq-dock-handle-dot.show {
+  display: block;
+}
+.mq-side-dock.open .mq-dock-handle-dot {
+  display: none !important;
+}
+
+/* لوحة الأزرار الثلاثة المنبثقة */
+.mq-dock-panel {
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 7px;
+  border-radius: 24px;
+  background: rgba(7, 40, 29, 0.90);
+  border: 1px solid rgba(212, 189, 130, 0.40);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  transform: translateX(-18px) scale(0.92);
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[dir="ltr"] .mq-dock-panel {
+  transform: translateX(18px) scale(0.92);
+}
+.mq-side-dock.open .mq-dock-panel {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.mq-dock-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3f7f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.mq-dock-btn:active {
+  transform: scale(0.91);
+}
+.mq-dock-btn svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.95;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mq-dock-btn.is-accent {
+  background: rgba(228, 182, 64, 0.18);
+  border-color: rgba(243, 210, 116, 0.52);
+  color: #f9d977;
+}
+.mq-dock-btn .miqat-bell-badge {
+  top: -4px;
+  inset-inline-end: -4px;
+}
+.mq-dock-auto-chip {
+  position: absolute;
+  bottom: -3px;
+  inset-inline-end: -3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f9d977, #d4a024);
+  color: #161103;
+  border: 1.3px solid #07281d;
+  font-size: 0.56rem;
+  font-weight: 900;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.mq-dock-auto-chip.show {
+  display: inline-flex;
+}
+
+/* ===== مقياس الإضاءة العائم الأنيق (بأسلوب مقياس الصوت) ===== */
+.mq-bright-hud {
+  position: fixed;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%) translateX(-22px) scale(0.94);
+  z-index: 9995;
+  width: 58px;
+  padding: 11px 8px 10px;
+  border-radius: 30px;
+  background: rgba(7, 40, 29, 0.94);
+  border: 1.2px solid rgba(228, 182, 64, 0.48);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[dir="ltr"] .mq-bright-hud {
+  left: auto;
+  right: 12px;
+  transform: translateY(-50%) translateX(22px) scale(0.94);
+}
+.mq-bright-hud.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0) scale(1);
+}
+
+.mq-bright-pct {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #f9d977;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.2px;
+}
+
+.mq-bright-track {
+  position: relative;
+  width: 34px;
+  height: 150px;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  touch-action: none;
+  cursor: ns-resize;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.36);
+}
+
+.mq-bright-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50%;
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(180deg, #ffe37e 0%, #f5c842 42%, #c98e18 100%);
+  box-shadow: 0 -2px 10px rgba(245, 200, 66, 0.35);
+  transition: height 0.08s linear;
+  pointer-events: none;
+}
+.mq-bright-track.dragging .mq-bright-fill {
+  transition: none;
+}
+.mq-bright-fill::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(16, 12, 2, 0.35);
+}
+
+.mq-bright-sun-ico {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 17px;
+  height: 17px;
+  color: #161103;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.85;
+}
+.mq-bright-track.is-low .mq-bright-sun-ico {
+  color: #f9d977;
+}
+
+/* زر الإضاءة الأوتوماتيكية (رمز A داخل دائرة أنيقة) */
+.mq-bright-auto-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6f2ed;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.mq-bright-auto-btn:active {
+  transform: scale(0.90);
+}
+.mq-bright-auto-btn svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+.mq-bright-auto-btn.active {
+  background: linear-gradient(135deg, #ffe37e 0%, #f5c842 45%, #c98e18 100%);
+  border-color: rgba(255, 244, 198, 0.9);
+  color: #161103;
+  box-shadow: 0 3px 12px rgba(228, 182, 64, 0.45);
+}
+
+/* ---- تكيّف مع الثيم الليلي (theme-slate) ---- */
+body.theme-slate .mq-dock-handle {
+  background: rgba(16, 27, 41, 0.84);
+  border-color: rgba(212, 189, 130, 0.36);
+}
+body.theme-slate .mq-dock-panel,
+body.theme-slate .mq-bright-hud {
+  background: rgba(16, 27, 41, 0.94);
+  border-color: rgba(212, 189, 130, 0.38);
+}
+
+/* ---- تكيّف مع الثيم العاجي الزمردي (theme-blue) بدون ضبابية أو ظلال ---- */
+body.theme-blue .mq-dock-handle {
+  background: #FCFBF8 !important;
+  border-color: #0E7A56 !important;
+  color: #0E7A56 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.theme-blue .mq-dock-panel,
+body.theme-blue .mq-bright-hud {
+  background: #FCFBF8 !important;
+  border: 1.4px solid #0E7A56 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.theme-blue .mq-dock-btn {
+  background: #EFECE6 !important;
+  border-color: #8CC6B1 !important;
+  color: #072E21 !important;
+}
+body.theme-blue .mq-dock-btn.is-accent {
+  background: #E6F4EE !important;
+  border-color: #0E7A56 !important;
+  color: #0E7A56 !important;
+}
+body.theme-blue .mq-dock-auto-chip {
+  background: #0E7A56 !important;
+  color: #FFFFFF !important;
+  border-color: #FCFBF8 !important;
+}
+body.theme-blue .mq-bright-pct {
+  color: #0E7A56 !important;
+}
+body.theme-blue .mq-bright-track {
+  background: #EFECE6 !important;
+  border-color: #8CC6B1 !important;
+  box-shadow: none !important;
+}
+body.theme-blue .mq-bright-fill {
+  background: linear-gradient(180deg, #16986c 0%, #0E7A56 100%) !important;
+  box-shadow: none !important;
+}
+body.theme-blue .mq-bright-fill::after {
+  background: rgba(255, 255, 255, 0.55) !important;
+}
+body.theme-blue .mq-bright-sun-ico {
+  color: #FFFFFF !important;
+}
+body.theme-blue .mq-bright-track.is-low .mq-bright-sun-ico {
+  color: #0E7A56 !important;
+}
+body.theme-blue .mq-bright-auto-btn {
+  background: #EFECE6 !important;
+  border-color: #8CC6B1 !important;
+  color: #072E21 !important;
+}
+body.theme-blue .mq-bright-auto-btn.active {
+  background: #0E7A56 !important;
+  border-color: #0E7A56 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+/* استثناء نسب الأرقام ورمز A من ترقيق الخط المفرط */
+body.fw-thin .mq-bright-pct,
+body.fw-thin .mq-dock-auto-chip {
+  font-weight: 800 !important;
+}
+</style>
+
 </head>
 <body>
 <div id="miqatSplashOverlay" dir="rtl" aria-label="ميقات">
@@ -15569,20 +15982,210 @@ function populateCountryAndStateSelectors() {
   });
 }
 
-function computeFallbackTimings(lat, lon, dateObj) {
-  const doy = Math.floor((dateObj - new Date(dateObj.getFullYear(), 0, 0)) / 86400000);
-  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos((2 * Math.PI * doy) / 365) - 0.032077 * Math.sin((2 * Math.PI * doy) / 365));
-  const noon = 720 - 4 * lon - eq + (-dateObj.getTimezoneOffset() / 60) * 60;
-  const fmt = (m) => {
-    const w = ((m % 1440) + 1440) % 1440;
-    return `${String(Math.floor(w / 60)).padStart(2, "0")}:${String(Math.floor(w % 60)).padStart(2, "0")}`;
+const ASTRO_PRAYER_METHODS = {
+  "1":  { fajr: 18.0, isha: 18.0, ishaMin: 0 },   // Karachi
+  "2":  { fajr: 15.0, isha: 15.0, ishaMin: 0 },   // ISNA
+  "3":  { fajr: 18.0, isha: 17.0, ishaMin: 0 },   // MWL
+  "4":  { fajr: 18.5, isha: 0.0,  ishaMin: 90 },  // Umm al-Qura (Makkah)
+  "5":  { fajr: 19.5, isha: 17.5, ishaMin: 0 },   // Egypt
+  "7":  { fajr: 17.7, isha: 14.0, ishaMin: 0 },   // Tehran
+  "8":  { fajr: 19.5, isha: 0.0,  ishaMin: 90 },  // Gulf
+  "9":  { fajr: 18.0, isha: 17.5, ishaMin: 0 },   // Kuwait
+  "10": { fajr: 18.0, isha: 0.0,  ishaMin: 90 },  // Qatar
+  "11": { fajr: 20.0, isha: 18.0, ishaMin: 0 },   // Singapore
+  "12": { fajr: 12.0, isha: 12.0, ishaMin: 0 },   // UOIF France
+  "13": { fajr: 18.0, isha: 17.0, ishaMin: 0 },   // Diyanet Turkey
+  "14": { fajr: 16.0, isha: 15.0, ishaMin: 0 },   // Russia
+  "16": { fajr: 18.2, isha: 18.2, ishaMin: 0 },   // Dubai
+  "17": { fajr: 20.0, isha: 18.0, ishaMin: 0 },   // JAKIM Malaysia
+  "18": { fajr: 18.0, isha: 18.0, ishaMin: 0 },   // Tunisia
+  "19": { fajr: 18.0, isha: 17.0, ishaMin: 0 },   // Algeria
+  "20": { fajr: 20.0, isha: 18.0, ishaMin: 0 },   // Kemenag Indonesia
+  "21": { fajr: 19.0, isha: 17.0, ishaMin: 0 },   // Morocco
+  "23": { fajr: 18.0, isha: 18.0, ishaMin: 0 }    // Jordan
+};
+
+const COUNTRY_STD_TZ_OFFSETS = {
+  DZ:1, MA:1, TN:1, LY:2, EG:2, SD:2, MR:0, DJ:3, SO:3, KM:3,
+  SA:3, AE:4, QA:3, KW:3, BH:3, OM:4, YE:3, JO:3, LB:2, SY:3, IQ:3, PS:2,
+  TR:3, IR:3.5, PK:5, IN:5.5, BD:6, ID:7, MY:8, SG:8, BN:8, UZ:5, KZ:5, AF:4.5,
+  FR:1, BE:1, NL:1, DE:1, IT:1, ES:1, CH:1, AT:1, SE:1, NO:1, DK:1, BA:1, AL:1, XK:1,
+  GB:0, IE:0, PT:0, RU:3, NG:1, SN:0, ML:0, NE:1, KE:3, TZ:3, ZA:2,
+  US:-5, CA:-5, BR:-3, AU:10
+};
+
+function resolveOfflineTzHours(lon, dateObj) {
+  const devTz = -dateObj.getTimezoneOffset() / 60;
+  const approxSolarTz = Math.round(lon / 15);
+  // إذا كان الموقع ضمن نفس نطاق توقيت الجهاز (GPS أو نفس البلد)، نعتمد توقيت الجهاز الدقيق (يشمل التوقيت الصيفي تلقائياً)
+  if (Math.abs(devTz - approxSolarTz) <= 2.2) return devTz;
+  if (typeof selectedCountryCode !== "undefined" && Object.prototype.hasOwnProperty.call(COUNTRY_STD_TZ_OFFSETS, selectedCountryCode)) {
+    return COUNTRY_STD_TZ_OFFSETS[selectedCountryCode];
+  }
+  return approxSolarTz;
+}
+
+function computeFallbackTimings(lat, lon, dateObj, methodOverride) {
+  const d2r = (d) => (d * Math.PI) / 180;
+  const r2d = (r) => (r * 180) / Math.PI;
+  const fixAng = (a) => a - 360 * Math.floor(a / 360);
+  const fixHr = (h) => h - 24 * Math.floor(h / 24);
+
+  const mKey = String(methodOverride || (typeof authorityMethod !== "undefined" ? authorityMethod : "4"));
+  const cfg = ASTRO_PRAYER_METHODS[mKey] || ASTRO_PRAYER_METHODS["3"];
+
+  let y = dateObj.getFullYear(), m = dateObj.getMonth() + 1, d = dateObj.getDate();
+  if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100);
+  const B = 2 - A + Math.floor(A / 4);
+  const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5 - lon / (15 * 24);
+
+  const sunPos = (j) => {
+    const D = j - 2451545.0;
+    const g = fixAng(357.529 + 0.98560028 * D);
+    const q = fixAng(280.459 + 0.98564736 * D);
+    const L = fixAng(q + 1.915 * Math.sin(d2r(g)) + 0.020 * Math.sin(d2r(2 * g)));
+    const e = 23.439 - 0.00000036 * D;
+    const RA = r2d(Math.atan2(Math.cos(d2r(e)) * Math.sin(d2r(L)), Math.cos(d2r(L)))) / 15;
+    return {
+      decl: r2d(Math.asin(Math.sin(d2r(e)) * Math.sin(d2r(L)))),
+      eqt: q / 15 - fixHr(RA)
+    };
   };
-  const lr = (lat * Math.PI) / 180;
-  const dr = ((23.44 * Math.sin((2 * Math.PI * (doy - 81)) / 365)) * Math.PI) / 180;
-  const ch = Math.cos((90.833 * Math.PI) / 180) / (Math.cos(lr) * Math.cos(dr)) - Math.tan(lr) * Math.tan(dr);
-  const ha = (Math.acos(Math.max(-1, Math.min(1, ch))) * 180) / Math.PI;
-  const sr = noon - ha * 4, ss = noon + ha * 4;
-  return { Fajr: fmt(sr - 85), Sunrise: fmt(sr), Dhuhr: fmt(noon + 2), Asr: fmt(noon + 195), Maghrib: fmt(ss + 2), Isha: fmt(ss + 80) };
+
+  const midDay = (t) => fixHr(12 - sunPos(jd + t).eqt);
+
+  const sunAngleTime = (angle, t, ccw) => {
+    const decl = sunPos(jd + t).decl;
+    const noon = midDay(t);
+    const num = -Math.sin(d2r(angle)) - Math.sin(d2r(decl)) * Math.sin(d2r(lat));
+    const den = Math.cos(d2r(decl)) * Math.cos(d2r(lat));
+    const val = den !== 0 ? num / den : 2;
+    if (val < -1 || val > 1 || Number.isNaN(val)) return null;
+    const ha = r2d(Math.acos(val)) / 15;
+    return noon + (ccw ? -ha : ha);
+  };
+
+  const asrTime = (factor, t) => {
+    const decl = sunPos(jd + t).decl;
+    const ang = -r2d(Math.atan(1 / (factor + Math.tan(d2r(Math.abs(lat - decl))))));
+    return sunAngleTime(ang, t, false);
+  };
+
+  let tF = 5 / 24, tSR = 6 / 24, tD = 12 / 24, tA = 13 / 24, tSS = 18 / 24, tI = 18 / 24;
+  let fajr = 5, sr = 6, dhuhr = 12, asr = 15, maghrib = 18, isha = 19.5;
+  for (let it = 0; it < 2; it++) {
+    sr = sunAngleTime(0.833, tSR, true);
+    dhuhr = midDay(tD);
+    asr = asrTime(1, tA);
+    maghrib = sunAngleTime(0.833, tSS, false);
+    if (sr === null) sr = dhuhr - 6;
+    if (maghrib === null) maghrib = dhuhr + 6;
+    if (asr === null) asr = dhuhr + 3.2;
+
+    fajr = sunAngleTime(cfg.fajr, tF, true);
+    isha = cfg.ishaMin > 0 ? (maghrib + cfg.ishaMin / 60) : sunAngleTime(cfg.isha, tI, false);
+
+    // معالجة خطوط العرض العليا (شمال أوروبا/كندا صيفاً) بطريقة زاوية السبع (Angle-Based)
+    const night = fixHr(sr - maghrib);
+    const fajrPortion = (cfg.fajr / 60) * night;
+    const ishaPortion = ((cfg.isha || 17) / 60) * night;
+    if (fajr === null || fixHr(sr - fajr) > fajrPortion) fajr = sr - fajrPortion;
+    if (isha === null || (cfg.ishaMin === 0 && fixHr(isha - maghrib) > ishaPortion)) isha = maghrib + ishaPortion;
+
+    tF = fajr / 24; tSR = sr / 24; tD = dhuhr / 24; tA = asr / 24; tSS = maghrib / 24; tI = isha / 24;
+  }
+
+  const tzH = resolveOfflineTzHours(lon, dateObj);
+  const toLocal = (h) => {
+    const adj = fixHr(h + tzH - lon / 15 + 0.5 / 60);
+    const hh = Math.floor(adj);
+    const mm = Math.floor((adj - hh) * 60);
+    return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+  };
+
+  return {
+    Fajr: toLocal(fajr),
+    Sunrise: toLocal(sr),
+    Dhuhr: toLocal(dhuhr),
+    Asr: toLocal(asr),
+    Maghrib: toLocal(maghrib),
+    Isha: toLocal(isha)
+  };
+}
+
+const DAILY_TIMINGS_CACHE_KEY = "miqat_daily_timings_cache_v1";
+const MONTHLY_TIMINGS_CACHE_KEY = "miqat_monthly_timings_cache_v1";
+
+function readCachedDailyTimings(cacheKey) {
+  try {
+    const raw = localStorage.getItem(DAILY_TIMINGS_CACHE_KEY);
+    if (!raw) return null;
+    const store = JSON.parse(raw);
+    return (store && store[cacheKey]) ? store[cacheKey] : null;
+  } catch (_) { return null; }
+}
+
+function saveCachedDailyTimings(cacheKey, timings, hijri) {
+  try {
+    const raw = localStorage.getItem(DAILY_TIMINGS_CACHE_KEY);
+    const store = raw ? JSON.parse(raw) : {};
+    store[cacheKey] = {
+      timings: {
+        Fajr: timings.Fajr, Sunrise: timings.Sunrise, Dhuhr: timings.Dhuhr,
+        Asr: timings.Asr, Maghrib: timings.Maghrib, Isha: timings.Isha
+      },
+      hijri: hijri || null,
+      ts: Date.now()
+    };
+    const keys = Object.keys(store);
+    if (keys.length > 14) {
+      keys.sort((a, b) => (store[a].ts || 0) - (store[b].ts || 0));
+      keys.slice(0, keys.length - 14).forEach((k) => delete store[k]);
+    }
+    localStorage.setItem(DAILY_TIMINGS_CACHE_KEY, JSON.stringify(store));
+  } catch (_) {}
+}
+
+function readCachedMonthlyTimings(monthKey) {
+  try {
+    const raw = localStorage.getItem(MONTHLY_TIMINGS_CACHE_KEY);
+    if (!raw) return null;
+    const store = JSON.parse(raw);
+    const entry = store && store[monthKey];
+    if (!entry || !Array.isArray(entry.days)) return null;
+    return entry.days.map((arr) => ({
+      timings: { Fajr: arr[0], Sunrise: arr[1], Dhuhr: arr[2], Asr: arr[3], Maghrib: arr[4], Isha: arr[5] }
+    }));
+  } catch (_) { return null; }
+}
+
+function saveCachedMonthlyTimings(monthKey, apiDays) {
+  try {
+    if (!Array.isArray(apiDays) || !apiDays.length) return;
+    const raw = localStorage.getItem(MONTHLY_TIMINGS_CACHE_KEY);
+    const store = raw ? JSON.parse(raw) : {};
+    store[monthKey] = {
+      days: apiDays.map((d) => {
+        const t = (d && d.timings) || {};
+        return [
+          String(t.Fajr || "").split(" ")[0],
+          String(t.Sunrise || "").split(" ")[0],
+          String(t.Dhuhr || "").split(" ")[0],
+          String(t.Asr || "").split(" ")[0],
+          String(t.Maghrib || "").split(" ")[0],
+          String(t.Isha || "").split(" ")[0]
+        ];
+      }),
+      ts: Date.now()
+    };
+    const keys = Object.keys(store);
+    if (keys.length > 3) {
+      keys.sort((a, b) => (store[a].ts || 0) - (store[b].ts || 0));
+      keys.slice(0, keys.length - 3).forEach((k) => delete store[k]);
+    }
+    localStorage.setItem(MONTHLY_TIMINGS_CACHE_KEY, JSON.stringify(store));
+  } catch (_) {}
 }
 
 const PRAYER_ICONS_SVG = {
@@ -15774,8 +16377,24 @@ function initNativeAndroidPermissions() {
 
 async function fetchAndRenderTimings() {
   const now = new Date();
-  renderPrayersList(computeFallbackTimings(selectedLocation.lat, selectedLocation.lon, now));
   const dd = String(now.getDate()).padStart(2, "0"), mm = String(now.getMonth() + 1).padStart(2, "0"), yyyy = now.getFullYear();
+  const dailyKey = `${yyyy}-${mm}-${dd}_${selectedLocation.lat.toFixed(2)}_${selectedLocation.lon.toFixed(2)}_${authorityMethod}`;
+  const monthKey = `${yyyy}_${now.getMonth() + 1}_${selectedLocation.lat.toFixed(2)}_${selectedLocation.lon.toFixed(2)}_${authorityMethod}`;
+
+  const cachedDaily = readCachedDailyTimings(dailyKey);
+  if (cachedDaily && cachedDaily.timings) {
+    if (cachedDaily.hijri) apiHijriDate = cachedDaily.hijri;
+    renderPrayersList(cachedDaily.timings);
+  } else {
+    const cachedMonth = monthlyCalendarCache[monthKey] || readCachedMonthlyTimings(monthKey);
+    const dayEntry = cachedMonth && cachedMonth[now.getDate() - 1] && cachedMonth[now.getDate() - 1].timings;
+    if (dayEntry) {
+      renderPrayersList(dayEntry);
+    } else {
+      renderPrayersList(computeFallbackTimings(selectedLocation.lat, selectedLocation.lon, now, authorityMethod));
+    }
+  }
+
   try {
     const res = await fetch(`https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${selectedLocation.lat}&longitude=${selectedLocation.lon}&method=${authorityMethod}`);
     if (!res.ok) return;
@@ -15787,11 +16406,16 @@ async function fetchAndRenderTimings() {
       }
     } catch (_) {}
     const json = await res.json();
+    let freshHijri = null;
     if (json.data && json.data.date && json.data.date.hijri) {
       const h = json.data.date.hijri;
-      apiHijriDate = { day: Number(h.day), month: Number(h.month.number), year: Number(h.year) };
+      freshHijri = { day: Number(h.day), month: Number(h.month.number), year: Number(h.year) };
+      apiHijriDate = freshHijri;
     }
-    if (json.data && json.data.timings) renderPrayersList(json.data.timings);
+    if (json.data && json.data.timings) {
+      saveCachedDailyTimings(dailyKey, json.data.timings, freshHijri);
+      renderPrayersList(json.data.timings);
+    }
   } catch (_) {}
 }
 
@@ -18551,6 +19175,12 @@ async function loadMonthlyImsakiyah(year, monthIdx) {
     renderImsakiyahTable(year, monthIdx, monthlyCalendarCache[key]);
     return;
   }
+  const persisted = readCachedMonthlyTimings(key);
+  if (persisted) {
+    monthlyCalendarCache[key] = persisted;
+    renderImsakiyahTable(year, monthIdx, persisted);
+    return;
+  }
   renderImsakiyahTable(year, monthIdx, null);
   try {
     const res = await fetch(`https://api.aladhan.com/v1/calendar/${year}/${monthIdx + 1}?latitude=${selectedLocation.lat}&longitude=${selectedLocation.lon}&method=${authorityMethod}`);
@@ -18558,6 +19188,7 @@ async function loadMonthlyImsakiyah(year, monthIdx) {
     const json = await res.json();
     if (json && Array.isArray(json.data) && json.data.length) {
       monthlyCalendarCache[key] = json.data;
+      saveCachedMonthlyTimings(key, json.data);
       if (calViewYear === year && calViewMonth === monthIdx) {
         renderImsakiyahTable(year, monthIdx, json.data);
       }
@@ -24088,6 +24719,552 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     applyLanguageUI.__mqWidgetGalleryLblWrapped = true;
   }
   syncMoreWidgetMenuLabels();
+})();
+</script>
+
+
+<!-- غشاء الإضاءة المتدرجة السلسة -->
+<div id="miqatBrightnessVeil" aria-hidden="true"></div>
+
+<!-- الزر الجانبي العائم القابل للطيّ (3 أزرار: الجرس + القبلة + درجة الإضاءة) -->
+<div class="mq-side-dock" id="miqatSideDock" aria-label="أدوات الوصول السريع">
+  <button type="button" class="mq-dock-handle" id="mqDockToggleBtn" aria-expanded="false" aria-label="فتح الأدوات السريعة" title="الأدوات السريعة">
+    <span class="mq-dock-handle-dot" id="mqDockUnreadDot" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+
+  <div class="mq-dock-panel" id="mqDockPanel" role="toolbar" aria-label="الأدوات السريعة">
+    <button type="button" class="mq-dock-btn" id="mqDockBellBtn" data-miqat-bell="1" aria-label="آية ودعاء اليوم" title="آية ودعاء اليوم">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="miqat-bell-badge is-empty" data-miqat-bell-badge="1"></span>
+    </button>
+
+    <button type="button" class="mq-dock-btn" id="mqDockQiblaBtn" aria-label="اتجاه القبلة" title="اتجاه القبلة">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.2"/>
+        <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" fill="currentColor" stroke="none" opacity="0.92"/>
+        <circle cx="12" cy="12" r="1.2" fill="var(--panel-bg, #07261c)" stroke="none"/>
+      </svg>
+    </button>
+
+    <button type="button" class="mq-dock-btn is-accent" id="mqDockBrightBtn" aria-label="درجة الإضاءة" title="درجة الإضاءة">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/>
+      </svg>
+      <span class="mq-dock-auto-chip" id="mqDockAutoChip" aria-hidden="true">A</span>
+    </button>
+  </div>
+</div>
+
+<!-- مقياس الإضاءة العائم الأنيق (بأسلوب مقياس الصوت + زر الاختيار الأوتوماتيكي + إخفاء تلقائي بعد 3.5 ثوانٍ) -->
+<div class="mq-bright-hud" id="mqBrightHud" role="dialog" aria-label="مقياس درجة الإضاءة" aria-hidden="true">
+  <span class="mq-bright-pct" id="mqBrightPct">50%</span>
+  <div class="mq-bright-track" id="mqBrightTrack" role="slider" tabindex="0" aria-valuemin="10" aria-valuemax="100" aria-valuenow="50" aria-label="درجة الإضاءة">
+    <div class="mq-bright-fill" id="mqBrightFill"></div>
+    <svg class="mq-bright-sun-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+    </svg>
+  </div>
+  <button type="button" class="mq-bright-auto-btn" id="mqBrightAutoBtn" aria-pressed="false" aria-label="الإضاءة الأوتوماتيكية" title="الإضاءة الأوتوماتيكية">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2.2v1.8M12 20v1.8M4.6 4.6l1.3 1.3M18.1 18.1l1.3 1.3M2.2 12H4M20 12h1.8M4.6 19.4l1.3-1.3M18.1 5.9l1.3-1.3" opacity="0.82"/>
+      <path d="M8.6 16.2L12 7.6l3.4 8.6" stroke-width="2.2"/>
+      <path d="M9.8 13.7h4.4" stroke-width="2.0"/>
+    </svg>
+  </button>
+</div>
+
+<script id="miqatSideDockBrightnessScript">
+(function initMiqatSideDockAndBrightness() {
+  const BRIGHT_STORE_KEY = "miqat_brightness_v1";
+  const HUD_AUTO_HIDE_MS = 3500;
+  const MIN_BRIGHT = 10;
+  const MAX_BRIGHT = 100;
+
+  const dockEl = document.getElementById("miqatSideDock");
+  const handleBtn = document.getElementById("mqDockToggleBtn");
+  const handleDot = document.getElementById("mqDockUnreadDot");
+  const dockBellBtn = document.getElementById("mqDockBellBtn");
+  const dockQiblaBtn = document.getElementById("mqDockQiblaBtn");
+  const dockBrightBtn = document.getElementById("mqDockBrightBtn");
+  const dockAutoChip = document.getElementById("mqDockAutoChip");
+
+  const veilEl = document.getElementById("miqatBrightnessVeil");
+  const hudEl = document.getElementById("mqBrightHud");
+  const pctEl = document.getElementById("mqBrightPct");
+  const trackEl = document.getElementById("mqBrightTrack");
+  const fillEl = document.getElementById("mqBrightFill");
+  const autoBtn = document.getElementById("mqBrightAutoBtn");
+
+  if (!dockEl || !hudEl || !trackEl || !veilEl) return;
+
+  let hudTimer = null;
+  let isDragging = false;
+  let bState = loadBrightnessState();
+
+  function getL() {
+    const l = (typeof lang !== "undefined") ? lang : "ar";
+    if (l === "ar") return "ar";
+    if (l === "fr") return "fr";
+    return "en";
+  }
+
+  function dockTexts() {
+    const l = getL();
+    if (l === "fr") {
+      return {
+        handle: "Raccourcis rapides",
+        bell: "Verset & Doua du jour",
+        qibla: "Boussole Qibla",
+        bright: "Luminosité",
+        autoTitle: "Luminosité automatique",
+        autoShort: "Auto",
+        autoOnToast: "Luminosité automatique activée",
+        autoOffToast: "Réglage manuel"
+      };
+    }
+    if (l === "en") {
+      return {
+        handle: "Quick Shortcuts",
+        bell: "Daily Verse & Dua",
+        qibla: "Qibla Compass",
+        bright: "Brightness",
+        autoTitle: "Auto Brightness",
+        autoShort: "Auto",
+        autoOnToast: "Auto brightness enabled",
+        autoOffToast: "Manual brightness"
+      };
+    }
+    return {
+      handle: "الأدوات السريعة",
+      bell: "آية ودعاء اليوم",
+      qibla: "اتجاه القبلة",
+      bright: "درجة الإضاءة",
+      autoTitle: "إضاءة أوتوماتيكية",
+      autoShort: "تلقائي",
+      autoOnToast: "تم تفعيل الإضاءة الأوتوماتيكية",
+      autoOffToast: "تم التحويل للتعديل اليدوي"
+    };
+  }
+
+  function clampLevel(val) {
+    return Math.max(MIN_BRIGHT, Math.min(MAX_BRIGHT, Math.round(Number(val) || 50)));
+  }
+
+  function loadBrightnessState() {
+    try {
+      const raw = localStorage.getItem(BRIGHT_STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          return {
+            mode: parsed.mode === "auto" ? "auto" : "manual",
+            level: clampLevel(parsed.level)
+          };
+        }
+      }
+    } catch (_) {}
+    // التوافق الأولي مع الإعداد السابق (themeTone)
+    const curTone = (typeof themeTone !== "undefined") ? themeTone : "normal";
+    const initLvl = curTone === "darker" ? 28 : (curTone === "lighter" ? 85 : 50);
+    return { mode: "manual", level: initLvl };
+  }
+
+  function saveBrightnessState() {
+    try {
+      localStorage.setItem(BRIGHT_STORE_KEY, JSON.stringify(bState));
+    } catch (_) {}
+  }
+
+  function hhmmToMin(str) {
+    if (!str) return null;
+    const clean = String(str).trim().split(" ")[0];
+    const parts = clean.split(":");
+    if (parts.length < 2) return null;
+    const hh = parseInt(parts[0], 10);
+    const mm = parseInt(parts[1], 10);
+    if (Number.isNaN(hh) || Number.isNaN(mm)) return null;
+    return hh * 60 + mm;
+  }
+
+  // حساب درجة الإضاءة الأوتوماتيكية الذكية بناءً على مواقيت الشمس والصلاة اليومية
+  function computeAutoBrightnessLevel() {
+    const now = new Date();
+    const curMin = now.getHours() * 60 + now.getMinutes();
+
+    let fajr = 330;     // 05:30
+    let sunrise = 420;  // 07:00
+    let asr = 930;      // 15:30
+    let maghrib = 1090; // 18:10
+    let isha = 1175;    // 19:35
+
+    if (typeof baseTimings !== "undefined" && baseTimings) {
+      const f = hhmmToMin(baseTimings.Fajr);
+      const sr = hhmmToMin(baseTimings.Sunrise);
+      const a = hhmmToMin(baseTimings.Asr);
+      const m = hhmmToMin(baseTimings.Maghrib);
+      const is = hhmmToMin(baseTimings.Isha);
+      if (f !== null) fajr = f;
+      if (sr !== null) sunrise = sr;
+      if (a !== null) asr = a;
+      if (m !== null) maghrib = m;
+      if (is !== null) isha = is;
+    }
+
+    if (curMin >= sunrise + 45 && curMin < asr) return 82;       // نهار ساطع
+    if (curMin >= fajr && curMin < sunrise + 45) return 56;      // صباح هادئ
+    if (curMin >= asr && curMin < maghrib) return 56;            // عصر متوازن
+    if (curMin >= maghrib && curMin < Math.max(isha + 90, 1300)) return 38; // مساء مريح
+    return 24;                                                   // ليل متأخر مريح للعين
+  }
+
+  function applyBrightnessVisuals(level, syncToneGlobal) {
+    const lv = clampLevel(level);
+
+    // 1) تحديد فئة الثيم (أغمق / متوازن / أفتح) بشكل متناغم
+    const targetTone = lv <= 34 ? "darker" : (lv >= 68 ? "lighter" : "normal");
+    document.body.classList.remove("tone-darker", "tone-lighter");
+    if (targetTone === "darker") document.body.classList.add("tone-darker");
+    else if (targetTone === "lighter") document.body.classList.add("tone-lighter");
+
+    if (syncToneGlobal && typeof themeTone !== "undefined") {
+      themeTone = targetTone;
+      document.querySelectorAll("[data-ttone]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.ttone === targetTone);
+      });
+    }
+
+    // 2) تطبيق التعتيم/الإشراق المستمر السلس دون أي تأثير على position: fixed
+    const bgCanvas = document.querySelector(".bg-canvas");
+    if (lv < 50) {
+      // تعتيم تدريجي سلس من 0 عند 50% إلى 0.56 عند 10%
+      const ratio = (50 - lv) / 40;
+      const darkAlpha = +(Math.pow(ratio, 1.08) * 0.54).toFixed(3);
+      veilEl.style.backgroundColor = `rgba(0, 0, 0, ${darkAlpha})`;
+      if (bgCanvas) bgCanvas.style.filter = "";
+    } else if (lv > 50) {
+      // إشراق ناعم تدريجي من 50% إلى 100%
+      const ratio = (lv - 50) / 50;
+      const isLightTheme = document.body.classList.contains("theme-blue");
+      const liftAlpha = +(ratio * (isLightTheme ? 0.05 : 0.085)).toFixed(3);
+      veilEl.style.backgroundColor = `rgba(255, 255, 255, ${liftAlpha})`;
+      if (bgCanvas) {
+        const bgBoost = +(1 + ratio * (isLightTheme ? 0.06 : 0.22)).toFixed(3);
+        bgCanvas.style.filter = `brightness(${bgBoost})`;
+      }
+    } else {
+      veilEl.style.backgroundColor = "rgba(0, 0, 0, 0)";
+      if (bgCanvas) bgCanvas.style.filter = "";
+    }
+
+    // 3) تحديث مقياس الإضاءة العائم والأزرار
+    const fillPct = Math.max(8, Math.min(100, lv));
+    fillEl.style.height = fillPct + "%";
+    pctEl.textContent = lv + "%";
+    trackEl.setAttribute("aria-valuenow", String(lv));
+    trackEl.classList.toggle("is-low", lv < 28);
+
+    const isAuto = bState.mode === "auto";
+    autoBtn.classList.toggle("active", isAuto);
+    autoBtn.setAttribute("aria-pressed", isAuto ? "true" : "false");
+    if (dockAutoChip) dockAutoChip.classList.toggle("show", isAuto);
+
+    // مزامنة الزر القديم في الصفحة الرئيسية إن وُجد
+    const pillTxt = document.getElementById("homeTonePillTxt");
+    if (pillTxt) {
+      const tx = dockTexts();
+      pillTxt.textContent = isAuto ? `${tx.autoShort} ${lv}%` : `${lv}%`;
+    }
+  }
+
+  function applyEffectiveBrightness(syncToneGlobal) {
+    const eff = bState.mode === "auto" ? computeAutoBrightnessLevel() : bState.level;
+    bState.level = eff;
+    applyBrightnessVisuals(eff, syncToneGlobal !== false);
+  }
+
+  function syncDockLabelsAndBadge() {
+    const tx = dockTexts();
+    if (handleBtn) {
+      handleBtn.setAttribute("aria-label", tx.handle);
+      handleBtn.setAttribute("title", tx.handle);
+    }
+    if (dockBellBtn) {
+      dockBellBtn.setAttribute("aria-label", tx.bell);
+      dockBellBtn.setAttribute("title", tx.bell);
+    }
+    if (dockQiblaBtn) {
+      dockQiblaBtn.setAttribute("aria-label", tx.qibla);
+      dockQiblaBtn.setAttribute("title", tx.qibla);
+    }
+    if (dockBrightBtn) {
+      dockBrightBtn.setAttribute("aria-label", tx.bright);
+      dockBrightBtn.setAttribute("title", tx.bright);
+    }
+    if (autoBtn) {
+      autoBtn.setAttribute("aria-label", tx.autoTitle);
+      autoBtn.setAttribute("title", tx.autoTitle);
+    }
+    if (handleDot) {
+      const badge = dockBellBtn ? dockBellBtn.querySelector("[data-miqat-bell-badge]") : null;
+      const hasUnread = Boolean(badge && !badge.classList.contains("is-empty") && badge.textContent.trim() !== "");
+      handleDot.classList.toggle("show", hasUnread);
+    }
+    applyBrightnessVisuals(bState.level, false);
+  }
+
+  function setDockOpen(open) {
+    dockEl.classList.toggle("open", Boolean(open));
+    handleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function clearHudTimer() {
+    if (hudTimer) {
+      clearTimeout(hudTimer);
+      hudTimer = null;
+    }
+  }
+
+  function scheduleHudAutoHide() {
+    clearHudTimer();
+    if (isDragging) return;
+    hudTimer = setTimeout(() => {
+      closeBrightnessHud();
+    }, HUD_AUTO_HIDE_MS);
+  }
+
+  function openBrightnessHud() {
+    setDockOpen(false);
+    applyEffectiveBrightness(false);
+    hudEl.classList.add("open");
+    hudEl.setAttribute("aria-hidden", "false");
+    scheduleHudAutoHide();
+  }
+
+  function closeBrightnessHud() {
+    clearHudTimer();
+    isDragging = false;
+    trackEl.classList.remove("dragging");
+    hudEl.classList.remove("open");
+    hudEl.setAttribute("aria-hidden", "true");
+  }
+
+  // طيّ/فتح الزر الجانبي
+  handleBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (hudEl.classList.contains("open")) {
+      closeBrightnessHud();
+    }
+    setDockOpen(!dockEl.classList.contains("open"));
+  });
+
+  // 1) زر الجرس: إغلاق الطيّ ثم فتح نافذة آية ودعاء اليوم
+  if (dockBellBtn) {
+    dockBellBtn.addEventListener("click", () => {
+      setDockOpen(false);
+      closeBrightnessHud();
+    });
+  }
+
+  // 2) زر البوصلة: الانتقال المباشر للقبلة
+  if (dockQiblaBtn) {
+    dockQiblaBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setDockOpen(false);
+      closeBrightnessHud();
+      if (typeof switchPage === "function") switchPage("adhkar");
+      if (typeof switchP3Tab === "function") switchP3Tab("qibla");
+    });
+  }
+
+  // 3) زر درجة الإضاءة: فتح المقياس العائم الأنيق
+  if (dockBrightBtn) {
+    dockBrightBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openBrightnessHud();
+    });
+  }
+
+  // السحب العمودي السلس لمقياس الإضاءة (مثل مقياس الصوت في أندرويد)
+  function updateLevelFromClientY(clientY) {
+    const rect = trackEl.getBoundingClientRect();
+    if (!rect.height) return;
+    const ratio = (rect.bottom - clientY) / rect.height;
+    const clampedRatio = Math.max(0, Math.min(1, ratio));
+    const newLevel = clampLevel(MIN_BRIGHT + clampedRatio * (MAX_BRIGHT - MIN_BRIGHT));
+    bState.mode = "manual";
+    bState.level = newLevel;
+    applyBrightnessVisuals(newLevel, true);
+  }
+
+  trackEl.addEventListener("pointerdown", (e) => {
+    e.stopPropagation();
+    isDragging = true;
+    clearHudTimer();
+    trackEl.classList.add("dragging");
+    try { trackEl.setPointerCapture(e.pointerId); } catch (_) {}
+    updateLevelFromClientY(e.clientY);
+  });
+
+  trackEl.addEventListener("pointermove", (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    updateLevelFromClientY(e.clientY);
+  });
+
+  function finishDrag(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    trackEl.classList.remove("dragging");
+    try { if (e && e.pointerId !== undefined) trackEl.releasePointerCapture(e.pointerId); } catch (_) {}
+    saveBrightnessState();
+    if (typeof persistState === "function") persistState();
+    scheduleHudAutoHide();
+  }
+
+  trackEl.addEventListener("pointerup", finishDrag);
+  trackEl.addEventListener("pointercancel", finishDrag);
+
+  // دعم الأسهم في لوحة المفاتيح لإمكانية الوصول
+  trackEl.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowUp" || e.key === "ArrowRight") {
+      e.preventDefault();
+      bState.mode = "manual";
+      bState.level = clampLevel(bState.level + 5);
+      applyBrightnessVisuals(bState.level, true);
+      saveBrightnessState();
+      scheduleHudAutoHide();
+    } else if (e.key === "ArrowDown" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      bState.mode = "manual";
+      bState.level = clampLevel(bState.level - 5);
+      applyBrightnessVisuals(bState.level, true);
+      saveBrightnessState();
+      scheduleHudAutoHide();
+    }
+  });
+
+  // زر الاختيار الأوتوماتيكي (A) داخل المقياس العائم
+  autoBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const tx = dockTexts();
+    if (bState.mode === "auto") {
+      bState.mode = "manual";
+      saveBrightnessState();
+      applyBrightnessVisuals(bState.level, true);
+      if (typeof showMiqatToast === "function") showMiqatToast(`${tx.autoOffToast} (${bState.level}%)`, 1500);
+    } else {
+      bState.mode = "auto";
+      bState.level = computeAutoBrightnessLevel();
+      saveBrightnessState();
+      applyBrightnessVisuals(bState.level, true);
+      if (typeof showMiqatToast === "function") showMiqatToast(`${tx.autoOnToast} (${bState.level}%)`, 1700);
+    }
+    scheduleHudAutoHide();
+  });
+
+  // إغلاق القائمة أو المقياس عند النقر خارجهما
+  document.addEventListener("click", (e) => {
+    if (dockEl.classList.contains("open") && !dockEl.contains(e.target)) {
+      setDockOpen(false);
+    }
+    if (hudEl.classList.contains("open") && !hudEl.contains(e.target) && e.target !== document.getElementById("homeTonePill") && !document.getElementById("homeTonePill")?.contains(e.target)) {
+      closeBrightnessHud();
+    }
+  });
+
+  // توحيد زر درجة الإضاءة في الصفحة الرئيسية ليفتح نفس المقياس الأنيق
+  const oldHomeTonePill = document.getElementById("homeTonePill");
+  if (oldHomeTonePill) {
+    const freshPill = oldHomeTonePill.cloneNode(true);
+    oldHomeTonePill.parentNode.replaceChild(freshPill, oldHomeTonePill);
+    freshPill.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (hudEl.classList.contains("open")) {
+        closeBrightnessHud();
+      } else {
+        openBrightnessHud();
+      }
+    });
+  }
+
+  // توحيد أزرار درجة الإضاءة داخل درج الإعدادات مع المقياس
+  document.querySelectorAll("[data-ttone]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const t = btn.dataset.ttone;
+      bState.mode = "manual";
+      bState.level = t === "darker" ? 28 : (t === "lighter" ? 85 : 50);
+      saveBrightnessState();
+      applyBrightnessVisuals(bState.level, false);
+    });
+  });
+
+  // ربط زر الرجوع الفعلي في أندرويد لإغلاق المقياس أو طيّ القائمة أولاً
+  if (typeof window.__miqatHandleHardwareBack === "function" && !window.__miqatHandleHardwareBack.__mqDockWrapped) {
+    const origBack = window.__miqatHandleHardwareBack;
+    const wrappedBack = function () {
+      if (hudEl.classList.contains("open")) {
+        closeBrightnessHud();
+        return true;
+      }
+      if (dockEl.classList.contains("open")) {
+        setDockOpen(false);
+        return true;
+      }
+      return origBack.apply(this, arguments);
+    };
+    wrappedBack.__mqDockWrapped = true;
+    window.__miqatHandleHardwareBack = wrappedBack;
+  }
+
+  // ربط مزامنة الجرس لتحديث النقطة الحمراء على المقبض المطويّ
+  if (typeof window.syncMiqatDailyBellUI === "function" && !window.syncMiqatDailyBellUI.__mqDockWrapped) {
+    const origSyncBell = window.syncMiqatDailyBellUI;
+    const wrappedSyncBell = function () {
+      const r = origSyncBell.apply(this, arguments);
+      syncDockLabelsAndBadge();
+      return r;
+    };
+    wrappedSyncBell.__mqDockWrapped = true;
+    window.syncMiqatDailyBellUI = wrappedSyncBell;
+  }
+
+  // ربط تغيير اللغة وتغيير الثيم لتحديث المقياس فوراً
+  if (typeof applyLanguageUI === "function" && !applyLanguageUI.__mqDockWrapped) {
+    const origLang = applyLanguageUI;
+    applyLanguageUI = function () {
+      const r = origLang.apply(this, arguments);
+      syncDockLabelsAndBadge();
+      return r;
+    };
+    applyLanguageUI.__mqDockWrapped = true;
+  }
+  if (typeof applyThemeMode === "function" && !applyThemeMode.__mqDockWrapped) {
+    const origTheme = applyThemeMode;
+    applyThemeMode = function () {
+      const r = origTheme.apply(this, arguments);
+      applyBrightnessVisuals(bState.level, false);
+      return r;
+    };
+    applyThemeMode.__mqDockWrapped = true;
+  }
+
+  // إعادة فحص الإضاءة الأوتوماتيكية كل 10 دقائق
+  setInterval(() => {
+    if (bState.mode === "auto") {
+      applyEffectiveBrightness(true);
+    }
+  }, 10 * 60 * 1000);
+
+  // التطبيق الأولي
+  applyEffectiveBrightness(true);
+  if (typeof window.syncMiqatDailyBellUI === "function") {
+    window.syncMiqatDailyBellUI();
+  } else {
+    syncDockLabelsAndBadge();
+  }
 })();
 </script>
 
