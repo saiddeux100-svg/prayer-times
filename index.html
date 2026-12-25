@@ -12132,7 +12132,7 @@ body.fw-thin .mq-dock-auto-chip {
    ========================================================================== */
 .mq-rem-banner {
   position: fixed !important;
-  top: calc(max(40px, env(safe-area-inset-top, 0px)) + 10px);
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
   left: 12px;
   right: 12px;
   max-width: 460px;
@@ -12162,7 +12162,7 @@ body.fw-thin .mq-dock-auto-chip {
   touch-action: pan-y;
 }
 
-/* حركة الظهور بالنزول من الأعلى بوضوح أسفل شريط الحالة */
+/* حركة الظهور بالنزول من الأعلى حتى محاذاة الحافة العلوية لزر الإعدادات */
 .mq-rem-banner.open,
 .mq-rem-banner.show {
   transform: translateY(0) translateX(0);
@@ -12171,7 +12171,7 @@ body.fw-thin .mq-dock-auto-chip {
   pointer-events: auto;
 }
 
-/* حركة الاختفاء التلقائي بالصعود إلى الأعلى */
+/* حركة الاختفاء بالصعود إلى الأعلى */
 .mq-rem-banner.hide-up {
   transform: translateY(calc(-130% - 80px));
   opacity: 0;
@@ -12179,9 +12179,9 @@ body.fw-thin .mq-dock-auto-chip {
   pointer-events: none;
 }
 
-/* حركة الاختفاء اليدوي بالمسح نحو اليمين */
+/* حركة الاختفاء نحو الجهة اليمنى (التلقائي وعند الإغلاق أو المسح لليمين) */
 .mq-rem-banner.hide-right {
-  transform: translateX(125%);
+  transform: translateX(calc(125% + 24px));
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -12190,7 +12190,7 @@ body.fw-thin .mq-dock-auto-chip {
 
 /* حركة الاختفاء اليدوي بالمسح نحو اليسار */
 .mq-rem-banner.hide-left {
-  transform: translateX(-125%);
+  transform: translateX(calc(-125% - 24px));
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -26604,6 +26604,35 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     }
   }
 
+  let cachedSettingsTopPx = null;
+
+  function alignBannerTopToSettings() {
+    if (!bannerEl) return;
+    const candidates = [
+      document.getElementById("openSettingsBtnHome"),
+      document.getElementById("openSettingsBtn"),
+      document.getElementById("openSettingsBtnAdhkar"),
+      document.querySelector(".page-section.active .gear-btn"),
+      document.querySelector(".page-section.active .home-top-action-btn")
+    ];
+    for (let i = 0; i < candidates.length; i++) {
+      const btn = candidates[i];
+      if (!btn) continue;
+      const r = btn.getBoundingClientRect();
+      if (r && r.width > 0 && r.height > 0) {
+        const docTop = Math.round(r.top + (window.scrollY || window.pageYOffset || 0));
+        if (docTop >= 0 && docTop <= 110) {
+          cachedSettingsTopPx = docTop;
+          bannerEl.style.top = docTop + "px";
+          return;
+        }
+      }
+    }
+    if (cachedSettingsTopPx !== null) {
+      bannerEl.style.top = cachedSettingsTopPx + "px";
+    }
+  }
+
   function startBannerAutoHideTimer(delay) {
     const ms = typeof delay === "number" ? delay : BANNER_AUTO_HIDE_MS;
     if (bannerTimer) {
@@ -26612,7 +26641,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     }
     if (!bannerIsPaused && bannerIsVisible) {
       bannerTimer = setTimeout(() => {
-        hideReminderBanner(true, "up");
+        hideReminderBanner(true, "right");
       }, ms);
     }
   }
@@ -26620,7 +26649,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   function hideReminderBanner(withTargetRing, direction) {
     clearBannerTimers();
     if (!bannerEl || (!bannerIsVisible && !bannerEl.classList.contains("open"))) return;
-    const dir = (direction === "left" || direction === "right") ? direction : "up";
+    const dir = (direction === "left" || direction === "up") ? direction : "right";
 
     bannerIsVisible = false;
     bannerIsPaused = false;
@@ -26628,14 +26657,15 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 
     if (dir === "left") {
       bannerEl.classList.add("hide-left");
-    } else if (dir === "right") {
-      bannerEl.classList.add("hide-right");
-    } else {
+    } else if (dir === "up") {
       bannerEl.classList.add("hide-up");
+    } else {
+      bannerEl.classList.add("hide-right");
     }
     bannerEl.setAttribute("aria-hidden", "true");
 
-    // إعادة ضبط الموضع للأعلى بصمت بعد انتهاء الحركة (5000ms مطابقة للكود المستنسخ)
+    // إعادة ضبط الموضع للأعلى بصمت بعد انتهاء حركة الاختفاء
+    const resetMs = dir === "up" ? 2200 : 750;
     bannerResetTimer = setTimeout(() => {
       if (!bannerIsVisible) {
         bannerEl.style.transition = "none";
@@ -26643,10 +26673,10 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
         void bannerEl.offsetWidth;
         bannerEl.style.transition = "";
       }
-    }, 5000);
+    }, resetMs);
 
     if (withTargetRing) {
-      setTimeout(triggerHollowRingOnTarget, dir === "up" ? 450 : 220);
+      setTimeout(triggerHollowRingOnTarget, 240);
     }
   }
 
@@ -26665,8 +26695,11 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     }
 
     clearBannerTimers();
-    bannerEl.style.transition = "";
+    alignBannerTopToSettings();
+    bannerEl.style.transition = "none";
     bannerEl.classList.remove("hide-up", "hide-right", "hide-left", "open", "show");
+    void bannerEl.offsetWidth;
+    bannerEl.style.transition = "";
     bannerIsVisible = true;
     bannerIsPaused = false;
     bannerEl.setAttribute("aria-hidden", "false");
@@ -26675,9 +26708,12 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       bannerEl.classList.add("open", "show");
     });
 
-    // نفس المدة الزمنية في الكود المستنسخ (10000ms عند الظهور، و5000ms بعد اللمس/التمرير)
+    // نفس المدة الزمنية (10000ms عند الظهور، و5000ms بعد اللمس/التمرير) ثم تختفي نحو اليمين
     startBannerAutoHideTimer(10000);
   }
+  window.addEventListener("resize", () => {
+    if (bannerIsVisible) alignBannerTopToSettings();
+  });
 
   function pickBannerReminder(forcePreview) {
     const todayList = buildTodayReminders(false);
@@ -26953,13 +26989,13 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   if (bannerCloseBtn) {
     bannerCloseBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      hideReminderBanner(true, "up");
+      hideReminderBanner(true, "right");
     });
   }
   if (bannerPointerEl) {
     bannerPointerEl.addEventListener("click", (e) => {
       e.stopPropagation();
-      hideReminderBanner(false, "up");
+      hideReminderBanner(false, "right");
       if (typeof window.openMiqatDailyModal === "function") {
         window.openMiqatDailyModal("reminders");
       }
