@@ -8824,17 +8824,20 @@ body.theme-blue #mainBottomNav .nav-item.active svg {
   opacity: 1;
 }
 
-/* 7. تصغير أيقونة البطاقة ورفعها لأعلى يسار الخانة وتكبير النصوص والزر قدر المستطاع (مع تثبيت ارتفاع المسار لمنع انكماشه) */
+/* 7. بطاقة ميزات التطبيق بارتفاع متناسق بدون فراغ زائد فوق وتحت الكتابة */
 .mq-info-card {
   aspect-ratio: auto !important;
   height: auto !important;
-  min-height: 274px !important;
+  min-height: 0 !important;
+}
+.mq-info-header {
+  padding: 7px 13px !important;
 }
 .mq-info-deck {
   position: relative !important;
-  flex: 1 0 auto !important;
-  height: 226px !important;
-  min-height: 226px !important;
+  flex: 0 0 auto !important;
+  height: 152px;
+  min-height: 138px;
 }
 .mq-info-track {
   position: absolute !important;
@@ -8847,7 +8850,7 @@ body.theme-blue #mainBottomNav .nav-item.active svg {
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  padding-block: 12px !important;
+  padding-block: 7px !important;
   padding-inline: clamp(36px, 8.2cqi, 46px) !important;
   align-items: center !important;
   justify-content: flex-start !important;
@@ -8855,17 +8858,17 @@ body.theme-blue #mainBottomNav .nav-item.active svg {
 }
 .mq-info-symbol {
   position: absolute !important;
-  top: 9px !important;
-  left: 10px !important;
+  top: 7px !important;
+  left: 9px !important;
   right: auto !important;
-  width: 34px !important;
-  height: 34px !important;
+  width: 31px !important;
+  height: 31px !important;
   border-radius: 9px !important;
   z-index: 3 !important;
 }
 html[dir="ltr"] .mq-info-symbol {
   left: auto !important;
-  right: 10px !important;
+  right: 9px !important;
 }
 .mq-info-symbol svg {
   width: 64% !important;
@@ -8873,28 +8876,28 @@ html[dir="ltr"] .mq-info-symbol {
 }
 .mq-info-copy {
   width: 100% !important;
-  gap: 6px !important;
-  padding-top: 2px !important;
+  gap: 4px !important;
+  padding-top: 0 !important;
 }
 .mq-info-kicker {
   margin-inline-end: 14px !important;
   max-width: calc(100% - 16px) !important;
-  padding: 3px 11px !important;
-  font-size: clamp(11.5px, 3.2cqi, 13.5px) !important;
+  padding: 2px 10px !important;
+  font-size: clamp(11px, 3.05cqi, 13px) !important;
 }
 .mq-info-copy h2 {
-  font-size: clamp(18px, 5.4cqi, 23px) !important;
-  line-height: 1.24 !important;
+  font-size: clamp(17.5px, 5.1cqi, 21.5px) !important;
+  line-height: 1.22 !important;
 }
 .mq-info-copy p {
-  font-size: clamp(13.5px, 3.85cqi, 16px) !important;
-  line-height: 1.46 !important;
+  font-size: clamp(13px, 3.7cqi, 15px) !important;
+  line-height: 1.42 !important;
   -webkit-line-clamp: 3 !important;
 }
 .mq-info-cta {
-  margin-top: 3px !important;
-  padding: 5px 15px !important;
-  font-size: clamp(12.5px, 3.4cqi, 14.5px) !important;
+  margin-top: 2px !important;
+  padding: 4px 14px !important;
+  font-size: clamp(12px, 3.25cqi, 14px) !important;
 }
 
 /* 8. إظهار اسم الصلاة القادمة كاملاً في الفرنسية والإنجليزية والعربية دون قصّ */
@@ -11413,19 +11416,49 @@ html, body {
   overscroll-behavior-y: none;
 }
 
-/* ===== إخفاء الأزرار المتكررة (الإضاءة + الجرس المكرر في الصفحات) ===== */
+/* ===== إخفاء أزرار الإضاءة القديمة + نقل زر تغليظ الخط (B) من الرئيسية إلى القائمة المنبثقة ===== */
 #homeTonePill,
-#themeToneDrawerSection,
+#themeToneDrawerSection {
+  display: none !important;
+}
+#pageHome #homeFontWeightToggleBtn {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+/* ضمان ظهور زر مكبر الصوت (التنبيهات الدورية) في جميع الصفحات */
+#pageHome .home-date-bell,
 #pagePrayers .miqat-bell-btn,
 #pageQuran .miqat-bell-btn,
 #pageAdhkar .miqat-bell-btn,
 #pageMore .miqat-bell-btn {
-  display: none !important;
+  display: inline-flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
 }
-/* إخفاء الجرس في الرئيسية مع إبقاء المساحة المتناظرة لتوسيط التاريخ الهجري والميلادي بدقة */
-#pageHome .home-date-bell {
-  visibility: hidden !important;
-  pointer-events: none !important;
+
+/* ===== النقطة 7: رمز مكبر الصوت النقي عالي الدقة مطابق لـ 1000106868.jpg ===== */
+.miqat-bell-btn svg.mq-mega-ico {
+  width: 22px !important;
+  height: 22px !important;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 3.55 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+#pageQuran .miqat-bell-btn svg.mq-mega-ico,
+#pageAdhkar .miqat-bell-btn svg.mq-mega-ico,
+#pageMore .miqat-bell-btn svg.mq-mega-ico {
+  width: 23px !important;
+  height: 23px !important;
+}
+#pagePrayers .top-left-col .miqat-bell-btn svg.mq-mega-ico {
+  width: 17px !important;
+  height: 17px !important;
+}
+body.fw-thin .miqat-bell-btn svg.mq-mega-ico {
+  stroke-width: 3.2 !important;
 }
 
 /* ===== غشاء تعديل الإضاءة السلس ===== */
@@ -11470,24 +11503,26 @@ body.reader-active .mq-fixed-rail {
 }
 
 /* ==========================================================================
-   الشكل 2: القائمة الجانبية المنحنية المدمجة (Seamless Curved Edge Panel)
-   مطابقة للتصميم المختار في الصورة 1000106845.jpg في جميع الثيمات الثلاثة
+   المقبض المستقيم المائل من الأعلى والأسفل + نقطة LED صغيرة فائقة الدقة
+   والقائمة الجانبية المنبثقة بدون مقبض خارجي (4 أزرار: B + الجرس + القبلة + الإضاءة)
    ========================================================================== */
 .mq-side-dock {
   --mq-edge-fill: #073325;
-  --mq-edge-fill-2: #042117;
   --mq-edge-stroke: rgba(218, 190, 118, 0.72);
-  --mq-edge-btn-bg: rgba(14, 72, 54, 0.78);
-  --mq-edge-btn-bdr: rgba(218, 190, 118, 0.36);
+  --mq-edge-btn-bg: rgba(14, 72, 54, 0.80);
+  --mq-edge-btn-bdr: rgba(218, 190, 118, 0.38);
   --mq-edge-icon: #f0e3bd;
   --mq-edge-icon-bright: #ffffff;
-  --mq-edge-pulse: #ff4545;
-  --mq-edge-pulse-glow: rgba(255, 69, 69, 0.85);
-  --mq-edge-shadow: 4px 10px 26px rgba(0, 0, 0, 0.44);
+  --mq-edge-chevron: #f5d776;
+  --mq-led-core: #fff6f6;
+  --mq-led-mid: #ff2e2e;
+  --mq-led-deep: #991b1b;
+  --mq-led-glow-1: rgba(255, 46, 46, 0.96);
+  --mq-led-glow-2: rgba(255, 34, 34, 0.50);
 
   position: relative;
   width: 24px;
-  height: 102px;
+  height: 86px;
   margin: 0;
   padding: 0;
   direction: ltr;
@@ -11498,36 +11533,41 @@ body.reader-active .mq-fixed-rail {
 }
 
 body.theme-slate .mq-side-dock {
-  --mq-edge-fill: #112134;
-  --mq-edge-fill-2: #0b1624;
-  --mq-edge-stroke: rgba(224, 196, 126, 0.68);
-  --mq-edge-btn-bg: rgba(24, 42, 65, 0.84);
-  --mq-edge-btn-bdr: rgba(224, 196, 126, 0.34);
+  --mq-edge-fill: #132336;
+  --mq-edge-stroke: rgba(216, 194, 134, 0.68);
+  --mq-edge-btn-bg: rgba(25, 43, 66, 0.86);
+  --mq-edge-btn-bdr: rgba(216, 194, 134, 0.34);
   --mq-edge-icon: #f0e2bc;
   --mq-edge-icon-bright: #ffffff;
-  --mq-edge-pulse: #ff4b4b;
-  --mq-edge-pulse-glow: rgba(255, 75, 75, 0.85);
+  --mq-edge-chevron: #f5d776;
+  --mq-led-core: #fff6f6;
+  --mq-led-mid: #ff3838;
+  --mq-led-deep: #991b1b;
+  --mq-led-glow-1: rgba(255, 56, 56, 0.96);
+  --mq-led-glow-2: rgba(255, 38, 38, 0.52);
 }
 
 body.theme-blue .mq-side-dock {
   --mq-edge-fill: #FCFBF8;
-  --mq-edge-fill-2: #F4F1EA;
   --mq-edge-stroke: #0E7A56;
   --mq-edge-btn-bg: #EFECE6;
   --mq-edge-btn-bdr: #8CC6B1;
   --mq-edge-icon: #0E7A56;
   --mq-edge-icon-bright: #072E21;
-  --mq-edge-pulse: #0E7A56;
-  --mq-edge-pulse-glow: rgba(14, 122, 86, 0.72);
-  --mq-edge-shadow: none;
+  --mq-edge-chevron: #0E7A56;
+  --mq-led-core: #ecfdf5;
+  --mq-led-mid: #10b981;
+  --mq-led-deep: #047857;
+  --mq-led-glow-1: rgba(16, 185, 129, 0.88);
+  --mq-led-glow-2: rgba(14, 122, 86, 0.42);
 }
 
-/* المقبض الجانبي المنحني المدمج بحافة الشاشة */
+/* النقطة 1: المقبض الجانبي المستقيم المائل من الأعلى والأسفل */
 .mq-dock-handle {
   pointer-events: auto;
   position: relative;
   width: 24px;
-  height: 102px;
+  height: 86px;
   padding: 0;
   margin: 0;
   border: none !important;
@@ -11538,13 +11578,12 @@ body.theme-blue .mq-side-dock {
   justify-content: center;
   cursor: grab;
   touch-action: pan-y;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.20s ease;
   z-index: 3;
 }
 .mq-dock-handle:active {
   cursor: grabbing;
 }
-/* توسيع مساحة اللمس والسحب بالإبهام */
 .mq-dock-handle::after {
   content: "";
   position: absolute;
@@ -11558,7 +11597,6 @@ html[dir="ltr"] .mq-dock-handle::after {
   right: 0;
 }
 
-/* رسم المنحنى الانسيابي للشكل 2 (SVG) */
 .mq-handle-curve-svg {
   position: absolute;
   inset: 0;
@@ -11566,7 +11604,7 @@ html[dir="ltr"] .mq-dock-handle::after {
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  filter: drop-shadow(2px 4px 10px rgba(0, 0, 0, 0.34));
+  filter: drop-shadow(2px 4px 10px rgba(0, 0, 0, 0.38));
 }
 body.theme-blue .mq-handle-curve-svg {
   filter: none;
@@ -11580,162 +11618,126 @@ html[dir="ltr"] .mq-handle-curve-svg {
 .mq-handle-curve-stroke {
   fill: none;
   stroke: var(--mq-edge-stroke);
-  stroke-width: 1.5;
+  stroke-width: 1.4;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* تلاشي المقبض بسلاسة عند فتح اللوحة المنحنية المدمجة */
+/* السهم الذهبي الرفيع داخل المقبض (>) */
+.mq-handle-chevron {
+  position: absolute;
+  top: 56%;
+  left: 7.5px;
+  transform: translateY(-50%);
+  width: 10.5px;
+  height: 10.5px;
+  color: var(--mq-edge-chevron);
+  pointer-events: none;
+  z-index: 4;
+}
+html[dir="ltr"] .mq-handle-chevron {
+  left: auto;
+  right: 7.5px;
+  transform: translateY(-50%) scaleX(-1);
+}
+.mq-handle-chevron svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.3 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+
 .mq-side-dock.open .mq-dock-handle {
   opacity: 0;
   pointer-events: none;
-  transform: translate3d(-10px, 0, 0);
+  transform: translate3d(-8px, 0, 0);
 }
 html[dir="ltr"] .mq-side-dock.open .mq-dock-handle {
-  transform: translate3d(10px, 0, 0);
+  transform: translate3d(8px, 0, 0);
 }
 
-/* الضوءان المتقابلان على المقبض المنحني:
-   1. ضوء الإشعارات والتذكيرات (أعلى المنحنى)
-   2. الضوء النابض الناعم المقابل له (أسفل المنحنى: أحمر في الداكنين، وأخضر زمردي في الفاتح) */
-.mq-dock-handle-dot {
+/* النقطة 3: نقطة LED صغيرة جداً بحجم (.) أو أكبر قليلاً (4.8px) عالية الجودة
+   - تنبض كضوء LED في حالة وجود إشعارات/تذكيرات
+   - تشتعل بشكل مستمر ثابت في حالة عدم وجود إشعارات */
+.mq-led-dot {
   position: absolute;
-  top: 33px;
-  left: 7px;
-  width: 7px;
-  height: 7px;
+  top: 25px;
+  left: 10px;
+  width: 4.8px;
+  height: 4.8px;
   border-radius: 50%;
-  background: #ff4545;
-  box-shadow: 0 0 8px rgba(255, 69, 69, 0.92), 0 0 2px #fff;
-  display: none;
+  background: radial-gradient(
+    circle at 35% 32%,
+    var(--mq-led-core) 0%,
+    var(--mq-led-mid) 48%,
+    var(--mq-led-deep) 100%
+  );
+  box-shadow:
+    0 0 2.5px #ffffff,
+    0 0 6px var(--mq-led-glow-1),
+    0 0 11px var(--mq-led-glow-2);
   pointer-events: none;
-  z-index: 4;
-}
-html[dir="ltr"] .mq-dock-handle-dot {
-  left: auto;
-  right: 7px;
-}
-.mq-dock-handle-dot.show {
-  display: block;
-}
-body.theme-blue .mq-dock-handle-dot {
-  background: #E04F44;
-  box-shadow: none;
-}
-
-.mq-dock-pulse-dot {
-  position: absolute;
-  bottom: 33px;
-  left: 7px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--mq-edge-pulse);
-  box-shadow: 0 0 9px var(--mq-edge-pulse-glow), 0 0 14px var(--mq-edge-pulse-glow);
-  pointer-events: none;
-  z-index: 4;
-  animation: mqEdgeSoftBreathe 2.6s ease-in-out infinite;
-}
-html[dir="ltr"] .mq-dock-pulse-dot {
-  left: auto;
-  right: 7px;
-}
-/* إذا لم توجد إشعارات غير مقروءة، يتمركز الضوء النابض الناعم بأناقة في منتصف المنحنى تماماً مثل الصورة 2 */
-.mq-dock-handle:not(.has-unread) .mq-dock-pulse-dot {
-  bottom: auto;
-  top: 50%;
-  transform: translateY(-50%);
-}
-body.theme-blue .mq-dock-pulse-dot {
-  box-shadow: 0 0 6px var(--mq-edge-pulse-glow);
-}
-
-@keyframes mqEdgeSoftBreathe {
-  0%, 100% { opacity: 0.16; scale: 0.80; }
-  45%, 55% { opacity: 1; scale: 1.12; }
-}
-
-/* مؤشر بصري نابض يوجّه عين المستخدم إلى المقبض فور اختفاء بانر التذكير */
-.mq-dock-handle.mq-dock-cue .mq-handle-curve-stroke {
-  stroke-width: 2.3;
-  animation: mqCueStrokeFlash 0.75s ease-in-out 3;
-}
-@keyframes mqCueStrokeFlash {
-  0%, 100% { opacity: 0.75; }
-  50% { opacity: 1; stroke: #4ade80; }
-}
-body.theme-blue .mq-dock-handle.mq-dock-cue .mq-handle-curve-stroke {
-  animation: mqCueStrokeFlashLight 0.75s ease-in-out 3;
-}
-@keyframes mqCueStrokeFlashLight {
-  0%, 100% { stroke: #0E7A56; }
-  50% { stroke: #10b981; }
-}
-
-/* تلميح سهمي صغير يظهر مؤقتاً بجانب المقبض عند اختفاء التذكير ليدل على مكان زر التذكيرات */
-.mq-dock-cue-tip {
-  position: absolute;
-  top: 50%;
-  left: 30px;
-  right: auto;
-  transform: translate3d(-8px, -50%, 0);
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--mq-edge-fill);
-  border: 1.2px solid var(--mq-edge-stroke);
-  color: var(--mq-edge-icon-bright);
-  font-size: 0.72rem;
-  font-weight: 800;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
-  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
-  z-index: 6;
-}
-html[dir="ltr"] .mq-dock-cue-tip {
-  left: auto;
-  right: 30px;
-  transform: translate3d(8px, -50%, 0);
-}
-.mq-dock-cue-tip.show {
+  z-index: 5;
   opacity: 1;
-  visibility: visible;
-  transform: translate3d(0, -50%, 0);
 }
-body.theme-blue .mq-dock-cue-tip {
-  box-shadow: none !important;
-  color: #072E21 !important;
+html[dir="ltr"] .mq-led-dot {
+  left: auto;
+  right: 10px;
 }
-.mq-side-dock.open .mq-dock-cue-tip {
-  opacity: 0 !important;
-  visibility: hidden !important;
+body.theme-blue .mq-led-dot {
+  box-shadow:
+    0 0 2px #ffffff,
+    0 0 5px var(--mq-led-glow-1),
+    0 0 9px var(--mq-led-glow-2);
 }
 
-/* اللوحة المنبثقة المنحنية المدمجة بحافة الشاشة (الشكل 2 بالضبط) */
+.mq-dock-handle.has-unread .mq-led-dot {
+  animation: mqLedPinpointPulse 1.55s ease-in-out infinite;
+}
+
+@keyframes mqLedPinpointPulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.84);
+    box-shadow:
+      0 0 1.5px var(--mq-led-glow-2),
+      0 0 3px var(--mq-led-glow-2);
+  }
+  45%, 56% {
+    opacity: 1;
+    transform: scale(1.22);
+    box-shadow:
+      0 0 3px #ffffff,
+      0 0 7.5px var(--mq-led-glow-1),
+      0 0 14px var(--mq-led-glow-1);
+  }
+}
+
+/* النقطة 2: اللوحة المنبثقة النظيفة بدون أي مقبض خارجي (4 أزرار: B + الجرس + القبلة + الإضاءة) */
 .mq-dock-panel {
   position: absolute;
   top: 50%;
   left: 0;
   right: auto;
-  width: 72px;
-  min-height: 236px;
-  padding: 32px 10px 32px 16px;
+  width: 68px;
+  min-height: 274px;
+  padding: 28px 11px;
   pointer-events: none;
   visibility: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 11px;
+  gap: 10px;
   background: transparent;
   border: none;
   opacity: 0;
   touch-action: pan-y;
-  transform: translate3d(-100%, -50%, 0);
+  transform: translate3d(-108%, -50%, 0);
   transition: opacity 0.24s ease, transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
   z-index: 4;
 }
@@ -11745,8 +11747,7 @@ body.theme-blue .mq-dock-cue-tip {
 html[dir="ltr"] .mq-dock-panel {
   left: auto;
   right: 0;
-  padding: 32px 16px 32px 10px;
-  transform: translate3d(100%, -50%, 0);
+  transform: translate3d(108%, -50%, 0);
 }
 .mq-side-dock.open .mq-dock-panel {
   pointer-events: auto;
@@ -11755,7 +11756,6 @@ html[dir="ltr"] .mq-dock-panel {
   transform: translate3d(0, -50%, 0);
 }
 
-/* خلفية SVG المنحنية الانسيابية للوحة الموسّعة (الشكل 2) */
 .mq-panel-curve-svg {
   position: absolute;
   inset: 0;
@@ -11763,7 +11763,7 @@ html[dir="ltr"] .mq-dock-panel {
   height: 100%;
   pointer-events: none;
   overflow: visible;
-  filter: drop-shadow(4px 8px 22px rgba(0, 0, 0, 0.42));
+  filter: drop-shadow(4px 8px 22px rgba(0, 0, 0, 0.44));
   z-index: 0;
 }
 body.theme-blue .mq-panel-curve-svg {
@@ -11778,50 +11778,12 @@ html[dir="ltr"] .mq-panel-curve-svg {
 .mq-panel-curve-stroke {
   fill: none;
   stroke: var(--mq-edge-stroke);
-  stroke-width: 1.5;
+  stroke-width: 1.45;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.mq-panel-inner-accent {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.08);
-  stroke-width: 1;
-}
-body.theme-blue .mq-panel-inner-accent {
-  stroke: rgba(14, 122, 86, 0.14);
-}
 
-/* خط الطي الجانبي الرفيع داخل اللوحة + النقطة النابضة المدمجة */
-.mq-panel-close-strip {
-  position: absolute;
-  top: 50%;
-  left: 1px;
-  transform: translateY(-50%);
-  width: 13px;
-  height: 64px;
-  border: none !important;
-  background: transparent !important;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 2;
-}
-html[dir="ltr"] .mq-panel-close-strip {
-  left: auto;
-  right: 1px;
-}
-.mq-panel-strip-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--mq-edge-pulse);
-  box-shadow: 0 0 8px var(--mq-edge-pulse-glow);
-  animation: mqEdgeSoftBreathe 2.6s ease-in-out infinite;
-}
-
-/* الأزرار الثلاثة المربعة بحواف دائرية أنيقة (مطابقة للشكل 2) */
+/* الأزرار الأربعة المربعة بزوايا دائرية داخل اللوحة المنبثقة */
 .mq-dock-btn {
   position: relative;
   z-index: 2;
@@ -11836,7 +11798,7 @@ html[dir="ltr"] .mq-panel-close-strip {
   justify-content: center;
   padding: 0;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 3px 8px rgba(0, 0, 0, 0.20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 3px 8px rgba(0, 0, 0, 0.22);
   transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 body.theme-blue .mq-dock-btn {
@@ -11846,8 +11808,8 @@ body.theme-blue .mq-dock-btn {
   transform: scale(0.91);
 }
 .mq-dock-btn svg {
-  width: 21px;
-  height: 21px;
+  width: 20px;
+  height: 20px;
   stroke: currentColor;
   fill: none;
   stroke-width: 1.85;
@@ -11873,6 +11835,72 @@ body.theme-blue .mq-dock-btn.is-accent {
   border-color: #0E7A56 !important;
   color: #0E7A56 !important;
 }
+
+/* زر تغليظ/ترقيق الخط داخل القائمة المنبثقة (دائرتان متداخلتان في وسطهما حرف B أنيق) */
+.mq-dock-btn.is-fw-btn {
+  color: var(--mq-edge-icon-bright);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+body.theme-blue .mq-dock-btn.is-fw-btn {
+  color: #0E7A56;
+  border-color: #0E7A56;
+  background: #FCFBF8;
+}
+.mq-fw-double-ring {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 227, 189, 0.44);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+body.theme-blue .mq-fw-double-ring {
+  border-color: rgba(14, 122, 86, 0.42);
+}
+.mq-dock-btn.is-fw-btn .fw-circle-b {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.45px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1;
+  letter-spacing: 0;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+body.fw-thin .mq-dock-btn.is-fw-btn .fw-circle-b {
+  font-weight: 400 !important;
+  border-width: 1.3px !important;
+  background: transparent;
+}
+body.fw-bold .mq-dock-btn.is-fw-btn .fw-circle-b,
+.mq-dock-btn.is-fw-btn.is-bold .fw-circle-b {
+  font-weight: 900 !important;
+  border-width: 1.8px !important;
+}
+body:not(.theme-blue).fw-bold .mq-dock-btn.is-fw-btn .mq-fw-double-ring,
+body:not(.theme-blue) .mq-dock-btn.is-fw-btn.is-bold .mq-fw-double-ring {
+  border-color: rgba(245, 215, 118, 0.78);
+}
+body:not(.theme-blue).fw-bold .mq-dock-btn.is-fw-btn .fw-circle-b,
+body:not(.theme-blue) .mq-dock-btn.is-fw-btn.is-bold .fw-circle-b {
+  background: rgba(245, 215, 118, 0.22);
+  border-color: #f5d776;
+  color: #fff2be;
+}
+body.theme-blue.fw-bold .mq-dock-btn.is-fw-btn .fw-circle-b,
+body.theme-blue .mq-dock-btn.is-fw-btn.is-bold .fw-circle-b {
+  background: #0E7A56 !important;
+  border-color: #0E7A56 !important;
+  color: #FFFFFF !important;
+}
+
 .mq-dock-btn .miqat-bell-badge {
   top: -5px;
   right: -5px;
@@ -11908,7 +11936,7 @@ body.theme-blue .mq-dock-auto-chip {
   border-color: #FCFBF8 !important;
 }
 
-/* ===== مقياس الإضاءة العائم الأنيق (بأسلوب مقياس الصوت — يختفي بعد 3.5 ثوانٍ) ===== */
+/* ===== مقياس الإضاءة العائم الأنيق (يختفي تلقائياً بعد 3.5 ثوانٍ) ===== */
 .mq-bright-hud {
   position: relative;
   margin-left: 10px;
@@ -12098,63 +12126,66 @@ body.fw-thin .mq-dock-auto-chip {
 }
 
 /* ==========================================================================
-   الخانة الإعلانية المنبثقة للتذكيرات اليومية (بأسلوب بانر الترجمة في الفيديو)
-   تظهر بأناقة في الأعلى ثم تنزلق أفقياً وتختفي بسلاسة نحو زر التذكيرات الجانبي
+   النقطتان 4 و 5: الخانة المنبثقة للإشعارات الدورية بدون إطار + دائرة شفافة 100%
+   بلا عدّاد ثوانٍ ويظهر خلفها رمز المكبّر بوضوح (تختفي بعد 5 ثوانٍ)
    ========================================================================== */
 .mq-rem-banner {
-  position: fixed;
+  position: fixed !important;
   top: calc(10px + env(safe-area-inset-top, 0px));
   left: 50%;
   width: calc(100% - 22px);
-  max-width: 430px;
+  max-width: 432px;
   z-index: 9998;
-  border-radius: 16px;
-  background: linear-gradient(145deg, rgba(8, 45, 33, 0.97) 0%, rgba(5, 29, 21, 0.98) 100%);
-  border: 1.2px solid rgba(218, 190, 118, 0.52);
+  border-radius: 17px;
+  background: #083326;
+  border: none !important;
   color: #f4fbf8;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  padding: 11px 12px 9px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  padding: 12px 13px 11px;
   display: flex;
   flex-direction: column;
   gap: 7px;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translate3d(-50%, -26px, 0) scale(0.96);
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, visibility 0.28s ease;
+  will-change: transform, opacity;
+  transform: translate3d(-50%, -42px, 0) scale(0.97);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.46s ease;
   touch-action: pan-y;
   overflow: hidden;
 }
 body.theme-slate .mq-rem-banner {
-  background: linear-gradient(145deg, rgba(18, 33, 52, 0.97) 0%, rgba(11, 22, 36, 0.98) 100%);
-  border-color: rgba(218, 190, 118, 0.48);
+  background: #132436;
+  border: none !important;
 }
 body.theme-blue .mq-rem-banner {
   background: #FCFBF8 !important;
-  border: 1.5px solid #0E7A56 !important;
+  border: none !important;
   color: #072E21 !important;
-  box-shadow: 0 8px 22px rgba(7, 46, 33, 0.14) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 8px 24px rgba(7, 46, 33, 0.16) !important;
 }
+/* انبثاق سلس من الأعلى بشفافية متناقصة (من 0 إلى 1) */
 .mq-rem-banner.open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translate3d(-50%, 0, 0) scale(1);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.46s ease;
 }
-/* حركة الاختفاء الانزلاقية الأفقية المطابقة للفيديو (تنزلق نحو الحافة الجانبية وتختفي) */
-.mq-rem-banner.leaving {
+/* اختفاء سلس نحو الجانب الأيمن أو الأيسر بشفافية متزايدة (من 1 إلى 0) */
+.mq-rem-banner.leaving-right {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translate3d(-148%, 0, 0) scale(0.92);
-  transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.34s ease, visibility 0.34s ease;
+  transform: translate3d(62%, 0, 0) scale(0.96);
+  transition: transform 0.54s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.48s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.54s ease;
 }
-html[dir="ltr"] .mq-rem-banner.leaving {
-  transform: translate3d(48%, 0, 0) scale(0.92);
+.mq-rem-banner.leaving-left {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(-162%, 0, 0) scale(0.96);
+  transition: transform 0.54s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.48s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.54s ease;
 }
 .mq-rem-banner.is-swiping {
   transition: none !important;
@@ -12163,35 +12194,50 @@ html[dir="ltr"] .mq-rem-banner.leaving {
 .mq-rem-banner-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   min-width: 0;
 }
-.mq-rem-banner-ico {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: rgba(218, 190, 118, 0.15);
-  border: 1px solid rgba(218, 190, 118, 0.42);
-  color: #f3d274;
+
+/* الدائرة الشفافة 100% بدون أي ثوانٍ ويظهر خلفها رمز مكبر الصوت */
+.mq-rem-ring-wrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: transparent !important;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
 }
-body.theme-blue .mq-rem-banner-ico {
-  background: #E6F4EE;
-  border-color: #0E7A56;
-  color: #0E7A56;
+.mq-rem-ring-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: transparent !important;
+  border: 1.6px solid rgba(245, 215, 118, 0.58);
+  pointer-events: none;
+  z-index: 2;
 }
-.mq-rem-banner-ico svg {
-  width: 21px;
-  height: 21px;
-  stroke: currentColor;
+body.theme-blue .mq-rem-ring-halo {
+  border-color: rgba(14, 122, 86, 0.62);
+}
+.mq-rem-ring-wrap svg.mq-mega-ico {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  stroke: #f5d776;
   fill: none;
-  stroke-width: 1.9;
+  stroke-width: 3.5 !important;
   stroke-linecap: round;
   stroke-linejoin: round;
+  display: block;
 }
+body.theme-blue .mq-rem-ring-wrap svg.mq-mega-ico {
+  stroke: #0E7A56;
+}
+
 .mq-rem-banner-body {
   flex: 1;
   min-width: 0;
@@ -12216,14 +12262,14 @@ body.theme-blue .mq-rem-banner-title {
   font-size: 0.74rem;
   font-weight: 500;
   color: #b7d7cb;
-  line-height: 1.42;
+  line-height: 1.44;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 body.theme-slate .mq-rem-banner-sub {
-  color: #b4c6d9;
+  color: #b8cadb;
 }
 body.theme-blue .mq-rem-banner-sub {
   color: #3C6B5B;
@@ -12236,12 +12282,12 @@ body.theme-blue .mq-rem-banner-sub {
   flex-shrink: 0;
 }
 .mq-rem-banner-cta {
-  padding: 6px 11px;
+  padding: 5.5px 11px;
   border-radius: 999px;
-  background: rgba(243, 210, 116, 0.18);
-  border: 1px solid rgba(243, 210, 116, 0.55);
+  background: rgba(243, 210, 116, 0.16);
+  border: 1px solid rgba(243, 210, 116, 0.45);
   color: #f9d977;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
@@ -12255,13 +12301,13 @@ body.theme-blue .mq-rem-banner-cta {
   color: #FFFFFF;
 }
 .mq-rem-banner-close {
-  width: 28px;
-  height: 28px;
+  width: 27px;
+  height: 27px;
   border-radius: 50%;
   border: none;
   background: rgba(255, 255, 255, 0.08);
   color: #b7d7cb;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -12274,14 +12320,13 @@ body.theme-blue .mq-rem-banner-close {
   color: #3C6B5B;
 }
 
-/* مؤشر سفلي داخل البانر يوضح رمز الزر الذي يفتح التذكيرات دائماً */
 .mq-rem-banner-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding-top: 5px;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.67rem;
   font-weight: 700;
   color: #9dc8b8;
@@ -12296,43 +12341,50 @@ body.theme-blue .mq-rem-banner-foot {
   gap: 5px;
   cursor: pointer;
 }
-.mq-rem-banner-pointer-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ff4545;
-  box-shadow: 0 0 6px rgba(255, 69, 69, 0.8);
-  display: inline-block;
+.mq-rem-banner-pointer svg.mq-mega-ico {
+  width: 15px;
+  height: 15px;
+  stroke: #f5d776;
+  fill: none;
+  stroke-width: 3.4 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   flex-shrink: 0;
 }
-body.theme-blue .mq-rem-banner-pointer-dot {
-  background: #0E7A56;
-  box-shadow: none;
+body.theme-blue .mq-rem-banner-pointer svg.mq-mega-ico {
+  stroke: #0E7A56;
 }
-.mq-rem-banner-prog {
-  position: absolute;
+
+/* الدائرة الفارغة/الشفافة 100% النابضة فوق زر مكبر الصوت بعد اختفاء الخانة */
+.mq-target-ring-overlay {
+  position: fixed !important;
+  top: 0;
   left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2.5px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2.4px solid rgba(245, 215, 118, 0.94);
+  background: transparent !important;
+  box-shadow: none;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.55);
+  visibility: hidden;
 }
-.mq-rem-banner-prog-fill {
-  height: 100%;
-  width: 100%;
-  transform-origin: right center;
-  background: linear-gradient(90deg, #16a34a 0%, #4ade80 100%);
+body.theme-blue .mq-target-ring-overlay {
+  border-color: rgba(14, 122, 86, 0.94);
 }
-html[dir="ltr"] .mq-rem-banner-prog-fill {
-  transform-origin: left center;
+.mq-target-ring-overlay.pulse {
+  visibility: visible;
+  animation: mqHollowRingCue 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-.mq-rem-banner.open .mq-rem-banner-prog-fill.running {
-  animation: mqRemBarShrink 5.5s linear forwards;
-}
-@keyframes mqRemBarShrink {
-  from { transform: scaleX(1); }
-  to   { transform: scaleX(0); }
+@keyframes mqHollowRingCue {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.58); }
+  18%  { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+  42%  { opacity: 0.72; transform: translate(-50%, -50%) scale(0.92); }
+  66%  { opacity: 0.96; transform: translate(-50%, -50%) scale(1.16); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.48); }
 }
 
 /* ==========================================================================
@@ -12517,6 +12569,329 @@ body.theme-blue .mq-rem-preview-btn {
   color: #0E7A56;
 }
 </style>
+<style id="miqatFlatCleanHighQualityV2">
+/* ==========================================================================
+   الدفعة الثانية (النقطتان 6 و 9):
+   1) نزع التدرجات اللونية عن الخلفيات الرئيسية والخانات الكبيرة فقط
+      (مع الإبقاء على التدرج في العناصر المميزة: العدّاد الذهبي، GPS، مشغّل الصوت،
+      شاشة البداية، شارات PRO، شارة البطاقة الذهبية، ومقياس الإضاءة)
+   2) رفع الجودة البصرية لجميع مكونات التطبيق (خطوط، متّجهات SVG، حدود وتباين)
+   ========================================================================== */
+
+.app {
+  flex: 0 1 100%;
+  width: 100%;
+}
+body.reader-active .app {
+  flex: 1 0 100%;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* ===== جودة العرض والخطوط والمتجهات العالية في كامل التطبيق ===== */
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+svg {
+  shape-rendering: geometricPrecision;
+}
+img.emblem-img,
+img.home-emblem-img,
+img.qp-app-avatar,
+img.mq-splash-img,
+img.qs-pro-oval-img,
+img.mq-pro-modal-ornate-img {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* ===== 1. الخلفيات الرئيسية الصافية (ألوان صلبة نقية بدون أي تدرج أو تشويش) ===== */
+:root,
+body.theme-emerald {
+  --app-bg: #05281d !important;
+  --bg: #05281d !important;
+  --bg-grad: none !important;
+  --card: #083426 !important;
+  --soft: #0c4231 !important;
+  --panel-bg: #062a1f !important;
+  --nav-bg: #042118 !important;
+  --scrim: transparent !important;
+  --bdr: rgba(164, 222, 198, 0.22) !important;
+  --divider: rgba(164, 222, 198, 0.14) !important;
+}
+body.theme-emerald.tone-lighter {
+  --app-bg: #0b4432 !important;
+  --bg: #0b4432 !important;
+  --bg-grad: none !important;
+  --card: #10543f !important;
+  --soft: #15644c !important;
+  --panel-bg: #0c4231 !important;
+  --nav-bg: #083527 !important;
+}
+body.theme-emerald.tone-darker {
+  --app-bg: #021710 !important;
+  --bg: #021710 !important;
+  --bg-grad: none !important;
+  --card: #052219 !important;
+  --soft: #082d22 !important;
+  --panel-bg: #031a13 !important;
+  --nav-bg: #02130d !important;
+}
+
+body.theme-slate {
+  --app-bg: #0e1a28 !important;
+  --bg: #0e1a28 !important;
+  --bg-grad: none !important;
+  --card: #142436 !important;
+  --soft: #1b2e44 !important;
+  --panel-bg: #101d2c !important;
+  --nav-bg: #0b1521 !important;
+  --scrim: transparent !important;
+  --bdr: rgba(188, 214, 238, 0.16) !important;
+  --divider: rgba(188, 214, 238, 0.10) !important;
+}
+body.theme-slate.tone-lighter {
+  --app-bg: #182a3f !important;
+  --bg: #182a3f !important;
+  --bg-grad: none !important;
+  --card: #20364f !important;
+  --soft: #284260 !important;
+  --panel-bg: #192b40 !important;
+  --nav-bg: #142334 !important;
+}
+body.theme-slate.tone-darker {
+  --app-bg: #080f18 !important;
+  --bg: #080f18 !important;
+  --bg-grad: none !important;
+  --card: #0d1724 !important;
+  --soft: #122031 !important;
+  --panel-bg: #09111b !important;
+  --nav-bg: #060c14 !important;
+}
+
+body.theme-blue {
+  --bg-grad: none !important;
+  --scrim: transparent !important;
+}
+
+.bg-canvas,
+body.theme-emerald .bg-canvas,
+body.theme-emerald.tone-lighter .bg-canvas,
+body.theme-emerald.tone-darker .bg-canvas,
+body.theme-slate .bg-canvas,
+body.theme-slate.tone-lighter .bg-canvas,
+body.theme-slate.tone-darker .bg-canvas,
+body.theme-blue .bg-canvas {
+  background-color: var(--app-bg) !important;
+  background-image: none !important;
+}
+.bg-scrim,
+.watercolor-canvas {
+  background: transparent !important;
+  display: none !important;
+}
+
+/* ===== 2. نزع التدرجات عن الخانات الكبيرة (خانة معلومات التطبيق + خانة الإشهار + البطاقات الكبيرة) ===== */
+
+/* أ) خانة معلومات وميزات التطبيق في الرئيسية */
+.mq-info-card {
+  --mqi-bg: #083426 !important;
+  --mqi-bdr: rgba(164, 222, 198, 0.24) !important;
+  --mqi-head-bg: #0a3c2c !important;
+  --mqi-div: rgba(164, 222, 198, 0.14) !important;
+  --mqi-sym-bg: #0d4735 !important;
+  --mqi-sym-bdr: rgba(164, 222, 198, 0.24) !important;
+  --mqi-sym-shadow: none !important;
+  --mqi-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+  background: var(--mqi-bg) !important;
+  background-image: none !important;
+}
+body.theme-emerald.tone-lighter .mq-info-card {
+  --mqi-bg: #10543f !important;
+  --mqi-head-bg: #146149 !important;
+  --mqi-sym-bg: #176c52 !important;
+  --mqi-bdr: rgba(176, 228, 208, 0.28) !important;
+}
+body.theme-emerald.tone-darker .mq-info-card {
+  --mqi-bg: #052219 !important;
+  --mqi-head-bg: #07291e !important;
+  --mqi-sym-bg: #0a3527 !important;
+  --mqi-bdr: rgba(138, 194, 170, 0.20) !important;
+}
+body.theme-slate .mq-info-card {
+  --mqi-bg: #142436 !important;
+  --mqi-head-bg: #182c41 !important;
+  --mqi-div: rgba(188, 214, 238, 0.11) !important;
+  --mqi-bdr: rgba(188, 214, 238, 0.18) !important;
+  --mqi-sym-bg: #1c334a !important;
+  --mqi-sym-bdr: rgba(188, 214, 238, 0.22) !important;
+  --mqi-sym-shadow: none !important;
+  --mqi-shadow: 0 8px 24px rgba(0, 0, 0, 0.26) !important;
+}
+body.theme-slate.tone-lighter .mq-info-card {
+  --mqi-bg: #20364f !important;
+  --mqi-head-bg: #26405d !important;
+  --mqi-sym-bg: #2b4868 !important;
+  --mqi-bdr: rgba(196, 220, 242, 0.22) !important;
+}
+body.theme-slate.tone-darker .mq-info-card {
+  --mqi-bg: #0d1724 !important;
+  --mqi-head-bg: #111e2e !important;
+  --mqi-sym-bg: #16263a !important;
+  --mqi-bdr: rgba(164, 192, 218, 0.14) !important;
+}
+body.theme-blue .mq-info-card {
+  --mqi-bg: #FCFBF8 !important;
+  --mqi-head-bg: #F6F4EF !important;
+  --mqi-sym-bg: #E6F4EE !important;
+  --mqi-shadow: none !important;
+}
+body.theme-blue.tone-darker .mq-info-card {
+  --mqi-bg: #F1ECE2 !important;
+  --mqi-head-bg: #E8E2D6 !important;
+}
+/* نزع بقع الإضاءة المتدرجة الداخلية عن شرائح بطاقة المعلومات */
+.mq-info-slide::before {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+.mq-info-symbol {
+  background: var(--mqi-sym-bg) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.mq-info-arrow {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+/* ب) خانة الإشهار + بطاقة آية ودعاء اليوم + الخانات الكبيرة في جميع الصفحات */
+#miqatAdBanner.home-ad-box,
+.meteor-ad-wrap,
+.home-daily-card,
+.top-header,
+.p4-card,
+.event-hero,
+.event-list-card,
+.event-list-card.is-nearest,
+.tasbih-box,
+.qibla-box,
+.adhkar-card,
+.adhkar-toolbar,
+.more-menu-item,
+.more-detail-bar,
+.name-card,
+.miqat-daily-item,
+.miqat-daily-item.unread,
+.mq-rem-card,
+.mq-rem-card.is-today,
+.drawer-lang-hero,
+.drawer-section,
+.home-mini-prayers,
+.home-resume-bar,
+.home-qpill,
+.zakat-result-box,
+.zakat-meta-banner,
+.mq-onboard-card {
+  background-color: var(--card) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#miqatAdBanner.home-ad-box {
+  border: 1px solid var(--bdr) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.20) !important;
+}
+body.theme-blue #miqatAdBanner.home-ad-box {
+  box-shadow: none !important;
+}
+
+/* تمييز أنيق وصافٍ للبطاقات النشطة/الأقرب بدون تدرجات ضبابية */
+body:not(.theme-blue) .event-hero,
+body:not(.theme-blue) .event-list-card.is-nearest,
+body:not(.theme-blue) .mq-rem-card.is-today,
+body:not(.theme-blue) .drawer-lang-hero {
+  background-color: var(--soft) !important;
+  background-image: none !important;
+  border-color: var(--primary) !important;
+}
+body:not(.theme-blue) .miqat-daily-item.unread {
+  background-color: var(--soft) !important;
+  background-image: none !important;
+  border-color: rgba(239, 68, 68, 0.55) !important;
+}
+body:not(.theme-blue) .adhkar-card.done,
+body:not(.theme-blue) .zakat-result-box.due {
+  background-color: var(--soft) !important;
+  background-image: none !important;
+  border-color: var(--primary) !important;
+}
+
+/* حلقة السبحة وبوصلة القبلة: سطح صافٍ عالي التباين */
+.tasbih-ring-btn,
+.qibla-compass-ring {
+  background: var(--soft) !important;
+  background-image: none !important;
+}
+
+/* ===== 3. لمسات الجودة الفائقة للمكونات والتنقل والنوافذ ===== */
+.bottom-nav,
+#mainBottomNav {
+  background: var(--nav-bg) !important;
+  border-top: 1px solid var(--bdr) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.22);
+}
+body.theme-blue .bottom-nav,
+body.theme-blue #mainBottomNav {
+  box-shadow: none !important;
+}
+
+.home-top-action-btn,
+.miqat-bell-btn,
+.miqat-fw-toggle-btn,
+.home-city-pill,
+.loc-select,
+.top-action.mosque-framed-btn,
+.top-action.settings-framed-btn,
+.more-menu-item,
+.mq-dock-btn,
+.nav-item {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.settings-drawer,
+.modal-panel,
+.gps-modal-card,
+.miqat-daily-sheet,
+.mq-pro-modal-card {
+  background-color: var(--panel-bg) !important;
+  background-image: none !important;
+}
+
+/* ضمان بقاء ترويسة صفحة مواقيت الصلاة وصفوف السور والصلوات شفافة فوق الخلفية الصافية */
+#pagePrayers .top-header,
+#pagePrayers .royal-top-header,
+#pageQuran #quranIndexView .top-header,
+#pagePrayers .prayer-card:not(.active-now),
+#pageQuran .surah-card {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+#pagePrayers .prayer-card.active-now {
+  background-color: var(--card) !important;
+  background-image: none !important;
+  border: 1px solid var(--bdr) !important;
+}
+body.theme-blue #pagePrayers .prayer-card.active-now {
+  background-color: #FCFBF8 !important;
+  border: 1.5px solid #0E7A56 !important;
+}
+</style>
+
 
 </head>
 <body>
@@ -12637,9 +13012,9 @@ body.theme-blue .mq-rem-preview-btn {
 
     <div class="home-date-meta">
       <div class="home-date-top-grid">
-        <button type="button" class="miqat-bell-btn home-date-bell" data-miqat-bell="1" aria-label="آية ودعاء آخر 15 يوماً">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span class="miqat-bell-badge is-empty" data-miqat-bell-badge="1"></span>
+        <button type="button" class="miqat-bell-btn home-date-bell" data-miqat-bell="1" aria-label="التنبيهات والتذكيرات اليومية">
+          <svg class="mq-mega-ico" viewBox="0 0 64 64" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9 24.5 C4.5 24.5 4.5 36.5 9 36.5"/><path d="M21 21.5 L12.5 21.5 C9.8 21.5 9 23.2 9 25.8 L9 35.2 C9 37.8 9.8 39.5 12.5 39.5 L21 39.5"/><line x1="21" y1="21.5" x2="21" y2="39.5"/><path d="M21 21.5 C31.5 21.5 40 16.8 48.3 10.88"/><path d="M21 39.5 C31.5 39.5 40 44.2 48.3 50.12"/><ellipse cx="49.5" cy="30.5" rx="8.8" ry="19.8"/><path d="M41.24 23.7 A7.2 6.8 0 0 1 41.24 37.3"/><path d="M13.5 39.5 L16.2 52 C16.6 53.8 18 54.8 19.8 54.8 L21.8 54.8 C23.5 54.8 24.6 53.4 24.2 51.6 L21.3 39.5"/></svg>
+          <span class="miqat-bell-badge is-empty" data-miqat-rem-badge="1"></span>
         </button>
         <div class="home-date-center">
           <div class="home-hijri-txt" id="homeHijriDate">...</div>
@@ -12794,10 +13169,10 @@ body.theme-blue .mq-rem-preview-btn {
                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
               </svg>
             </button>
-            <button type="button" class="miqat-bell-btn" data-miqat-bell="1" aria-label="آية ودعاء آخر 15 يوماً">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              <span id="prayersBellLbl">آية ودعاء</span>
-              <span class="miqat-bell-badge is-empty" data-miqat-bell-badge="1"></span>
+            <button type="button" class="miqat-bell-btn" data-miqat-bell="1" aria-label="التنبيهات والتذكيرات اليومية">
+              <svg class="mq-mega-ico" viewBox="0 0 64 64" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9 24.5 C4.5 24.5 4.5 36.5 9 36.5"/><path d="M21 21.5 L12.5 21.5 C9.8 21.5 9 23.2 9 25.8 L9 35.2 C9 37.8 9.8 39.5 12.5 39.5 L21 39.5"/><line x1="21" y1="21.5" x2="21" y2="39.5"/><path d="M21 21.5 C31.5 21.5 40 16.8 48.3 10.88"/><path d="M21 39.5 C31.5 39.5 40 44.2 48.3 50.12"/><ellipse cx="49.5" cy="30.5" rx="8.8" ry="19.8"/><path d="M41.24 23.7 A7.2 6.8 0 0 1 41.24 37.3"/><path d="M13.5 39.5 L16.2 52 C16.6 53.8 18 54.8 19.8 54.8 L21.8 54.8 C23.5 54.8 24.6 53.4 24.2 51.6 L21.3 39.5"/></svg>
+              <span id="prayersBellLbl">التنبيهات</span>
+              <span class="miqat-bell-badge is-empty" data-miqat-rem-badge="1"></span>
             </button>
           </div>
         </div>
@@ -12861,9 +13236,9 @@ body.theme-blue .mq-rem-preview-btn {
             <div class="hijri-sub" id="quranPageSub">114 سورة • 30 جزءاً • 60 حزباً</div>
           </div>
           <div class="q-header-actions">
-            <button type="button" class="miqat-bell-btn" data-miqat-bell="1" aria-label="آية ودعاء آخر 15 يوماً">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <span class="miqat-bell-badge is-empty" data-miqat-bell-badge="1"></span>
+            <button type="button" class="miqat-bell-btn" data-miqat-bell="1" aria-label="التنبيهات والتذكيرات اليومية">
+        <svg class="mq-mega-ico" viewBox="0 0 64 64" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9 24.5 C4.5 24.5 4.5 36.5 9 36.5"/><path d="M21 21.5 L12.5 21.5 C9.8 21.5 9 23.2 9 25.8 L9 35.2 C9 37.8 9.8 39.5 12.5 39.5 L21 39.5"/><line x1="21" y1="21.5" x2="21" y2="39.5"/><path d="M21 21.5 C31.5 21.5 40 16.8 48.3 10.88"/><path d="M21 39.5 C31.5 39.5 40 44.2 48.3 50.12"/><ellipse cx="49.5" cy="30.5" rx="8.8" ry="19.8"/><path d="M41.24 23.7 A7.2 6.8 0 0 1 41.24 37.3"/><path d="M13.5 39.5 L16.2 52 C16.6 53.8 18 54.8 19.8 54.8 L21.8 54.8 C23.5 54.8 24.6 53.4 24.2 51.6 L21.3 39.5"/></svg>
+        <span class="miqat-bell-badge is-empty" data-miqat-rem-badge="1"></span>
       </button>
             <button type="button" class="q-icon-btn" id="qFavShortcutBtn" aria-label="Bookmarks">★</button>
             <button type="button" class="q-icon-btn" id="qSearchToggleBtn" aria-label="Search">
@@ -12963,9 +13338,9 @@ body.theme-blue .mq-rem-preview-btn {
           <div class="gregorian-title" id="p3PageTitle">الأذكار والقبلة</div>
           <div class="hijri-sub" id="p3PageSub">الأذكار اليومية • السبحة • البوصلة</div>
         </div>
-        <div style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0"><button type="button" class="miqat-bell-btn" data-miqat-bell="1" aria-label="آية ودعاء آخر 15 يوماً">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <span class="miqat-bell-badge is-empty" data-miqat-bell-badge="1"></span>
+        <div style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0"><button type="button" class="miqat-bell-btn" data-miqat-bell="1" aria-label="التنبيهات والتذكيرات اليومية">
+        <svg class="mq-mega-ico" viewBox="0 0 64 64" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9 24.5 C4.5 24.5 4.5 36.5 9 36.5"/><path d="M21 21.5 L12.5 21.5 C9.8 21.5 9 23.2 9 25.8 L9 35.2 C9 37.8 9.8 39.5 12.5 39.5 L21 39.5"/><line x1="21" y1="21.5" x2="21" y2="39.5"/><path d="M21 21.5 C31.5 21.5 40 16.8 48.3 10.88"/><path d="M21 39.5 C31.5 39.5 40 44.2 48.3 50.12"/><ellipse cx="49.5" cy="30.5" rx="8.8" ry="19.8"/><path d="M41.24 23.7 A7.2 6.8 0 0 1 41.24 37.3"/><path d="M13.5 39.5 L16.2 52 C16.6 53.8 18 54.8 19.8 54.8 L21.8 54.8 C23.5 54.8 24.6 53.4 24.2 51.6 L21.3 39.5"/></svg>
+        <span class="miqat-bell-badge is-empty" data-miqat-rem-badge="1"></span>
       </button>
         <button type="button" class="gear-btn" id="openSettingsBtnAdhkar" aria-label="Settings">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -13107,9 +13482,9 @@ body.theme-blue .mq-rem-preview-btn {
             <div class="gregorian-title" id="p4PageTitle">المزيد</div>
             <div class="hijri-sub" id="p4PageSub">الأذكار • المناسبات الدينية • التقويم • الأدوات</div>
           </div>
-          <div style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0"><button type="button" class="miqat-bell-btn" data-miqat-bell="1" aria-label="آية ودعاء آخر 15 يوماً">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <span class="miqat-bell-badge is-empty" data-miqat-bell-badge="1"></span>
+          <div style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0"><button type="button" class="miqat-bell-btn" data-miqat-bell="1" aria-label="التنبيهات والتذكيرات اليومية">
+        <svg class="mq-mega-ico" viewBox="0 0 64 64" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9 24.5 C4.5 24.5 4.5 36.5 9 36.5"/><path d="M21 21.5 L12.5 21.5 C9.8 21.5 9 23.2 9 25.8 L9 35.2 C9 37.8 9.8 39.5 12.5 39.5 L21 39.5"/><line x1="21" y1="21.5" x2="21" y2="39.5"/><path d="M21 21.5 C31.5 21.5 40 16.8 48.3 10.88"/><path d="M21 39.5 C31.5 39.5 40 44.2 48.3 50.12"/><ellipse cx="49.5" cy="30.5" rx="8.8" ry="19.8"/><path d="M41.24 23.7 A7.2 6.8 0 0 1 41.24 37.3"/><path d="M13.5 39.5 L16.2 52 C16.6 53.8 18 54.8 19.8 54.8 L21.8 54.8 C23.5 54.8 24.6 53.4 24.2 51.6 L21.3 39.5"/></svg>
+        <span class="miqat-bell-badge is-empty" data-miqat-rem-badge="1"></span>
       </button>
           <button type="button" class="gear-btn" id="openSettingsBtnMore" aria-label="Settings">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -13267,9 +13642,9 @@ body.theme-blue .mq-rem-preview-btn {
           <span class="back-arrow-glyph">➙</span>
         </button>
         <div class="more-detail-title" id="moreDetailTitle">...</div>
-        <div style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0"><button type="button" class="miqat-bell-btn" data-miqat-bell="1" aria-label="آية ودعاء آخر 15 يوماً">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <span class="miqat-bell-badge is-empty" data-miqat-bell-badge="1"></span>
+        <div style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0"><button type="button" class="miqat-bell-btn" data-miqat-bell="1" aria-label="التنبيهات والتذكيرات اليومية">
+        <svg class="mq-mega-ico" viewBox="0 0 64 64" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9 24.5 C4.5 24.5 4.5 36.5 9 36.5"/><path d="M21 21.5 L12.5 21.5 C9.8 21.5 9 23.2 9 25.8 L9 35.2 C9 37.8 9.8 39.5 12.5 39.5 L21 39.5"/><line x1="21" y1="21.5" x2="21" y2="39.5"/><path d="M21 21.5 C31.5 21.5 40 16.8 48.3 10.88"/><path d="M21 39.5 C31.5 39.5 40 44.2 48.3 50.12"/><ellipse cx="49.5" cy="30.5" rx="8.8" ry="19.8"/><path d="M41.24 23.7 A7.2 6.8 0 0 1 41.24 37.3"/><path d="M13.5 39.5 L16.2 52 C16.6 53.8 18 54.8 19.8 54.8 L21.8 54.8 C23.5 54.8 24.6 53.4 24.2 51.6 L21.3 39.5"/></svg>
+        <span class="miqat-bell-badge is-empty" data-miqat-rem-badge="1"></span>
       </button>
         <button type="button" class="gear-btn" id="openSettingsBtnMoreDetail" aria-label="Settings" style="width:38px;height:38px">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -23459,15 +23834,16 @@ function applyFontWeightMode() {
   document.querySelectorAll("[data-fweight]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.fweight === fontWeightMode);
   });
-  const homeFwBtn = $("homeFontWeightToggleBtn");
-  if (homeFwBtn) {
+  ["homeFontWeightToggleBtn", "mqDockFontWeightBtn"].forEach((btnId) => {
+    const fwBtn = $(btnId);
+    if (!fwBtn) return;
     const s = UI_STRINGS[lang] || UI_STRINGS.ar;
     const tip = s.lblFontWeightOpt || "تغليظ وترقيق الخط";
-    homeFwBtn.classList.toggle("is-bold", isBold);
-    homeFwBtn.setAttribute("aria-pressed", isBold ? "true" : "false");
-    homeFwBtn.setAttribute("aria-label", tip);
-    homeFwBtn.setAttribute("title", tip);
-  }
+    fwBtn.classList.toggle("is-bold", isBold);
+    fwBtn.setAttribute("aria-pressed", isBold ? "true" : "false");
+    fwBtn.setAttribute("aria-label", tip);
+    fwBtn.setAttribute("title", tip);
+  });
 }
 
 document.querySelectorAll("[data-fweight]").forEach((btn) => {
@@ -23935,7 +24311,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     });
 
     const pLbl = document.getElementById("prayersBellLbl");
-    if (pLbl) pLbl.textContent = curLang === "ar" ? "آية ودعاء" : (curLang === "fr" ? "Verset & Doua" : "Verse & Dua");
+    if (pLbl) pLbl.textContent = curLang === "ar" ? "التنبيهات" : (curLang === "fr" ? "Rappels" : "Reminders");
 
     const titleEl = document.getElementById("miqatDailyModalTitle");
     if (titleEl) {
@@ -24025,7 +24401,11 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   document.querySelectorAll("[data-miqat-bell]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
-      openDailyModal();
+      if (typeof window.openMiqatDailyModal === "function") {
+        window.openMiqatDailyModal("reminders");
+      } else {
+        openDailyModal();
+      }
     });
   });
 
@@ -25305,7 +25685,28 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     resetMqiInactiveSlides(mqiIndex);
     updateMqiCounter();
     resetMqiProgress();
+    fitMqiDeckHeight();
   }
+
+  function fitMqiDeckHeight() {
+    if (!mqiViewportEl || !mqiSlides || !mqiSlides.length) return;
+    requestAnimationFrame(() => {
+      let maxCopyH = 0;
+      mqiSlides.forEach((s) => {
+        const c = s.querySelector(".mq-info-copy");
+        if (c) {
+          const h = Math.ceil(c.getBoundingClientRect().height || c.scrollHeight || 0);
+          if (h > maxCopyH) maxCopyH = h;
+        }
+      });
+      if (maxCopyH > 60) {
+        const targetH = Math.max(134, maxCopyH + 16);
+        mqiViewportEl.style.height = targetH + "px";
+        mqiViewportEl.style.minHeight = targetH + "px";
+      }
+    });
+  }
+  window.addEventListener("resize", fitMqiDeckHeight);
 
   function renderHomeDiscoveryUI() {
     const hubEl = document.getElementById("homeSmartHub");
@@ -25611,75 +26012,71 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 <!-- غشاء الإضاءة المتدرجة السلسة -->
 <div id="miqatBrightnessVeil" aria-hidden="true"></div>
 
-<!-- الخانة الإعلانية العائمة للتذكيرات اليومية (بأسلوب بانر الترجمة في الفيديو + تنزلق وتختفي نحو زر التذكيرات) -->
+<!-- الدائرة الفارغة/الشفافة 100% النابضة فوق زر مكبر الصوت بعد اختفاء الخانة -->
+<div class="mq-target-ring-overlay" id="mqTargetRingOverlay" aria-hidden="true"></div>
+
+<!-- الخانة الإعلانية المنبثقة للإشعارات الدورية (بدون إطار + دائرة شفافة 100% خلفها رمز المكبر + 5 ثوانٍ) -->
 <div class="mq-rem-banner" id="mqReminderBanner" role="status" aria-live="polite" aria-hidden="true">
   <div class="mq-rem-banner-row">
-    <div class="mq-rem-banner-ico" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M18 8a6 6 0 0 0-12 0c0 6.5-2.6 8.6-2.6 8.6h17.2S18 14.5 18 8"/>
-        <path d="M13.73 20.5a2 2 0 0 1-3.46 0"/>
-        <path d="M19.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor" stroke="none"/>
-      </svg>
+    <div class="mq-rem-ring-wrap" aria-hidden="true">
+      <svg class="mq-mega-ico" viewBox="0 0 64 64" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9 24.5 C4.5 24.5 4.5 36.5 9 36.5"/><path d="M21 21.5 L12.5 21.5 C9.8 21.5 9 23.2 9 25.8 L9 35.2 C9 37.8 9.8 39.5 12.5 39.5 L21 39.5"/><line x1="21" y1="21.5" x2="21" y2="39.5"/><path d="M21 21.5 C31.5 21.5 40 16.8 48.3 10.88"/><path d="M21 39.5 C31.5 39.5 40 44.2 48.3 50.12"/><ellipse cx="49.5" cy="30.5" rx="8.8" ry="19.8"/><path d="M41.24 23.7 A7.2 6.8 0 0 1 41.24 37.3"/><path d="M13.5 39.5 L16.2 52 C16.6 53.8 18 54.8 19.8 54.8 L21.8 54.8 C23.5 54.8 24.6 53.4 24.2 51.6 L21.3 39.5"/></svg>
+      <span class="mq-rem-ring-halo" aria-hidden="true"></span>
     </div>
     <div class="mq-rem-banner-body">
-      <div class="mq-rem-banner-title" id="mqRemBannerTitle">تذكير اليوم</div>
+      <div class="mq-rem-banner-title" id="mqRemBannerTitle">تذكير دوري</div>
       <div class="mq-rem-banner-sub" id="mqRemBannerSub"></div>
     </div>
     <div class="mq-rem-banner-actions">
-      <button type="button" class="mq-rem-banner-cta" id="mqRemBannerCta">عرض</button>
+      <button type="button" class="mq-rem-banner-cta" id="mqRemBannerCta">المعلومة</button>
       <button type="button" class="mq-rem-banner-close" id="mqRemBannerClose" aria-label="إغلاق">✕</button>
     </div>
   </div>
   <div class="mq-rem-banner-foot">
     <span class="mq-rem-banner-pointer" id="mqRemBannerPointer">
-      <span class="mq-rem-banner-pointer-dot" aria-hidden="true"></span>
-      <span id="mqRemBannerHintTxt">افتح القائمة الجانبية ← التنبيهات لعرض كل التذكيرات</span>
+      <svg class="mq-mega-ico" viewBox="0 0 64 64" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9 24.5 C4.5 24.5 4.5 36.5 9 36.5"/><path d="M21 21.5 L12.5 21.5 C9.8 21.5 9 23.2 9 25.8 L9 35.2 C9 37.8 9.8 39.5 12.5 39.5 L21 39.5"/><line x1="21" y1="21.5" x2="21" y2="39.5"/><path d="M21 21.5 C31.5 21.5 40 16.8 48.3 10.88"/><path d="M21 39.5 C31.5 39.5 40 44.2 48.3 50.12"/><ellipse cx="49.5" cy="30.5" rx="8.8" ry="19.8"/><path d="M41.24 23.7 A7.2 6.8 0 0 1 41.24 37.3"/><path d="M13.5 39.5 L16.2 52 C16.6 53.8 18 54.8 19.8 54.8 L21.8 54.8 C23.5 54.8 24.6 53.4 24.2 51.6 L21.3 39.5"/></svg>
+      <span id="mqRemBannerHintTxt">اضغط على رمز مكبر الصوت لعرض جميع التذكيرات</span>
     </span>
     <span id="mqRemBannerBadgeTxt"></span>
   </div>
-  <div class="mq-rem-banner-prog" aria-hidden="true">
-    <div class="mq-rem-banner-prog-fill" id="mqRemBannerProgFill"></div>
-  </div>
 </div>
 
-<!-- الشكل 2: القائمة الجانبية المنحنية المدمجة داخل مسار التثبيت المتمركز عمودياً -->
+<!-- المقبض المستقيم المائل من الأعلى والأسفل + نقطة LED صغيرة + القائمة المنبثقة بدون مقبض خارجي -->
 <div class="mq-fixed-rail" id="mqDockRail">
   <div class="mq-side-dock" id="miqatSideDock" aria-label="أدوات الوصول السريع">
     <button type="button" class="mq-dock-handle" id="mqDockToggleBtn" aria-expanded="false" aria-label="فتح الأدوات السريعة" title="الأدوات السريعة">
-      <svg class="mq-handle-curve-svg" viewBox="0 0 24 102" preserveAspectRatio="none" aria-hidden="true">
-        <path class="mq-handle-curve-fill" d="M0,0 C1.5,14 21,25 21,51 C21,77 1.5,88 0,102 L0,0 Z"/>
-        <path class="mq-handle-curve-stroke" d="M0.8,1 C2.5,15 21,25 21,51 C21,77 2.5,87 0.8,101"/>
+      <svg class="mq-handle-curve-svg" viewBox="0 0 24 86" preserveAspectRatio="none" aria-hidden="true">
+        <path class="mq-handle-curve-fill" d="M0,0 L19.2,13.5 Q22.5,16 22.5,20.8 L22.5,65.2 Q22.5,70 19.2,72.5 L0,86 Z"/>
+        <path class="mq-handle-curve-stroke" d="M0.8,0.8 L19.2,13.5 Q22.5,16 22.5,20.8 L22.5,65.2 Q22.5,70 19.2,72.5 L0.8,85.2"/>
       </svg>
-      <span class="mq-dock-handle-dot" id="mqDockUnreadDot" aria-hidden="true"></span>
-      <span class="mq-dock-pulse-dot" id="mqDockPulseDot" aria-hidden="true"></span>
+      <span class="mq-led-dot" id="mqDockLedDot" aria-hidden="true"></span>
+      <span class="mq-handle-chevron" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </span>
     </button>
 
-    <div class="mq-dock-cue-tip" id="mqDockCueTip" aria-hidden="true">
-      <span id="mqDockCueTipTxt">← التذكيرات هنا</span>
-    </div>
-
     <div class="mq-dock-panel" id="mqDockPanel" role="toolbar" aria-label="الأدوات السريعة">
-      <svg class="mq-panel-curve-svg" viewBox="0 0 72 236" preserveAspectRatio="none" aria-hidden="true">
-        <path class="mq-panel-curve-fill" d="M0,0 C2,16 14,22 30,22 L48,22 C61,22 70,31 70,44 L70,192 C70,205 61,214 48,214 L30,214 C14,214 2,220 0,236 Z"/>
-        <path class="mq-panel-curve-stroke" d="M0.8,1 C2.6,16 14,22 30,22 L48,22 C61,22 70,31 70,44 L70,192 C70,205 61,214 48,214 L30,214 C14,214 2.6,220 0.8,235"/>
-        <path class="mq-panel-inner-accent" d="M12,26 C18,32 18,204 12,210"/>
+      <svg class="mq-panel-curve-svg" viewBox="0 0 68 274" preserveAspectRatio="none" aria-hidden="true">
+        <path class="mq-panel-curve-fill" d="M0,0 C2,16 14,22 28,22 L46,22 C58,22 66,31 66,44 L66,230 C66,243 58,252 46,252 L28,252 C14,252 2,258 0,274 Z"/>
+        <path class="mq-panel-curve-stroke" d="M0.8,1 C2.6,16 14,22 28,22 L46,22 C58,22 66,31 66,44 L66,230 C66,243 58,252 46,252 L28,252 C14,252 2.6,258 0.8,273"/>
       </svg>
 
-      <button type="button" class="mq-panel-close-strip" id="mqPanelCloseStrip" aria-label="طيّ القائمة">
-        <span class="mq-panel-strip-dot" aria-hidden="true"></span>
+      <!-- 1. زر تغليظ وترقيق الخط (دائرتان متداخلتان في وسطهما حرف B أنيق) -->
+      <button type="button" class="mq-dock-btn is-fw-btn" id="mqDockFontWeightBtn" aria-label="تغليظ وترقيق الخط" title="تغليظ وترقيق الخط" aria-pressed="false">
+        <span class="mq-fw-double-ring" aria-hidden="true">
+          <span class="fw-circle-b">B</span>
+        </span>
       </button>
 
-      <!-- 1. زر التنبيهات اليومية (أيقونة التذكيرات المتألقة) -->
-      <button type="button" class="mq-dock-btn is-primary-ico" id="mqDockBellBtn" data-miqat-bell="1" aria-label="التنبيهات والتذكيرات اليومية" title="التنبيهات والتذكيرات اليومية">
+      <!-- 2. زر الجرس: اختصار تنبيه آية ودعاء اليوم (آخر 15 يوماً) -->
+      <button type="button" class="mq-dock-btn is-primary-ico" id="mqDockBellBtn" aria-label="آية ودعاء اليوم" title="آية ودعاء اليوم">
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M18 8.5a6 6 0 0 0-12 0c0 6.2-2.5 8.2-2.5 8.2h17S18 14.7 18 8.5"/>
-          <path d="M13.73 20.5a2 2 0 0 1-3.46 0"/>
-          <path d="M19.2 2.8l.65 1.55 1.55.65-1.55.65-.65 1.55-.65-1.55-1.55-.65 1.55-.65z" fill="currentColor" stroke="none"/>
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
         </svg>
         <span class="miqat-bell-badge is-empty" data-miqat-bell-badge="1"></span>
       </button>
 
-      <!-- 2. زر القبلة -->
+      <!-- 3. زر القبلة -->
       <button type="button" class="mq-dock-btn" id="mqDockQiblaBtn" aria-label="اتجاه القبلة" title="اتجاه القبلة">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9.2"/>
@@ -25688,7 +26085,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
         </svg>
       </button>
 
-      <!-- 3. زر درجة الإضاءة -->
+      <!-- 4. زر درجة الإضاءة -->
       <button type="button" class="mq-dock-btn is-accent" id="mqDockBrightBtn" aria-label="درجة الإضاءة" title="درجة الإضاءة">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4"/>
@@ -25728,17 +26125,14 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   const REM_SHOWN_KEY = "miqat_daily_reminders_shown_v1";
   const DOCK_AUTO_HIDE_MS = 4000;
   const HUD_AUTO_HIDE_MS = 3500;
-  const BANNER_AUTO_HIDE_MS = 5500;
+  const BANNER_AUTO_HIDE_MS = 5000;
   const MIN_BRIGHT = 10;
   const MAX_BRIGHT = 100;
 
   const dockEl = document.getElementById("miqatSideDock");
   const handleBtn = document.getElementById("mqDockToggleBtn");
-  const handleDot = document.getElementById("mqDockUnreadDot");
-  const cueTipEl = document.getElementById("mqDockCueTip");
-  const cueTipTxt = document.getElementById("mqDockCueTipTxt");
   const panelEl = document.getElementById("mqDockPanel");
-  const panelCloseStrip = document.getElementById("mqPanelCloseStrip");
+  const dockFwBtn = document.getElementById("mqDockFontWeightBtn");
   const dockBellBtn = document.getElementById("mqDockBellBtn");
   const dockQiblaBtn = document.getElementById("mqDockQiblaBtn");
   const dockBrightBtn = document.getElementById("mqDockBrightBtn");
@@ -25751,6 +26145,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   const fillEl = document.getElementById("mqBrightFill");
   const autoBtn = document.getElementById("mqBrightAutoBtn");
 
+  const ringOverlayEl = document.getElementById("mqTargetRingOverlay");
   const bannerEl = document.getElementById("mqReminderBanner");
   const bannerTitleEl = document.getElementById("mqRemBannerTitle");
   const bannerSubEl = document.getElementById("mqRemBannerSub");
@@ -25759,7 +26154,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   const bannerPointerEl = document.getElementById("mqRemBannerPointer");
   const bannerHintEl = document.getElementById("mqRemBannerHintTxt");
   const bannerBadgeEl = document.getElementById("mqRemBannerBadgeTxt");
-  const bannerProgFill = document.getElementById("mqRemBannerProgFill");
 
   const tabRemBtn = document.getElementById("mqDailyTabReminders");
   const tabVerBtn = document.getElementById("mqDailyTabVerses");
@@ -25773,10 +26167,9 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   let dockTimer = null;
   let hudTimer = null;
   let bannerTimer = null;
-  let cueTipTimer = null;
+  let ringClearTimer = null;
   let isDragging = false;
   let activeDailyTab = "reminders";
-  let currentBannerReminder = null;
   let bState = loadBrightnessState();
   let remPrefs = loadReminderPrefs();
 
@@ -25792,24 +26185,25 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     if (l === "fr") {
       return {
         handle: "Raccourcis rapides",
-        bell: "Rappels quotidiens",
+        fw: "Épaisseur du texte",
+        bell: "Verset & Doua du jour",
         qibla: "Boussole Qibla",
         bright: "Luminosité",
         autoTitle: "Luminosité automatique",
         autoShort: "Auto",
         autoOnToast: "Luminosité automatique activée",
         autoOffToast: "Réglage manuel",
-        modalTitleRem: "Rappels quotidiens",
+        modalTitleRem: "Rappels quotidiens & périodiques",
         modalTitleVer: "Verset & Doua (15 jours)",
-        tabRem: "Rappels du jour",
+        tabRem: "Rappels périodiques",
         tabVer: "Verset & Doua",
-        bannerCta: "Voir",
-        bannerHint: "Glissez le bord pour ouvrir les rappels",
-        cueTip: "Rappels ici →",
+        bannerCta: "Info",
+        bannerHint: "Touchez l'icône haut-parleur pour revoir les rappels",
+        secUnit: "s",
         todaySec: "Rappels actifs aujourd'hui",
-        upcomingSec: "Prochains rappels programmés",
-        prefsSec: "Personnaliser les alertes",
-        previewBtn: "Tester l'alerte flottante",
+        upcomingSec: "Prochains rappels automatiques",
+        prefsSec: "Personnaliser les rappels",
+        previewBtn: "Aperçu de la bannière (5 s)",
         noSpecialToday: "Aucun rappel spécial aujourd'hui — gardez votre wird quotidien du Coran et des invocations.",
         openBaqarah: "Lire Al-Baqara",
         openKahf: "Lire Al-Kahf",
@@ -25820,32 +26214,33 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
         prefMonThu: "Jeûne lundi & jeudi",
         prefMonThuSub: "Rappel un jour avant (dimanche & mercredi)",
         prefWhite: "Jours Blancs (13-14-15)",
-        prefWhiteSub: "Rappel la veille (12 du mois hégirien)",
+        prefWhiteSub: "Rappel un jour avant (12 du mois hégirien)",
         prefAutoBanner: "Bannière flottante à l'ouverture",
-        prefAutoBannerSub: "Afficher le rappel automatiquement puis masquer après 5,5 s"
+        prefAutoBannerSub: "Afficher 5 s puis glisser vers l'icône des rappels"
       };
     }
     if (l === "en") {
       return {
         handle: "Quick Shortcuts",
-        bell: "Daily Reminders",
+        fw: "Font Weight",
+        bell: "Daily Verse & Dua",
         qibla: "Qibla Compass",
         bright: "Brightness",
         autoTitle: "Auto Brightness",
         autoShort: "Auto",
         autoOnToast: "Auto brightness enabled",
         autoOffToast: "Manual brightness",
-        modalTitleRem: "Daily Reminders",
+        modalTitleRem: "Daily & Periodic Reminders",
         modalTitleVer: "Verse & Dua (15 Days)",
-        tabRem: "Daily Reminders",
+        tabRem: "Periodic Reminders",
         tabVer: "Verse & Dua",
-        bannerCta: "View",
-        bannerHint: "Open edge panel for all reminders",
-        cueTip: "Reminders here →",
+        bannerCta: "Details",
+        bannerHint: "Tap the megaphone icon anytime to view reminders",
+        secUnit: "s",
         todaySec: "Active Reminders Today",
         upcomingSec: "Upcoming Automatic Reminders",
         prefsSec: "Customize Reminders",
-        previewBtn: "Preview Floating Banner",
+        previewBtn: "Preview Floating Banner (5s)",
         noSpecialToday: "No special occasion today — keep up your daily Quran reading and remembrance.",
         openBaqarah: "Read Al-Baqarah",
         openKahf: "Read Al-Kahf",
@@ -25858,29 +26253,30 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
         prefWhite: "White Days (13-14-15 Hijri)",
         prefWhiteSub: "Remind one day ahead (12th of Hijri month)",
         prefAutoBanner: "Auto Floating Banner on Open",
-        prefAutoBannerSub: "Show top reminder banner and hide after 5.5s"
+        prefAutoBannerSub: "Show for 5s then glide to the reminder button"
       };
     }
     return {
       handle: "الأدوات السريعة",
-      bell: "التنبيهات اليومية",
+      fw: "تغليظ وترقيق الخط",
+      bell: "آية ودعاء اليوم",
       qibla: "اتجاه القبلة",
       bright: "درجة الإضاءة",
       autoTitle: "إضاءة أوتوماتيكية",
       autoShort: "تلقائي",
       autoOnToast: "تم تفعيل الإضاءة الأوتوماتيكية",
       autoOffToast: "تم التحويل للتعديل اليدوي",
-      modalTitleRem: "التنبيهات والتذكيرات اليومية",
+      modalTitleRem: "التنبيهات والتذكيرات الدورية",
       modalTitleVer: "آية ودعاء (آخر 15 يوماً)",
-      tabRem: "التذكيرات اليومية",
+      tabRem: "التذكيرات الدورية",
       tabVer: "آية ودعاء (15 يوماً)",
-      bannerCta: "عرض",
-      bannerHint: "اضغط على القائمة الجانبية ← التنبيهات لعرض كل التذكيرات",
-      cueTip: "← التذكيرات هنا",
+      bannerCta: "المعلومة",
+      bannerHint: "اضغط على زر مكبر الصوت لعرض كل التذكيرات",
+      secUnit: "ث",
       todaySec: "تذكيرات اليوم النشطة",
       upcomingSec: "التذكيرات القادمة تلقائياً",
-      prefsSec: "إعدادات التنبيهات اليومية",
-      previewBtn: "معاينة الخانة الإعلانية الآن",
+      prefsSec: "إعدادات التذكيرات الدورية",
+      previewBtn: "معاينة الخانة المنبثقة الآن (5 ثوانٍ)",
       noSpecialToday: "لا توجد مناسبة خاصة اليوم — حافظ على وردك اليومي من القرآن الكريم والأذكار.",
       openBaqarah: "قراءة سورة البقرة",
       openKahf: "قراءة سورة الكهف",
@@ -25892,8 +26288,8 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       prefMonThuSub: "التذكير قبلها بيوم (الأحد والأربعاء)",
       prefWhite: "صيام الأيام البيض (13-14-15)",
       prefWhiteSub: "التذكير قبلها بيوم (12 من كل شهر هجري)",
-      prefAutoBanner: "الخانة الإعلانية عند فتح التطبيق",
-      prefAutoBannerSub: "تظهر تلقائياً في الأعلى ثم تختفي بانسيابية بعد 5.5 ثوانٍ"
+      prefAutoBanner: "الخانة المنبثقة عند فتح التطبيق",
+      prefAutoBannerSub: "تظهر 5 ثوانٍ ثم تختفي وتُشير بدائرة شفافة لزر التذكيرات"
     };
   }
 
@@ -25938,34 +26334,32 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
 
-  function buildTodayReminders(forceIncludeAllForPreview) {
+  function buildTodayReminders(forceMode) {
     const l = getL();
     const now = new Date();
-    const dow = now.getDay(); // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
+    const dow = now.getDay();
     const hToday = getHijriForDate(now);
     const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
     const hTomorrow = getHijriForDate(tomorrow);
     const list = [];
 
-    // 1) تذكير يوم الجمعة: قراءة سورة البقرة وسورة الكهف
-    if ((remPrefs.friday && dow === 5) || forceIncludeAllForPreview === "friday") {
+    if ((remPrefs.friday && dow === 5) || forceMode === "friday") {
       list.push({
         id: "friday",
         priority: 1,
         badge: l === "ar" ? "الجمعة" : (l === "fr" ? "Vendredi" : "Friday"),
         title: l === "ar"
-          ? "تذكير يوم الجمعة المبارك"
-          : (l === "fr" ? "Rappel du Vendredi béni" : "Blessed Friday Reminder"),
+          ? "تذكير دوري • يوم الجمعة المبارك"
+          : (l === "fr" ? "Rappel périodique • Vendredi béni" : "Periodic Reminder • Blessed Friday"),
         desc: l === "ar"
-          ? "لا تنسَ قراءة سورة البقرة وسورة الكهف اليوم، والإكثار من الصلاة على النبي ﷺ وتحرّي ساعة الاستجابة."
+          ? "قراءة سورة البقرة وسورة الكهف كل يوم جمعة، والإكثار من الصلاة على النبي ﷺ وتحرّي ساعة الاستجابة."
           : (l === "fr"
-            ? "N'oubliez pas de lire Sourate Al-Baqara et Al-Kahf aujourd'hui et de multiplier les prières sur le Prophète ﷺ."
-            : "Remember to read Surah Al-Baqarah and Surah Al-Kahf today, and send abundant Salawat upon the Prophet ﷺ."),
+            ? "Lisez Sourate Al-Baqara et Al-Kahf chaque vendredi et multipliez les prières sur le Prophète ﷺ."
+            : "Read Surah Al-Baqarah and Surah Al-Kahf every Friday and send abundant Salawat upon the Prophet ﷺ."),
         actions: ["baqarah", "kahf"]
       });
     }
 
-    // 2) تذكير الأيام البيض قبلها بيوم (12 هجري) أو خلالها (13-14-15 هجري)
     if (remPrefs.whiteDays) {
       if (hTomorrow.day === 13 || hToday.day === 12) {
         list.push({
@@ -25973,13 +26367,13 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
           priority: 2,
           badge: l === "ar" ? "غداً" : (l === "fr" ? "Demain" : "Tomorrow"),
           title: l === "ar"
-            ? "غداً بداية الأيام البيض (13-14-15)"
+            ? "اقتربت الأيام البيض (13-14-15)"
             : (l === "fr" ? "Demain : début des Jours Blancs" : "Tomorrow: White Days Begin"),
           desc: l === "ar"
-            ? "تذكير قبلها بيوم لصيام الأيام البيض (13 و14 و15 هجري)، فصيام ثلاثة أيام من كل شهر كصيام الدهر."
+            ? "تذكير قبلها بيوم لصيام الأيام البيض (13 و14 و15 هجري)؛ فصيام ثلاثة أيام من كل شهر كصيام الدهر."
             : (l === "fr"
-              ? "Rappel la veille : les Jours Blancs (13, 14 et 15 du mois hégirien) commencent demain. Préparez votre intention de jeûne."
-              : "One-day reminder: The White Days (13th, 14th & 15th Hijri) start tomorrow. Prepare your fasting intention."),
+              ? "Rappel la veille : les Jours Blancs (13, 14 et 15 hégirien) commencent demain."
+              : "One-day reminder: The White Days (13th, 14th & 15th Hijri) start tomorrow."),
           actions: ["adhkar"]
         });
       } else if (hToday.day >= 13 && hToday.day <= 15) {
@@ -25992,7 +26386,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
             ? `اليوم ${dayOrdAr} من الأيام البيض (${hToday.day} هجري)`
             : (l === "fr" ? `Jours Blancs (${hToday.day} hégirien)` : `White Days (${hToday.day} Hijri)`),
           desc: l === "ar"
-            ? "اغتنم أجر صيام الأيام البيض والدعاء والذكر في هذا اليوم المبارك."
+            ? "اغتنم أجر صيام الأيام البيض والإكثار من الذكر والدعاء في هذا اليوم المبارك."
             : (l === "fr"
               ? "Profitez de la récompense du jeûne des Jours Blancs et du dhikr aujourd'hui."
               : "Make the most of fasting the White Days with remembrance and supplication today."),
@@ -26001,7 +26395,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       }
     }
 
-    // 3) تذكير صيام الإثنين والخميس قبلها بيوم (الأحد والأربعاء) + تذكير لطيف يوم الصيام
     if (remPrefs.monThu) {
       if (dow === 0) {
         list.push({
@@ -26012,10 +26405,10 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
             ? "تذكير بصيام يوم الإثنين غداً"
             : (l === "fr" ? "Rappel : jeûne de demain (lundi)" : "Reminder: Fasting Tomorrow (Monday)"),
           desc: l === "ar"
-            ? "غداً الإثنين، تُعرض فيه الأعمال على الله؛ بيّت النية واستعد للسحور تقبّل الله منك."
+            ? "غداً الإثنين، تُعرض فيه الأعمال على الله؛ بيّت النية واستعد للسحور تقبّل الله طاعتك."
             : (l === "fr"
-              ? "Demain c'est lundi, jour où les œuvres sont présentées. Préparez votre intention de jeûne."
-              : "Tomorrow is Monday, a Sunnah fasting day. Set your intention tonight and prepare for Suhoor."),
+              ? "Demain c'est lundi, jour de jeûne sunna où les œuvres sont présentées."
+              : "Tomorrow is Monday, a Sunnah fasting day. Set your intention tonight."),
           actions: ["adhkar"]
         });
       } else if (dow === 3) {
@@ -26024,16 +26417,16 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
           priority: 3,
           badge: l === "ar" ? "غداً الخميس" : (l === "fr" ? "Demain jeudi" : "Tomorrow Thu"),
           title: l === "ar"
-            ? "تذكير بصيام يوم الخميس غداً"
+            ? "تذكير بصيام الخميس غداً"
             : (l === "fr" ? "Rappel : jeûne de demain (jeudi)" : "Reminder: Fasting Tomorrow (Thursday)"),
           desc: l === "ar"
-            ? "غداً الخميس، تُعرض فيه الأعمال على الله؛ بيّت النية واستعد للسحور تقبّل الله طاعتك."
+            ? "غداً الخميس، تُعرض فيه الأعمال على الله؛ بيّت النية واستعد للسحور (ويمكن صيام الجمعة لمن صام الخميس قبله)."
             : (l === "fr"
-              ? "Demain c'est jeudi, jour de jeûne sunna où les œuvres sont élevées. Préparez votre intention."
-              : "Tomorrow is Thursday, a Sunnah fasting day. Set your intention tonight and prepare for Suhoor."),
+              ? "Demain c'est jeudi, jour de jeûne sunna. Préparez votre intention de jeûne."
+              : "Tomorrow is Thursday, a Sunnah fasting day. Prepare your intention tonight."),
           actions: ["adhkar"]
         });
-      } else if ((dow === 1 || dow === 4) && now.getHours() < 15) {
+      } else if (dow === 1 || dow === 4) {
         const isMon = dow === 1;
         list.push({
           id: isMon ? "mon_today" : "thu_today",
@@ -26045,16 +26438,17 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
               ? (isMon ? "Aujourd'hui : jeûne du lundi" : "Aujourd'hui : jeûne du jeudi")
               : (isMon ? "Today: Monday Sunnah Fast" : "Today: Thursday Sunnah Fast")),
           desc: l === "ar"
-            ? "تقبّل الله صيامك وطاعتك، ولا تنسَ أذكار الصباح والمساء والدعاء عند الإفطار."
+            ? (isMon
+              ? "تقبّل الله صيامك وطاعتك، ولا تنسَ أذكار الصباح والمساء والدعاء عند الإفطار."
+              : "تقبّل الله صيام الخميس، ولا تنسَ الاستعداد لليلة الجمعة بقراءة سورة البقرة والكهف والصلاة على النبي ﷺ.")
             : (l === "fr"
-              ? "Qu'Allah accepte votre jeûne. N'oubliez pas les invocations du matin, du soir et à la rupture."
+              ? "Qu'Allah accepte votre jeûne. N'oubliez pas vos invocations et le dhikr."
               : "May Allah accept your fast. Remember your morning/evening Adhkar and Dua at Iftar."),
           actions: ["adhkar"]
         });
       }
     }
 
-    // 4) تذكير عرفة (8-9 ذو الحجة) وعاشوراء (9-10 محرم)
     if (hTomorrow.month === 12 && hTomorrow.day === 9) {
       list.push({
         id: "arafah_eve",
@@ -26089,19 +26483,12 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const dow = todayMid.getDay();
 
-    // أقرب جمعة
     const daysToFri = (5 - dow + 7) % 7;
-
-    // أقرب إثنين أو خميس
     const daysToMon = (1 - dow + 7) % 7;
     const daysToThu = (4 - dow + 7) % 7;
-    let nextFastDays = Math.min(daysToMon, daysToThu);
-    let nextFastIsMon = (daysToMon <= daysToThu);
-    if (nextFastDays === 0) {
-      nextFastIsMon = (dow === 1);
-    }
+    const nextFastDays = Math.min(daysToMon, daysToThu);
+    const nextFastIsMon = nextFastDays === 0 ? (dow === 1) : (daysToMon <= daysToThu);
 
-    // أقرب بداية للأيام البيض (13 هجري)
     let daysToWhite = 0;
     let whiteMonthName = "";
     for (let i = 0; i <= 32; i++) {
@@ -26148,12 +26535,8 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   }
 
   function runReminderAction(actionKey) {
-    if (typeof window.closeMiqatDailyModal === "function") {
-      window.closeMiqatDailyModal();
-    } else {
-      const m = document.getElementById("miqatDailyModal");
-      if (m) m.classList.remove("open");
-    }
+    const m = document.getElementById("miqatDailyModal");
+    if (m) m.classList.remove("open");
     hideReminderBanner(false);
     setDockOpen(false);
     if (actionKey === "baqarah") {
@@ -26168,55 +26551,87 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     }
   }
 
-  // ===== تشغيل مؤشر الدلالة على زر القائمة الجانبية فور اختفاء بانر التذكير =====
-  function triggerDockPointerCue() {
-    if (!handleBtn) return;
-    handleBtn.classList.remove("mq-dock-cue");
-    void handleBtn.offsetWidth;
-    handleBtn.classList.add("mq-dock-cue");
-    setTimeout(() => {
-      handleBtn.classList.remove("mq-dock-cue");
-    }, 2400);
-
-    if (cueTipEl && !dockEl.classList.contains("open")) {
-      const tx = dockTexts();
-      if (cueTipTxt) cueTipTxt.textContent = tx.cueTip;
-      cueTipEl.classList.add("show");
-      if (cueTipTimer) clearTimeout(cueTipTimer);
-      cueTipTimer = setTimeout(() => {
-        cueTipEl.classList.remove("show");
-      }, 2400);
+  // ===== إيجاد زر مكبر الصوت الظاهر حالياً على الصفحة النشطة لرسم الدائرة الفارغة/الشفافة فوقه =====
+  function findVisibleMegaphoneTarget() {
+    const candidates = Array.from(document.querySelectorAll(".page-section.active .miqat-bell-btn"));
+    for (let i = 0; i < candidates.length; i++) {
+      const el = candidates[i];
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 8 && rect.height > 8 && rect.top >= 0 && rect.bottom <= window.innerHeight) {
+        return el;
+      }
     }
+    return handleBtn;
   }
 
-  function clearBannerTimer() {
+  function triggerHollowRingOnTarget() {
+    if (!ringOverlayEl) return;
+    const target = findVisibleMegaphoneTarget();
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const diameter = Math.max(rect.width, rect.height) + 14;
+
+    ringOverlayEl.style.left = cx.toFixed(1) + "px";
+    ringOverlayEl.style.top = cy.toFixed(1) + "px";
+    ringOverlayEl.style.width = diameter.toFixed(1) + "px";
+    ringOverlayEl.style.height = diameter.toFixed(1) + "px";
+
+    ringOverlayEl.classList.remove("pulse");
+    void ringOverlayEl.offsetWidth;
+    ringOverlayEl.classList.add("pulse");
+
+    if (ringClearTimer) clearTimeout(ringClearTimer);
+    ringClearTimer = setTimeout(() => {
+      ringOverlayEl.classList.remove("pulse");
+      ringOverlayEl.style.width = "";
+      ringOverlayEl.style.height = "";
+      ringOverlayEl.style.left = "";
+      ringOverlayEl.style.top = "";
+    }, 1550);
+  }
+
+  function clearBannerTimers() {
     if (bannerTimer) {
       clearTimeout(bannerTimer);
       bannerTimer = null;
     }
   }
 
-  function hideReminderBanner(withDockCue) {
-    clearBannerTimer();
+  function hideReminderBanner(withTargetRing, exitDir) {
+    clearBannerTimers();
     if (!bannerEl || !bannerEl.classList.contains("open")) return;
+    const isLtr = document.documentElement.dir === "ltr";
+    const dir = (exitDir === "left" || exitDir === "right")
+      ? exitDir
+      : (isLtr ? "left" : "right");
+    const leaveCls = dir === "left" ? "leaving-left" : "leaving-right";
+
+    bannerEl.classList.remove("is-swiping", "leaving-left", "leaving-right");
+    bannerEl.style.transform = "";
+    bannerEl.style.opacity = "";
+    void bannerEl.offsetWidth;
     bannerEl.classList.remove("open");
-    bannerEl.classList.add("leaving");
+    bannerEl.classList.add(leaveCls);
     bannerEl.setAttribute("aria-hidden", "true");
-    if (bannerProgFill) bannerProgFill.classList.remove("running");
+
     setTimeout(() => {
-      bannerEl.classList.remove("leaving");
+      bannerEl.classList.remove("leaving-left", "leaving-right");
       bannerEl.style.transform = "";
       bannerEl.style.opacity = "";
-    }, 450);
-    if (withDockCue) {
-      setTimeout(triggerDockPointerCue, 220);
+    }, 580);
+
+    if (withTargetRing) {
+      setTimeout(triggerHollowRingOnTarget, 220);
     }
   }
 
   function showReminderBanner(reminderObj) {
     if (!bannerEl || !reminderObj) return;
     if (document.body.classList.contains("reader-active")) return;
-    currentBannerReminder = reminderObj;
     const tx = dockTexts();
 
     if (bannerTitleEl) bannerTitleEl.textContent = reminderObj.title;
@@ -26225,22 +26640,44 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     if (bannerHintEl) bannerHintEl.textContent = tx.bannerHint;
     if (bannerBadgeEl) bannerBadgeEl.textContent = reminderObj.badge || "";
 
-    bannerEl.classList.remove("leaving", "is-swiping");
+    bannerEl.classList.remove("open", "leaving-left", "leaving-right", "is-swiping");
     bannerEl.style.transform = "";
     bannerEl.style.opacity = "";
     bannerEl.setAttribute("aria-hidden", "false");
-    bannerEl.classList.add("open");
+    void bannerEl.offsetWidth;
+    requestAnimationFrame(() => {
+      bannerEl.classList.add("open");
+    });
 
-    if (bannerProgFill) {
-      bannerProgFill.classList.remove("running");
-      void bannerProgFill.offsetWidth;
-      bannerProgFill.classList.add("running");
-    }
-
-    clearBannerTimer();
+    clearBannerTimers();
     bannerTimer = setTimeout(() => {
       hideReminderBanner(true);
     }, BANNER_AUTO_HIDE_MS);
+  }
+
+  function pickBannerReminder(forcePreview) {
+    const todayList = buildTodayReminders(false);
+    if (todayList.length) return todayList[0];
+
+    const l = getL();
+    const tx = dockTexts();
+    const upcoming = computeUpcomingSchedule().slice().sort((a, b) => a.days - b.days);
+    if (forcePreview) {
+      return buildTodayReminders("friday")[0];
+    }
+    if (upcoming.length) {
+      const next = upcoming[0];
+      return {
+        id: "upcoming_" + next.key,
+        badge: tx.inDays(next.days),
+        title: l === "ar"
+          ? `تذكير قادم • ${next.title}`
+          : (l === "fr" ? `Prochain rappel • ${next.title}` : `Next Reminder • ${next.title}`),
+        desc: next.sub,
+        actions: next.actions || []
+      };
+    }
+    return null;
   }
 
   function maybeShowStartupReminderBanner(forcePreview) {
@@ -26252,18 +26689,13 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       } catch (_) {}
     }
 
-    let todayList = buildTodayReminders(false);
-    let chosen = todayList[0] || null;
-    if (!chosen && forcePreview) {
-      chosen = buildTodayReminders("friday")[0];
-    }
+    const chosen = pickBannerReminder(forcePreview);
     if (!chosen) return;
 
     try { sessionStorage.setItem(REM_SHOWN_KEY, todayIso); } catch (_) {}
     showReminderBanner(chosen);
   }
 
-  // جدولة إشعارات الهاتف الأصلية (Capacitor LocalNotifications) عند توفر البلجن على أندرويد
   function scheduleNativeDailyReminders() {
     try {
       const ln = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
@@ -26326,7 +26758,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     } catch (_) {}
   }
 
-  // ===== بناء محتوى تبويب التذكيرات اليومية داخل النافذة =====
   function renderRemindersPane() {
     if (!remPaneBox) return;
     const tx = dockTexts();
@@ -26484,7 +26915,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   if (tabRemBtn) tabRemBtn.addEventListener("click", () => setDailyModalTab("reminders"));
   if (tabVerBtn) tabVerBtn.addEventListener("click", () => setDailyModalTab("verses"));
 
-  // تغليف فتح النافذة لضمان تحديث التبويبين دائماً
   if (typeof window.openMiqatDailyModal === "function" && !window.openMiqatDailyModal.__mqRemWrapped) {
     const origOpen = window.openMiqatDailyModal;
     const wrappedOpen = function (preferredTab) {
@@ -26496,7 +26926,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     window.openMiqatDailyModal = wrappedOpen;
   }
 
-  // تفاعل بانر التذكير العائم (النقر للفتح + السحب الأفقي للإخفاء مثل Chrome)
   if (bannerCtaBtn) {
     bannerCtaBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -26515,15 +26944,14 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   if (bannerPointerEl) {
     bannerPointerEl.addEventListener("click", (e) => {
       e.stopPropagation();
-      hideReminderBanner(false);
-      setDockOpen(true);
+      hideReminderBanner(true);
     });
   }
   if (bannerEl) {
     let bSwipe = null;
     bannerEl.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button")) return;
-      clearBannerTimer();
+      clearBannerTimers();
       bSwipe = { id: e.pointerId, startX: e.clientX, startY: e.clientY, moved: false };
     });
     bannerEl.addEventListener("pointermove", (e) => {
@@ -26545,8 +26973,8 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       bSwipe = null;
       bannerEl.classList.remove("is-swiping");
       const dx = e ? (e.clientX - st.startX) : 0;
-      if (st.moved && Math.abs(dx) > 65) {
-        hideReminderBanner(true);
+      if (st.moved && Math.abs(dx) > 58) {
+        hideReminderBanner(true, dx < 0 ? "left" : "right");
       } else {
         bannerEl.style.transform = "";
         bannerEl.style.opacity = "";
@@ -26556,7 +26984,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
             window.openMiqatDailyModal("reminders");
           }
         } else {
-          bannerTimer = setTimeout(() => hideReminderBanner(true), 2800);
+          bannerTimer = setTimeout(() => hideReminderBanner(true), 2400);
         }
       }
     };
@@ -26564,7 +26992,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     bannerEl.addEventListener("pointercancel", endBannerSwipe);
   }
 
-  // ===== إدارة درجة الإضاءة (HUD + الغشاء السلس) =====
+  // ===== إدارة درجة الإضاءة =====
   function clampLevel(val) {
     return Math.max(MIN_BRIGHT, Math.min(MAX_BRIGHT, Math.round(Number(val) || 50)));
   }
@@ -26683,6 +27111,13 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       handleBtn.setAttribute("aria-label", tx.handle);
       handleBtn.setAttribute("title", tx.handle);
     }
+    if (dockFwBtn) {
+      dockFwBtn.setAttribute("aria-label", tx.fw);
+      dockFwBtn.setAttribute("title", tx.fw);
+      const isBoldNow = document.body.classList.contains("fw-bold");
+      dockFwBtn.classList.toggle("is-bold", isBoldNow);
+      dockFwBtn.setAttribute("aria-pressed", isBoldNow ? "true" : "false");
+    }
     if (dockBellBtn) {
       dockBellBtn.setAttribute("aria-label", tx.bell);
       dockBellBtn.setAttribute("title", tx.bell);
@@ -26700,22 +27135,27 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       autoBtn.setAttribute("title", tx.autoTitle);
     }
 
+    // مزامنة حالة الـ LED عالية الجودة:
+    // - ينبض عند وجود إشعارات/تذكيرات غير مقروءة
+    // - يشتعل بشكل مستمر ثابت عند عدم وجود إشعارات
     const activeRemindersCount = buildTodayReminders(false).length;
-    const badge = dockBellBtn ? dockBellBtn.querySelector("[data-miqat-bell-badge]") : null;
-    const hasUnreadVerses = Boolean(badge && !badge.classList.contains("is-empty") && badge.textContent.trim() !== "");
-    const showTopAlertDot = hasUnreadVerses || activeRemindersCount > 0;
-    if (badge && !hasUnreadVerses && activeRemindersCount > 0) {
-      badge.textContent = String(activeRemindersCount);
-      badge.classList.remove("is-empty");
-    }
-    if (handleDot) {
-      handleDot.classList.toggle("show", showTopAlertDot);
-    }
-    if (handleBtn) {
-      handleBtn.classList.toggle("has-unread", showTopAlertDot);
-    }
+    document.querySelectorAll("[data-miqat-rem-badge]").forEach((bEl) => {
+      if (activeRemindersCount > 0) {
+        bEl.textContent = String(activeRemindersCount);
+        bEl.classList.remove("is-empty");
+      } else {
+        bEl.textContent = "";
+        bEl.classList.add("is-empty");
+      }
+    });
 
-    // تحديث عناوين التبويبات إذا كانت النافذة مفتوحة
+    const dockVerseBadge = dockBellBtn ? dockBellBtn.querySelector("[data-miqat-bell-badge]") : null;
+    const hasUnreadVerses = Boolean(dockVerseBadge && !dockVerseBadge.classList.contains("is-empty") && dockVerseBadge.textContent.trim() !== "");
+    const hasAlerts = hasUnreadVerses || activeRemindersCount > 0;
+
+    if (handleBtn) handleBtn.classList.toggle("has-unread", hasAlerts);
+    dockEl.classList.toggle("has-unread", hasAlerts);
+
     const modal = document.getElementById("miqatDailyModal");
     if (modal && modal.classList.contains("open")) {
       setDailyModalTab(activeDailyTab);
@@ -26723,7 +27163,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     applyBrightnessVisuals(bState.level, false);
   }
 
-  // ===== الإخفاء التلقائي للقائمة الجانبية بعد 4 ثوانٍ ومقياس الإضاءة بعد 3.5 ثوانٍ =====
+  // ===== الإخفاء التلقائي: القائمة بعد 4 ثوانٍ + مقياس الضوء بعد 3.5 ثوانٍ =====
   function clearDockTimer() {
     if (dockTimer) {
       clearTimeout(dockTimer);
@@ -26745,7 +27185,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     dockEl.classList.toggle("open", isOpen);
     handleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
     if (isOpen) {
-      if (cueTipEl) cueTipEl.classList.remove("show");
       scheduleDockAutoHide();
     } else {
       clearDockTimer();
@@ -26819,7 +27258,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   window.addEventListener("scroll", scheduleRailSync, { passive: true });
   window.addEventListener("orientationchange", () => setTimeout(syncRailToVisualViewport, 180));
 
-  // ===== فتح/طيّ المقبض المنحني بالسحب أو بالنقر =====
+  // فتح/طيّ المقبض المنحني بالسحب أو بالنقر
   let handleDrag = null;
   let suppressHandleClickUntil = 0;
 
@@ -26835,9 +27274,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     if (e.button !== undefined && e.button !== 0) return;
     e.stopPropagation();
     clearDockTimer();
-    if (hudEl.classList.contains("open")) {
-      closeBrightnessHud();
-    }
+    if (hudEl.classList.contains("open")) closeBrightnessHud();
     handleDrag = {
       id: e.pointerId,
       startX: e.clientX,
@@ -26865,7 +27302,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       const progress = handleDrag.wasOpen
         ? Math.max(0, Math.min(1, 1 + inward / 64))
         : Math.max(0, Math.min(1, inward / 64));
-      const shiftPct = (isLtr ? 1 : -1) * (1 - progress) * 100;
+      const shiftPct = (isLtr ? 1 : -1) * (1 - progress) * 108;
       panelEl.style.visibility = "visible";
       panelEl.style.opacity = String(progress.toFixed(3));
       panelEl.style.transform = `translate3d(${shiftPct.toFixed(1)}%, -50%, 0)`;
@@ -26912,13 +27349,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     setDockOpen(!dockEl.classList.contains("open"));
   });
 
-  if (panelCloseStrip) {
-    panelCloseStrip.addEventListener("click", (e) => {
-      e.stopPropagation();
-      setDockOpen(false);
-    });
-  }
-
   if (panelEl) {
     let pSwipe = null;
     panelEl.addEventListener("pointerdown", (e) => {
@@ -26945,7 +27375,24 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     });
   }
 
-  // 1) زر التنبيهات اليومية في القائمة المنحنية
+  // 1) زر تغليظ وترقيق الخط (B) داخل القائمة المنبثقة
+  if (dockFwBtn) {
+    dockFwBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (typeof fontWeightMode !== "undefined") {
+        fontWeightMode = fontWeightMode === "bold" ? "thin" : "bold";
+        if (typeof persistState === "function") persistState();
+        if (typeof applyFontWeightMode === "function") applyFontWeightMode();
+        const s = (typeof UI_STRINGS !== "undefined" && UI_STRINGS[getL()]) ? UI_STRINGS[getL()] : {};
+        if (typeof showMiqatToast === "function") {
+          showMiqatToast(fontWeightMode === "bold" ? (s.btnFontBold || "تغليظ الخط") : (s.btnFontThin || "ترقيق الخط"), 1600);
+        }
+      }
+      scheduleDockAutoHide();
+    });
+  }
+
+  // 2) زر الجرس في القائمة المنبثقة: اختصار آية ودعاء اليوم (آخر 15 يوماً)
   if (dockBellBtn) {
     dockBellBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -26953,12 +27400,12 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       closeBrightnessHud();
       hideReminderBanner(false);
       if (typeof window.openMiqatDailyModal === "function") {
-        window.openMiqatDailyModal("reminders");
+        window.openMiqatDailyModal("verses");
       }
     });
   }
 
-  // 2) زر القبلة
+  // 3) زر القبلة
   if (dockQiblaBtn) {
     dockQiblaBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -26969,7 +27416,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     });
   }
 
-  // 3) زر درجة الإضاءة
+  // 4) زر درجة الإضاءة
   if (dockBrightBtn) {
     dockBrightBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -27132,18 +27579,17 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     applyThemeTone.__mqDockWrapped = true;
   }
 
-  // إظهار بانر التذكير اليومي بعد انتهاء شاشة البداية (Splash) مباشرة أو عند العودة للتطبيق في يوم جديد
   if (typeof window.__miqatOnSplashDone === "function" && !window.__miqatOnSplashDone.__mqRemWrapped) {
     const origSplashDone = window.__miqatOnSplashDone;
     const wrappedSplashDone = function () {
       const r = origSplashDone.apply(this, arguments);
-      setTimeout(() => maybeShowStartupReminderBanner(false), 580);
+      setTimeout(() => maybeShowStartupReminderBanner(false), 550);
       return r;
     };
     wrappedSplashDone.__mqRemWrapped = true;
     window.__miqatOnSplashDone = wrappedSplashDone;
   } else if (window.__miqatSplashDismissed) {
-    setTimeout(() => maybeShowStartupReminderBanner(false), 620);
+    setTimeout(() => maybeShowStartupReminderBanner(false), 600);
   }
 
   document.addEventListener("visibilitychange", () => {
@@ -27158,10 +27604,10 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     }
   }, 10 * 60 * 1000);
 
-  // التطبيق الأولي
   applyEffectiveBrightness(true);
   setDailyModalTab("reminders");
   scheduleNativeDailyReminders();
+  if (typeof applyFontWeightMode === "function") applyFontWeightMode();
   if (typeof window.syncMiqatDailyBellUI === "function") {
     window.syncMiqatDailyBellUI();
   } else {
