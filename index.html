@@ -12126,198 +12126,190 @@ body.fw-thin .mq-dock-auto-chip {
 }
 
 /* ==========================================================================
-   النقطتان 4 و 5: الخانة المنبثقة للإشعارات الدورية بدون إطار + دائرة شفافة 100%
-   بلا عدّاد ثوانٍ ويظهر خلفها رمز المكبّر بوضوح (تختفي بعد 5 ثوانٍ)
+   الخانة المنبثقة للتذكيرات الدورية (مستنسخة بالكامل من التصميم المطلوب:
+   لون #202124 + زوايا حادة بالأعلى ودائرية 18px بالأسفل + نزول/صعود 2s
+   وبقاء 5s مع إيقاف المؤقت عند اللمس/التمرير ومسح يمين/يسار + علامة ✕ أعلى اليسار)
    ========================================================================== */
 .mq-rem-banner {
   position: fixed !important;
-  top: calc(10px + env(safe-area-inset-top, 0px));
-  left: 50%;
-  width: calc(100% - 22px);
-  max-width: 432px;
-  z-index: 9998;
-  border-radius: 17px;
-  background: #083326;
-  border: none !important;
-  color: #f4fbf8;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
-  padding: 12px 13px 11px;
+  top: 0;
+  left: 12px;
+  right: 12px;
+  max-width: 460px;
+  margin: 0 auto;
+  background-color: #202124 !important;
+  background-image: none !important;
+  border: 1px solid #3c4043 !important;
+  border-top: none !important;
+  color: #e8eaed !important;
+  border-radius: 0 0 18px 18px !important;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+  z-index: 9998;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+
+  /* الحالة الافتراضية مخفية في الأعلى */
+  transform: translateY(-130%);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   will-change: transform, opacity;
-  transform: translate3d(-50%, -42px, 0) scale(0.97);
-  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.46s ease;
+  transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease, visibility 0.9s ease;
   touch-action: pan-y;
-  overflow: hidden;
 }
-body.theme-slate .mq-rem-banner {
-  background: #132436;
-  border: none !important;
-}
-body.theme-blue .mq-rem-banner {
-  background: #FCFBF8 !important;
-  border: none !important;
-  color: #072E21 !important;
-  box-shadow: 0 8px 24px rgba(7, 46, 33, 0.16) !important;
-}
-/* انبثاق سلس من الأعلى بشفافية متناقصة (من 0 إلى 1) */
-.mq-rem-banner.open {
+
+/* حركة الظهور بالنزول من الأعلى */
+.mq-rem-banner.open,
+.mq-rem-banner.show {
+  transform: translateY(0) translateX(0);
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translate3d(-50%, 0, 0) scale(1);
-  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.46s ease;
 }
-/* اختفاء سلس نحو الجانب الأيمن أو الأيسر بشفافية متزايدة (من 1 إلى 0) */
-.mq-rem-banner.leaving-right {
+
+/* حركة الاختفاء التلقائي بالصعود إلى الأعلى */
+.mq-rem-banner.hide-up {
+  transform: translateY(-130%);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translate3d(62%, 0, 0) scale(0.96);
-  transition: transform 0.54s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.48s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.54s ease;
 }
-.mq-rem-banner.leaving-left {
+
+/* حركة الاختفاء اليدوي بالمسح نحو اليمين */
+.mq-rem-banner.hide-right {
+  transform: translateX(125%);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translate3d(-162%, 0, 0) scale(0.96);
-  transition: transform 0.54s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.48s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.54s ease;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, visibility 0.5s ease;
 }
-.mq-rem-banner.is-swiping {
-  transition: none !important;
+
+/* حركة الاختفاء اليدوي بالمسح نحو اليسار */
+.mq-rem-banner.hide-left {
+  transform: translateX(-125%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, visibility 0.5s ease;
 }
 
 .mq-rem-banner-row {
   display: flex;
   align-items: center;
-  gap: 11px;
+  justify-content: space-between;
+  gap: 14px;
   min-width: 0;
 }
 
-/* الدائرة الشفافة 100% بدون أي ثوانٍ ويظهر خلفها رمز مكبر الصوت */
-.mq-rem-ring-wrap {
+/* الخانة المربعة اليمنى للأيقونة بخلفية رمادية */
+.mq-rem-icon-box {
   position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: transparent !important;
-  flex-shrink: 0;
-  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background-color: #2f3136;
+  border: 1.5px solid #484b51;
+  border-radius: 15px;
+  display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
-.mq-rem-ring-halo {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: transparent !important;
-  border: 1.6px solid rgba(245, 215, 118, 0.58);
-  pointer-events: none;
-  z-index: 2;
-}
-body.theme-blue .mq-rem-ring-halo {
-  border-color: rgba(14, 122, 86, 0.62);
-}
-.mq-rem-ring-wrap svg.mq-mega-ico {
-  position: relative;
-  z-index: 1;
-  width: 22px;
-  height: 22px;
-  stroke: #f5d776;
+.mq-rem-icon-box svg {
+  width: 32px !important;
+  height: 32px !important;
+  stroke: #ffffff !important;
+  stroke-width: 4 !important;
   fill: none;
-  stroke-width: 3.5 !important;
   stroke-linecap: round;
   stroke-linejoin: round;
   display: block;
 }
-body.theme-blue .mq-rem-ring-wrap svg.mq-mega-ico {
-  stroke: #0E7A56;
+
+/* الدائرة الحمراء برقم التنبيه */
+.mq-rem-badge {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 22px;
+  height: 22px;
+  background-color: #ea4335;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  line-height: 1;
+  pointer-events: none;
 }
 
+/* محتوى النص الأصلي */
 .mq-rem-banner-body {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   text-align: start;
+  padding-inline-end: 24px;
 }
 .mq-rem-banner-title {
-  font-size: 0.86rem;
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1.28;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff !important;
+  line-height: 1.3;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-body.theme-blue .mq-rem-banner-title {
-  color: #072E21;
-}
 .mq-rem-banner-sub {
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: #b7d7cb;
-  line-height: 1.44;
+  font-size: 13px;
+  color: #9aa0a6 !important;
+  line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-body.theme-slate .mq-rem-banner-sub {
-  color: #b8cadb;
-}
-body.theme-blue .mq-rem-banner-sub {
-  color: #3C6B5B;
-}
 
-.mq-rem-banner-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
-}
-.mq-rem-banner-cta {
-  padding: 5.5px 11px;
-  border-radius: 999px;
-  background: rgba(243, 210, 116, 0.16);
-  border: 1px solid rgba(243, 210, 116, 0.45);
-  color: #f9d977;
-  font-size: 0.73rem;
-  font-weight: 800;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.mq-rem-banner-cta:active {
-  transform: scale(0.94);
-}
-body.theme-blue .mq-rem-banner-cta {
-  background: #0E7A56;
-  border-color: #0E7A56;
-  color: #FFFFFF;
-}
+/* علامة الإغلاق ✕ تقريباً في الزاوية العلوية اليسرى */
 .mq-rem-banner-close {
-  width: 27px;
-  height: 27px;
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  right: auto;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.08);
-  color: #b7d7cb;
-  font-size: 0.76rem;
-  font-weight: 800;
+  background-color: #303134 !important;
+  border: 1px solid #3c4043 !important;
+  color: #e8eaed !important;
+  font-size: 12px;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0;
+  line-height: 1;
   cursor: pointer;
+  z-index: 3;
+  transition: background-color 0.25s ease;
 }
-body.theme-blue .mq-rem-banner-close {
-  background: #EFECE6;
-  color: #3C6B5B;
+.mq-rem-banner-close:hover,
+.mq-rem-banner-close:active {
+  background-color: #3c4043 !important;
+}
+html[dir="ltr"] .mq-rem-banner-close {
+  left: auto;
+  right: 10px;
 }
 
 .mq-rem-banner-foot {
@@ -12325,34 +12317,33 @@ body.theme-blue .mq-rem-banner-close {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 5px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.67rem;
-  font-weight: 700;
-  color: #9dc8b8;
-}
-body.theme-blue .mq-rem-banner-foot {
-  border-top-color: #D7E9E1;
-  color: #3C6B5B;
+  padding-top: 7px;
+  border-top: 1px solid #3c4043;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #9aa0a6 !important;
 }
 .mq-rem-banner-pointer {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   cursor: pointer;
+  color: #e8eaed;
 }
 .mq-rem-banner-pointer svg.mq-mega-ico {
-  width: 15px;
-  height: 15px;
-  stroke: #f5d776;
+  width: 15px !important;
+  height: 15px !important;
+  stroke: #e8eaed !important;
   fill: none;
   stroke-width: 3.4 !important;
   stroke-linecap: round;
   stroke-linejoin: round;
   flex-shrink: 0;
 }
-body.theme-blue .mq-rem-banner-pointer svg.mq-mega-ico {
-  stroke: #0E7A56;
+#mqRemBannerBadgeTxt {
+  color: #9aa0a6;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* الدائرة الفارغة/الشفافة 100% النابضة فوق زر مكبر الصوت بعد اختفاء الخانة */
@@ -26015,20 +26006,22 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 <!-- الدائرة الفارغة/الشفافة 100% النابضة فوق زر مكبر الصوت بعد اختفاء الخانة -->
 <div class="mq-target-ring-overlay" id="mqTargetRingOverlay" aria-hidden="true"></div>
 
-<!-- الخانة الإعلانية المنبثقة للإشعارات الدورية (بدون إطار + دائرة شفافة 100% خلفها رمز المكبر + 5 ثوانٍ) -->
+<!-- الخانة المنبثقة للإشعارات الدورية -->
 <div class="mq-rem-banner" id="mqReminderBanner" role="status" aria-live="polite" aria-hidden="true">
+  <button type="button" class="mq-rem-banner-close" id="mqRemBannerClose" aria-label="إغلاق">✕</button>
   <div class="mq-rem-banner-row">
-    <div class="mq-rem-ring-wrap" aria-hidden="true">
-      <svg class="mq-mega-ico" viewBox="0 0 64 64" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9 24.5 C4.5 24.5 4.5 36.5 9 36.5"/><path d="M21 21.5 L12.5 21.5 C9.8 21.5 9 23.2 9 25.8 L9 35.2 C9 37.8 9.8 39.5 12.5 39.5 L21 39.5"/><line x1="21" y1="21.5" x2="21" y2="39.5"/><path d="M21 21.5 C31.5 21.5 40 16.8 48.3 10.88"/><path d="M21 39.5 C31.5 39.5 40 44.2 48.3 50.12"/><ellipse cx="49.5" cy="30.5" rx="8.8" ry="19.8"/><path d="M41.24 23.7 A7.2 6.8 0 0 1 41.24 37.3"/><path d="M13.5 39.5 L16.2 52 C16.6 53.8 18 54.8 19.8 54.8 L21.8 54.8 C23.5 54.8 24.6 53.4 24.2 51.6 L21.3 39.5"/></svg>
-      <span class="mq-rem-ring-halo" aria-hidden="true"></span>
+    <div class="mq-rem-icon-box" aria-hidden="true">
+      <span class="mq-rem-badge" id="mqRemBannerCountBadge">1</span>
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 26 C26 26, 36 22, 46 15 C51 22, 51 38, 46 45 C36 38, 26 34, 16 34 C12 34, 12 26, 16 26 Z" />
+        <path d="M23 26 L23 34" />
+        <path d="M18 34 L20 45 C20.5 47, 25 47, 25.5 45 L24 34" />
+        <path d="M43 24 C46 27, 46 33, 43 36" />
+      </svg>
     </div>
     <div class="mq-rem-banner-body">
       <div class="mq-rem-banner-title" id="mqRemBannerTitle">تذكير دوري</div>
       <div class="mq-rem-banner-sub" id="mqRemBannerSub"></div>
-    </div>
-    <div class="mq-rem-banner-actions">
-      <button type="button" class="mq-rem-banner-cta" id="mqRemBannerCta">المعلومة</button>
-      <button type="button" class="mq-rem-banner-close" id="mqRemBannerClose" aria-label="إغلاق">✕</button>
     </div>
   </div>
   <div class="mq-rem-banner-foot">
@@ -26149,7 +26142,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   const bannerEl = document.getElementById("mqReminderBanner");
   const bannerTitleEl = document.getElementById("mqRemBannerTitle");
   const bannerSubEl = document.getElementById("mqRemBannerSub");
-  const bannerCtaBtn = document.getElementById("mqRemBannerCta");
+  const bannerCountBadgeEl = document.getElementById("mqRemBannerCountBadge");
   const bannerCloseBtn = document.getElementById("mqRemBannerClose");
   const bannerPointerEl = document.getElementById("mqRemBannerPointer");
   const bannerHintEl = document.getElementById("mqRemBannerHintTxt");
@@ -26167,6 +26160,9 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   let dockTimer = null;
   let hudTimer = null;
   let bannerTimer = null;
+  let bannerResetTimer = null;
+  let bannerIsPaused = false;
+  let bannerIsVisible = false;
   let ringClearTimer = null;
   let isDragging = false;
   let activeDailyTab = "reminders";
@@ -26599,33 +26595,55 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       clearTimeout(bannerTimer);
       bannerTimer = null;
     }
+    if (bannerResetTimer) {
+      clearTimeout(bannerResetTimer);
+      bannerResetTimer = null;
+    }
   }
 
-  function hideReminderBanner(withTargetRing, exitDir) {
-    clearBannerTimers();
-    if (!bannerEl || !bannerEl.classList.contains("open")) return;
-    const isLtr = document.documentElement.dir === "ltr";
-    const dir = (exitDir === "left" || exitDir === "right")
-      ? exitDir
-      : (isLtr ? "left" : "right");
-    const leaveCls = dir === "left" ? "leaving-left" : "leaving-right";
+  function startBannerAutoHideTimer(delay) {
+    const ms = typeof delay === "number" ? delay : BANNER_AUTO_HIDE_MS;
+    if (bannerTimer) {
+      clearTimeout(bannerTimer);
+      bannerTimer = null;
+    }
+    if (!bannerIsPaused && bannerIsVisible) {
+      bannerTimer = setTimeout(() => {
+        hideReminderBanner(true, "up");
+      }, ms);
+    }
+  }
 
-    bannerEl.classList.remove("is-swiping", "leaving-left", "leaving-right");
-    bannerEl.style.transform = "";
-    bannerEl.style.opacity = "";
-    void bannerEl.offsetWidth;
-    bannerEl.classList.remove("open");
-    bannerEl.classList.add(leaveCls);
+  function hideReminderBanner(withTargetRing, direction) {
+    clearBannerTimers();
+    if (!bannerEl || (!bannerIsVisible && !bannerEl.classList.contains("open"))) return;
+    const dir = (direction === "left" || direction === "right") ? direction : "up";
+
+    bannerIsVisible = false;
+    bannerIsPaused = false;
+    bannerEl.classList.remove("open", "show", "hide-up", "hide-right", "hide-left");
+
+    if (dir === "left") {
+      bannerEl.classList.add("hide-left");
+    } else if (dir === "right") {
+      bannerEl.classList.add("hide-right");
+    } else {
+      bannerEl.classList.add("hide-up");
+    }
     bannerEl.setAttribute("aria-hidden", "true");
 
-    setTimeout(() => {
-      bannerEl.classList.remove("leaving-left", "leaving-right");
-      bannerEl.style.transform = "";
-      bannerEl.style.opacity = "";
-    }, 580);
+    // إعادة ضبط الموضع للأعلى بصمت بعد انتهاء الحركة (5000ms مطابقة للكود المستنسخ)
+    bannerResetTimer = setTimeout(() => {
+      if (!bannerIsVisible) {
+        bannerEl.style.transition = "none";
+        bannerEl.classList.remove("hide-up", "hide-right", "hide-left");
+        void bannerEl.offsetWidth;
+        bannerEl.style.transition = "";
+      }
+    }, 5000);
 
     if (withTargetRing) {
-      setTimeout(triggerHollowRingOnTarget, 220);
+      setTimeout(triggerHollowRingOnTarget, dir === "up" ? 450 : 220);
     }
   }
 
@@ -26636,23 +26654,26 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 
     if (bannerTitleEl) bannerTitleEl.textContent = reminderObj.title;
     if (bannerSubEl) bannerSubEl.textContent = reminderObj.desc;
-    if (bannerCtaBtn) bannerCtaBtn.textContent = tx.bannerCta;
     if (bannerHintEl) bannerHintEl.textContent = tx.bannerHint;
     if (bannerBadgeEl) bannerBadgeEl.textContent = reminderObj.badge || "";
-
-    bannerEl.classList.remove("open", "leaving-left", "leaving-right", "is-swiping");
-    bannerEl.style.transform = "";
-    bannerEl.style.opacity = "";
-    bannerEl.setAttribute("aria-hidden", "false");
-    void bannerEl.offsetWidth;
-    requestAnimationFrame(() => {
-      bannerEl.classList.add("open");
-    });
+    if (bannerCountBadgeEl) {
+      const todayCnt = buildTodayReminders(false).length;
+      bannerCountBadgeEl.textContent = String(Math.max(1, todayCnt));
+    }
 
     clearBannerTimers();
-    bannerTimer = setTimeout(() => {
-      hideReminderBanner(true);
-    }, BANNER_AUTO_HIDE_MS);
+    bannerEl.style.transition = "";
+    bannerEl.classList.remove("hide-up", "hide-right", "hide-left", "open", "show");
+    bannerIsVisible = true;
+    bannerIsPaused = false;
+    bannerEl.setAttribute("aria-hidden", "false");
+
+    requestAnimationFrame(() => {
+      bannerEl.classList.add("open", "show");
+    });
+
+    // نفس المدة الزمنية في الكود المستنسخ (10000ms عند الظهور، و5000ms بعد اللمس/التمرير)
+    startBannerAutoHideTimer(10000);
   }
 
   function pickBannerReminder(forcePreview) {
@@ -26926,70 +26947,67 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     window.openMiqatDailyModal = wrappedOpen;
   }
 
-  if (bannerCtaBtn) {
-    bannerCtaBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      hideReminderBanner(false);
-      if (typeof window.openMiqatDailyModal === "function") {
-        window.openMiqatDailyModal("reminders");
-      }
-    });
-  }
   if (bannerCloseBtn) {
     bannerCloseBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      hideReminderBanner(true);
+      hideReminderBanner(true, "up");
     });
   }
   if (bannerPointerEl) {
     bannerPointerEl.addEventListener("click", (e) => {
       e.stopPropagation();
-      hideReminderBanner(true);
+      hideReminderBanner(false, "up");
+      if (typeof window.openMiqatDailyModal === "function") {
+        window.openMiqatDailyModal("reminders");
+      }
     });
   }
   if (bannerEl) {
-    let bSwipe = null;
-    bannerEl.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("button")) return;
-      clearBannerTimers();
-      bSwipe = { id: e.pointerId, startX: e.clientX, startY: e.clientY, moved: false };
-    });
-    bannerEl.addEventListener("pointermove", (e) => {
-      if (!bSwipe || e.pointerId !== bSwipe.id) return;
-      const dx = e.clientX - bSwipe.startX;
-      const dy = e.clientY - bSwipe.startY;
-      if (!bSwipe.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
-        bSwipe.moved = true;
-        bannerEl.classList.add("is-swiping");
-      }
-      if (bSwipe.moved) {
-        bannerEl.style.transform = `translate3d(calc(-50% + ${dx}px), 0, 0)`;
-        bannerEl.style.opacity = String(Math.max(0.15, 1 - Math.abs(dx) / 260));
+    // إيقاف المؤقت عند تمرير الفأرة فوق الخانة
+    bannerEl.addEventListener("mouseenter", () => {
+      bannerIsPaused = true;
+      if (bannerTimer) {
+        clearTimeout(bannerTimer);
+        bannerTimer = null;
       }
     });
-    const endBannerSwipe = (e) => {
-      if (!bSwipe || (e && e.pointerId !== bSwipe.id)) return;
-      const st = bSwipe;
-      bSwipe = null;
-      bannerEl.classList.remove("is-swiping");
-      const dx = e ? (e.clientX - st.startX) : 0;
-      if (st.moved && Math.abs(dx) > 58) {
-        hideReminderBanner(true, dx < 0 ? "left" : "right");
+
+    // استئناف المؤقت (5 ثوانٍ) عند إبعاد الفأرة
+    bannerEl.addEventListener("mouseleave", () => {
+      bannerIsPaused = false;
+      startBannerAutoHideTimer(5000);
+    });
+
+    // دعم اللمس: إيقاف المؤقت عند اللمس + المسح لليمين واليسار
+    let bannerTouchStartX = 0;
+
+    bannerEl.addEventListener("touchstart", (e) => {
+      if (e.target.closest("#mqRemBannerClose")) return;
+      bannerIsPaused = true;
+      if (bannerTimer) {
+        clearTimeout(bannerTimer);
+        bannerTimer = null;
+      }
+      if (e.changedTouches && e.changedTouches[0]) {
+        bannerTouchStartX = e.changedTouches[0].screenX;
+      }
+    }, { passive: true });
+
+    bannerEl.addEventListener("touchend", (e) => {
+      if (e.target.closest("#mqRemBannerClose")) return;
+      bannerIsPaused = false;
+      const touchEndX = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].screenX : bannerTouchStartX;
+      const diff = touchEndX - bannerTouchStartX;
+
+      if (diff > 50) {
+        hideReminderBanner(true, "right"); // مسح لليمين
+      } else if (diff < -50) {
+        hideReminderBanner(true, "left");  // مسح لليسار
       } else {
-        bannerEl.style.transform = "";
-        bannerEl.style.opacity = "";
-        if (!st.moved && e && !e.target.closest("button")) {
-          hideReminderBanner(false);
-          if (typeof window.openMiqatDailyModal === "function") {
-            window.openMiqatDailyModal("reminders");
-          }
-        } else {
-          bannerTimer = setTimeout(() => hideReminderBanner(true), 2400);
-        }
+        // إذا لم يمسح المستخدم الخانة، يبدأ عد تنازلي لمدة 5 ثوانٍ ثم تختفي للأعلى
+        startBannerAutoHideTimer(5000);
       }
-    };
-    bannerEl.addEventListener("pointerup", endBannerSwipe);
-    bannerEl.addEventListener("pointercancel", endBannerSwipe);
+    }, { passive: true });
   }
 
   // ===== إدارة درجة الإضاءة =====
