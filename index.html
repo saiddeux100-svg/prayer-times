@@ -11408,18 +11408,27 @@ body.theme-slate.tone-darker .mq-info-card {
 </style>
 
 <style id="miqatSideDockBrightnessV1">
-/* ===== منع التمدّد المطاطي للشاشة عند الحواف (يمنع أي اهتزاز للعناصر الثابتة) ===== */
+/* ===== منع التمدّد المطاطي للشاشة عند الحواف ===== */
 html, body {
   overscroll-behavior-y: none;
 }
 
-/* ===== إخفاء أزرار درجة الإضاءة المتكررة (مع إبقاء زر الجرس في مكانه) ===== */
+/* ===== إخفاء الأزرار المتكررة (الإضاءة + الجرس المكرر في الصفحات) ===== */
 #homeTonePill,
-#themeToneDrawerSection {
+#themeToneDrawerSection,
+#pagePrayers .miqat-bell-btn,
+#pageQuran .miqat-bell-btn,
+#pageAdhkar .miqat-bell-btn,
+#pageMore .miqat-bell-btn {
   display: none !important;
 }
+/* إخفاء الجرس في الرئيسية مع إبقاء المساحة المتناظرة لتوسيط التاريخ الهجري والميلادي بدقة */
+#pageHome .home-date-bell {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
 
-/* ===== غشاء تعديل الإضاءة السلس (لا يكسر position: fixed أبداً) ===== */
+/* ===== غشاء تعديل الإضاءة السلس ===== */
 #miqatBrightnessVeil {
   position: fixed !important;
   inset: 0;
@@ -11429,7 +11438,7 @@ html, body {
   transition: background-color 0.16s linear;
 }
 
-/* ===== مسار التثبيت الكامل بارتفاع الشاشة الديناميكي (يثبّت المنتصف تماماً دون حركة عند إخفاء/إظهار أشرطة المتصفح) ===== */
+/* ===== مسار التثبيت الكامل بارتفاع الشاشة الديناميكي (0px إزاحة عند التمرير) ===== */
 .mq-fixed-rail {
   position: fixed !important;
   top: 0;
@@ -11460,11 +11469,25 @@ body.reader-active .mq-fixed-rail {
   display: none !important;
 }
 
-/* ===== الزر الجانبي العائم القابل للطيّ — داخل المسار المتمركز تماماً ===== */
+/* ==========================================================================
+   الشكل 2: القائمة الجانبية المنحنية المدمجة (Seamless Curved Edge Panel)
+   مطابقة للتصميم المختار في الصورة 1000106845.jpg في جميع الثيمات الثلاثة
+   ========================================================================== */
 .mq-side-dock {
+  --mq-edge-fill: #073325;
+  --mq-edge-fill-2: #042117;
+  --mq-edge-stroke: rgba(218, 190, 118, 0.72);
+  --mq-edge-btn-bg: rgba(14, 72, 54, 0.78);
+  --mq-edge-btn-bdr: rgba(218, 190, 118, 0.36);
+  --mq-edge-icon: #f0e3bd;
+  --mq-edge-icon-bright: #ffffff;
+  --mq-edge-pulse: #ff4545;
+  --mq-edge-pulse-glow: rgba(255, 69, 69, 0.85);
+  --mq-edge-shadow: 4px 10px 26px rgba(0, 0, 0, 0.44);
+
   position: relative;
-  width: 22px;
-  height: 54px;
+  width: 24px;
+  height: 102px;
   margin: 0;
   padding: 0;
   direction: ltr;
@@ -11474,183 +11497,400 @@ body.reader-active .mq-fixed-rail {
   flex-shrink: 0;
 }
 
-/* مقبض الطيّ الرقيق الملتصق بحافة الشاشة (يدعم السحب والنقر مع مساحة لمس مريحة) */
+body.theme-slate .mq-side-dock {
+  --mq-edge-fill: #112134;
+  --mq-edge-fill-2: #0b1624;
+  --mq-edge-stroke: rgba(224, 196, 126, 0.68);
+  --mq-edge-btn-bg: rgba(24, 42, 65, 0.84);
+  --mq-edge-btn-bdr: rgba(224, 196, 126, 0.34);
+  --mq-edge-icon: #f0e2bc;
+  --mq-edge-icon-bright: #ffffff;
+  --mq-edge-pulse: #ff4b4b;
+  --mq-edge-pulse-glow: rgba(255, 75, 75, 0.85);
+}
+
+body.theme-blue .mq-side-dock {
+  --mq-edge-fill: #FCFBF8;
+  --mq-edge-fill-2: #F4F1EA;
+  --mq-edge-stroke: #0E7A56;
+  --mq-edge-btn-bg: #EFECE6;
+  --mq-edge-btn-bdr: #8CC6B1;
+  --mq-edge-icon: #0E7A56;
+  --mq-edge-icon-bright: #072E21;
+  --mq-edge-pulse: #0E7A56;
+  --mq-edge-pulse-glow: rgba(14, 122, 86, 0.72);
+  --mq-edge-shadow: none;
+}
+
+/* المقبض الجانبي المنحني المدمج بحافة الشاشة */
 .mq-dock-handle {
   pointer-events: auto;
   position: relative;
-  width: 22px;
-  height: 54px;
+  width: 24px;
+  height: 102px;
   padding: 0;
   margin: 0;
-  border-radius: 0 14px 14px 0;
-  border: 1px solid rgba(212, 189, 130, 0.44);
-  border-left: none;
-  background: rgba(6, 36, 26, 0.82);
-  color: #f3d274;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 2px 4px 14px rgba(0, 0, 0, 0.30);
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: grab;
   touch-action: pan-y;
-  transition: background 0.2s ease, opacity 0.2s ease;
-}
-/* توسيع مساحة اللمس والسحب غير المرئية لتسهيل الفتح بالإبهام دون تفعيل إيماءة الرجوع */
-.mq-dock-handle::after {
-  content: "";
-  position: absolute;
-  top: -10px;
-  bottom: -10px;
-  left: 0;
-  right: -16px;
-}
-html[dir="ltr"] .mq-dock-handle {
-  border-radius: 14px 0 0 14px;
-  border-left: 1px solid rgba(212, 189, 130, 0.44);
-  border-right: none;
-  box-shadow: -2px 4px 14px rgba(0, 0, 0, 0.30);
-}
-html[dir="ltr"] .mq-dock-handle::after {
-  left: -16px;
-  right: 0;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  z-index: 3;
 }
 .mq-dock-handle:active {
   cursor: grabbing;
-  opacity: 0.88;
 }
-.mq-dock-handle svg {
-  width: 14px;
-  height: 14px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
+/* توسيع مساحة اللمس والسحب بالإبهام */
+.mq-dock-handle::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: 0;
+  right: -18px;
 }
-html[dir="ltr"] .mq-dock-handle svg {
-  transform: rotate(180deg);
-}
-.mq-side-dock.open .mq-dock-handle svg {
-  transform: rotate(180deg);
-}
-html[dir="ltr"] .mq-side-dock.open .mq-dock-handle svg {
-  transform: rotate(0deg);
+html[dir="ltr"] .mq-dock-handle::after {
+  left: -18px;
+  right: 0;
 }
 
-/* نقطة حمراء صغيرة على المقبض المطويّ عند وجود إشعارات آية ودعاء غير مقروءة */
+/* رسم المنحنى الانسيابي للشكل 2 (SVG) */
+.mq-handle-curve-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(2px 4px 10px rgba(0, 0, 0, 0.34));
+}
+body.theme-blue .mq-handle-curve-svg {
+  filter: none;
+}
+html[dir="ltr"] .mq-handle-curve-svg {
+  transform: scaleX(-1);
+}
+.mq-handle-curve-fill {
+  fill: var(--mq-edge-fill);
+}
+.mq-handle-curve-stroke {
+  fill: none;
+  stroke: var(--mq-edge-stroke);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* تلاشي المقبض بسلاسة عند فتح اللوحة المنحنية المدمجة */
+.mq-side-dock.open .mq-dock-handle {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-10px, 0, 0);
+}
+html[dir="ltr"] .mq-side-dock.open .mq-dock-handle {
+  transform: translate3d(10px, 0, 0);
+}
+
+/* الضوءان المتقابلان على المقبض المنحني:
+   1. ضوء الإشعارات والتذكيرات (أعلى المنحنى)
+   2. الضوء النابض الناعم المقابل له (أسفل المنحنى: أحمر في الداكنين، وأخضر زمردي في الفاتح) */
 .mq-dock-handle-dot {
   position: absolute;
-  top: 7px;
-  right: 4px;
+  top: 33px;
+  left: 7px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #ef4444;
-  box-shadow: 0 0 6px rgba(239, 68, 68, 0.85);
+  background: #ff4545;
+  box-shadow: 0 0 8px rgba(255, 69, 69, 0.92), 0 0 2px #fff;
   display: none;
   pointer-events: none;
+  z-index: 4;
 }
 html[dir="ltr"] .mq-dock-handle-dot {
-  right: auto;
-  left: 4px;
+  left: auto;
+  right: 7px;
 }
 .mq-dock-handle-dot.show {
   display: block;
 }
-.mq-side-dock.open .mq-dock-handle-dot {
-  display: none !important;
+body.theme-blue .mq-dock-handle-dot {
+  background: #E04F44;
+  box-shadow: none;
 }
 
-/* لوحة الأزرار الثلاثة المنبثقة: مطلقة بجانب المقبض حتى لا تزيحه أبداً عن حافة الشاشة */
+.mq-dock-pulse-dot {
+  position: absolute;
+  bottom: 33px;
+  left: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mq-edge-pulse);
+  box-shadow: 0 0 9px var(--mq-edge-pulse-glow), 0 0 14px var(--mq-edge-pulse-glow);
+  pointer-events: none;
+  z-index: 4;
+  animation: mqEdgeSoftBreathe 2.6s ease-in-out infinite;
+}
+html[dir="ltr"] .mq-dock-pulse-dot {
+  left: auto;
+  right: 7px;
+}
+/* إذا لم توجد إشعارات غير مقروءة، يتمركز الضوء النابض الناعم بأناقة في منتصف المنحنى تماماً مثل الصورة 2 */
+.mq-dock-handle:not(.has-unread) .mq-dock-pulse-dot {
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+body.theme-blue .mq-dock-pulse-dot {
+  box-shadow: 0 0 6px var(--mq-edge-pulse-glow);
+}
+
+@keyframes mqEdgeSoftBreathe {
+  0%, 100% { opacity: 0.16; scale: 0.80; }
+  45%, 55% { opacity: 1; scale: 1.12; }
+}
+
+/* مؤشر بصري نابض يوجّه عين المستخدم إلى المقبض فور اختفاء بانر التذكير */
+.mq-dock-handle.mq-dock-cue .mq-handle-curve-stroke {
+  stroke-width: 2.3;
+  animation: mqCueStrokeFlash 0.75s ease-in-out 3;
+}
+@keyframes mqCueStrokeFlash {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; stroke: #4ade80; }
+}
+body.theme-blue .mq-dock-handle.mq-dock-cue .mq-handle-curve-stroke {
+  animation: mqCueStrokeFlashLight 0.75s ease-in-out 3;
+}
+@keyframes mqCueStrokeFlashLight {
+  0%, 100% { stroke: #0E7A56; }
+  50% { stroke: #10b981; }
+}
+
+/* تلميح سهمي صغير يظهر مؤقتاً بجانب المقبض عند اختفاء التذكير ليدل على مكان زر التذكيرات */
+.mq-dock-cue-tip {
+  position: absolute;
+  top: 50%;
+  left: 30px;
+  right: auto;
+  transform: translate3d(-8px, -50%, 0);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--mq-edge-fill);
+  border: 1.2px solid var(--mq-edge-stroke);
+  color: var(--mq-edge-icon-bright);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
+  z-index: 6;
+}
+html[dir="ltr"] .mq-dock-cue-tip {
+  left: auto;
+  right: 30px;
+  transform: translate3d(8px, -50%, 0);
+}
+.mq-dock-cue-tip.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, -50%, 0);
+}
+body.theme-blue .mq-dock-cue-tip {
+  box-shadow: none !important;
+  color: #072E21 !important;
+}
+.mq-side-dock.open .mq-dock-cue-tip {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* اللوحة المنبثقة المنحنية المدمجة بحافة الشاشة (الشكل 2 بالضبط) */
 .mq-dock-panel {
   position: absolute;
   top: 50%;
-  left: calc(100% + 8px);
+  left: 0;
   right: auto;
+  width: 72px;
+  min-height: 236px;
+  padding: 32px 10px 32px 16px;
   pointer-events: none;
   visibility: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 9px 7px;
-  border-radius: 24px;
-  background: rgba(7, 40, 29, 0.92);
-  border: 1px solid rgba(212, 189, 130, 0.42);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  justify-content: center;
+  gap: 11px;
+  background: transparent;
+  border: none;
   opacity: 0;
   touch-action: pan-y;
-  transform: translate3d(-14px, -50%, 0) scale(0.92);
-  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+  transform: translate3d(-100%, -50%, 0);
+  transition: opacity 0.24s ease, transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
+  z-index: 4;
 }
 .mq-dock-panel.is-dragging {
   transition: none !important;
 }
 html[dir="ltr"] .mq-dock-panel {
   left: auto;
-  right: calc(100% + 8px);
-  transform: translate3d(14px, -50%, 0) scale(0.92);
+  right: 0;
+  padding: 32px 16px 32px 10px;
+  transform: translate3d(100%, -50%, 0);
 }
 .mq-side-dock.open .mq-dock-panel {
   pointer-events: auto;
   visibility: visible;
   opacity: 1;
-  transform: translate3d(0, -50%, 0) scale(1);
+  transform: translate3d(0, -50%, 0);
 }
 
+/* خلفية SVG المنحنية الانسيابية للوحة الموسّعة (الشكل 2) */
+.mq-panel-curve-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(4px 8px 22px rgba(0, 0, 0, 0.42));
+  z-index: 0;
+}
+body.theme-blue .mq-panel-curve-svg {
+  filter: none;
+}
+html[dir="ltr"] .mq-panel-curve-svg {
+  transform: scaleX(-1);
+}
+.mq-panel-curve-fill {
+  fill: var(--mq-edge-fill);
+}
+.mq-panel-curve-stroke {
+  fill: none;
+  stroke: var(--mq-edge-stroke);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mq-panel-inner-accent {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1;
+}
+body.theme-blue .mq-panel-inner-accent {
+  stroke: rgba(14, 122, 86, 0.14);
+}
+
+/* خط الطي الجانبي الرفيع داخل اللوحة + النقطة النابضة المدمجة */
+.mq-panel-close-strip {
+  position: absolute;
+  top: 50%;
+  left: 1px;
+  transform: translateY(-50%);
+  width: 13px;
+  height: 64px;
+  border: none !important;
+  background: transparent !important;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+html[dir="ltr"] .mq-panel-close-strip {
+  left: auto;
+  right: 1px;
+}
+.mq-panel-strip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mq-edge-pulse);
+  box-shadow: 0 0 8px var(--mq-edge-pulse-glow);
+  animation: mqEdgeSoftBreathe 2.6s ease-in-out infinite;
+}
+
+/* الأزرار الثلاثة المربعة بحواف دائرية أنيقة (مطابقة للشكل 2) */
 .mq-dock-btn {
   position: relative;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.08);
-  color: #f3f7f5;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  border: 1px solid var(--mq-edge-btn-bdr);
+  background: var(--mq-edge-btn-bg);
+  color: var(--mq-edge-icon);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0;
   cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 3px 8px rgba(0, 0, 0, 0.20);
   transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+body.theme-blue .mq-dock-btn {
+  box-shadow: none !important;
 }
 .mq-dock-btn:active {
   transform: scale(0.91);
 }
 .mq-dock-btn svg {
-  width: 19px;
-  height: 19px;
+  width: 21px;
+  height: 21px;
   stroke: currentColor;
   fill: none;
-  stroke-width: 1.95;
+  stroke-width: 1.85;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.mq-dock-btn.is-primary-ico {
+  color: var(--mq-edge-icon-bright);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+body.theme-blue .mq-dock-btn.is-primary-ico {
+  color: #0E7A56;
+  border-color: #0E7A56;
+  background: #E6F4EE;
+}
 .mq-dock-btn.is-accent {
-  background: rgba(228, 182, 64, 0.18);
-  border-color: rgba(243, 210, 116, 0.52);
-  color: #f9d977;
+  background: rgba(228, 182, 64, 0.14);
+  border-color: rgba(243, 210, 116, 0.48);
+  color: #f3d274;
+}
+body.theme-blue .mq-dock-btn.is-accent {
+  background: #E6F4EE !important;
+  border-color: #0E7A56 !important;
+  color: #0E7A56 !important;
 }
 .mq-dock-btn .miqat-bell-badge {
-  top: -4px;
-  right: -4px;
+  top: -5px;
+  right: -5px;
   left: auto;
+  min-width: 17px;
+  height: 17px;
+  font-size: 0.60rem;
 }
 .mq-dock-auto-chip {
   position: absolute;
-  bottom: -3px;
-  right: -3px;
-  width: 15px;
-  height: 15px;
+  bottom: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: linear-gradient(135deg, #f9d977, #d4a024);
   color: #161103;
-  border: 1.3px solid #07281d;
+  border: 1.4px solid var(--mq-edge-fill);
   font-size: 0.56rem;
   font-weight: 900;
   line-height: 1;
@@ -11662,8 +11902,13 @@ html[dir="ltr"] .mq-dock-panel {
 .mq-dock-auto-chip.show {
   display: inline-flex;
 }
+body.theme-blue .mq-dock-auto-chip {
+  background: #0E7A56 !important;
+  color: #FFFFFF !important;
+  border-color: #FCFBF8 !important;
+}
 
-/* ===== مقياس الإضاءة العائم الأنيق (بأسلوب مقياس الصوت — داخل نفس المسار المتمركز) ===== */
+/* ===== مقياس الإضاءة العائم الأنيق (بأسلوب مقياس الصوت — يختفي بعد 3.5 ثوانٍ) ===== */
 .mq-bright-hud {
   position: relative;
   margin-left: 10px;
@@ -11773,7 +12018,6 @@ html[dir="ltr"] .mq-bright-hud {
   color: #f9d977;
 }
 
-/* زر الإضاءة الأوتوماتيكية (رمز A داخل دائرة أنيقة) */
 .mq-bright-auto-btn {
   width: 38px;
   height: 38px;
@@ -11804,48 +12048,16 @@ html[dir="ltr"] .mq-bright-hud {
   box-shadow: 0 3px 12px rgba(228, 182, 64, 0.45);
 }
 
-/* ---- تكيّف مع الثيم الليلي (theme-slate) ---- */
-body.theme-slate .mq-dock-handle {
-  background: rgba(16, 27, 41, 0.86);
-  border-color: rgba(212, 189, 130, 0.36);
-}
-body.theme-slate .mq-dock-panel,
 body.theme-slate .mq-bright-hud {
   background: rgba(16, 27, 41, 0.94);
   border-color: rgba(212, 189, 130, 0.38);
 }
-
-/* ---- تكيّف مع الثيم العاجي الزمردي (theme-blue) بدون ضبابية أو ظلال ---- */
-body.theme-blue .mq-dock-handle {
-  background: #FCFBF8 !important;
-  border-color: #0E7A56 !important;
-  color: #0E7A56 !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-body.theme-blue .mq-dock-panel,
 body.theme-blue .mq-bright-hud {
   background: #FCFBF8 !important;
   border: 1.4px solid #0E7A56 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-}
-body.theme-blue .mq-dock-btn {
-  background: #EFECE6 !important;
-  border-color: #8CC6B1 !important;
-  color: #072E21 !important;
-}
-body.theme-blue .mq-dock-btn.is-accent {
-  background: #E6F4EE !important;
-  border-color: #0E7A56 !important;
-  color: #0E7A56 !important;
-}
-body.theme-blue .mq-dock-auto-chip {
-  background: #0E7A56 !important;
-  color: #FFFFFF !important;
-  border-color: #FCFBF8 !important;
 }
 body.theme-blue .mq-bright-pct {
   color: #0E7A56 !important;
@@ -11880,10 +12092,429 @@ body.theme-blue .mq-bright-auto-btn.active {
   box-shadow: none !important;
 }
 
-/* استثناء نسب الأرقام ورمز A من ترقيق الخط المفرط */
 body.fw-thin .mq-bright-pct,
 body.fw-thin .mq-dock-auto-chip {
   font-weight: 800 !important;
+}
+
+/* ==========================================================================
+   الخانة الإعلانية المنبثقة للتذكيرات اليومية (بأسلوب بانر الترجمة في الفيديو)
+   تظهر بأناقة في الأعلى ثم تنزلق أفقياً وتختفي بسلاسة نحو زر التذكيرات الجانبي
+   ========================================================================== */
+.mq-rem-banner {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  width: calc(100% - 22px);
+  max-width: 430px;
+  z-index: 9998;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(8, 45, 33, 0.97) 0%, rgba(5, 29, 21, 0.98) 100%);
+  border: 1.2px solid rgba(218, 190, 118, 0.52);
+  color: #f4fbf8;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 11px 12px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(-50%, -26px, 0) scale(0.96);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, visibility 0.28s ease;
+  touch-action: pan-y;
+  overflow: hidden;
+}
+body.theme-slate .mq-rem-banner {
+  background: linear-gradient(145deg, rgba(18, 33, 52, 0.97) 0%, rgba(11, 22, 36, 0.98) 100%);
+  border-color: rgba(218, 190, 118, 0.48);
+}
+body.theme-blue .mq-rem-banner {
+  background: #FCFBF8 !important;
+  border: 1.5px solid #0E7A56 !important;
+  color: #072E21 !important;
+  box-shadow: 0 8px 22px rgba(7, 46, 33, 0.14) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.mq-rem-banner.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+/* حركة الاختفاء الانزلاقية الأفقية المطابقة للفيديو (تنزلق نحو الحافة الجانبية وتختفي) */
+.mq-rem-banner.leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(-148%, 0, 0) scale(0.92);
+  transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.34s ease, visibility 0.34s ease;
+}
+html[dir="ltr"] .mq-rem-banner.leaving {
+  transform: translate3d(48%, 0, 0) scale(0.92);
+}
+.mq-rem-banner.is-swiping {
+  transition: none !important;
+}
+
+.mq-rem-banner-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.mq-rem-banner-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(218, 190, 118, 0.15);
+  border: 1px solid rgba(218, 190, 118, 0.42);
+  color: #f3d274;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+body.theme-blue .mq-rem-banner-ico {
+  background: #E6F4EE;
+  border-color: #0E7A56;
+  color: #0E7A56;
+}
+.mq-rem-banner-ico svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mq-rem-banner-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: start;
+}
+.mq-rem-banner-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.theme-blue .mq-rem-banner-title {
+  color: #072E21;
+}
+.mq-rem-banner-sub {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #b7d7cb;
+  line-height: 1.42;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+body.theme-slate .mq-rem-banner-sub {
+  color: #b4c6d9;
+}
+body.theme-blue .mq-rem-banner-sub {
+  color: #3C6B5B;
+}
+
+.mq-rem-banner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.mq-rem-banner-cta {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(243, 210, 116, 0.18);
+  border: 1px solid rgba(243, 210, 116, 0.55);
+  color: #f9d977;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mq-rem-banner-cta:active {
+  transform: scale(0.94);
+}
+body.theme-blue .mq-rem-banner-cta {
+  background: #0E7A56;
+  border-color: #0E7A56;
+  color: #FFFFFF;
+}
+.mq-rem-banner-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #b7d7cb;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+body.theme-blue .mq-rem-banner-close {
+  background: #EFECE6;
+  color: #3C6B5B;
+}
+
+/* مؤشر سفلي داخل البانر يوضح رمز الزر الذي يفتح التذكيرات دائماً */
+.mq-rem-banner-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #9dc8b8;
+}
+body.theme-blue .mq-rem-banner-foot {
+  border-top-color: #D7E9E1;
+  color: #3C6B5B;
+}
+.mq-rem-banner-pointer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.mq-rem-banner-pointer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff4545;
+  box-shadow: 0 0 6px rgba(255, 69, 69, 0.8);
+  display: inline-block;
+  flex-shrink: 0;
+}
+body.theme-blue .mq-rem-banner-pointer-dot {
+  background: #0E7A56;
+  box-shadow: none;
+}
+.mq-rem-banner-prog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.mq-rem-banner-prog-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: right center;
+  background: linear-gradient(90deg, #16a34a 0%, #4ade80 100%);
+}
+html[dir="ltr"] .mq-rem-banner-prog-fill {
+  transform-origin: left center;
+}
+.mq-rem-banner.open .mq-rem-banner-prog-fill.running {
+  animation: mqRemBarShrink 5.5s linear forwards;
+}
+@keyframes mqRemBarShrink {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* ==========================================================================
+   مركز التنبيهات والتذكيرات اليومية (تبويبان داخل #miqatDailyModal)
+   ========================================================================== */
+.mq-daily-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.mq-daily-tab-btn {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--divider);
+  color: var(--mut);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.mq-daily-tab-btn.active {
+  background: var(--primary);
+  color: var(--primary-txt);
+  border-color: var(--primary);
+}
+body.theme-blue .mq-daily-tab-btn.active {
+  background: #0E7A56 !important;
+  color: #FFFFFF !important;
+  border-color: #0E7A56 !important;
+}
+
+.mq-rem-pane {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding-inline-end: 2px;
+}
+.mq-rem-pane.active {
+  display: flex;
+}
+
+.mq-rem-section-lbl {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--primary);
+  padding: 0 2px;
+}
+.mq-rem-card {
+  background: var(--card);
+  border: 1px solid var(--bdr);
+  border-radius: 15px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.mq-rem-card.is-today {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, var(--primary-soft), var(--card));
+}
+body.theme-blue .mq-rem-card.is-today {
+  background: #E6F4EE !important;
+  border-color: #0E7A56 !important;
+}
+.mq-rem-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mq-rem-card-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--txt);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mq-rem-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  border: 1px solid var(--divider);
+  color: var(--primary);
+  font-size: 0.66rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+body.theme-blue .mq-rem-pill {
+  background: #FCFBF8;
+  border-color: #0E7A56;
+  color: #0E7A56;
+}
+.mq-rem-card-desc {
+  font-size: 0.78rem;
+  line-height: 1.62;
+  color: var(--mut);
+}
+.mq-rem-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.mq-rem-action-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-txt);
+  border: none;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mq-rem-action-btn.secondary {
+  background: var(--soft);
+  color: var(--txt);
+  border: 1px solid var(--bdr);
+}
+body.theme-blue .mq-rem-action-btn {
+  background: #0E7A56;
+  color: #FFFFFF;
+}
+body.theme-blue .mq-rem-action-btn.secondary {
+  background: #FCFBF8;
+  color: #072E21;
+  border-color: #0E7A56;
+}
+
+.mq-rem-pref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.mq-rem-pref-row {
+  background: var(--card);
+  border: 1px solid var(--divider);
+  border-radius: 13px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mq-rem-pref-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.mq-rem-pref-name {
+  font-size: 0.80rem;
+  font-weight: 800;
+  color: var(--txt);
+}
+.mq-rem-pref-sub {
+  font-size: 0.69rem;
+  color: var(--mut);
+  line-height: 1.35;
+}
+.mq-rem-preview-btn {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 13px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+body.theme-blue .mq-rem-preview-btn {
+  background: #E6F4EE;
+  border-color: #0E7A56;
+  color: #0E7A56;
 }
 </style>
 
@@ -13604,16 +14235,21 @@ body.fw-thin .mq-dock-auto-chip {
 
 
 
-<div class="miqat-daily-modal" id="miqatDailyModal" role="dialog" aria-modal="true" aria-label="آية ودعاء آخر 15 يوماً">
+<div class="miqat-daily-modal" id="miqatDailyModal" role="dialog" aria-modal="true" aria-label="التنبيهات والتذكيرات اليومية">
   <div class="miqat-daily-sheet">
     <div class="miqat-daily-head">
-      <span class="miqat-daily-title" id="miqatDailyModalTitle">آية ودعاء (آخر 15 يوماً)</span>
+      <span class="miqat-daily-title" id="miqatDailyModalTitle">التنبيهات اليومية</span>
       <div class="miqat-daily-actions">
-        <button type="button" class="miqat-daily-mark-btn" id="miqatDailyMarkAllBtn">تحديد الكل كمقروء</button>
+        <button type="button" class="miqat-daily-mark-btn" id="miqatDailyMarkAllBtn" style="display:none">تحديد الكل كمقروء</button>
         <button type="button" class="miqat-daily-close" id="miqatDailyCloseBtn" aria-label="إغلاق">✕</button>
       </div>
     </div>
-    <div class="miqat-daily-list" id="miqatDailyListBox"></div>
+    <div class="mq-daily-tabs" role="tablist">
+      <button type="button" class="mq-daily-tab-btn active" id="mqDailyTabReminders" role="tab" aria-selected="true">التذكيرات اليومية</button>
+      <button type="button" class="mq-daily-tab-btn" id="mqDailyTabVerses" role="tab" aria-selected="false">آية ودعاء (15 يوماً)</button>
+    </div>
+    <div class="mq-rem-pane active" id="mqRemindersPaneBox"></div>
+    <div class="miqat-daily-list" id="miqatDailyListBox" style="display:none"></div>
   </div>
 </div>
 
@@ -24975,20 +25611,75 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 <!-- غشاء الإضاءة المتدرجة السلسة -->
 <div id="miqatBrightnessVeil" aria-hidden="true"></div>
 
-<!-- الزر الجانبي العائم القابل للطيّ داخل مسار متمركز عمودياً (3 أزرار: الجرس + القبلة + درجة الإضاءة) -->
+<!-- الخانة الإعلانية العائمة للتذكيرات اليومية (بأسلوب بانر الترجمة في الفيديو + تنزلق وتختفي نحو زر التذكيرات) -->
+<div class="mq-rem-banner" id="mqReminderBanner" role="status" aria-live="polite" aria-hidden="true">
+  <div class="mq-rem-banner-row">
+    <div class="mq-rem-banner-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M18 8a6 6 0 0 0-12 0c0 6.5-2.6 8.6-2.6 8.6h17.2S18 14.5 18 8"/>
+        <path d="M13.73 20.5a2 2 0 0 1-3.46 0"/>
+        <path d="M19.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <div class="mq-rem-banner-body">
+      <div class="mq-rem-banner-title" id="mqRemBannerTitle">تذكير اليوم</div>
+      <div class="mq-rem-banner-sub" id="mqRemBannerSub"></div>
+    </div>
+    <div class="mq-rem-banner-actions">
+      <button type="button" class="mq-rem-banner-cta" id="mqRemBannerCta">عرض</button>
+      <button type="button" class="mq-rem-banner-close" id="mqRemBannerClose" aria-label="إغلاق">✕</button>
+    </div>
+  </div>
+  <div class="mq-rem-banner-foot">
+    <span class="mq-rem-banner-pointer" id="mqRemBannerPointer">
+      <span class="mq-rem-banner-pointer-dot" aria-hidden="true"></span>
+      <span id="mqRemBannerHintTxt">افتح القائمة الجانبية ← التنبيهات لعرض كل التذكيرات</span>
+    </span>
+    <span id="mqRemBannerBadgeTxt"></span>
+  </div>
+  <div class="mq-rem-banner-prog" aria-hidden="true">
+    <div class="mq-rem-banner-prog-fill" id="mqRemBannerProgFill"></div>
+  </div>
+</div>
+
+<!-- الشكل 2: القائمة الجانبية المنحنية المدمجة داخل مسار التثبيت المتمركز عمودياً -->
 <div class="mq-fixed-rail" id="mqDockRail">
   <div class="mq-side-dock" id="miqatSideDock" aria-label="أدوات الوصول السريع">
     <button type="button" class="mq-dock-handle" id="mqDockToggleBtn" aria-expanded="false" aria-label="فتح الأدوات السريعة" title="الأدوات السريعة">
+      <svg class="mq-handle-curve-svg" viewBox="0 0 24 102" preserveAspectRatio="none" aria-hidden="true">
+        <path class="mq-handle-curve-fill" d="M0,0 C1.5,14 21,25 21,51 C21,77 1.5,88 0,102 L0,0 Z"/>
+        <path class="mq-handle-curve-stroke" d="M0.8,1 C2.5,15 21,25 21,51 C21,77 2.5,87 0.8,101"/>
+      </svg>
       <span class="mq-dock-handle-dot" id="mqDockUnreadDot" aria-hidden="true"></span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      <span class="mq-dock-pulse-dot" id="mqDockPulseDot" aria-hidden="true"></span>
     </button>
 
+    <div class="mq-dock-cue-tip" id="mqDockCueTip" aria-hidden="true">
+      <span id="mqDockCueTipTxt">← التذكيرات هنا</span>
+    </div>
+
     <div class="mq-dock-panel" id="mqDockPanel" role="toolbar" aria-label="الأدوات السريعة">
-      <button type="button" class="mq-dock-btn" id="mqDockBellBtn" data-miqat-bell="1" aria-label="آية ودعاء اليوم" title="آية ودعاء اليوم">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <svg class="mq-panel-curve-svg" viewBox="0 0 72 236" preserveAspectRatio="none" aria-hidden="true">
+        <path class="mq-panel-curve-fill" d="M0,0 C2,16 14,22 30,22 L48,22 C61,22 70,31 70,44 L70,192 C70,205 61,214 48,214 L30,214 C14,214 2,220 0,236 Z"/>
+        <path class="mq-panel-curve-stroke" d="M0.8,1 C2.6,16 14,22 30,22 L48,22 C61,22 70,31 70,44 L70,192 C70,205 61,214 48,214 L30,214 C14,214 2.6,220 0.8,235"/>
+        <path class="mq-panel-inner-accent" d="M12,26 C18,32 18,204 12,210"/>
+      </svg>
+
+      <button type="button" class="mq-panel-close-strip" id="mqPanelCloseStrip" aria-label="طيّ القائمة">
+        <span class="mq-panel-strip-dot" aria-hidden="true"></span>
+      </button>
+
+      <!-- 1. زر التنبيهات اليومية (أيقونة التذكيرات المتألقة) -->
+      <button type="button" class="mq-dock-btn is-primary-ico" id="mqDockBellBtn" data-miqat-bell="1" aria-label="التنبيهات والتذكيرات اليومية" title="التنبيهات والتذكيرات اليومية">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 8.5a6 6 0 0 0-12 0c0 6.2-2.5 8.2-2.5 8.2h17S18 14.7 18 8.5"/>
+          <path d="M13.73 20.5a2 2 0 0 1-3.46 0"/>
+          <path d="M19.2 2.8l.65 1.55 1.55.65-1.55.65-.65 1.55-.65-1.55-1.55-.65 1.55-.65z" fill="currentColor" stroke="none"/>
+        </svg>
         <span class="miqat-bell-badge is-empty" data-miqat-bell-badge="1"></span>
       </button>
 
+      <!-- 2. زر القبلة -->
       <button type="button" class="mq-dock-btn" id="mqDockQiblaBtn" aria-label="اتجاه القبلة" title="اتجاه القبلة">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9.2"/>
@@ -24997,6 +25688,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
         </svg>
       </button>
 
+      <!-- 3. زر درجة الإضاءة -->
       <button type="button" class="mq-dock-btn is-accent" id="mqDockBrightBtn" aria-label="درجة الإضاءة" title="درجة الإضاءة">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4"/>
@@ -25008,7 +25700,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   </div>
 </div>
 
-<!-- مقياس الإضاءة العائم الأنيق داخل مسار متمركز عمودياً (بأسلوب مقياس الصوت + زر الاختيار الأوتوماتيكي + إخفاء تلقائي بعد 3.5 ثوانٍ) -->
+<!-- مقياس الإضاءة العائم الأنيق داخل مسار التثبيت المتمركز عمودياً (يختفي تلقائياً بعد 3.5 ثوانٍ) -->
 <div class="mq-fixed-rail mq-hud-rail" id="mqHudRail">
   <div class="mq-bright-hud" id="mqBrightHud" role="dialog" aria-label="مقياس درجة الإضاءة" aria-hidden="true">
     <span class="mq-bright-pct" id="mqBrightPct">50%</span>
@@ -25030,15 +25722,23 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 </div>
 
 <script id="miqatSideDockBrightnessScript">
-(function initMiqatSideDockAndBrightness() {
+(function initMiqatSideDockAndReminders() {
   const BRIGHT_STORE_KEY = "miqat_brightness_v1";
+  const REM_PREFS_KEY = "miqat_daily_reminders_prefs_v1";
+  const REM_SHOWN_KEY = "miqat_daily_reminders_shown_v1";
+  const DOCK_AUTO_HIDE_MS = 4000;
   const HUD_AUTO_HIDE_MS = 3500;
+  const BANNER_AUTO_HIDE_MS = 5500;
   const MIN_BRIGHT = 10;
   const MAX_BRIGHT = 100;
 
   const dockEl = document.getElementById("miqatSideDock");
   const handleBtn = document.getElementById("mqDockToggleBtn");
   const handleDot = document.getElementById("mqDockUnreadDot");
+  const cueTipEl = document.getElementById("mqDockCueTip");
+  const cueTipTxt = document.getElementById("mqDockCueTipTxt");
+  const panelEl = document.getElementById("mqDockPanel");
+  const panelCloseStrip = document.getElementById("mqPanelCloseStrip");
   const dockBellBtn = document.getElementById("mqDockBellBtn");
   const dockQiblaBtn = document.getElementById("mqDockQiblaBtn");
   const dockBrightBtn = document.getElementById("mqDockBrightBtn");
@@ -25051,11 +25751,34 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   const fillEl = document.getElementById("mqBrightFill");
   const autoBtn = document.getElementById("mqBrightAutoBtn");
 
+  const bannerEl = document.getElementById("mqReminderBanner");
+  const bannerTitleEl = document.getElementById("mqRemBannerTitle");
+  const bannerSubEl = document.getElementById("mqRemBannerSub");
+  const bannerCtaBtn = document.getElementById("mqRemBannerCta");
+  const bannerCloseBtn = document.getElementById("mqRemBannerClose");
+  const bannerPointerEl = document.getElementById("mqRemBannerPointer");
+  const bannerHintEl = document.getElementById("mqRemBannerHintTxt");
+  const bannerBadgeEl = document.getElementById("mqRemBannerBadgeTxt");
+  const bannerProgFill = document.getElementById("mqRemBannerProgFill");
+
+  const tabRemBtn = document.getElementById("mqDailyTabReminders");
+  const tabVerBtn = document.getElementById("mqDailyTabVerses");
+  const remPaneBox = document.getElementById("mqRemindersPaneBox");
+  const verseListBox = document.getElementById("miqatDailyListBox");
+  const markAllBtn = document.getElementById("miqatDailyMarkAllBtn");
+  const modalTitleEl = document.getElementById("miqatDailyModalTitle");
+
   if (!dockEl || !hudEl || !trackEl || !veilEl) return;
 
+  let dockTimer = null;
   let hudTimer = null;
+  let bannerTimer = null;
+  let cueTipTimer = null;
   let isDragging = false;
+  let activeDailyTab = "reminders";
+  let currentBannerReminder = null;
   let bState = loadBrightnessState();
+  let remPrefs = loadReminderPrefs();
 
   function getL() {
     const l = (typeof lang !== "undefined") ? lang : "ar";
@@ -25069,39 +25792,779 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     if (l === "fr") {
       return {
         handle: "Raccourcis rapides",
-        bell: "Verset & Doua du jour",
+        bell: "Rappels quotidiens",
         qibla: "Boussole Qibla",
         bright: "Luminosité",
         autoTitle: "Luminosité automatique",
         autoShort: "Auto",
         autoOnToast: "Luminosité automatique activée",
-        autoOffToast: "Réglage manuel"
+        autoOffToast: "Réglage manuel",
+        modalTitleRem: "Rappels quotidiens",
+        modalTitleVer: "Verset & Doua (15 jours)",
+        tabRem: "Rappels du jour",
+        tabVer: "Verset & Doua",
+        bannerCta: "Voir",
+        bannerHint: "Glissez le bord pour ouvrir les rappels",
+        cueTip: "Rappels ici →",
+        todaySec: "Rappels actifs aujourd'hui",
+        upcomingSec: "Prochains rappels programmés",
+        prefsSec: "Personnaliser les alertes",
+        previewBtn: "Tester l'alerte flottante",
+        noSpecialToday: "Aucun rappel spécial aujourd'hui — gardez votre wird quotidien du Coran et des invocations.",
+        openBaqarah: "Lire Al-Baqara",
+        openKahf: "Lire Al-Kahf",
+        openAdhkar: "Ouvrir les Adhkar",
+        inDays: (n) => n === 0 ? "Aujourd'hui" : (n === 1 ? "Demain" : `Dans ${n} j`),
+        prefFriday: "Rappel du vendredi",
+        prefFridaySub: "Sourate Al-Baqara, Al-Kahf et prière sur le Prophète ﷺ",
+        prefMonThu: "Jeûne lundi & jeudi",
+        prefMonThuSub: "Rappel un jour avant (dimanche & mercredi)",
+        prefWhite: "Jours Blancs (13-14-15)",
+        prefWhiteSub: "Rappel la veille (12 du mois hégirien)",
+        prefAutoBanner: "Bannière flottante à l'ouverture",
+        prefAutoBannerSub: "Afficher le rappel automatiquement puis masquer après 5,5 s"
       };
     }
     if (l === "en") {
       return {
         handle: "Quick Shortcuts",
-        bell: "Daily Verse & Dua",
+        bell: "Daily Reminders",
         qibla: "Qibla Compass",
         bright: "Brightness",
         autoTitle: "Auto Brightness",
         autoShort: "Auto",
         autoOnToast: "Auto brightness enabled",
-        autoOffToast: "Manual brightness"
+        autoOffToast: "Manual brightness",
+        modalTitleRem: "Daily Reminders",
+        modalTitleVer: "Verse & Dua (15 Days)",
+        tabRem: "Daily Reminders",
+        tabVer: "Verse & Dua",
+        bannerCta: "View",
+        bannerHint: "Open edge panel for all reminders",
+        cueTip: "Reminders here →",
+        todaySec: "Active Reminders Today",
+        upcomingSec: "Upcoming Automatic Reminders",
+        prefsSec: "Customize Reminders",
+        previewBtn: "Preview Floating Banner",
+        noSpecialToday: "No special occasion today — keep up your daily Quran reading and remembrance.",
+        openBaqarah: "Read Al-Baqarah",
+        openKahf: "Read Al-Kahf",
+        openAdhkar: "Open Adhkar",
+        inDays: (n) => n === 0 ? "Today" : (n === 1 ? "Tomorrow" : `In ${n}d`),
+        prefFriday: "Friday Reminder",
+        prefFridaySub: "Surah Al-Baqarah, Al-Kahf & Salawat upon the Prophet ﷺ",
+        prefMonThu: "Monday & Thursday Fasting",
+        prefMonThuSub: "Remind one day ahead (Sunday & Wednesday)",
+        prefWhite: "White Days (13-14-15 Hijri)",
+        prefWhiteSub: "Remind one day ahead (12th of Hijri month)",
+        prefAutoBanner: "Auto Floating Banner on Open",
+        prefAutoBannerSub: "Show top reminder banner and hide after 5.5s"
       };
     }
     return {
       handle: "الأدوات السريعة",
-      bell: "آية ودعاء اليوم",
+      bell: "التنبيهات اليومية",
       qibla: "اتجاه القبلة",
       bright: "درجة الإضاءة",
       autoTitle: "إضاءة أوتوماتيكية",
       autoShort: "تلقائي",
       autoOnToast: "تم تفعيل الإضاءة الأوتوماتيكية",
-      autoOffToast: "تم التحويل للتعديل اليدوي"
+      autoOffToast: "تم التحويل للتعديل اليدوي",
+      modalTitleRem: "التنبيهات والتذكيرات اليومية",
+      modalTitleVer: "آية ودعاء (آخر 15 يوماً)",
+      tabRem: "التذكيرات اليومية",
+      tabVer: "آية ودعاء (15 يوماً)",
+      bannerCta: "عرض",
+      bannerHint: "اضغط على القائمة الجانبية ← التنبيهات لعرض كل التذكيرات",
+      cueTip: "← التذكيرات هنا",
+      todaySec: "تذكيرات اليوم النشطة",
+      upcomingSec: "التذكيرات القادمة تلقائياً",
+      prefsSec: "إعدادات التنبيهات اليومية",
+      previewBtn: "معاينة الخانة الإعلانية الآن",
+      noSpecialToday: "لا توجد مناسبة خاصة اليوم — حافظ على وردك اليومي من القرآن الكريم والأذكار.",
+      openBaqarah: "قراءة سورة البقرة",
+      openKahf: "قراءة سورة الكهف",
+      openAdhkar: "فتح الأذكار",
+      inDays: (n) => n === 0 ? "اليوم" : (n === 1 ? "غداً" : (n === 2 ? "بعد يومين" : `بعد ${n} أيام`)),
+      prefFriday: "تذكير يوم الجمعة",
+      prefFridaySub: "قراءة سورة البقرة وسورة الكهف والصلاة على النبي ﷺ",
+      prefMonThu: "صيام الإثنين والخميس",
+      prefMonThuSub: "التذكير قبلها بيوم (الأحد والأربعاء)",
+      prefWhite: "صيام الأيام البيض (13-14-15)",
+      prefWhiteSub: "التذكير قبلها بيوم (12 من كل شهر هجري)",
+      prefAutoBanner: "الخانة الإعلانية عند فتح التطبيق",
+      prefAutoBannerSub: "تظهر تلقائياً في الأعلى ثم تختفي بانسيابية بعد 5.5 ثوانٍ"
     };
   }
 
+  function loadReminderPrefs() {
+    const def = { friday: true, monThu: true, whiteDays: true, autoBanner: true };
+    try {
+      const raw = localStorage.getItem(REM_PREFS_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === "object") {
+          return {
+            friday: p.friday !== false,
+            monThu: p.monThu !== false,
+            whiteDays: p.whiteDays !== false,
+            autoBanner: p.autoBanner !== false
+          };
+        }
+      }
+    } catch (_) {}
+    return def;
+  }
+
+  function saveReminderPrefs() {
+    try { localStorage.setItem(REM_PREFS_KEY, JSON.stringify(remPrefs)); } catch (_) {}
+  }
+
+  function getHijriForDate(dt) {
+    const off = (typeof hijriDayOffset !== "undefined") ? (hijriDayOffset || 0) : 0;
+    const now = new Date();
+    const isSameDay = dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth() && dt.getDate() === now.getDate();
+    if (isSameDay && typeof apiHijriDate !== "undefined" && apiHijriDate && off === 0) {
+      return { day: Number(apiHijriDate.day) || 1, month: Number(apiHijriDate.month) || 1, year: Number(apiHijriDate.year) || 1448 };
+    }
+    if (typeof gregorianToHijri === "function") {
+      return gregorianToHijri(dt, off);
+    }
+    return { day: 1, month: 1, year: 1448 };
+  }
+
+  function getTodayIso(dt) {
+    const d = dt || new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function buildTodayReminders(forceIncludeAllForPreview) {
+    const l = getL();
+    const now = new Date();
+    const dow = now.getDay(); // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
+    const hToday = getHijriForDate(now);
+    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const hTomorrow = getHijriForDate(tomorrow);
+    const list = [];
+
+    // 1) تذكير يوم الجمعة: قراءة سورة البقرة وسورة الكهف
+    if ((remPrefs.friday && dow === 5) || forceIncludeAllForPreview === "friday") {
+      list.push({
+        id: "friday",
+        priority: 1,
+        badge: l === "ar" ? "الجمعة" : (l === "fr" ? "Vendredi" : "Friday"),
+        title: l === "ar"
+          ? "تذكير يوم الجمعة المبارك"
+          : (l === "fr" ? "Rappel du Vendredi béni" : "Blessed Friday Reminder"),
+        desc: l === "ar"
+          ? "لا تنسَ قراءة سورة البقرة وسورة الكهف اليوم، والإكثار من الصلاة على النبي ﷺ وتحرّي ساعة الاستجابة."
+          : (l === "fr"
+            ? "N'oubliez pas de lire Sourate Al-Baqara et Al-Kahf aujourd'hui et de multiplier les prières sur le Prophète ﷺ."
+            : "Remember to read Surah Al-Baqarah and Surah Al-Kahf today, and send abundant Salawat upon the Prophet ﷺ."),
+        actions: ["baqarah", "kahf"]
+      });
+    }
+
+    // 2) تذكير الأيام البيض قبلها بيوم (12 هجري) أو خلالها (13-14-15 هجري)
+    if (remPrefs.whiteDays) {
+      if (hTomorrow.day === 13 || hToday.day === 12) {
+        list.push({
+          id: "white_eve",
+          priority: 2,
+          badge: l === "ar" ? "غداً" : (l === "fr" ? "Demain" : "Tomorrow"),
+          title: l === "ar"
+            ? "غداً بداية الأيام البيض (13-14-15)"
+            : (l === "fr" ? "Demain : début des Jours Blancs" : "Tomorrow: White Days Begin"),
+          desc: l === "ar"
+            ? "تذكير قبلها بيوم لصيام الأيام البيض (13 و14 و15 هجري)، فصيام ثلاثة أيام من كل شهر كصيام الدهر."
+            : (l === "fr"
+              ? "Rappel la veille : les Jours Blancs (13, 14 et 15 du mois hégirien) commencent demain. Préparez votre intention de jeûne."
+              : "One-day reminder: The White Days (13th, 14th & 15th Hijri) start tomorrow. Prepare your fasting intention."),
+          actions: ["adhkar"]
+        });
+      } else if (hToday.day >= 13 && hToday.day <= 15) {
+        const dayOrdAr = hToday.day === 13 ? "الأول" : (hToday.day === 14 ? "الثاني" : "الثالث");
+        list.push({
+          id: "white_day_" + hToday.day,
+          priority: 2,
+          badge: `${hToday.day}`,
+          title: l === "ar"
+            ? `اليوم ${dayOrdAr} من الأيام البيض (${hToday.day} هجري)`
+            : (l === "fr" ? `Jours Blancs (${hToday.day} hégirien)` : `White Days (${hToday.day} Hijri)`),
+          desc: l === "ar"
+            ? "اغتنم أجر صيام الأيام البيض والدعاء والذكر في هذا اليوم المبارك."
+            : (l === "fr"
+              ? "Profitez de la récompense du jeûne des Jours Blancs et du dhikr aujourd'hui."
+              : "Make the most of fasting the White Days with remembrance and supplication today."),
+          actions: ["adhkar"]
+        });
+      }
+    }
+
+    // 3) تذكير صيام الإثنين والخميس قبلها بيوم (الأحد والأربعاء) + تذكير لطيف يوم الصيام
+    if (remPrefs.monThu) {
+      if (dow === 0) {
+        list.push({
+          id: "mon_eve",
+          priority: 3,
+          badge: l === "ar" ? "غداً الإثنين" : (l === "fr" ? "Demain lundi" : "Tomorrow Mon"),
+          title: l === "ar"
+            ? "تذكير بصيام يوم الإثنين غداً"
+            : (l === "fr" ? "Rappel : jeûne de demain (lundi)" : "Reminder: Fasting Tomorrow (Monday)"),
+          desc: l === "ar"
+            ? "غداً الإثنين، تُعرض فيه الأعمال على الله؛ بيّت النية واستعد للسحور تقبّل الله منك."
+            : (l === "fr"
+              ? "Demain c'est lundi, jour où les œuvres sont présentées. Préparez votre intention de jeûne."
+              : "Tomorrow is Monday, a Sunnah fasting day. Set your intention tonight and prepare for Suhoor."),
+          actions: ["adhkar"]
+        });
+      } else if (dow === 3) {
+        list.push({
+          id: "thu_eve",
+          priority: 3,
+          badge: l === "ar" ? "غداً الخميس" : (l === "fr" ? "Demain jeudi" : "Tomorrow Thu"),
+          title: l === "ar"
+            ? "تذكير بصيام يوم الخميس غداً"
+            : (l === "fr" ? "Rappel : jeûne de demain (jeudi)" : "Reminder: Fasting Tomorrow (Thursday)"),
+          desc: l === "ar"
+            ? "غداً الخميس، تُعرض فيه الأعمال على الله؛ بيّت النية واستعد للسحور تقبّل الله طاعتك."
+            : (l === "fr"
+              ? "Demain c'est jeudi, jour de jeûne sunna où les œuvres sont élevées. Préparez votre intention."
+              : "Tomorrow is Thursday, a Sunnah fasting day. Set your intention tonight and prepare for Suhoor."),
+          actions: ["adhkar"]
+        });
+      } else if ((dow === 1 || dow === 4) && now.getHours() < 15) {
+        const isMon = dow === 1;
+        list.push({
+          id: isMon ? "mon_today" : "thu_today",
+          priority: 4,
+          badge: l === "ar" ? "سنة اليوم" : (l === "fr" ? "Sunna" : "Sunnah"),
+          title: l === "ar"
+            ? (isMon ? "اليوم سنة صيام الإثنين" : "اليوم سنة صيام الخميس")
+            : (l === "fr"
+              ? (isMon ? "Aujourd'hui : jeûne du lundi" : "Aujourd'hui : jeûne du jeudi")
+              : (isMon ? "Today: Monday Sunnah Fast" : "Today: Thursday Sunnah Fast")),
+          desc: l === "ar"
+            ? "تقبّل الله صيامك وطاعتك، ولا تنسَ أذكار الصباح والمساء والدعاء عند الإفطار."
+            : (l === "fr"
+              ? "Qu'Allah accepte votre jeûne. N'oubliez pas les invocations du matin, du soir et à la rupture."
+              : "May Allah accept your fast. Remember your morning/evening Adhkar and Dua at Iftar."),
+          actions: ["adhkar"]
+        });
+      }
+    }
+
+    // 4) تذكير عرفة (8-9 ذو الحجة) وعاشوراء (9-10 محرم)
+    if (hTomorrow.month === 12 && hTomorrow.day === 9) {
+      list.push({
+        id: "arafah_eve",
+        priority: 1,
+        badge: l === "ar" ? "غداً عرفة" : (l === "fr" ? "Arafat demain" : "Arafah Eve"),
+        title: l === "ar" ? "غداً يوم عرفة المبارك" : (l === "fr" ? "Demain : Jour d'Arafat" : "Tomorrow: Day of Arafah"),
+        desc: l === "ar"
+          ? "صيام يوم عرفة يكفّر السنة الماضية والباقية — استعد للصيام والإكثار من الذكر والدعاء."
+          : (l === "fr" ? "Le jeûne d'Arafat expie l'année passée et l'année à venir." : "Fasting Arafah expiates the sins of the past and coming year."),
+        actions: ["adhkar"]
+      });
+    } else if (hTomorrow.month === 1 && hTomorrow.day === 10) {
+      list.push({
+        id: "ashura_eve",
+        priority: 1,
+        badge: l === "ar" ? "غداً عاشوراء" : (l === "fr" ? "Achoura demain" : "Ashura Eve"),
+        title: l === "ar" ? "غداً يوم عاشوراء (10 محرم)" : (l === "fr" ? "Demain : Jour d'Achoura" : "Tomorrow: Day of Ashura"),
+        desc: l === "ar"
+          ? "صيام عاشوراء يكفّر السنة الماضية — لا تنسَ النية الليلة."
+          : (l === "fr" ? "Le jeûne d'Achoura expie les péchés de l'année écoulée." : "Fasting Ashura expiates the sins of the previous year."),
+        actions: ["adhkar"]
+      });
+    }
+
+    list.sort((a, b) => a.priority - b.priority);
+    return list;
+  }
+
+  function computeUpcomingSchedule() {
+    const l = getL();
+    const now = new Date();
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const dow = todayMid.getDay();
+
+    // أقرب جمعة
+    const daysToFri = (5 - dow + 7) % 7;
+
+    // أقرب إثنين أو خميس
+    const daysToMon = (1 - dow + 7) % 7;
+    const daysToThu = (4 - dow + 7) % 7;
+    let nextFastDays = Math.min(daysToMon, daysToThu);
+    let nextFastIsMon = (daysToMon <= daysToThu);
+    if (nextFastDays === 0) {
+      nextFastIsMon = (dow === 1);
+    }
+
+    // أقرب بداية للأيام البيض (13 هجري)
+    let daysToWhite = 0;
+    let whiteMonthName = "";
+    for (let i = 0; i <= 32; i++) {
+      const probe = new Date(todayMid.getTime() + i * 86400000);
+      const hp = getHijriForDate(probe);
+      if (hp.day === 13 || (i === 0 && hp.day >= 13 && hp.day <= 15)) {
+        daysToWhite = i;
+        if (typeof HIJRI_MONTHS !== "undefined" && HIJRI_MONTHS[l]) {
+          whiteMonthName = HIJRI_MONTHS[l][Math.max(0, Math.min(11, (hp.month || 1) - 1))] || "";
+        }
+        break;
+      }
+    }
+
+    return [
+      {
+        key: "friday",
+        days: daysToFri,
+        title: l === "ar" ? "يوم الجمعة — سورة البقرة والكهف" : (l === "fr" ? "Vendredi — Al-Baqara & Al-Kahf" : "Friday — Al-Baqarah & Al-Kahf"),
+        sub: l === "ar" ? "تذكير أسبوعي كل يوم جمعة" : (l === "fr" ? "Rappel chaque vendredi" : "Weekly reminder every Friday"),
+        actions: ["baqarah", "kahf"]
+      },
+      {
+        key: "monThu",
+        days: nextFastDays,
+        title: l === "ar"
+          ? (nextFastIsMon ? "صيام سنة الإثنين" : "صيام سنة الخميس")
+          : (l === "fr"
+            ? (nextFastIsMon ? "Jeûne du lundi" : "Jeûne du jeudi")
+            : (nextFastIsMon ? "Monday Sunnah Fast" : "Thursday Sunnah Fast")),
+        sub: l === "ar" ? "يُنبهك التطبيق قبلها بيوم (الأحد والأربعاء)" : (l === "fr" ? "Alerte automatique la veille" : "Automatic alert one day before"),
+        actions: []
+      },
+      {
+        key: "whiteDays",
+        days: daysToWhite,
+        title: l === "ar"
+          ? `الأيام البيض (13-14-15 ${whiteMonthName})`
+          : (l === "fr" ? `Jours Blancs (13-14-15 ${whiteMonthName})` : `White Days (13-14-15 ${whiteMonthName})`),
+        sub: l === "ar" ? "يُنبهك التطبيق يوم 12 هجري قبلها بيوم" : (l === "fr" ? "Alerte automatique le 12 du mois" : "Automatic alert on the 12th Hijri"),
+        actions: []
+      }
+    ];
+  }
+
+  function runReminderAction(actionKey) {
+    if (typeof window.closeMiqatDailyModal === "function") {
+      window.closeMiqatDailyModal();
+    } else {
+      const m = document.getElementById("miqatDailyModal");
+      if (m) m.classList.remove("open");
+    }
+    hideReminderBanner(false);
+    setDockOpen(false);
+    if (actionKey === "baqarah") {
+      if (typeof switchPage === "function") switchPage("quran");
+      if (typeof openQuranSection === "function") openQuranSection("surah", 2);
+    } else if (actionKey === "kahf") {
+      if (typeof switchPage === "function") switchPage("quran");
+      if (typeof openQuranSection === "function") openQuranSection("surah", 18);
+    } else if (actionKey === "adhkar") {
+      if (typeof switchPage === "function") switchPage("adhkar");
+      if (typeof switchP3Tab === "function") switchP3Tab("adhkar");
+    }
+  }
+
+  // ===== تشغيل مؤشر الدلالة على زر القائمة الجانبية فور اختفاء بانر التذكير =====
+  function triggerDockPointerCue() {
+    if (!handleBtn) return;
+    handleBtn.classList.remove("mq-dock-cue");
+    void handleBtn.offsetWidth;
+    handleBtn.classList.add("mq-dock-cue");
+    setTimeout(() => {
+      handleBtn.classList.remove("mq-dock-cue");
+    }, 2400);
+
+    if (cueTipEl && !dockEl.classList.contains("open")) {
+      const tx = dockTexts();
+      if (cueTipTxt) cueTipTxt.textContent = tx.cueTip;
+      cueTipEl.classList.add("show");
+      if (cueTipTimer) clearTimeout(cueTipTimer);
+      cueTipTimer = setTimeout(() => {
+        cueTipEl.classList.remove("show");
+      }, 2400);
+    }
+  }
+
+  function clearBannerTimer() {
+    if (bannerTimer) {
+      clearTimeout(bannerTimer);
+      bannerTimer = null;
+    }
+  }
+
+  function hideReminderBanner(withDockCue) {
+    clearBannerTimer();
+    if (!bannerEl || !bannerEl.classList.contains("open")) return;
+    bannerEl.classList.remove("open");
+    bannerEl.classList.add("leaving");
+    bannerEl.setAttribute("aria-hidden", "true");
+    if (bannerProgFill) bannerProgFill.classList.remove("running");
+    setTimeout(() => {
+      bannerEl.classList.remove("leaving");
+      bannerEl.style.transform = "";
+      bannerEl.style.opacity = "";
+    }, 450);
+    if (withDockCue) {
+      setTimeout(triggerDockPointerCue, 220);
+    }
+  }
+
+  function showReminderBanner(reminderObj) {
+    if (!bannerEl || !reminderObj) return;
+    if (document.body.classList.contains("reader-active")) return;
+    currentBannerReminder = reminderObj;
+    const tx = dockTexts();
+
+    if (bannerTitleEl) bannerTitleEl.textContent = reminderObj.title;
+    if (bannerSubEl) bannerSubEl.textContent = reminderObj.desc;
+    if (bannerCtaBtn) bannerCtaBtn.textContent = tx.bannerCta;
+    if (bannerHintEl) bannerHintEl.textContent = tx.bannerHint;
+    if (bannerBadgeEl) bannerBadgeEl.textContent = reminderObj.badge || "";
+
+    bannerEl.classList.remove("leaving", "is-swiping");
+    bannerEl.style.transform = "";
+    bannerEl.style.opacity = "";
+    bannerEl.setAttribute("aria-hidden", "false");
+    bannerEl.classList.add("open");
+
+    if (bannerProgFill) {
+      bannerProgFill.classList.remove("running");
+      void bannerProgFill.offsetWidth;
+      bannerProgFill.classList.add("running");
+    }
+
+    clearBannerTimer();
+    bannerTimer = setTimeout(() => {
+      hideReminderBanner(true);
+    }, BANNER_AUTO_HIDE_MS);
+  }
+
+  function maybeShowStartupReminderBanner(forcePreview) {
+    if (!forcePreview && !remPrefs.autoBanner) return;
+    const todayIso = getTodayIso();
+    if (!forcePreview) {
+      try {
+        if (sessionStorage.getItem(REM_SHOWN_KEY) === todayIso) return;
+      } catch (_) {}
+    }
+
+    let todayList = buildTodayReminders(false);
+    let chosen = todayList[0] || null;
+    if (!chosen && forcePreview) {
+      chosen = buildTodayReminders("friday")[0];
+    }
+    if (!chosen) return;
+
+    try { sessionStorage.setItem(REM_SHOWN_KEY, todayIso); } catch (_) {}
+    showReminderBanner(chosen);
+  }
+
+  // جدولة إشعارات الهاتف الأصلية (Capacitor LocalNotifications) عند توفر البلجن على أندرويد
+  function scheduleNativeDailyReminders() {
+    try {
+      const ln = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+      if (!ln || typeof ln.schedule !== "function") return;
+      const l = getL();
+      const idsToCancel = [{ id: 8801 }, { id: 8802 }, { id: 8803 }, { id: 8804 }];
+      if (typeof ln.cancel === "function") {
+        ln.cancel({ notifications: idsToCancel }).catch(() => {});
+      }
+      const notifs = [];
+      if (remPrefs.friday) {
+        notifs.push({
+          id: 8801,
+          title: l === "ar" ? "تذكير يوم الجمعة المبارك" : (l === "fr" ? "Rappel du vendredi" : "Friday Reminder"),
+          body: l === "ar"
+            ? "لا تنسَ قراءة سورة البقرة وسورة الكهف والإكثار من الصلاة على النبي ﷺ."
+            : (l === "fr" ? "Pensez à lire Sourate Al-Baqara et Al-Kahf aujourd'hui." : "Remember to read Surah Al-Baqarah and Al-Kahf today."),
+          schedule: { on: { weekday: 6, hour: 8, minute: 30 }, repeats: true, allowWhileIdle: true }
+        });
+      }
+      if (remPrefs.monThu) {
+        notifs.push({
+          id: 8802,
+          title: l === "ar" ? "تذكير صيام غداً الإثنين" : (l === "fr" ? "Jeûne demain (lundi)" : "Fasting Tomorrow (Monday)"),
+          body: l === "ar"
+            ? "غداً سنة صيام الإثنين، بيّت النية واستعد للسحور."
+            : (l === "fr" ? "Demain c'est lundi, jour de jeûne sunna." : "Tomorrow is Monday Sunnah fast."),
+          schedule: { on: { weekday: 1, hour: 20, minute: 0 }, repeats: true, allowWhileIdle: true }
+        });
+        notifs.push({
+          id: 8803,
+          title: l === "ar" ? "تذكير صيام غداً الخميس" : (l === "fr" ? "Jeûne demain (jeudi)" : "Fasting Tomorrow (Thursday)"),
+          body: l === "ar"
+            ? "غداً سنة صيام الخميس، بيّت النية واستعد للسحور."
+            : (l === "fr" ? "Demain c'est jeudi, jour de jeûne sunna." : "Tomorrow is Thursday Sunnah fast."),
+          schedule: { on: { weekday: 4, hour: 20, minute: 0 }, repeats: true, allowWhileIdle: true }
+        });
+      }
+      if (remPrefs.whiteDays) {
+        const now = new Date();
+        for (let i = 0; i <= 32; i++) {
+          const probe = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 20, 0, 0);
+          const hp = getHijriForDate(probe);
+          if (hp.day === 12 && probe.getTime() > Date.now() + 60000) {
+            notifs.push({
+              id: 8804,
+              title: l === "ar" ? "غداً بداية الأيام البيض" : (l === "fr" ? "Jours Blancs demain" : "White Days Start Tomorrow"),
+              body: l === "ar"
+                ? "غداً 13 هجري بداية الأيام البيض (13 و14 و15) — صيامها كصيام الدهر."
+                : (l === "fr" ? "Les Jours Blancs (13, 14 et 15) commencent demain." : "The White Days (13, 14 & 15 Hijri) start tomorrow."),
+              schedule: { at: probe, allowWhileIdle: true }
+            });
+            break;
+          }
+        }
+      }
+      if (notifs.length) {
+        ln.schedule({ notifications: notifs }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  // ===== بناء محتوى تبويب التذكيرات اليومية داخل النافذة =====
+  function renderRemindersPane() {
+    if (!remPaneBox) return;
+    const tx = dockTexts();
+    const todayList = buildTodayReminders(false);
+    const upcoming = computeUpcomingSchedule();
+    remPaneBox.innerHTML = "";
+
+    const lbl1 = document.createElement("div");
+    lbl1.className = "mq-rem-section-lbl";
+    lbl1.textContent = tx.todaySec;
+    remPaneBox.appendChild(lbl1);
+
+    if (todayList.length) {
+      todayList.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "mq-rem-card is-today";
+        card.innerHTML = `
+          <div class="mq-rem-card-top">
+            <span class="mq-rem-card-title">${item.title}</span>
+            <span class="mq-rem-pill">${item.badge}</span>
+          </div>
+          <div class="mq-rem-card-desc">${item.desc}</div>
+        `;
+        if (item.actions && item.actions.length) {
+          const actRow = document.createElement("div");
+          actRow.className = "mq-rem-card-actions";
+          item.actions.forEach((act, idx) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "mq-rem-action-btn" + (idx > 0 ? " secondary" : "");
+            b.textContent = act === "baqarah" ? tx.openBaqarah : (act === "kahf" ? tx.openKahf : tx.openAdhkar);
+            b.addEventListener("click", (e) => {
+              e.stopPropagation();
+              runReminderAction(act);
+            });
+            actRow.appendChild(b);
+          });
+          card.appendChild(actRow);
+        }
+        remPaneBox.appendChild(card);
+      });
+    } else {
+      const emptyCard = document.createElement("div");
+      emptyCard.className = "mq-rem-card";
+      emptyCard.innerHTML = `<div class="mq-rem-card-desc">${tx.noSpecialToday}</div>`;
+      remPaneBox.appendChild(emptyCard);
+    }
+
+    const lbl2 = document.createElement("div");
+    lbl2.className = "mq-rem-section-lbl";
+    lbl2.textContent = tx.upcomingSec;
+    remPaneBox.appendChild(lbl2);
+
+    upcoming.forEach((up) => {
+      const card = document.createElement("div");
+      card.className = "mq-rem-card" + (up.days === 0 ? " is-today" : "");
+      card.innerHTML = `
+        <div class="mq-rem-card-top">
+          <span class="mq-rem-card-title">${up.title}</span>
+          <span class="mq-rem-pill">${tx.inDays(up.days)}</span>
+        </div>
+        <div class="mq-rem-card-desc">${up.sub}</div>
+      `;
+      if (up.actions && up.actions.length) {
+        const actRow = document.createElement("div");
+        actRow.className = "mq-rem-card-actions";
+        up.actions.forEach((act, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "mq-rem-action-btn" + (idx > 0 ? " secondary" : "");
+          b.textContent = act === "baqarah" ? tx.openBaqarah : tx.openKahf;
+          b.addEventListener("click", (e) => {
+            e.stopPropagation();
+            runReminderAction(act);
+          });
+          actRow.appendChild(b);
+        });
+        card.appendChild(actRow);
+      }
+      remPaneBox.appendChild(card);
+    });
+
+    const lbl3 = document.createElement("div");
+    lbl3.className = "mq-rem-section-lbl";
+    lbl3.textContent = tx.prefsSec;
+    remPaneBox.appendChild(lbl3);
+
+    const prefList = document.createElement("div");
+    prefList.className = "mq-rem-pref-list";
+    [
+      { key: "friday", name: tx.prefFriday, sub: tx.prefFridaySub },
+      { key: "monThu", name: tx.prefMonThu, sub: tx.prefMonThuSub },
+      { key: "whiteDays", name: tx.prefWhite, sub: tx.prefWhiteSub },
+      { key: "autoBanner", name: tx.prefAutoBanner, sub: tx.prefAutoBannerSub }
+    ].forEach((pr) => {
+      const row = document.createElement("div");
+      row.className = "mq-rem-pref-row";
+      row.innerHTML = `
+        <div class="mq-rem-pref-txt">
+          <span class="mq-rem-pref-name">${pr.name}</span>
+          <span class="mq-rem-pref-sub">${pr.sub}</span>
+        </div>
+        <label class="switch-wrap">
+          <input type="checkbox" ${remPrefs[pr.key] ? "checked" : ""} />
+          <span class="switch-slider"></span>
+        </label>
+      `;
+      const inp = row.querySelector("input");
+      inp.addEventListener("change", () => {
+        remPrefs[pr.key] = Boolean(inp.checked);
+        saveReminderPrefs();
+        scheduleNativeDailyReminders();
+        syncDockLabelsAndBadge();
+        renderRemindersPane();
+      });
+      prefList.appendChild(row);
+    });
+    remPaneBox.appendChild(prefList);
+
+    const previewBtn = document.createElement("button");
+    previewBtn.type = "button";
+    previewBtn.className = "mq-rem-preview-btn";
+    previewBtn.textContent = tx.previewBtn;
+    previewBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const modal = document.getElementById("miqatDailyModal");
+      if (modal) modal.classList.remove("open");
+      setTimeout(() => maybeShowStartupReminderBanner(true), 160);
+    });
+    remPaneBox.appendChild(previewBtn);
+  }
+
+  function setDailyModalTab(tabName) {
+    activeDailyTab = tabName === "verses" ? "verses" : "reminders";
+    const isRem = activeDailyTab === "reminders";
+    const tx = dockTexts();
+
+    if (tabRemBtn) {
+      tabRemBtn.textContent = tx.tabRem;
+      tabRemBtn.classList.toggle("active", isRem);
+      tabRemBtn.setAttribute("aria-selected", isRem ? "true" : "false");
+    }
+    if (tabVerBtn) {
+      tabVerBtn.textContent = tx.tabVer;
+      tabVerBtn.classList.toggle("active", !isRem);
+      tabVerBtn.setAttribute("aria-selected", !isRem ? "true" : "false");
+    }
+    if (remPaneBox) remPaneBox.classList.toggle("active", isRem);
+    if (verseListBox) verseListBox.style.display = isRem ? "none" : "flex";
+    if (markAllBtn) markAllBtn.style.display = isRem ? "none" : "inline-flex";
+    if (modalTitleEl) modalTitleEl.textContent = isRem ? tx.modalTitleRem : tx.modalTitleVer;
+    if (isRem) renderRemindersPane();
+  }
+
+  if (tabRemBtn) tabRemBtn.addEventListener("click", () => setDailyModalTab("reminders"));
+  if (tabVerBtn) tabVerBtn.addEventListener("click", () => setDailyModalTab("verses"));
+
+  // تغليف فتح النافذة لضمان تحديث التبويبين دائماً
+  if (typeof window.openMiqatDailyModal === "function" && !window.openMiqatDailyModal.__mqRemWrapped) {
+    const origOpen = window.openMiqatDailyModal;
+    const wrappedOpen = function (preferredTab) {
+      const res = origOpen.apply(this, arguments);
+      setDailyModalTab(preferredTab === "verses" ? "verses" : "reminders");
+      return res;
+    };
+    wrappedOpen.__mqRemWrapped = true;
+    window.openMiqatDailyModal = wrappedOpen;
+  }
+
+  // تفاعل بانر التذكير العائم (النقر للفتح + السحب الأفقي للإخفاء مثل Chrome)
+  if (bannerCtaBtn) {
+    bannerCtaBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      hideReminderBanner(false);
+      if (typeof window.openMiqatDailyModal === "function") {
+        window.openMiqatDailyModal("reminders");
+      }
+    });
+  }
+  if (bannerCloseBtn) {
+    bannerCloseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      hideReminderBanner(true);
+    });
+  }
+  if (bannerPointerEl) {
+    bannerPointerEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      hideReminderBanner(false);
+      setDockOpen(true);
+    });
+  }
+  if (bannerEl) {
+    let bSwipe = null;
+    bannerEl.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      clearBannerTimer();
+      bSwipe = { id: e.pointerId, startX: e.clientX, startY: e.clientY, moved: false };
+    });
+    bannerEl.addEventListener("pointermove", (e) => {
+      if (!bSwipe || e.pointerId !== bSwipe.id) return;
+      const dx = e.clientX - bSwipe.startX;
+      const dy = e.clientY - bSwipe.startY;
+      if (!bSwipe.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+        bSwipe.moved = true;
+        bannerEl.classList.add("is-swiping");
+      }
+      if (bSwipe.moved) {
+        bannerEl.style.transform = `translate3d(calc(-50% + ${dx}px), 0, 0)`;
+        bannerEl.style.opacity = String(Math.max(0.15, 1 - Math.abs(dx) / 260));
+      }
+    });
+    const endBannerSwipe = (e) => {
+      if (!bSwipe || (e && e.pointerId !== bSwipe.id)) return;
+      const st = bSwipe;
+      bSwipe = null;
+      bannerEl.classList.remove("is-swiping");
+      const dx = e ? (e.clientX - st.startX) : 0;
+      if (st.moved && Math.abs(dx) > 65) {
+        hideReminderBanner(true);
+      } else {
+        bannerEl.style.transform = "";
+        bannerEl.style.opacity = "";
+        if (!st.moved && e && !e.target.closest("button")) {
+          hideReminderBanner(false);
+          if (typeof window.openMiqatDailyModal === "function") {
+            window.openMiqatDailyModal("reminders");
+          }
+        } else {
+          bannerTimer = setTimeout(() => hideReminderBanner(true), 2800);
+        }
+      }
+    };
+    bannerEl.addEventListener("pointerup", endBannerSwipe);
+    bannerEl.addEventListener("pointercancel", endBannerSwipe);
+  }
+
+  // ===== إدارة درجة الإضاءة (HUD + الغشاء السلس) =====
   function clampLevel(val) {
     return Math.max(MIN_BRIGHT, Math.min(MAX_BRIGHT, Math.round(Number(val) || 50)));
   }
@@ -25119,16 +26582,13 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
         }
       }
     } catch (_) {}
-    // التوافق الأولي مع الإعداد السابق (themeTone)
     const curTone = (typeof themeTone !== "undefined") ? themeTone : "normal";
     const initLvl = curTone === "darker" ? 28 : (curTone === "lighter" ? 85 : 50);
     return { mode: "manual", level: initLvl };
   }
 
   function saveBrightnessState() {
-    try {
-      localStorage.setItem(BRIGHT_STORE_KEY, JSON.stringify(bState));
-    } catch (_) {}
+    try { localStorage.setItem(BRIGHT_STORE_KEY, JSON.stringify(bState)); } catch (_) {}
   }
 
   function hhmmToMin(str) {
@@ -25142,17 +26602,10 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     return hh * 60 + mm;
   }
 
-  // حساب درجة الإضاءة الأوتوماتيكية الذكية بناءً على مواقيت الشمس والصلاة اليومية
   function computeAutoBrightnessLevel() {
     const now = new Date();
     const curMin = now.getHours() * 60 + now.getMinutes();
-
-    let fajr = 330;     // 05:30
-    let sunrise = 420;  // 07:00
-    let asr = 930;      // 15:30
-    let maghrib = 1090; // 18:10
-    let isha = 1175;    // 19:35
-
+    let fajr = 330, sunrise = 420, asr = 930, maghrib = 1090, isha = 1175;
     if (typeof baseTimings !== "undefined" && baseTimings) {
       const f = hhmmToMin(baseTimings.Fajr);
       const sr = hhmmToMin(baseTimings.Sunrise);
@@ -25165,18 +26618,15 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       if (m !== null) maghrib = m;
       if (is !== null) isha = is;
     }
-
-    if (curMin >= sunrise + 45 && curMin < asr) return 82;       // نهار ساطع
-    if (curMin >= fajr && curMin < sunrise + 45) return 56;      // صباح هادئ
-    if (curMin >= asr && curMin < maghrib) return 56;            // عصر متوازن
-    if (curMin >= maghrib && curMin < Math.max(isha + 90, 1300)) return 38; // مساء مريح
-    return 24;                                                   // ليل متأخر مريح للعين
+    if (curMin >= sunrise + 45 && curMin < asr) return 82;
+    if (curMin >= fajr && curMin < sunrise + 45) return 56;
+    if (curMin >= asr && curMin < maghrib) return 56;
+    if (curMin >= maghrib && curMin < Math.max(isha + 90, 1300)) return 38;
+    return 24;
   }
 
   function applyBrightnessVisuals(level, syncToneGlobal) {
     const lv = clampLevel(level);
-
-    // 1) تحديد فئة الثيم (أغمق / متوازن / أفتح) بشكل متناغم
     const targetTone = lv <= 34 ? "darker" : (lv >= 68 ? "lighter" : "normal");
     document.body.classList.remove("tone-darker", "tone-lighter");
     if (targetTone === "darker") document.body.classList.add("tone-darker");
@@ -25189,16 +26639,13 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       });
     }
 
-    // 2) تطبيق التعتيم/الإشراق المستمر السلس دون أي تأثير على position: fixed
     const bgCanvas = document.querySelector(".bg-canvas");
     if (lv < 50) {
-      // تعتيم تدريجي سلس من 0 عند 50% إلى 0.56 عند 10%
       const ratio = (50 - lv) / 40;
       const darkAlpha = +(Math.pow(ratio, 1.08) * 0.54).toFixed(3);
       veilEl.style.backgroundColor = `rgba(0, 0, 0, ${darkAlpha})`;
       if (bgCanvas) bgCanvas.style.filter = "";
     } else if (lv > 50) {
-      // إشراق ناعم تدريجي من 50% إلى 100%
       const ratio = (lv - 50) / 50;
       const isLightTheme = document.body.classList.contains("theme-blue");
       const liftAlpha = +(ratio * (isLightTheme ? 0.05 : 0.085)).toFixed(3);
@@ -25212,7 +26659,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       if (bgCanvas) bgCanvas.style.filter = "";
     }
 
-    // 3) تحديث مقياس الإضاءة العائم والأزرار
     const fillPct = Math.max(8, Math.min(100, lv));
     fillEl.style.height = fillPct + "%";
     pctEl.textContent = lv + "%";
@@ -25223,13 +26669,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     autoBtn.classList.toggle("active", isAuto);
     autoBtn.setAttribute("aria-pressed", isAuto ? "true" : "false");
     if (dockAutoChip) dockAutoChip.classList.toggle("show", isAuto);
-
-    // مزامنة الزر القديم في الصفحة الرئيسية إن وُجد
-    const pillTxt = document.getElementById("homeTonePillTxt");
-    if (pillTxt) {
-      const tx = dockTexts();
-      pillTxt.textContent = isAuto ? `${tx.autoShort} ${lv}%` : `${lv}%`;
-    }
   }
 
   function applyEffectiveBrightness(syncToneGlobal) {
@@ -25260,17 +26699,57 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       autoBtn.setAttribute("aria-label", tx.autoTitle);
       autoBtn.setAttribute("title", tx.autoTitle);
     }
+
+    const activeRemindersCount = buildTodayReminders(false).length;
+    const badge = dockBellBtn ? dockBellBtn.querySelector("[data-miqat-bell-badge]") : null;
+    const hasUnreadVerses = Boolean(badge && !badge.classList.contains("is-empty") && badge.textContent.trim() !== "");
+    const showTopAlertDot = hasUnreadVerses || activeRemindersCount > 0;
+    if (badge && !hasUnreadVerses && activeRemindersCount > 0) {
+      badge.textContent = String(activeRemindersCount);
+      badge.classList.remove("is-empty");
+    }
     if (handleDot) {
-      const badge = dockBellBtn ? dockBellBtn.querySelector("[data-miqat-bell-badge]") : null;
-      const hasUnread = Boolean(badge && !badge.classList.contains("is-empty") && badge.textContent.trim() !== "");
-      handleDot.classList.toggle("show", hasUnread);
+      handleDot.classList.toggle("show", showTopAlertDot);
+    }
+    if (handleBtn) {
+      handleBtn.classList.toggle("has-unread", showTopAlertDot);
+    }
+
+    // تحديث عناوين التبويبات إذا كانت النافذة مفتوحة
+    const modal = document.getElementById("miqatDailyModal");
+    if (modal && modal.classList.contains("open")) {
+      setDailyModalTab(activeDailyTab);
     }
     applyBrightnessVisuals(bState.level, false);
   }
 
+  // ===== الإخفاء التلقائي للقائمة الجانبية بعد 4 ثوانٍ ومقياس الإضاءة بعد 3.5 ثوانٍ =====
+  function clearDockTimer() {
+    if (dockTimer) {
+      clearTimeout(dockTimer);
+      dockTimer = null;
+    }
+  }
+
+  function scheduleDockAutoHide() {
+    clearDockTimer();
+    if (!dockEl.classList.contains("open")) return;
+    if (hudEl.classList.contains("open")) return;
+    dockTimer = setTimeout(() => {
+      setDockOpen(false);
+    }, DOCK_AUTO_HIDE_MS);
+  }
+
   function setDockOpen(open) {
-    dockEl.classList.toggle("open", Boolean(open));
-    handleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    const isOpen = Boolean(open);
+    dockEl.classList.toggle("open", isOpen);
+    handleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    if (isOpen) {
+      if (cueTipEl) cueTipEl.classList.remove("show");
+      scheduleDockAutoHide();
+    } else {
+      clearDockTimer();
+    }
   }
 
   function clearHudTimer() {
@@ -25304,9 +26783,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     hudEl.setAttribute("aria-hidden", "true");
   }
 
-  const panelEl = document.getElementById("mqDockPanel");
-
-  // مزامنة ارتفاع مسار التثبيت بالزمن الحقيقي مع visualViewport ليبقى منتصف الزر والمقياس ثابتاً في نفس النقطة الفيزيائية (0px إزاحة) حتى عند اختفاء وظهور أشرطة المتصفح
+  // مزامنة مسار التثبيت بالزمن الحقيقي مع visualViewport (0px إزاحة عند التمرير)
   const dockRailEl = document.getElementById("mqDockRail");
   const hudRailEl = document.getElementById("mqHudRail");
   let railRaf = 0;
@@ -25342,7 +26819,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   window.addEventListener("scroll", scheduleRailSync, { passive: true });
   window.addEventListener("orientationchange", () => setTimeout(syncRailToVisualViewport, 180));
 
-  // طيّ/فتح الزر الجانبي بالسحب (اليمين/اليسار) أو بالنقر
+  // ===== فتح/طيّ المقبض المنحني بالسحب أو بالنقر =====
   let handleDrag = null;
   let suppressHandleClickUntil = 0;
 
@@ -25357,6 +26834,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   handleBtn.addEventListener("pointerdown", (e) => {
     if (e.button !== undefined && e.button !== 0) return;
     e.stopPropagation();
+    clearDockTimer();
     if (hudEl.classList.contains("open")) {
       closeBrightnessHud();
     }
@@ -25365,8 +26843,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       startX: e.clientX,
       startY: e.clientY,
       wasOpen: dockEl.classList.contains("open"),
-      swiping: false,
-      lastInward: 0
+      swiping: false
     };
     try { handleBtn.setPointerCapture(e.pointerId); } catch (_) {}
   });
@@ -25377,7 +26854,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     const dy = e.clientY - handleDrag.startY;
     const isLtr = document.documentElement.dir === "ltr";
     const inward = isLtr ? -dx : dx;
-    handleDrag.lastInward = inward;
 
     if (!handleDrag.swiping && Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy) * 0.75) {
       handleDrag.swiping = true;
@@ -25387,13 +26863,12 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     if (handleDrag.swiping && panelEl) {
       e.preventDefault();
       const progress = handleDrag.wasOpen
-        ? Math.max(0, Math.min(1, 1 + inward / 54))
-        : Math.max(0, Math.min(1, inward / 54));
-      const shiftX = (isLtr ? 1 : -1) * (1 - progress) * 16;
-      const scaleVal = 0.92 + 0.08 * progress;
+        ? Math.max(0, Math.min(1, 1 + inward / 64))
+        : Math.max(0, Math.min(1, inward / 64));
+      const shiftPct = (isLtr ? 1 : -1) * (1 - progress) * 100;
       panelEl.style.visibility = "visible";
       panelEl.style.opacity = String(progress.toFixed(3));
-      panelEl.style.transform = `translate3d(${shiftX.toFixed(1)}px, -50%, 0) scale(${scaleVal.toFixed(3)})`;
+      panelEl.style.transform = `translate3d(${shiftPct.toFixed(1)}%, -50%, 0)`;
     }
   });
 
@@ -25404,7 +26879,10 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     try { if (e && e.pointerId !== undefined) handleBtn.releasePointerCapture(e.pointerId); } catch (_) {}
     clearPanelPreview();
 
-    if (cancelled) return;
+    if (cancelled) {
+      if (dockEl.classList.contains("open")) scheduleDockAutoHide();
+      return;
+    }
 
     const dx = e ? (e.clientX - st.startX) : 0;
     const dy = e ? (e.clientY - st.startY) : 0;
@@ -25427,21 +26905,25 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   handleBtn.addEventListener("pointerup", (e) => finishHandleGesture(e, false));
   handleBtn.addEventListener("pointercancel", (e) => finishHandleGesture(e, true));
 
-  // دعم النقر التقليدي ولوحة المفاتيح كاحتياط
   handleBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     if (Date.now() < suppressHandleClickUntil) return;
-    if (hudEl.classList.contains("open")) {
-      closeBrightnessHud();
-    }
+    if (hudEl.classList.contains("open")) closeBrightnessHud();
     setDockOpen(!dockEl.classList.contains("open"));
   });
 
-  // السماح بطيّ اللوحة أيضاً بسحبها نحو حافة الشاشة
+  if (panelCloseStrip) {
+    panelCloseStrip.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setDockOpen(false);
+    });
+  }
+
   if (panelEl) {
     let pSwipe = null;
     panelEl.addEventListener("pointerdown", (e) => {
       if (!dockEl.classList.contains("open")) return;
+      clearDockTimer();
       pSwipe = { id: e.pointerId, startX: e.clientX, startY: e.clientY };
     });
     panelEl.addEventListener("pointerup", (e) => {
@@ -25451,29 +26933,32 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
       pSwipe = null;
       const isLtr = document.documentElement.dir === "ltr";
       const inward = isLtr ? -dx : dx;
-      if (inward <= -22 && Math.abs(dx) > Math.abs(dy)) {
+      if (inward <= -20 && Math.abs(dx) > Math.abs(dy)) {
         setDockOpen(false);
+      } else if (dockEl.classList.contains("open")) {
+        scheduleDockAutoHide();
       }
     });
-    panelEl.addEventListener("pointercancel", () => { pSwipe = null; });
+    panelEl.addEventListener("pointercancel", () => {
+      pSwipe = null;
+      if (dockEl.classList.contains("open")) scheduleDockAutoHide();
+    });
   }
 
-  // 1) زر الجرس: إغلاق الطيّ ثم فتح نافذة آية ودعاء اليوم مباشرة
+  // 1) زر التنبيهات اليومية في القائمة المنحنية
   if (dockBellBtn) {
     dockBellBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       setDockOpen(false);
       closeBrightnessHud();
+      hideReminderBanner(false);
       if (typeof window.openMiqatDailyModal === "function") {
-        window.openMiqatDailyModal();
-      } else {
-        const fallbackBell = document.querySelector(".home-date-bell[data-miqat-bell]");
-        if (fallbackBell) fallbackBell.click();
+        window.openMiqatDailyModal("reminders");
       }
     });
   }
 
-  // 2) زر البوصلة: الانتقال المباشر للقبلة
+  // 2) زر القبلة
   if (dockQiblaBtn) {
     dockQiblaBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -25484,7 +26969,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     });
   }
 
-  // 3) زر درجة الإضاءة: فتح المقياس العائم الأنيق
+  // 3) زر درجة الإضاءة
   if (dockBrightBtn) {
     dockBrightBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -25492,7 +26977,7 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     });
   }
 
-  // السحب العمودي السلس لمقياس الإضاءة (مثل مقياس الصوت في أندرويد)
+  // السحب العمودي السلس لمقياس الإضاءة
   function updateLevelFromClientY(clientY) {
     const rect = trackEl.getBoundingClientRect();
     if (!rect.height) return;
@@ -25532,7 +27017,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
   trackEl.addEventListener("pointerup", finishDrag);
   trackEl.addEventListener("pointercancel", finishDrag);
 
-  // دعم الأسهم في لوحة المفاتيح لإمكانية الوصول
   trackEl.addEventListener("keydown", (e) => {
     if (e.key === "ArrowUp" || e.key === "ArrowRight") {
       e.preventDefault();
@@ -25551,7 +27035,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     }
   });
 
-  // زر الاختيار الأوتوماتيكي (A) داخل المقياس العائم
   autoBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     const tx = dockTexts();
@@ -25570,32 +27053,15 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     scheduleHudAutoHide();
   });
 
-  // إغلاق القائمة أو المقياس عند النقر خارجهما
   document.addEventListener("click", (e) => {
     if (dockEl.classList.contains("open") && !dockEl.contains(e.target)) {
       setDockOpen(false);
     }
-    if (hudEl.classList.contains("open") && !hudEl.contains(e.target) && e.target !== document.getElementById("homeTonePill") && !document.getElementById("homeTonePill")?.contains(e.target)) {
+    if (hudEl.classList.contains("open") && !hudEl.contains(e.target)) {
       closeBrightnessHud();
     }
   });
 
-  // توحيد زر درجة الإضاءة في الصفحة الرئيسية ليفتح نفس المقياس الأنيق
-  const oldHomeTonePill = document.getElementById("homeTonePill");
-  if (oldHomeTonePill) {
-    const freshPill = oldHomeTonePill.cloneNode(true);
-    oldHomeTonePill.parentNode.replaceChild(freshPill, oldHomeTonePill);
-    freshPill.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (hudEl.classList.contains("open")) {
-        closeBrightnessHud();
-      } else {
-        openBrightnessHud();
-      }
-    });
-  }
-
-  // توحيد أزرار درجة الإضاءة داخل درج الإعدادات مع المقياس
   document.querySelectorAll("[data-ttone]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const t = btn.dataset.ttone;
@@ -25606,10 +27072,13 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     });
   });
 
-  // ربط زر الرجوع الفعلي في أندرويد لإغلاق المقياس أو طيّ القائمة أولاً
   if (typeof window.__miqatHandleHardwareBack === "function" && !window.__miqatHandleHardwareBack.__mqDockWrapped) {
     const origBack = window.__miqatHandleHardwareBack;
     const wrappedBack = function () {
+      if (bannerEl && bannerEl.classList.contains("open")) {
+        hideReminderBanner(false);
+        return true;
+      }
       if (hudEl.classList.contains("open")) {
         closeBrightnessHud();
         return true;
@@ -25624,7 +27093,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     window.__miqatHandleHardwareBack = wrappedBack;
   }
 
-  // ربط مزامنة الجرس لتحديث النقطة الحمراء على المقبض المطويّ
   if (typeof window.syncMiqatDailyBellUI === "function" && !window.syncMiqatDailyBellUI.__mqDockWrapped) {
     const origSyncBell = window.syncMiqatDailyBellUI;
     const wrappedSyncBell = function () {
@@ -25636,7 +27104,6 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     window.syncMiqatDailyBellUI = wrappedSyncBell;
   }
 
-  // ربط تغيير اللغة وتغيير الثيم لتحديث المقياس فوراً
   if (typeof applyLanguageUI === "function" && !applyLanguageUI.__mqDockWrapped) {
     const origLang = applyLanguageUI;
     applyLanguageUI = function () {
@@ -25665,7 +27132,26 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
     applyThemeTone.__mqDockWrapped = true;
   }
 
-  // إعادة فحص الإضاءة الأوتوماتيكية كل 10 دقائق
+  // إظهار بانر التذكير اليومي بعد انتهاء شاشة البداية (Splash) مباشرة أو عند العودة للتطبيق في يوم جديد
+  if (typeof window.__miqatOnSplashDone === "function" && !window.__miqatOnSplashDone.__mqRemWrapped) {
+    const origSplashDone = window.__miqatOnSplashDone;
+    const wrappedSplashDone = function () {
+      const r = origSplashDone.apply(this, arguments);
+      setTimeout(() => maybeShowStartupReminderBanner(false), 580);
+      return r;
+    };
+    wrappedSplashDone.__mqRemWrapped = true;
+    window.__miqatOnSplashDone = wrappedSplashDone;
+  } else if (window.__miqatSplashDismissed) {
+    setTimeout(() => maybeShowStartupReminderBanner(false), 620);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && window.__miqatSplashDismissed) {
+      setTimeout(() => maybeShowStartupReminderBanner(false), 520);
+    }
+  });
+
   setInterval(() => {
     if (bState.mode === "auto") {
       applyEffectiveBrightness(true);
@@ -25674,6 +27160,8 @@ if (!__isNativeCap && "serviceWorker" in navigator && (location.protocol === "ht
 
   // التطبيق الأولي
   applyEffectiveBrightness(true);
+  setDailyModalTab("reminders");
+  scheduleNativeDailyReminders();
   if (typeof window.syncMiqatDailyBellUI === "function") {
     window.syncMiqatDailyBellUI();
   } else {
