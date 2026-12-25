@@ -11555,11 +11555,11 @@ body.theme-blue .mq-side-dock {
   --mq-edge-icon: #0E7A56;
   --mq-edge-icon-bright: #072E21;
   --mq-edge-chevron: #0E7A56;
-  --mq-led-core: #ecfdf5;
-  --mq-led-mid: #10b981;
-  --mq-led-deep: #047857;
-  --mq-led-glow-1: rgba(16, 185, 129, 0.88);
-  --mq-led-glow-2: rgba(14, 122, 86, 0.42);
+  --mq-led-core: #fff6f6;
+  --mq-led-mid: #ff2e2e;
+  --mq-led-deep: #991b1b;
+  --mq-led-glow-1: rgba(255, 46, 46, 0.92);
+  --mq-led-glow-2: rgba(220, 38, 38, 0.48);
 }
 
 /* النقطة 1: المقبض الجانبي المستقيم المائل من الأعلى والأسفل */
@@ -12132,7 +12132,7 @@ body.fw-thin .mq-dock-auto-chip {
    ========================================================================== */
 .mq-rem-banner {
   position: fixed !important;
-  top: 0;
+  top: calc(max(40px, env(safe-area-inset-top, 0px)) + 10px);
   left: 12px;
   right: 12px;
   max-width: 460px;
@@ -12140,9 +12140,8 @@ body.fw-thin .mq-dock-auto-chip {
   background-color: #202124 !important;
   background-image: none !important;
   border: 1px solid #3c4043 !important;
-  border-top: none !important;
   color: #e8eaed !important;
-  border-radius: 0 0 18px 18px !important;
+  border-radius: 18px !important;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -12153,8 +12152,8 @@ body.fw-thin .mq-dock-auto-chip {
   -webkit-user-select: none;
   box-sizing: border-box;
 
-  /* الحالة الافتراضية مخفية في الأعلى */
-  transform: translateY(-130%);
+  /* الحالة الافتراضية مخفية بالكامل فوق أعلى الشاشة */
+  transform: translateY(calc(-130% - 80px));
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -12163,7 +12162,7 @@ body.fw-thin .mq-dock-auto-chip {
   touch-action: pan-y;
 }
 
-/* حركة الظهور بالنزول من الأعلى */
+/* حركة الظهور بالنزول من الأعلى بوضوح أسفل شريط الحالة */
 .mq-rem-banner.open,
 .mq-rem-banner.show {
   transform: translateY(0) translateX(0);
@@ -12174,7 +12173,7 @@ body.fw-thin .mq-dock-auto-chip {
 
 /* حركة الاختفاء التلقائي بالصعود إلى الأعلى */
 .mq-rem-banner.hide-up {
-  transform: translateY(-130%);
+  transform: translateY(calc(-130% - 80px));
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -12734,9 +12733,13 @@ body.theme-slate.tone-darker .mq-info-card {
 }
 body.theme-blue .mq-info-card {
   --mqi-bg: #FCFBF8 !important;
+  --mqi-bdr: #0E7A56 !important;
   --mqi-head-bg: #F6F4EF !important;
+  --mqi-div: #8CC6B1 !important;
   --mqi-sym-bg: #E6F4EE !important;
+  --mqi-sym-bdr: #0E7A56 !important;
   --mqi-shadow: none !important;
+  border: 1px solid #0E7A56 !important;
 }
 body.theme-blue.tone-darker .mq-info-card {
   --mqi-bg: #F1ECE2 !important;
